@@ -18,3 +18,11 @@
 회사에서 먼저 볼 후보는 Material Maker다. 다음 맵의 초안에서 동선을 걸어 본 뒤, 잔향도시 기존 바닥과 같은 크기·팔레트로 낡은 콘크리트 변형 한 장을 만들어 같은 맵에서 비교한다. 벽·바닥 구분, 같은 타일을 반복했을 때 이음새, 소품 가시성을 확인한다.
 
 현재 상태는 도구 조사 메모다. 도구 채택은 비교 후 결정한다. 맵 설계와 플레이 검증 방법은 [Open Game Skills 참고 문서](open-game-skills/README.md)에 있다.
+
+## Pixel Art Fixer · AI 소품 도트 후보
+
+원본 이미지에 암시된 픽셀 칸의 간격을 추정하고 한 칸을 실제 1픽셀로 재구성하는 이미지 처리 도구다. 로컬에서 실행할 수 있는 오픈소스판의 라이선스는 MIT다. [공식 저장소](https://github.com/Retro-Diffusion/pixel-art-fixer) · [라이선스](https://github.com/Retro-Diffusion/pixel-art-fixer/blob/main/LICENSE) · [소개 게시물](https://x.com/aiiii498/status/2126879048525852688)
+
+- **비교 대상**은 문에이스 카드 테이블이다. [1536×1024 원본](../../preview/moon-ace202/assets/table-source.png)에서 현재 [96×64 게임용 도트](../../preview/moon-ace202/assets/table-native.png)를 만드는 경로와, 같은 원본을 Fixer로 먼저 정리한 뒤 내보내는 경로를 비교한다.
+- **비교 기준**은 96×64 캔버스, 16색, 투명 경계, 바닥에 닿는 위치다. Fixer가 추정한 해상도는 중간 결과로 보고, [기존 내보내기](../../scripts/prepare-moon202.py)와 같은 조건으로 맞춘 뒤 게임 배율에서 은색 테두리, 카드, 가느다란 다리가 어떻게 보이는지 확인한다.
+- **검토 상태**는 공식 문서와 프로젝트 파일 규격 확인까지다. 실제 변환 결과는 비교 대기 중이다.

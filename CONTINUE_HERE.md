@@ -7,6 +7,7 @@
 # 회사에서 확인할 참고 자료
 
 - [오픈소스 게임 개발 도구 10개](holocrawl-0341/design/references/open-source-game-tools.md) · 잔향도시 바닥 변형에 쓸 Material Maker부터 검토.
+- [Pixel Art Fixer](holocrawl-0341/design/references/open-source-game-tools.md#pixel-art-fixer--ai-소품-도트-후보) · 문에이스 카드 테이블 원본으로 도트 정리 전후 비교 후보.
 
 # 최신 진행 / 2026-11-12 · 메가스피어 교환소와 소다팝 라군
 
