@@ -26,3 +26,11 @@
 - **비교 대상**은 문에이스 카드 테이블이다. [1536×1024 원본](../../preview/moon-ace202/assets/table-source.png)에서 현재 [96×64 게임용 도트](../../preview/moon-ace202/assets/table-native.png)를 만드는 경로와, 같은 원본을 Fixer로 먼저 정리한 뒤 내보내는 경로를 비교한다.
 - **비교 기준**은 96×64 캔버스, 16색, 투명 경계, 바닥에 닿는 위치다. Fixer가 추정한 해상도는 중간 결과로 보고, [기존 내보내기](../../scripts/prepare-moon202.py)와 같은 조건으로 맞춘 뒤 게임 배율에서 은색 테두리, 카드, 가느다란 다리가 어떻게 보이는지 확인한다.
 - **검토 상태**는 공식 문서와 프로젝트 파일 규격 확인까지다. 실제 변환 결과는 비교 대기 중이다.
+
+## Universal LPC · 잔향도시 NPC 도트 참고
+
+몸체, 머리, 옷, 장비 도트를 레이어로 조합해 캐릭터 스프라이트 시트를 내보내는 도구다. 기본 프레임은 64×64이고 일부 무기 동작은 더 큰 프레임을 쓴다. [웹 생성기](https://liberatedpixelcup.github.io/Universal-LPC-Spritesheet-Character-Generator/) · [공식 저장소](https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator) · [소개 게시물](https://x.com/aiiii498/status/2126956394150871112)
+
+- **NPC 후보**는 holoX 연구소 연구원, 굿즈상점가 점원, 게이머즈 폐역 경비다. 가운과 고글, 앞치마와 명찰, 모자와 손전등처럼 실제 맵에서 역할을 구분해 주는 복장과 소품 조합을 잡을 때 참고한다.
+- **게임 배율 비교**는 정지 자세 한 장부터 시작한다. 골라낸 자세를 한 칸 32×32에 맞춰 외곽선과 명암을 정리하고, 잔향도시 바닥 위에서 얼굴·소품의 가시성과 기존 캐릭터와의 비율을 확인한다.
+- **라이선스**는 파츠마다 다르다. 초안은 CC0 파츠부터 살펴보고, 배포용으로 채택하는 조합은 생성기의 크레딧 내보내기나 공식 `CREDITS.csv`에서 파츠별 조건을 확인한다. [라이선스와 출처 표기](https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator#licensing-and-attribution-credits) · [공식 크레딧](https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/blob/master/CREDITS.csv)
