@@ -13,10 +13,19 @@ function policePolygon(p, color, points) {
   }
 }
 
+function policeFloorIsClear(tile,x,y) {
+  return tile==='f' || (x>=25 && x<=36 && y<=6)
+    || (x>=18 && x<=20 && y>=2 && y<=4)
+    || (x>=27 && x<=32 && y>=26 && y<=28)
+    || (x>=30 && x<=36 && y>=20 && y<=24)
+    || (x>=19 && x<=21 && y>=31 && y<=32);
+}
+
 function drawPoliceGround(p,x,y) {
   if (x>=25 && x<=36 && y<=7) {
-    p(y<=5?'#5665674a':'#77705e38',0,0,32,32);
-    if (y===5) {
+    const doorway=y===5 && (x-25)%4===3;
+    p(y<=5 && !doorway?'#5665674a':'#77705e38',0,0,32,32);
+    if (y===5 && !doorway) {
       p('#444e50',0,25,32,3);
       p('#8a8f82',0,25,32,1);
     }
@@ -31,6 +40,15 @@ function drawPoliceGround(p,x,y) {
   } else if(y>=20 && y<27 && x<=23) {
     if((x+y)%2===0) p('#92999419',0,0,32,32);
     if(x===5 || y===26) p('#53646a55',0,0,32,32);
+  } else if(y===31 && x>=19 && x<=21) {
+    const stripe='#ad9c739e';
+    if(x===19) p(stripe,21,17,3,15);
+    p(stripe,x===19?21:0,16,x===19?11:x===20?32:16,3);
+    if(x===21) {
+      p(stripe,12,13,4,9);p(stripe,16,15,3,5);
+    }
+  } else if(x===19 && y===32) {
+    p('#ad9c739e',21,0,3,14);
   } else if(y<=7) {
     p('#56514332',0,0,32,32);
   }
@@ -166,11 +184,16 @@ function drawPoliceScenery(p,{kind,width,depth,bedding}) {
     p(ink,81,39,13,6);p('#b25f51',83,40,3,2);
     p('#3b4546',24,32,5,9);p('#414d4c',26,28,10,3);p('#d8c693',33,29,8,3);
   } else if(kind==='observation-glass') {
-    cabinet(0,1,w-4,h-5,'#455962');
+    p(ink,0,0,w,h);p('#47545a',2,19,w-4,11);
+    p('#87908c',2,20,w-4,3);
     for(let i=0;i<3;i++) {
       const x=4+i*51;p('#60777d',x,4,48,17);p('#526871',x,15,48,6);
       poly('#899d9d',[[x+10,5],[x+17,5],[x+6,17],[x,17]]);
       p(edge,x+48,4,2,19);
+    }
+    for(const x of [0,w-8]) {
+      p('#34424a',x,0,8,h);p('#8c9591',x+1,0,4,h-3);
+      p('#b1b6a9',x,0,8,3);
     }
   } else if(kind==='front-desk' || kind==='radio-desk') {
     cabinet(2,15,w-7,43,blue);p('#8f8b77',3,15,w-9,17);p('#beb196',5,16,w-14,2);

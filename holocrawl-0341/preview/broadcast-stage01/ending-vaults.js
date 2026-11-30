@@ -139,12 +139,16 @@ function drawStageEnding(layer, ending, originX, originY, deepWater, seed = endi
         if (ending.road) drawStreetSetGround(paint, ending, x, y);
         if (ending.liveShow) drawLiveShowGround(paint, ending.liveShow, x, y);
       }
+      if (atEntrance && id === 'okayu-garage' && y < ending.entry.y) drawGarageTreads(paint,x,y);
       const path = tile === '=' || (['flood','tower','rail'].includes(id) && ending.pathUnderMarks.has(y * width + x));
       if (path && (!atEntrance || id === 'tower')) drawEndingPath(paint, ending, trim, accent, x, y);
       if (ending.dollyTrack) drawGardenTrack(paint, ending.dollyTrack, x, y);
       const crack = tile === '.' && plantedCracks.get(y * width + x);
       if (crack) drawTowerFloorCrack(paint, crack);
-      else if (id !== 'rail') FloorOvergrowth.draw(layer, endingFloorMaterial(ending, tile, path, x, y), seed, originX+x, originY+y, 0, 0);
+      else if (id !== 'rail' && !(id === 'okayu-garage' && garageFloorIsClear(tile, x, y))
+          && !(id === 'oozora-police' && policeFloorIsClear(tile, x, y))) {
+        FloorOvergrowth.draw(layer, endingFloorMaterial(ending, tile, path, x, y), seed, originX+x, originY+y, 0, 0);
+      }
       if (tile === 'o') drawEndingProp(paint, id, trim, accent, id === 'mirror' ? x % 3 : (x + y) % 2);
       if (id === 'flood' && 'vkb'.includes(tile)) drawFloodPlatformProp(paint, tile);
       if (tile === 'e') {
@@ -154,6 +158,7 @@ function drawStageEnding(layer, ending, originX, originY, deepWater, seed = endi
       }
       if (tile === 'e' && id === 'okayu-garage') drawGarageShutter(paint);
       if (tile === 'r') drawEndingReward(paint);
+      if (tile === 'r' && (id === 'okayu-garage' || id === 'oozora-police')) drawGarageRewardLid(paint);
     }
     layer.restore();
   }
