@@ -1,3 +1,11 @@
+# 네온에서 하던 작업 이어받기
+
+“네온 하던 거 이어서”라고 하면 `git rev-parse --git-path neon-session.txt`가 가리키는 로컬 메모에서 마지막 Astra 세션 ID를 확인한다. 그 세션의 마지막 요청과 완료 내역을 로컬 변경 및 GitHub 커밋과 대조하고, 남은 작업부터 이어간다. 네온이 세션을 옮겼다면 같은 프로젝트의 최신 작업 기록을 찾아 로컬 메모를 갱신한다.
+
+## 2026-11-30 홀로돌죽 진행 위치
+
+커튼콜 5층 구성을 확정했다. [파트 A 백스테이지 미리보기](holocrawl-0341/preview/curtain-call01/index.html)에서 같은 시드로 1층과 2층을 전환한다. [1층 지도](holocrawl-0341/preview/curtain-call01/curtain-partA-1f-map.png) · [층별 도트 비교](holocrawl-0341/preview/curtain-call01/curtain-partA-detail.png). 다음 제작 범위는 파트 B(3~5층 막 뒤 무대)다. 3~4층의 스포트라이트와 세트 파편, 5층 앙코르 대문의 룬 큐등 3개는 [구역 설계](holocrawl-0341/design/CITY_DISTRICT_ART_PROGRESS.md)를 따른다.
+
 # 2026-11-27 이어서 할 작업
 
 방송지하무대 5층의 대형 보상 지형 13번은 ‘오카유의 냥냥 카 서비스’(50×25칸)다. 시드 `dock-large-4`에서 오카유 접수대, 로보코 정비 베이, 아오 도색·세차장과 부품창고를 검토한다. [일반 지도](holocrawl-0341/preview/broadcast-stage01/okayu-garage-map.png) · [동선](holocrawl-0341/preview/broadcast-stage01/okayu-garage-routes.png)
