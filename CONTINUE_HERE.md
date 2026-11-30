@@ -4,7 +4,7 @@
 
 ## 2026-11-30 홀로돌죽 진행 위치
 
-커튼콜 5층 구성을 확정했다. [파트 A 백스테이지 미리보기](holocrawl-0341/preview/curtain-call01/index.html)에서 같은 시드로 1층과 2층을 전환한다. [1층 지도](holocrawl-0341/preview/curtain-call01/curtain-partA-1f-map.png) · [층별 도트 비교](holocrawl-0341/preview/curtain-call01/curtain-partA-detail.png). 다음 제작 범위는 파트 B(3~5층 막 뒤 무대)다. 3~4층의 스포트라이트와 세트 파편, 5층 앙코르 대문의 룬 큐등 3개는 [구역 설계](holocrawl-0341/design/CITY_DISTRICT_ART_PROGRESS.md)를 따른다.
+[커튼콜 1~5층](holocrawl-0341/preview/curtain-call01/index.html) 마지막 대문에서 룬 3개로 진입하는 JP 피날레 [끝나지 않는 앙코르](holocrawl-0341/preview/encore01/index.html)의 3층 브라우저 시안을 제작했다. 앙코르 룬 보상은 0개다. 1~2층은 낡아 가는 3D 라이브 돔을 시드마다 생성한다. 3층은 남쪽 진입부가 바뀌고 북쪽 양날개 런웨이와 중앙 오브 지점은 고정된다. [1층 지도](holocrawl-0341/preview/encore01/encore-1f-map.png) · [3층 지도](holocrawl-0341/preview/encore01/encore-3f-map.png) · [도트 비교](holocrawl-0341/preview/encore01/encore-detail.png)
 
 # 2026-11-27 이어서 할 작업
 
