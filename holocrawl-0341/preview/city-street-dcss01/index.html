@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>잔향도시 1-3층 · 공연장 앞 거리 (돌죽 도트 리디자인)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #11161c; color: #e8f0f4; font: 15px/1.5 system-ui, sans-serif; }
+  main { max-width: 1152px; margin: auto; padding: 20px; }
+  h1 { margin: 0 0 12px; font-size: clamp(21px, 4vw, 27px); }
+  form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+  button, input, a { border: 1px solid #4c5f6e; border-radius: 4px; padding: 5px 9px; background: #1f2933; color: inherit; font: inherit; }
+  a { text-decoration: none; }
+  button { cursor: pointer; }
+  button[aria-pressed="true"] { background: #264a5e; border-color: #5ce6f5; }
+  input { width: 9rem; }
+  canvas { display: block; width: 100%; height: auto; border: 1px solid #3c4f5c; image-rendering: pixelated; }
+  #status { margin: 7px 0; color: #b5cad4; }
+  @media (max-width: 600px) { main { padding: 12px; } }
+</style>
+<main>
+  <h1>잔향도시 1-3층 · 공연장 앞 거리 (돌죽 32×32 리디자인)</h1>
+  <form>
+    <label>시드 <input id="seed" value="city-01" maxlength="64"></label>
+    <button>이 시드 생성</button>
+    <button type="button" data-floor="1">1층 공연장 입구</button>
+    <button type="button" data-floor="2">2층 대기 대로</button>
+    <button type="button" data-floor="3">3층 상점가 앞길</button>
+    <button type="button" data-view="overview">전체 지도</button>
+    <button type="button" data-view="plaza">광장 확대</button>
+    <button type="button" data-view="zone2">보조 구역</button>
+    <button type="button" data-view="doorH">가로문</button>
+    <button type="button" data-view="doorV">세로문</button>
+    <button type="button" id="toggleDoors" aria-pressed="false">문 열기</button>
+    <button type="button" data-view="arrival">입구 계단</button>
+    <a href="sheet.html">도트 요소 시트</a>
+  </form>
+  <canvas id="map" width="1100" height="660" role="img" aria-label="잔향도시 1-3층 공연장 앞 거리 지도"></canvas>
+  <p id="status" role="status">지도를 불러오는 중…</p>
+</main>
+<script src="../city-market124/generator.js?v=2"></script>
+<script src="../broadcast-stage01/wall-decoration.js?v=3"></script>
+<script src="layout.js?v=5"></script>
+<script src="art.js?v=7"></script>
+<script src="preview.js?v=5"></script>
+</html>

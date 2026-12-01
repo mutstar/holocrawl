@@ -4,6 +4,10 @@
 
 ## 2026-12-01 홀로돌죽 진행 위치
 
+- **잔향도시 1-3층 (`공연장 앞 거리`) 돌죽 32×32 리디자인 완료·승인**: [city-street-dcss01](holocrawl-0341/preview/city-street-dcss01/index.html) ([도트 시트](holocrawl-0341/preview/city-street-dcss01/sheet.html) · [D-1 가로/세로문](holocrawl-0341/preview/city-street-dcss01/cs-doors-d1.png) · [소품 스케일](holocrawl-0341/preview/city-street-dcss01/cs-props-scale.png) · [1층 광장](holocrawl-0341/preview/city-street-dcss01/cs-1f-plaza.png)). 120맵 검증 통과(층당 40시드). 가로·세로 동일 `28×32px` **D-1 아치 출입문 규격**(가로 2px 양쪽 벽 돌출 / 세로 위·아래 4px 난간 캡 + 1칸 지붕 슬래브 + 양쪽 2px 난간 돌출 + 열림 천장 음영)과 **대형 시설물 스케일 위계**(가로등 60px, 2칸 자판기 46px, 키오스크 38px vs 분리수거함 20px)를 향후 전 구역 표준으로 확정([CITY_DISTRICT_ART_PROGRESS.md](holocrawl-0341/design/CITY_DISTRICT_ART_PROGRESS.md)).
+- **잔향도시 11-14층 (`뒤틀린 방송 거리`) 돌죽 32×32 리디자인 완료·승인**: [broadcast-street01](holocrawl-0341/preview/broadcast-street01/index.html) (`0e6d1047`).
+- **다음 작업**: 잔향도시 4-7층 (`굿즈 상점가`) 돌죽 32×32 도트 리디자인 진행.
+
 슬라임굴 대응 분기(구 ‘금지된 굿즈 창고’)를 세계관에 맞춰 **[코요리의 비밀 연구소 1-3층](holocrawl-0341/preview/forbidden-goods01/index.html)**으로 전면 개편해 브라우저 시안 및 120맵 검증(층당 40시드, 100% 무피해 우회 경로 확보)을 완료하고 사용자 승인을 받았다. ([도트 요소 시트](holocrawl-0341/preview/forbidden-goods01/sheet.html) · [벽/지형 시트](holocrawl-0341/preview/forbidden-goods01/fg-1f-walls-terrain.png) · [설비/드럼 5종 시트](holocrawl-0341/preview/forbidden-goods01/fg-1f-props.png) · [3층 팔각 사일로](holocrawl-0341/preview/forbidden-goods01/fg-3f-map.png) · [3층 코요리 룬 보관고](holocrawl-0341/preview/forbidden-goods01/fg-3f-vault.png))
 
 - **핵심 규칙**: 부식벽 대신 **바닥 초록 점액 웅덩이 접촉 피해** 적용(벽면 점액은 장식). 1-2층 절차적 생성(시약 조제층 / 배양조 폭주층), 3층은 돌죽 `Slime:5` 대응 고정형 **팔각 격리 사일로 + 중앙 28×24 핵심 실험 아레나 & 10×8 극비 코요리 룬 보관고**.
