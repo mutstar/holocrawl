@@ -2,6 +2,14 @@
 
 “네온 하던 거 이어서”라고 하면 `git rev-parse --git-path neon-session.txt`가 가리키는 로컬 메모에서 마지막 Astra 세션 ID를 확인한다. 그 세션의 마지막 요청과 완료 내역을 로컬 변경 및 GitHub 커밋과 대조하고, 남은 작업부터 이어간다. 네온이 세션을 옮겼다면 같은 프로젝트의 최신 작업 기록을 찾아 로컬 메모를 갱신한다.
 
+## 2026-12-01 홀로돌죽 진행 위치
+
+슬라임굴 대응 분기(구 ‘금지된 굿즈 창고’)를 세계관에 맞춰 **[코요리의 비밀 연구소 1-3층](holocrawl-0341/preview/forbidden-goods01/index.html)**으로 전면 개편해 브라우저 시안 및 120맵 검증(층당 40시드, 100% 무피해 우회 경로 확보)을 완료하고 사용자 승인을 받았다. ([도트 요소 시트](holocrawl-0341/preview/forbidden-goods01/sheet.html) · [벽/지형 시트](holocrawl-0341/preview/forbidden-goods01/fg-1f-walls-terrain.png) · [설비/드럼 5종 시트](holocrawl-0341/preview/forbidden-goods01/fg-1f-props.png) · [3층 팔각 사일로](holocrawl-0341/preview/forbidden-goods01/fg-3f-map.png) · [3층 코요리 룬 보관고](holocrawl-0341/preview/forbidden-goods01/fg-3f-vault.png))
+
+- **핵심 규칙**: 부식벽 대신 **바닥 초록 점액 웅덩이 접촉 피해** 적용(벽면 점액은 장식). 1-2층 절차적 생성(시약 조제층 / 배양조 폭주층), 3층은 돌죽 `Slime:5` 대응 고정형 **팔각 격리 사일로 + 중앙 28×24 핵심 실험 아레나 & 10×8 극비 코요리 룬 보관고**.
+- **코요리 요소**: 삼원 시약(발열 분홍·냉각 하늘·독성 초록), 분홍 시약 연구대, 조수군 경보 모니터·배양조, 미니 슬라임 케이지, 시약 드럼 5종 베리에이션, 마요네즈 병 이스터에그, 코요테 귀 왕관 시약 룬 제단.
+- **다음 분기 후보**: JP 4대 위험 분기(`백귀야시장`·`태엽극장`·`수몰신사`·`폭죽유원지`), `홀로그라 상점가`(오크+엘프 통합 3층 0룬 파밍 분기), 또는 특수 3대 분기(`홀로 금고`·`홀로 심연`·`홀로 무덤`)·ID/EN 2분기.
+
 ## 2026-11-30 홀로돌죽 진행 위치
 
 [커튼콜 1~5층](holocrawl-0341/preview/curtain-call01/index.html) 마지막 대문에서 룬 3개로 진입하는 JP 피날레 [끝나지 않는 앙코르](holocrawl-0341/preview/encore01/index.html)의 3층 브라우저 시안을 제작했다. 앙코르 룬 보상은 0개다. 1~2층은 낡아 가는 3D 라이브 돔을 시드마다 생성한다. 3층은 남쪽 진입부가 바뀌고 북쪽 양날개 런웨이와 360도 돔 객석·중앙 오브 지점은 고정된다. [1층 지도](holocrawl-0341/preview/encore01/encore-1f-map.png) · [3층 지도](holocrawl-0341/preview/encore01/encore-3f-map.png) · [돔 확대](holocrawl-0341/preview/encore01/encore-3f-dome.png) · [도트 비교](holocrawl-0341/preview/encore01/encore-detail.png)

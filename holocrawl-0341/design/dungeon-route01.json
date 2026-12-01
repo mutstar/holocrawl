@@ -416,7 +416,7 @@
         {
           "floors": [5, 5],
           "name": "지하 세트 하역장",
-          "layout": "대형 세트 운반 리프트와 적재장, 금지된 굿즈 창고로 이어지는 셔터"
+          "layout": "대형 세트 운반 리프트와 적재장, 코요리의 비밀 연구소(구 금지된 굿즈 창고)로 이어지는 격리 셔터"
         }
       ]
     },
@@ -438,7 +438,31 @@
       ]
     },
     "goodsWarehouse": {
-      "provisionalName": "금지된 굿즈 창고",
+      "provisionalName": "코요리의 비밀 연구소",
+      "formerName": "금지된 굿즈 창고",
+      "role": "DCSS Slime Pits equivalent (3F, 1 rune)",
+      "status": "user-approved-browser-preview-2026-12-01",
+      "concept": "방송 지하무대 5층 격리 셔터 너머에 하쿠이 코요리가 숨겨 둔 지하 시약·슬라임 배양 실험동. 삼원 시약(발열·냉각·독성), 조수군 배양조, 마요네즈 이스터에그를 결합했다.",
+      "damageRule": "부식벽 대신 바닥의 초록 변이 점액 웅덩이 접촉 시 피해. 벽면 점액은 시각 연출이며, 1-3층 전 층에서 1칸 병목 금지 및 입구-출구/룬 무피해 우회 경로(BFS)를 100% 보장한다.",
+      "browserPreview": "preview/forbidden-goods01/index.html",
+      "spriteSheet": "preview/forbidden-goods01/sheet.html",
+      "themes": [
+        {
+          "floors": [1, 1],
+          "name": "제1실험동 · 시약 조제층",
+          "layout": "절차적 생성. 분홍 시약 연구실·슬라임 배양실·실패작 분류실 3구역과 5종 시약 드럼통, 바닥 점액 웅덩이가 배치된다."
+        },
+        {
+          "floors": [2, 2],
+          "name": "제2실험동 · 배양조 폭주층",
+          "layout": "절차적 생성. 배양조 파손 구역·대형 촉매 배양실 2구역에서 깨진 빈 배양조와 대규모 점액 누출이 늘어난다."
+        },
+        {
+          "floors": [3, 3],
+          "name": "지하 3층 · 극비 핵심 실험실",
+          "layout": "돌죽 Slime:5(slime_pit) 대응 고정형 팔각 격리 사일로. 동서남북 돌출 격납 베이 4곳과 방사형 기둥 8개, 대각선 대형 점액 호수 4개가 중앙 28×24 핵심 실험 아레나와 10×8 극비 코요리 룬 보관고를 둘러싼다."
+        }
+      ],
       "floors": 3,
       "runes": 1,
       "entry": {

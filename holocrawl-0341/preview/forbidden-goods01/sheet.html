@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>코요리의 비밀 연구소 1-3층 · 도트 요소 시트</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 20px; background: #10151b; color: #e8f0ee; font: 14px/1.4 'Malgun Gothic', system-ui, sans-serif; }
+  h2 { margin: 0 0 12px; font-size: 18px; color: #f28cb6; letter-spacing: 0.02em; }
+  .grid { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 22px; }
+  .card { background: #182028; border: 1px solid #3c4b59; border-radius: 6px; padding: 10px 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .card canvas { image-rendering: pixelated; border: 1px solid #2b3844; background: #12171d; }
+  .label { font-size: 13px; color: #ece6ea; font-weight: 600; }
+  .sub { font-size: 11px; color: #9db0ba; }
+  .hidden { display: none; }
+</style>
+<section id="walls-section">
+  <h2>코요리 연구소 벽 요소 (기본 벽 2종 · 벽 장식 4종)</h2>
+  <div class="grid" id="walls-grid"></div>
+  <h2>지형 &amp; 출입 · 3층 코요리 룬 금고 요소</h2>
+  <div class="grid" id="terrain-grid"></div>
+</section>
+<section id="props-section">
+  <h2>코요리 비밀 연구소 설비 8종 (삼원 시약 · 배양조 · 조수군 · 마요)</h2>
+  <div class="grid" id="props-grid"></div>
+  <h2>시약 드럼통 베리에이션 5종 (좌표별 자동 혼합 배치)</h2>
+  <div class="grid" id="drums-grid"></div>
+</section>
+<script src="../city-market124/generator.js?v=2"></script>
+<script src="../broadcast-stage01/wall-decoration.js?v=3"></script>
+<script src="layout.js?v=5"></script>
+<script src="art.js?v=7"></script>
+<script>
+const mode = new URLSearchParams(location.search).get('mode') || 'all';
+if (mode === 'walls') document.getElementById('props-section').classList.add('hidden');
+if (mode === 'props') document.getElementById('walls-section').classList.add('hidden');
+if (mode === 'drums') {
+  document.getElementById('walls-section').classList.add('hidden');
+  document.getElementById('props-grid').previousElementSibling.classList.add('hidden');
+  document.getElementById('props-grid').classList.add('hidden');
+}
+
+function addCard(parentId, title, sub, w, h, scale, drawFn) {
+  const card = document.createElement('div');
+  card.className = 'card';
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  c.style.width = (w * scale) + 'px';
+  c.style.height = (h * scale) + 'px';
+  const ctx = c.getContext('2d');
+  ctx.imageSmoothingEnabled = false;
+  const p = (col, x, y, ww, hh) => { ctx.fillStyle = col; ctx.fillRect(x, y, ww, hh); };
+  drawFn(ctx, p);
+  card.appendChild(c);
+  const lbl = document.createElement('div');
+  lbl.className = 'label';
+  lbl.textContent = title;
+  card.appendChild(lbl);
+  if (sub) {
+    const s = document.createElement('div');
+    s.className = 'sub';
+    s.textContent = sub;
+    card.appendChild(s);
+  }
+  document.getElementById(parentId).appendChild(card);
+}
+
+// 1. Walls
+addCard('walls-grid', '연구소 격리 벽', '백은 테두리 + 분홍·황금 경고 띠', 64, 64, 2.5, (ctx, p) => {
+  p('#12171d', 0, 0, 64, 64);
+  for (let x = 0; x < 2; x++) {
+    drawWallTile(p, x * 32, 0, false, x * 37);
+    drawFloorTile(p, x * 32, 32, x, 1, false);
+  }
+});
+addCard('walls-grid', '점액 오염 벽 (연출)', '벽은 장식 · 바닥 웅덩이만 접촉 피해', 64, 64, 2.5, (ctx, p) => {
+  p('#12171d', 0, 0, 64, 64);
+  for (let x = 0; x < 2; x++) {
+    drawWallTile(p, x * 32, 0, true, 12 + x * 41);
+    drawFloorTile(p, x * 32, 32, x, 1, false);
+  }
+  const s = new Set([2, 3]);
+  drawSlimeOverlay(p, 0, 1, s, 2);
+  drawSlimeOverlay(p, 1, 1, s, 2);
+});
+for (const item of createWarehouseWallArt()) {
+  addCard('walls-grid', item.name, '벽 장식 (' + item.id + ')', 32, 64, 2.5, (ctx, p) => {
+    p('#12171d', 0, 0, 32, 64);
+    drawWallTile(p, 0, 0, false, 5);
+    ctx.drawImage(item.sprite, 0, 0);
+    drawFloorTile(p, 0, 32, 1, 1, false);
+  });
+}
+
+// 2. Terrain, Airlock & 3F Rune
+addCard('terrain-grid', '연구소 정전기 바닥', '떨어진 분홍·하늘 실험 메모지', 64, 64, 2.5, (ctx, p) => {
+  for (let y = 0; y < 2; y++) for (let x = 0; x < 2; x++) drawFloorTile(p, x * 32, y * 32, x + 5, y + 6, false);
+});
+addCard('terrain-grid', '실험실 배수 그레이팅', '배수구 아래 변이 시약 반사', 64, 64, 2.5, (ctx, p) => {
+  for (let y = 0; y < 2; y++) for (let x = 0; x < 2; x++) drawFloorTile(p, x * 32, y * 32, x, y, (x === 0 && y === 0) || (x === 1 && y === 1));
+});
+addCard('terrain-grid', '폭주 점액 웅덩이 (피해)', '밟으면 피해 · 우회 경로 100% 보장', 96, 64, 2.5, (ctx, p) => {
+  const s = new Set([1, 3, 4, 5]);
+  for (let y = 0; y < 2; y++) for (let x = 0; x < 3; x++) {
+    drawFloorTile(p, x * 32, y * 32, x + 2, y + 2, false);
+    if (s.has(y * 3 + x)) drawSlimeOverlay(p, x, y, s, 3);
+  }
+});
+addCard('terrain-grid', '실험동 하행 에어록', '분홍 경고 바 · 틈새 변이 점액 누출', 96, 64, 2.5, (ctx, p) => {
+  p('#12171d', 0, 0, 96, 64);
+  drawWallTile(p, 0, 0, false, 3);
+  drawWallTile(p, 64, 0, true, 17);
+  drawDownShutter(p, 16, 0);
+  for (let x = 0; x < 3; x++) drawFloorTile(p, x * 32, 32, x, 1, false);
+  const s = new Set([4]);
+  drawSlimeOverlay(p, 1, 1, s, 3);
+});
+addCard('terrain-grid', '3층 핵심실 방폭문', '황금·분홍 잠금바 · 가로 2칸 개폐문', 96, 64, 2.5, (ctx, p) => {
+  p('#12171d', 0, 0, 96, 64);
+  drawWallTile(p, 0, 0, true, 9);
+  drawWallTile(p, 64, 0, true, 23);
+  for (let x = 0; x < 3; x++) drawFloorTile(p, x * 32, 32, x, 1, false);
+  drawVaultDoor(p, 0.5, 0);
+});
+addCard('terrain-grid', '코요리 시약 룬 제단', '코요테 귀 왕관 + 삼원 시약(분홍·하늘·초록)', 64, 64, 2.5, (ctx, p) => {
+  for (let y = 0; y < 2; y++) for (let x = 0; x < 2; x++) drawFloorTile(p, x * 32, y * 32, x, y, false);
+  drawRunePedestal(p, 0.5, 0.5);
+});
+
+// 3. Props (8 kinds)
+const propList = [
+  ['scanner', 3, '#e06c9c', '코요리 분홍 시약 연구대 (3칸)', '분홍 플라스크 + 삼원 모니터 + 마요네즈 병'],
+  ['vat', 2, '#52c49e', '조수군 슬라임 배양조 (2칸)', '초록·분홍 배양액 속 귀 달린 실험체 실루엣'],
+  ['broken-vat', 2, '#52c49e', '파손된 빈 배양조 (2칸)', '2-3층 · 깨진 유리와 탈출한 슬라임 흔적'],
+  ['rack', 3, '#4cc4e6', '삼원 시약 플라스크 선반 (3칸)', '발열(분홍)·냉각(하늘)·독성(초록) + 연구 바인더'],
+  ['cage', 3, '#e06c9c', '슬라임 실험체 격리 케이지 (3칸)', '초록·분홍 미니 슬라임 + 분홍 잠금바'],
+  ['crate', 2, '#d65a8e', 'holoX 실험 기재 상자 (2칸)', '분홍 봉인 테이프 + 시약병 & 마요네즈 병'],
+  ['cart', 2, '#7a8e9c', '스테인리스 시약 카트 (2칸)', '분홍·하늘·초록 플라스크 + 실험 차트'],
+  ['drum', 1, '#87da6a', '시약 드럼통 (1칸 · 5종)', '아래 5종 베리에이션 자동 혼합 배치'],
+];
+for (const [kind, span, band, title, sub] of propList) {
+  addCard('props-grid', title, sub, span * 32 + 16, 48, 3, (ctx, p) => {
+    for (let x = 0; x < span + 1; x++) for (let y = 0; y < 2; y++) drawFloorTile(p, x * 32, y * 32, x, y, false);
+    drawWarehouseProp(p, kind, 8, 8, span * 32, band, kind === 'drum' ? 0 : undefined);
+  });
+}
+
+// 4. Drum variations (5 distinct designs)
+const drumVariants = [
+  [0, '황색 누출 드럼', '상단에서 독성 점액이 넘쳐 흐름'],
+  [1, '넘어진 분홍띠 드럼', '옆으로 쓰러져 입구에서 웅덩이 유출'],
+  [2, '밀봉 holoX 청강 드럼', '분홍 X 봉인 띠 + 황금 자물쇠 (무누출)'],
+  [3, '부식 자주색 폐시약 드럼', '측면이 녹아내려 거품과 점액 유출'],
+  [4, '분홍·하늘 소형 시약통', '발열(분홍) + 터진 냉각·독성(하늘·초록) 2연'],
+];
+for (const [v, title, sub] of drumVariants) {
+  addCard('drums-grid', title, sub, 48, 48, 3, (ctx, p) => {
+    for (let x = 0; x < 2; x++) for (let y = 0; y < 2; y++) drawFloorTile(p, x * 32, y * 32, x, y, false);
+    drawWarehouseProp(p, 'drum', 8, 8, 32, '#87da6a', v);
+  });
+}
+</script>
+</html>
