@@ -4,8 +4,8 @@
   "story": "A fan travels to Japan for their oshi's3D live; the world distorts into JP,ID,EN dungeon regions.",
   "routeModel": "dcss-style-main-spine-plus-optional-extended-branches",
   "floorCap": 60,
-  "runeTarget": 15,
-  "runeTotal": 15,
+  "runeTarget": 10,
+  "runeTotal": 10,
   "jp": {
     "main": {
       "name": "잔향도시",
@@ -468,82 +468,107 @@
     "allFloorsBeforeSharedFinal": 36,
     "events": "Rescue,temple,shop events placed inside main floors; no extra floor count."
   },
+  "farmingBranch": {
+    "role": "DCSS Orcish Mines + Elven Halls combined equivalent (optional 0-rune shopping & gear farming branch)",
+    "provisionalName": "홀로그라 상점가",
+    "status": "planned-art-pending",
+    "entryFrom": "잔향도시 9-11층",
+    "floors": 3,
+    "runes": 0,
+    "themes": [
+      {
+        "floors": [
+          1,
+          2
+        ],
+        "name": "홀로그라 뒷골목 상점가",
+        "layout": "오크 광산 대응. 홀로그라식 엉뚱한 가게·자판기·소품 숍이 밀집한 중반 상점·파밍 구역"
+      },
+      {
+        "floors": [
+          3,
+          3
+        ],
+        "name": "홀로그라 소품 보물고",
+        "layout": "엘프의 전당 끝방 대응. 에피소드 속 위험한 소품과 고급 아티팩트가 모인 고위험·고보상 끝방"
+      }
+    ]
+  },
   "specialBranches": {
-    "role": "DCSS Vaults / Abyss / Crypt->Tomb equivalents (Holo versions, optional)",
+    "role": "DCSS Vaults / Abyss / Tomb (Crypt merged) equivalents (Holo versions, optional)",
     "status": "planned-art-pending",
     "branches": [
       {
         "dcssEquivalent": "Vaults",
         "provisionalName": "미정 (홀로 금고)",
         "entryFrom": "잔향도시 후반",
+        "floors": 3,
         "runes": 1
       },
       {
         "dcssEquivalent": "Abyss",
         "provisionalName": "미정 (홀로 심연)",
         "entryFrom": "커튼콜 및 추방(Banishment)",
+        "floors": 3,
         "runes": 1
       },
       {
-        "dcssEquivalent": "Crypt -> Tomb",
-        "provisionalName": "미정 (홀로 지하묘지·무덤)",
+        "dcssEquivalent": "Tomb (Crypt merged)",
+        "provisionalName": "미정 (홀로 무덤)",
         "entryFrom": "홀로 금고",
+        "floors": 3,
         "runes": 1
       }
     ],
+    "floorsTotal": 9,
     "runesTotal": 3
   },
   "id": {
-    "role": "DCSS Hell equivalent (optional extended branch from Curtain Call)",
+    "role": "DCSS Hell equivalent (compact 2-branch extended zone from Curtain Call)",
     "entryFromBranch": "depths",
     "entryFloors": 1,
-    "branches": 3,
+    "branches": 2,
     "branchThemes": [
-      "ID 1기",
-      "ID 2기",
-      "ID 3기"
+      "ID 지옥 분기 1 (1-3기 테마 축 A)",
+      "ID 지옥 분기 2 (1-3기 테마 축 B)"
     ],
     "branchFloorsEach": 2,
     "branchRunesEach": 1,
-    "finalFloors": 1,
-    "finalRunes": 1,
-    "floorsTotal": 8,
-    "runesTotal": 4
+    "floorsTotal": 5,
+    "runesTotal": 2
   },
   "en": {
-    "role": "DCSS Pandemonium equivalent (optional extended branch from Curtain Call)",
+    "role": "DCSS Pandemonium equivalent (compact 2-branch extended zone from Curtain Call)",
     "entryFromBranch": "depths",
     "entryFloors": 1,
-    "worldsPerRun": 4,
-    "worldThemes": [
-      "Myth",
-      "Promise",
-      "Advent",
-      "Justice"
+    "branches": 2,
+    "branchThemes": [
+      "Myth · Promise (신화·우주 축)",
+      "Advent · Justice (감옥·추격 축)"
     ],
-    "floorsEach": 2,
-    "runesEach": 1,
-    "finalFloors": 2,
-    "finalRunes": 1,
-    "floorsTotal": 11,
-    "runesTotal": 5
+    "branchFloorsEach": 2,
+    "branchRunesEach": 1,
+    "floorsTotal": 5,
+    "runesTotal": 2
   },
-  "finaleNote": "No separate sharedFinal; all runs finish at Endless Encore 3F (Zot:5 equivalent), with endings branching by runes collected (3-rune standard win up to 15-rune all-rune clear).",
+  "finaleNote": "No separate sharedFinal; all runs finish at Endless Encore 3F (Zot:5 equivalent), with endings branching by runes collected (3-rune standard win up to 10-rune all-rune clear).",
   "routes": [
     {
       "ending": "Standard (3-rune JP spine)",
+      "minimumFloors": 36,
       "minimumRunes": 3,
       "allRunes": 3
     },
     {
       "ending": "Extended (JP + optional branches)",
       "minimumRunes": 4,
-      "allRunes": 14
+      "allRunes": 9
     },
     {
-      "ending": "All-Rune (15-rune full clear)",
-      "minimumRunes": 15,
-      "allRunes": 15
+      "ending": "All-Rune (10-rune full clear)",
+      "allOptionalFloors": 58,
+      "minimumRunes": 10,
+      "allRunes": 10
     }
   ],
   "currentArtTask": "게임센터209·레이싱 트랙racing04 승인. 메가서킷 북쪽 문 3개를 롤러코스터·범퍼카 차고·네온 미로의 독립 층으로 연결한 branches05 미리보기. 트랙 허브 1층+자식 3층. 엔진 통합은 후속 작업.",

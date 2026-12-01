@@ -6,7 +6,7 @@
 
 [커튼콜 1~5층](holocrawl-0341/preview/curtain-call01/index.html) 마지막 대문에서 룬 3개로 진입하는 JP 피날레 [끝나지 않는 앙코르](holocrawl-0341/preview/encore01/index.html)의 3층 브라우저 시안을 제작했다. 앙코르 룬 보상은 0개다. 1~2층은 낡아 가는 3D 라이브 돔을 시드마다 생성한다. 3층은 남쪽 진입부가 바뀌고 북쪽 양날개 런웨이와 360도 돔 객석·중앙 오브 지점은 고정된다. [1층 지도](holocrawl-0341/preview/encore01/encore-1f-map.png) · [3층 지도](holocrawl-0341/preview/encore01/encore-3f-map.png) · [돔 확대](holocrawl-0341/preview/encore01/encore-3f-dome.png) · [도트 비교](holocrawl-0341/preview/encore01/encore-detail.png)
 
-전체 캠페인 구조는 돌죽식 **15룬 체계**로 확정했다([dungeon-route01.json](holocrawl-0341/design/dungeon-route01.json)): JP 메인 큰 줄기(3룬, 끝나지 않는 앙코르 3층에서 클리어) + 선택 확장 곁가지(홀로 금고·심연·무덤 3룬 + ID 지옥 포지션 3분기+최종 4룬 + EN 판데 포지션 4기수+최종 5룬 = 총 15룬).
+전체 캠페인 구조는 피로도를 줄인 돌죽식 **10룬 체계 + 홀로그라 상점가(비룬 3층)**로 확정했다([dungeon-route01.json](holocrawl-0341/design/dungeon-route01.json)): JP 메인 큰 줄기(36층, 3룬, 끝나지 않는 앙코르 3층에서 클리어) + 홀로그라 상점가(오크+엘프 통합 3층, 0룬) + 특수 3대 분기(홀로 금고·심연·무덤 각 3층, 3룬) + ID 지옥 2분기(5층, 2룬) + EN 판데 2분기(Myth·Promise / Advent·Justice, 5층, 2룬) = 총 10룬 · 58층(60층 상한 이내).
 
 # 2026-11-27 이어서 할 작업
 
