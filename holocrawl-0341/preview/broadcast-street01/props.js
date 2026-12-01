@@ -1,209 +1,447 @@
 function createBroadcastPropArt(sprite) {
-  const ink = '#22282b';
-  const steel = '#52636a';
-  const edge = '#89979a';
-  const dark = '#353f45';
-  const glass = '#4b717a';
-  const red = '#c47868';
-  const tape = '#b19a65';
-  const rect = (ctx, color, x, y, width, height) => {
+  // Authentic DCSS 32x32 pixel-art palette: crisp #0d1218 1px outlines,
+  // brushed studio steel highlights, vivid holo-cyan / crimson ON AIR / amber lighting accents.
+  const ink = '#0d1218';
+  const dark = '#242e38';
+  const mid = '#475966';
+  const steel = '#6b808f';
+  const hi = '#a8bcc9';
+  const spec = '#dce8f0';
+  const glass = '#36788f';
+  const glassHi = '#7ed9f0';
+  const red = '#d93d48';
+  const redHi = '#ff988a';
+  const amber = '#e0a943';
+  const amberHi = '#ffe794';
+  const pink = '#e66c9e';
+
+  const r = (ctx, color, x, y, w, h) => {
     ctx.fillStyle = color;
-    ctx.fillRect(x, y, width, height);
+    ctx.fillRect(x, y, w, h);
+  };
+  const disc = (ctx, color, cx, cy, rad) => {
+    ctx.fillStyle = color;
+    for (let dy = -rad; dy <= rad; dy++) {
+      const dx = Math.floor(Math.sqrt(rad * rad - dy * dy));
+      ctx.fillRect(cx - dx, cy + dy, dx * 2 + 1, 1);
+    }
+  };
+  const line = (ctx, color, x, y, ex, ey, sz = 1) => {
+    ctx.fillStyle = color;
+    const steps = Math.max(Math.abs(ex - x), Math.abs(ey - y), 1);
+    for (let i = 0; i <= steps; i++) {
+      ctx.fillRect(Math.round(x + (ex - x) * i / steps), Math.round(y + (ey - y) * i / steps), sz, sz);
+    }
   };
 
   function wallSpeaker(ctx) {
-    rect(ctx, ink, 10, 7, 13, 17);
-    rect(ctx, steel, 11, 8, 11, 15);
-    rect(ctx, dark, 12, 11, 9, 10);
-    rect(ctx, edge, 12, 8, 9, 1);
-    for (let y = 12; y < 21; y += 2) rect(ctx, '#6a7779', 13, y, 7, 1);
-    rect(ctx, red, 19, 9, 2, 1);
+    // 3/4 wall-mounted PA broadcast speaker with metallic grille & active red LED
+    r(ctx, '#080c1066', 10, 24, 14, 3);
+    r(ctx, ink, 9, 6, 15, 19);
+    r(ctx, steel, 10, 7, 13, 17);
+    r(ctx, hi, 10, 7, 12, 2);
+    r(ctx, spec, 11, 7, 6, 1);
+    r(ctx, dark, 21, 8, 2, 16);
+    // Recessed acoustic mesh grille & dark cone silhouette
+    r(ctx, '#161f26', 11, 10, 10, 12);
+    disc(ctx, '#2b3945', 16, 16, 4);
+    disc(ctx, '#131b22', 16, 16, 2);
+    for (let y = 11; y < 22; y += 2) r(ctx, '#586d7a99', 12, y, 8, 1);
+    // Status LEDs on top bezel
+    r(ctx, red, 18, 8, 2, 1);
+    r(ctx, redHi, 18, 8, 1, 1);
+    r(ctx, glassHi, 12, 8, 2, 1);
   }
 
   function signalBox(ctx) {
-    rect(ctx, ink, 8, 9, 17, 15);
-    rect(ctx, steel, 9, 10, 15, 12);
-    rect(ctx, edge, 10, 10, 13, 1);
-    rect(ctx, ink, 11, 12, 10, 4);
-    rect(ctx, glass, 12, 13, 3, 2);
-    rect(ctx, red, 18, 13, 2, 2);
-    rect(ctx, dark, 13, 19, 6, 1);
-    rect(ctx, dark, 11, 24, 2, 4);
-    rect(ctx, dark, 20, 24, 2, 4);
+    // Heavy steel broadcast signal junction cabinet with backlit waveform meter & dual conduits
+    r(ctx, ink, 10, 23, 4, 6);
+    r(ctx, ink, 19, 23, 4, 6);
+    r(ctx, mid, 11, 24, 2, 5);
+    r(ctx, hi, 11, 24, 1, 4);
+    r(ctx, mid, 20, 24, 2, 5);
+    r(ctx, hi, 20, 24, 1, 4);
+    r(ctx, ink, 7, 8, 19, 17);
+    r(ctx, steel, 8, 9, 17, 15);
+    r(ctx, hi, 8, 9, 16, 2);
+    r(ctx, spec, 9, 9, 8, 1);
+    r(ctx, dark, 23, 10, 2, 14);
+    r(ctx, dark, 8, 22, 17, 2);
+    // Backlit oscilloscope window + red/amber status lights
+    r(ctx, ink, 10, 12, 12, 6);
+    r(ctx, '#152b36', 11, 13, 10, 4);
+    r(ctx, '#54e0b8', 12, 15, 2, 1);
+    r(ctx, '#8ef5d8', 14, 14, 2, 1);
+    r(ctx, '#54e0b8', 16, 15, 2, 1);
+    r(ctx, red, 19, 14, 2, 2);
+    r(ctx, redHi, 19, 14, 1, 1);
+    // Chrome toggle handle & caution label
+    r(ctx, amber, 10, 20, 5, 2);
+    r(ctx, spec, 18, 20, 4, 1);
   }
 
   function securityCamera(ctx) {
-    rect(ctx, ink, 5, 9, 6, 13);
-    rect(ctx, steel, 6, 10, 3, 11);
-    rect(ctx, dark, 9, 13, 8, 4);
-    rect(ctx, ink, 13, 9, 12, 8);
-    rect(ctx, edge, 14, 10, 9, 2);
-    rect(ctx, steel, 14, 12, 9, 4);
-    rect(ctx, ink, 23, 12, 4, 6);
-    rect(ctx, glass, 25, 13, 2, 4);
-    rect(ctx, red, 16, 13, 1, 1);
+    // Crisp wall-mounted broadcast CCTV camera with glowing aqua lens & red tally dot
+    r(ctx, ink, 4, 8, 6, 14);
+    r(ctx, steel, 5, 9, 4, 12);
+    r(ctx, hi, 5, 9, 2, 11);
+    r(ctx, ink, 9, 13, 7, 5);
+    r(ctx, mid, 9, 14, 6, 3);
+    r(ctx, hi, 9, 14, 6, 1);
+    // Sleek camera body & upper sun-visor hood
+    r(ctx, ink, 12, 7, 15, 11);
+    r(ctx, spec, 13, 8, 13, 2);
+    r(ctx, hi, 13, 10, 12, 3);
+    r(ctx, mid, 13, 13, 12, 4);
+    r(ctx, dark, 13, 16, 12, 1);
+    // Protruding optical lens barrel & aqua glass glint
+    r(ctx, ink, 24, 10, 5, 8);
+    r(ctx, dark, 25, 11, 3, 6);
+    r(ctx, glass, 26, 11, 2, 6);
+    r(ctx, glassHi, 27, 12, 1, 3);
+    r(ctx, '#ffffff', 27, 12, 1, 1);
+    // Bright crimson recording tally dot
+    r(ctx, red, 15, 12, 2, 2);
+    r(ctx, redHi, 15, 12, 1, 1);
   }
 
   function stationEmblem(ctx) {
-    rect(ctx, ink, 8, 6, 16, 19);
-    rect(ctx, '#42636b', 9, 7, 14, 16);
-    rect(ctx, edge, 9, 7, 14, 1);
-    rect(ctx, '#93b9b7', 15, 12, 2, 8);
-    for (const [x, y, width] of [[13,10,6],[12,12,1],[19,12,1],[11,9,1],[20,9,1],[10,11,1],[21,11,1],[14,20,4]]) {
-      rect(ctx, '#93b9b7', x, y, width, 1);
-    }
+    // Backlit Holo-Broadcast cyan prism / signal tower plaque on wall
+    r(ctx, '#56d8f220', 6, 5, 20, 22);
+    r(ctx, ink, 7, 6, 18, 20);
+    r(ctx, steel, 8, 7, 16, 18);
+    r(ctx, hi, 8, 7, 16, 1);
+    r(ctx, '#162d3d', 9, 8, 14, 16);
+    r(ctx, '#214961', 10, 9, 12, 14);
+    // Crisp glowing cyan holo-prism & broadcast wave rings
+    r(ctx, '#5ce6f5', 15, 11, 2, 9);
+    r(ctx, '#c8f8ff', 15, 11, 1, 6);
+    r(ctx, '#5ce6f5', 13, 20, 6, 2);
+    r(ctx, '#8ef2ff', 13, 10, 6, 1);
+    r(ctx, '#8ef2ff', 11, 12, 2, 3);
+    r(ctx, '#8ef2ff', 19, 12, 2, 3);
+    r(ctx, amberHi, 15, 10, 2, 2);
+    // Gold bottom accent trim
+    r(ctx, amber, 9, 23, 14, 1);
   }
 
   function scheduleBoard(ctx) {
-    rect(ctx, ink, 5, 8, 22, 17);
-    rect(ctx, '#657475', 6, 9, 20, 14);
-    rect(ctx, '#283d43', 7, 10, 18, 11);
-    for (const [y, color, width] of [[12, red, 8], [15, '#7d9d9c', 11], [18, tape, 6]]) {
-      rect(ctx, color, 9, y, 2, 1);
-      rect(ctx, color, 13, y, width, 1);
+    // Backlit broadcast schedule LED panel (content area 12..23, 14..20 matches wear.js)
+    r(ctx, ink, 4, 7, 24, 18);
+    r(ctx, steel, 5, 8, 22, 16);
+    r(ctx, hi, 5, 8, 22, 1);
+    r(ctx, dark, 5, 23, 22, 1);
+    r(ctx, '#132029', 6, 9, 20, 13);
+    // Header bar with crimson LIVE pill
+    r(ctx, '#1f3340', 7, 10, 18, 3);
+    r(ctx, red, 8, 11, 4, 1);
+    r(ctx, glassHi, 14, 11, 9, 1);
+    // Three colorful broadcast time-slot rows
+    const rows = [
+      [14, pink, 10],
+      [17, '#5ce6f5', 12],
+      [20, amberHi, 8],
+    ];
+    for (const [y, col, w] of rows) {
+      r(ctx, col, 8, y, 2, 1);
+      r(ctx, col, 12, y, w, 1);
     }
   }
 
   function noiseScreen(floor) {
+    // 2-tile (64x32) outdoor jumbotron broadcast LED screen with glitching SMPTE color bars + static snow!
     const heavy = floor === 14;
     return sprite(64, 32, ctx => {
-      rect(ctx, ink, 4, 6, 56, 21);
-      rect(ctx, steel, 5, 7, 54, 17);
-      rect(ctx, edge, 7, 7, 50, 1);
-      rect(ctx, dark, 6, 24, 52, 2);
-      rect(ctx, '#222e35', 8, 9, 48, 13);
+      r(ctx, ink, 3, 5, 58, 23);
+      r(ctx, steel, 4, 6, 56, 20);
+      r(ctx, hi, 5, 6, 54, 1);
+      r(ctx, dark, 4, 24, 56, 3);
+      // Corner mounting bolts
+      for (const [bx, by] of [[5, 7], [58, 7], [5, 24], [58, 24]]) r(ctx, spec, bx, by, 1, 1);
+      // Recessed deep screen bezel
+      r(ctx, '#0f161c', 7, 8, 50, 15);
+      // Faint corrupted SMPTE color-bar broadcast signal behind static
+      const smpte = ['#52c4d6', '#d65c96', '#d6b654', '#4ec48a', '#6c5ce0', '#c9444c'];
+      for (let b = 0; b < 6; b++) {
+        r(ctx, smpte[b] + (heavy ? '28' : '48'), 8 + b * 8, 9, 8, 13);
+      }
       const random = StreetGen.random('broadcast-noise-screen:' + floor);
-      const colors = ['#344952', '#4e606a', '#6c7c82', '#a4b1ac'];
-      for (let y = 10; y < 21; y++) {
-        for (let x = 9; x < 55; x++) {
-          if (random() < (heavy ? .76 : .41)) {
-            const tone = Math.floor(random() * colors.length);
-            rect(ctx, colors[tone], x, y, 1, 1);
+      const snow = ['#243440', '#48606e', '#7b93a0', '#d2e2e8'];
+      for (let y = 9; y < 22; y++) {
+        for (let x = 8; x < 56; x++) {
+          if (random() < (heavy ? .74 : .38)) {
+            r(ctx, snow[Math.floor(random() * snow.length)], x, y, 1, 1);
           }
         }
       }
+      // Horizontal VHS/signal-tear glitch bars
       const bands = heavy
-        ? [[10, 11, 35, '#465262'], [21, 14, 34, '#748088'], [9, 17, 45, '#202a30'], [28, 19, 25, '#776471']]
-        : [[11, 12, 39, '#66828a'], [21, 16, 32, '#9baaa8'], [9, 19, 20, '#536e77']];
-      for (const [x, y, width, color] of bands) rect(ctx, color, x, y, width, 1);
-      rect(ctx, heavy ? red : '#83a39c', 51, 24, 3, 1);
+        ? [[9, 11, 36, '#3c4a5e'], [20, 14, 35, '#8ea4b5'], [8, 17, 46, '#141c24'], [26, 19, 28, '#a64d7a']]
+        : [[10, 11, 40, '#5ce6f599'], [20, 15, 34, '#f278a8aa'], [9, 19, 24, '#ffe08a88']];
+      for (const [x, y, w, c] of bands) r(ctx, c, x, y, w, 1);
+      // Glass diagonal glare + tally LED on lower frame
+      r(ctx, '#ffffff22', 10, 9, 6, 2);
+      r(ctx, '#ffffff22', 9, 11, 4, 2);
+      r(ctx, heavy ? red : '#54e0a8', 52, 25, 4, 1);
+      r(ctx, heavy ? redHi : '#b8ffe0', 52, 25, 2, 1);
     });
   }
 
   function programPoster(ctx) {
-    rect(ctx, ink, 9, 6, 15, 21);
-    rect(ctx, '#7b626c', 10, 7, 13, 18);
-    rect(ctx, '#a47e82', 10, 7, 13, 3);
-    rect(ctx, '#4d4c60', 12, 12, 9, 8);
-    rect(ctx, '#c2a78d', 16, 12, 3, 5);
-    rect(ctx, '#c2a78d', 15, 17, 3, 1);
-    rect(ctx, '#bda69d', 12, 22, 9, 1);
-    rect(ctx, '#615963', 22, 23, 1, 2);
+    // Glass-framed live broadcast concert poster with vivid magenta-cyan idol stage motif
+    r(ctx, '#080c1066', 9, 27, 16, 2);
+    r(ctx, ink, 8, 5, 17, 23);
+    r(ctx, hi, 9, 6, 15, 21);
+    r(ctx, mid, 23, 7, 1, 20);
+    r(ctx, mid, 9, 26, 15, 1);
+    // Poster interior: night-indigo live stage + neon spotlights + pink/cyan performer silhouette
+    r(ctx, '#242342', 10, 7, 13, 18);
+    r(ctx, '#3b2e5e', 10, 7, 13, 7);
+    r(ctx, '#e66298', 10, 7, 13, 3);
+    r(ctx, '#ffb8d6', 11, 8, 9, 1);
+    // Spotlights & performer silhouette
+    r(ctx, '#5ce6f588', 11, 11, 3, 8);
+    r(ctx, '#ffe08a88', 19, 11, 3, 8);
+    r(ctx, '#18142b', 15, 13, 3, 6);
+    r(ctx, '#ffe4c4', 15, 12, 3, 2);
+    r(ctx, '#f278a8', 14, 15, 5, 3);
+    // Bottom white show title bar + glass corner shine
+    r(ctx, '#eef4f8', 11, 21, 11, 2);
+    r(ctx, '#389cc2', 12, 21, 5, 1);
+    r(ctx, '#ffffff55', 11, 8, 2, 4);
   }
 
   function conduit(ctx) {
-    rect(ctx, ink, 2, 12, 28, 9);
-    rect(ctx, '#777a72', 3, 13, 26, 2);
-    rect(ctx, steel, 3, 17, 26, 2);
+    // Armored 3/4 wall cable tray carrying vivid broadcast coax/power lines
+    r(ctx, ink, 1, 11, 30, 11);
+    r(ctx, dark, 2, 12, 28, 9);
+    // Twin color-coded broadcast conduit pipes (amber + steel-cyan)
+    r(ctx, amber, 3, 13, 26, 3);
+    r(ctx, amberHi, 3, 13, 26, 1);
+    r(ctx, '#7d561c', 3, 15, 26, 1);
+    r(ctx, steel, 3, 17, 26, 3);
+    r(ctx, spec, 3, 17, 26, 1);
+    r(ctx, mid, 3, 19, 26, 1);
+    // Riveted steel wall clamp collars
     for (const x of [4, 24]) {
-      rect(ctx, dark, x, 11, 4, 11);
-      rect(ctx, edge, x + 1, 12, 2, 7);
+      r(ctx, ink, x - 1, 10, 6, 13);
+      r(ctx, steel, x, 11, 4, 11);
+      r(ctx, spec, x + 1, 11, 2, 9);
+      r(ctx, dark, x + 3, 11, 1, 11);
     }
-    rect(ctx, tape, 18, 13, 3, 1);
   }
 
   function van(ctx) {
-    rect(ctx, '#282e30', 4, 46, 88, 12);
-    rect(ctx, ink, 3, 29, 88, 22);
-    rect(ctx, ink, 8, 19, 68, 13);
-    rect(ctx, ink, 72, 23, 15, 9);
-    rect(ctx, '#747e7d', 9, 21, 63, 24);
-    rect(ctx, '#939995', 10, 21, 61, 5);
-    rect(ctx, '#c0c0af', 11, 21, 58, 1);
-    rect(ctx, '#7d8a89', 72, 25, 11, 22);
-    rect(ctx, '#7d8a89', 82, 31, 7, 16);
-    rect(ctx, ink, 74, 27, 8, 9);
-    rect(ctx, glass, 75, 28, 6, 7);
-    rect(ctx, glass, 83, 32, 4, 4);
-    rect(ctx, '#4d6c77', 7, 38, 82, 5);
-    rect(ctx, '#809295', 8, 38, 65, 1);
-    rect(ctx, dark, 46, 27, 21, 11);
-    rect(ctx, '#9ca39a', 47, 27, 18, 1);
-    for (let y = 30; y <= 35; y += 2) rect(ctx, steel, 49, y, 14, 1);
-    rect(ctx, red, 5, 40, 4, 3);
-    rect(ctx, '#d5c995', 86, 42, 4, 2);
-    for (const x of [16, 72]) {
-      rect(ctx, ink, x, 45, 12, 9);
-      rect(ctx, '#171b1d', x + 2, 47, 8, 8);
-      rect(ctx, '#616a6b', x + 4, 48, 4, 4);
+    // 96x64 (3x2 tiles) SHOWSTOPPER DCSS Outside Broadcast (OB) TV Van!
+    // Soft multi-layer ground shadow
+    r(ctx, '#0b101488', 4, 48, 88, 12);
+    r(ctx, '#0b1014cc', 8, 51, 80, 7);
+
+    // 1. Roof-mounted rotating parabolic satellite uplink dish & red aviation beacon
+    r(ctx, ink, 31, 15, 19, 5);
+    r(ctx, steel, 32, 16, 17, 3);
+    r(ctx, hi, 33, 16, 15, 1);
+    // Support mast
+    r(ctx, ink, 38, 8, 5, 9);
+    r(ctx, hi, 39, 9, 2, 7);
+    r(ctx, dark, 41, 9, 1, 7);
+    // Parabolic dish tilted upper-left with crisp specular rim
+    r(ctx, ink, 27, 4, 18, 8);
+    r(ctx, ink, 29, 2, 14, 3);
+    r(ctx, spec, 29, 3, 12, 2);
+    r(ctx, hi, 28, 5, 14, 3);
+    r(ctx, steel, 30, 8, 12, 2);
+    r(ctx, amberHi, 43, 3, 3, 2); // LNB feedhorn
+    // Red rooftop broadcast beacon on rear roof
+    r(ctx, ink, 15, 15, 5, 5);
+    r(ctx, red, 16, 16, 3, 3);
+    r(ctx, redHi, 16, 16, 2, 1);
+    // Chrome roof equipment rail
+    r(ctx, ink, 11, 17, 56, 3);
+    r(ctx, hi, 12, 18, 54, 1);
+
+    // 2. Bold 1px DCSS dark silhouette outline for full 3/4 OB van body
+    r(ctx, ink, 6, 19, 68, 33);
+    r(ctx, ink, 70, 22, 17, 30);
+    r(ctx, ink, 84, 30, 8, 22);
+    r(ctx, ink, 3, 30, 5, 22);
+
+    // 3. Main studio box body (bright clean silver-white top, cool shaded lower panels)
+    r(ctx, '#c6d2d9', 7, 20, 65, 6);
+    r(ctx, '#ebf2f5', 9, 20, 61, 2);
+    r(ctx, '#93a5b0', 7, 26, 65, 13);
+    r(ctx, '#687b87', 7, 39, 65, 11);
+    r(ctx, '#394852', 7, 48, 65, 3);
+
+    // 4. Forward cab & sloped windshield hood
+    r(ctx, '#b4c4cc', 72, 23, 13, 8);
+    r(ctx, '#e2edf2', 73, 23, 10, 2);
+    r(ctx, '#8b9ea8', 72, 31, 18, 19);
+    r(ctx, '#5c707d', 72, 41, 18, 9);
+    // Cab side window & front windshield (deep aqua glass + crisp diagonal shine)
+    r(ctx, ink, 74, 25, 11, 11);
+    r(ctx, '#1e3e4f', 75, 26, 9, 9);
+    r(ctx, '#3a7a94', 75, 26, 8, 6);
+    r(ctx, '#8ce4f8', 76, 27, 4, 2);
+    r(ctx, '#dcf8ff', 76, 27, 2, 1);
+    r(ctx, ink, 85, 31, 6, 7);
+    r(ctx, '#3a7a94', 86, 32, 4, 5);
+    r(ctx, '#9aeaff', 86, 32, 2, 2);
+
+    // 5. Iconic vibrant Holo-Broadcast cyan/cobalt & pink livery stripe wrapping van!
+    r(ctx, '#1c4d66', 5, 37, 85, 5);
+    r(ctx, '#3caad1', 6, 38, 83, 3);
+    r(ctx, '#80e6fa', 7, 38, 72, 1);
+    r(ctx, pink, 9, 36, 20, 1);
+
+    // 6. Recessed side equipment hatch & generator cooling louvers + glowing monitor rack peep!
+    r(ctx, ink, 11, 27, 19, 9);
+    r(ctx, '#18242e', 12, 28, 17, 7);
+    r(ctx, '#5ce6f5', 14, 29, 4, 3);
+    r(ctx, '#f26b9e', 20, 29, 4, 3);
+    r(ctx, '#ffe08a', 25, 29, 2, 3);
+    r(ctx, '#54e0a8', 14, 33, 12, 1);
+
+    r(ctx, ink, 44, 26, 24, 11);
+    r(ctx, '#354550', 45, 27, 22, 9);
+    r(ctx, hi, 45, 27, 22, 1);
+    for (let y = 29; y <= 34; y += 2) {
+      r(ctx, '#1a232b', 47, y, 18, 1);
+      r(ctx, '#7e93a0', 47, y + 1, 18, 1);
     }
-    rect(ctx, dark, 34, 17, 15, 4);
-    rect(ctx, steel, 40, 10, 3, 8);
-    rect(ctx, dark, 34, 8, 11, 4);
-    rect(ctx, edge, 33, 6, 10, 3);
-    rect(ctx, '#a8aaa0', 32, 5, 7, 1);
-    rect(ctx, edge, 42, 4, 2, 2);
+
+    // 7. Heavy bumpers, glowing crimson taillight & warm ivory headlight
+    r(ctx, ink, 3, 44, 7, 7);
+    r(ctx, '#465661', 4, 45, 5, 5);
+    r(ctx, red, 4, 40, 4, 4);
+    r(ctx, redHi, 4, 40, 2, 2);
+    r(ctx, ink, 85, 45, 7, 6);
+    r(ctx, '#52636e', 86, 46, 5, 4);
+    r(ctx, amber, 87, 41, 4, 4);
+    r(ctx, '#fff8d4', 88, 41, 3, 2);
+
+    // 8. Heavy treaded tires with gleaming circular alloy rims & wheel arches
+    for (const wx of [15, 72]) {
+      r(ctx, ink, wx - 1, 45, 14, 11);
+      r(ctx, '#263038', wx, 46, 12, 5);
+      disc(ctx, '#0c1014', wx + 6, 52, 6);
+      disc(ctx, '#2a333b', wx + 6, 52, 5);
+      disc(ctx, '#8aa0ad', wx + 6, 52, 3);
+      disc(ctx, '#dce8f0', wx + 5, 51, 1);
+      r(ctx, '#1c242b', wx + 6, 52, 1, 1);
+    }
   }
 
   function camera(ctx) {
-    rect(ctx, ink, 15, 15, 3, 13);
-    rect(ctx, steel, 16, 16, 1, 12);
-    for (let step = 0; step < 7; step++) {
-      rect(ctx, ink, 14 - step, 19 + step, 3, 2);
-      rect(ctx, ink, 18 + step, 19 + step, 2, 2);
-      rect(ctx, steel, 15 - step, 19 + step, 1, 1);
-      rect(ctx, steel, 18 + step, 19 + step, 1, 1);
-    }
-    rect(ctx, ink, 8, 7, 15, 10);
-    rect(ctx, steel, 9, 8, 12, 8);
-    rect(ctx, edge, 10, 8, 10, 1);
-    rect(ctx, ink, 20, 9, 7, 6);
-    rect(ctx, glass, 24, 10, 2, 4);
-    rect(ctx, ink, 12, 5, 8, 2);
-    rect(ctx, red, 10, 10, 2, 2);
+    // Professional broadcast tripod camera with matte-box hood, glowing LCD & red ON AIR tally!
+    r(ctx, '#0b101488', 5, 26, 22, 4);
+    // Tripod legs with crisp 1px dark outline & metallic sheen
+    line(ctx, ink, 16, 16, 7, 27, 3);
+    line(ctx, ink, 16, 16, 24, 27, 3);
+    r(ctx, ink, 14, 16, 4, 12);
+    line(ctx, steel, 16, 17, 8, 27, 1);
+    line(ctx, steel, 16, 17, 24, 27, 1);
+    r(ctx, hi, 15, 17, 2, 10);
+    // Tripod head pan-bar
+    r(ctx, ink, 11, 14, 9, 4);
+    r(ctx, steel, 12, 15, 7, 2);
+    // Broadcast camera main body
+    r(ctx, ink, 7, 6, 16, 10);
+    r(ctx, mid, 8, 7, 14, 8);
+    r(ctx, hi, 9, 7, 12, 2);
+    r(ctx, dark, 8, 13, 14, 2);
+    // Top carry handle & glowing red ON AIR tally light!
+    r(ctx, ink, 11, 3, 9, 4);
+    r(ctx, steel, 12, 4, 7, 2);
+    r(ctx, hi, 13, 4, 5, 1);
+    r(ctx, red, 18, 4, 2, 2);
+    r(ctx, redHi, 18, 4, 1, 1);
+    // Side flip-out glowing cyan LCD monitor
+    r(ctx, ink, 11, 9, 6, 5);
+    r(ctx, glass, 12, 10, 4, 3);
+    r(ctx, glassHi, 12, 10, 2, 2);
+    // Pro matte-box lens hood + gleaming optical glass
+    r(ctx, ink, 21, 7, 8, 8);
+    r(ctx, dark, 22, 8, 6, 6);
+    r(ctx, glass, 25, 9, 3, 4);
+    r(ctx, glassHi, 26, 9, 2, 2);
+    r(ctx, '#ffffff', 26, 9, 1, 1);
   }
 
   function monitor(ctx, x, y, broken) {
-    rect(ctx, ink, x, y, 17, 13);
-    rect(ctx, steel, x + 1, y + 1, 15, 11);
-    rect(ctx, '#26383e', x + 3, y + 3, 10, 7);
-    rect(ctx, broken ? '#7a6479' : glass, x + 4, y + 4, 8, 5);
+    r(ctx, ink, x, y, 18, 13);
+    r(ctx, steel, x + 1, y + 1, 16, 11);
+    r(ctx, hi, x + 1, y + 1, 16, 1);
+    r(ctx, dark, x + 1, y + 11, 16, 1);
+    r(ctx, '#121d26', x + 2, y + 2, 12, 9);
     if (broken) {
-      rect(ctx, '#b598ac', x + 9, y + 4, 1, 2);
-      rect(ctx, '#342f3a', x + 8, y + 6, 1, 1);
-      rect(ctx, '#342f3a', x + 7, y + 7, 1, 2);
+      r(ctx, '#47304f', x + 3, y + 3, 10, 7);
+      r(ctx, '#945b8f', x + 4, y + 4, 8, 4);
+      // Sharp diagonal glass crack + magenta glitch band
+      r(ctx, '#f28cb6', x + 4, y + 5, 7, 1);
+      r(ctx, '#12141c', x + 9, y + 3, 1, 2);
+      r(ctx, '#12141c', x + 8, y + 5, 1, 2);
+      r(ctx, '#12141c', x + 7, y + 7, 1, 3);
+      r(ctx, '#e8d4f0', x + 10, y + 3, 1, 2);
     } else {
-      rect(ctx, '#83aaa3', x + 5, y + 6, 6, 1);
-      rect(ctx, '#6e938b', x + 5, y + 8, 4, 1);
+      r(ctx, '#1c4d61', x + 3, y + 3, 10, 7);
+      r(ctx, '#3cb5cf', x + 4, y + 4, 8, 5);
+      // Glowing live broadcast waveform bars
+      r(ctx, '#aef7ff', x + 5, y + 6, 2, 2);
+      r(ctx, '#54e0a8', x + 8, y + 5, 2, 3);
+      r(ctx, '#ffe08a', x + 10, y + 6, 1, 2);
     }
-    rect(ctx, red, x + 14, y + 8, 1, 1);
+    // Side rotary knobs + tally LED
+    r(ctx, dark, x + 15, y + 3, 1, 2);
+    r(ctx, dark, x + 15, y + 6, 1, 2);
+    r(ctx, broken ? amber : red, x + 15, y + 9, 1, 1);
   }
 
   function monitorRack(ctx) {
-    rect(ctx, ink, 6, 7, 22, 22);
-    rect(ctx, dark, 7, 8, 20, 18);
+    // Stacked rolling studio monitor rack (keeps screen alignment with wear.js)
+    r(ctx, '#0b101499', 5, 27, 23, 4);
+    r(ctx, ink, 5, 5, 23, 24);
+    r(ctx, dark, 6, 6, 21, 21);
+    r(ctx, steel, 6, 6, 2, 21);
+    r(ctx, steel, 25, 6, 2, 21);
+    r(ctx, hi, 6, 6, 1, 20);
     monitor(ctx, 8, 15, false);
-    monitor(ctx, 7, 4, true);
-    rect(ctx, edge, 7, 28, 2, 2);
-    rect(ctx, edge, 25, 28, 2, 2);
+    monitor(ctx, 7, 3, true);
+    // Caster wheels
+    for (const wx of [7, 23]) {
+      r(ctx, ink, wx, 27, 4, 4);
+      r(ctx, hi, wx + 1, 28, 2, 2);
+    }
   }
 
   function equipmentCases(ctx) {
-    function box(x, y, width, height) {
-      rect(ctx, ink, x, y, width, height);
-      rect(ctx, steel, x + 1, y + 1, width - 2, height - 2);
-      rect(ctx, dark, x + 2, y + 4, width - 4, height - 6);
-      rect(ctx, edge, x + 2, y + 1, width - 4, 1);
-      rect(ctx, edge, x + 2, y + height - 3, 2, 2);
-      rect(ctx, edge, x + width - 4, y + height - 3, 2, 2);
-      rect(ctx, tape, x + width - 6, y + 5, 3, 2);
-      rect(ctx, '#818c8e', x + 4, y + 6, 4, 1);
+    // Two staggered 3/4 aluminum-trimmed broadcast flight cases with crisp DCSS outline
+    r(ctx, '#0b101488', 2, 25, 28, 5);
+    function flightBox(x, y, w, h, tagCol) {
+      r(ctx, ink, x, y, w, h);
+      // Bright top lid bevel
+      r(ctx, steel, x + 1, y + 1, w - 2, 3);
+      r(ctx, hi, x + 1, y + 1, w - 3, 1);
+      // Dark ribbed front shell
+      r(ctx, '#29333d', x + 1, y + 4, w - 2, h - 5);
+      r(ctx, '#384654', x + 2, y + 5, w - 4, h - 7);
+      // Aluminum split rail & corner protectors
+      r(ctx, hi, x + 1, y + 4, w - 2, 1);
+      for (const [cx, cy] of [[x + 1, y + 1], [x + w - 3, y + 1], [x + 1, y + h - 3], [x + w - 3, y + h - 3]]) {
+        r(ctx, spec, cx, cy, 2, 2);
+      }
+      // Brass latch + colorful broadcast tag
+      r(ctx, amber, x + Math.floor(w / 2) - 1, y + 4, 3, 3);
+      r(ctx, amberHi, x + Math.floor(w / 2) - 1, y + 4, 2, 1);
+      r(ctx, tagCol, x + w - 7, y + 6, 4, 2);
     }
-    box(8, 14, 22, 13);
-    box(3, 7, 20, 12);
+    flightBox(8, 14, 22, 13, amber);
+    flightBox(2, 6, 20, 12, pink);
   }
 
   function cable(ctx) {
+    // Glossy thick coiled broadcast SDI/power cable with gaffer tape & chrome connector
+    r(ctx, '#0b101477', 4, 15, 25, 11);
     const rows = [
       '..........########......',
       '........###......###....',
@@ -217,78 +455,165 @@ function createBroadcastPropArt(sprite) {
       '.#.##.......####........',
       '##..##########..........',
     ];
-    rows.forEach((row, y) => Array.from(row).forEach((pixel, x) => {
-      if (pixel === '#') rect(ctx, ink, x + 4, y + 12, 1, 2);
+    // 1px dark outline thickness
+    rows.forEach((row, y) => Array.from(row).forEach((ch, x) => {
+      if (ch === '#') r(ctx, ink, x + 3, y + 11, 3, 3);
     }));
-    rows.forEach((row, y) => Array.from(row).forEach((pixel, x) => {
-      if (pixel === '#') rect(ctx, '#697476', x + 4, y + 12, 1, 1);
+    // Rubber cable body
+    rows.forEach((row, y) => Array.from(row).forEach((ch, x) => {
+      if (ch === '#') r(ctx, '#3c4a57', x + 4, y + 12, 1, 2);
     }));
-    rect(ctx, tape, 4, 22, 3, 2);
+    // Specular rubber top shine
+    rows.forEach((row, y) => Array.from(row).forEach((ch, x) => {
+      if (ch === '#' && y < 7) r(ctx, '#8aa1b0', x + 4, y + 12, 1, 1);
+    }));
+    // Yellow gaffer tape ties & metallic XLR plug at loose end
+    r(ctx, amber, 18, 13, 3, 2);
+    r(ctx, amberHi, 18, 13, 2, 1);
+    r(ctx, ink, 2, 21, 6, 4);
+    r(ctx, spec, 3, 22, 4, 2);
+    r(ctx, amber, 6, 22, 1, 2);
   }
 
   function studioLight(ctx) {
-    rect(ctx, ink, 15, 15, 3, 14);
-    rect(ctx, steel, 16, 16, 1, 12);
-    rect(ctx, ink, 11, 26, 11, 3);
-    rect(ctx, steel, 12, 26, 8, 1);
-    rect(ctx, ink, 9, 7, 15, 11);
-    rect(ctx, steel, 10, 8, 13, 8);
-    rect(ctx, '#9d9271', 11, 9, 9, 6);
-    rect(ctx, '#dbc99b', 12, 9, 7, 1);
-    rect(ctx, dark, 7, 7, 3, 8);
-    rect(ctx, dark, 23, 6, 3, 9);
+    // 3/4 Fresnel studio light on C-stand with barn-doors & warm glowing diffuser (x:11..20, y:9..15 matches wear.js!)
+    r(ctx, '#ffe29422', 6, 4, 20, 16);
+    r(ctx, '#0b101488', 8, 26, 16, 4);
+    // Weighted C-stand base & chrome riser mast
+    r(ctx, ink, 9, 25, 14, 4);
+    r(ctx, steel, 10, 26, 12, 2);
+    r(ctx, spec, 11, 26, 8, 1);
+    r(ctx, ink, 14, 16, 4, 11);
+    r(ctx, hi, 15, 16, 2, 10);
+    r(ctx, spec, 15, 16, 1, 9);
+    // Articulated black barn-doors flanking lamp head
+    r(ctx, ink, 5, 6, 5, 11);
+    r(ctx, dark, 6, 7, 3, 9);
+    r(ctx, steel, 6, 7, 1, 8);
+    r(ctx, ink, 22, 6, 5, 11);
+    r(ctx, dark, 23, 7, 3, 9);
+    r(ctx, steel, 25, 7, 1, 8);
+    // Main Fresnel housing + warm glowing tungsten-amber panel!
+    r(ctx, ink, 9, 6, 14, 12);
+    r(ctx, steel, 10, 7, 12, 10);
+    r(ctx, hi, 10, 7, 12, 1);
+    r(ctx, '#c98e3a', 11, 9, 9, 6);
+    r(ctx, '#f2c86b', 11, 9, 9, 5);
+    r(ctx, '#fff4cc', 12, 10, 7, 3);
+    r(ctx, '#ffffff', 13, 10, 4, 2);
   }
 
   function equipmentCart(ctx) {
-    rect(ctx, ink, 5, 10, 24, 16);
-    rect(ctx, steel, 6, 11, 2, 13);
-    rect(ctx, dark, 8, 19, 20, 6);
-    rect(ctx, edge, 8, 20, 19, 1);
-    rect(ctx, '#777663', 10, 14, 9, 5);
-    rect(ctx, '#a39c7a', 10, 13, 9, 1);
-    rect(ctx, '#596968', 20, 16, 6, 3);
-    for (const x of [9, 23]) {
-      rect(ctx, ink, x, 25, 4, 4);
-      rect(ctx, '#758084', x + 1, 26, 2, 2);
+    // Two-tier brushed steel production utility cart loaded with broadcast gear
+    r(ctx, '#0b101488', 5, 25, 24, 5);
+    r(ctx, ink, 4, 9, 25, 17);
+    // Chrome handle upright on left
+    r(ctx, hi, 5, 10, 2, 15);
+    r(ctx, spec, 5, 10, 1, 14);
+    r(ctx, amber, 4, 10, 3, 2);
+    // Upper & lower steel trays
+    r(ctx, steel, 7, 18, 21, 3);
+    r(ctx, spec, 7, 18, 20, 1);
+    r(ctx, dark, 7, 21, 21, 4);
+    r(ctx, mid, 8, 23, 19, 2);
+    // Loaded broadcast gear: amber battery case + glowing cyan field recorder + mic case
+    r(ctx, ink, 8, 11, 11, 8);
+    r(ctx, '#b58438', 9, 12, 9, 6);
+    r(ctx, amberHi, 9, 12, 8, 2);
+    r(ctx, red, 15, 15, 2, 1);
+    r(ctx, ink, 19, 13, 8, 6);
+    r(ctx, mid, 20, 14, 6, 4);
+    r(ctx, glassHi, 21, 15, 4, 2);
+    // Rolling caster wheels
+    for (const wx of [8, 23]) {
+      r(ctx, ink, wx, 25, 5, 5);
+      r(ctx, '#2a343d', wx + 1, 26, 3, 3);
+      r(ctx, spec, wx + 2, 27, 1, 1);
     }
   }
 
   function satelliteDish(ctx) {
-    rect(ctx, ink, 8, 25, 17, 5);
-    rect(ctx, steel, 9, 25, 15, 2);
-    rect(ctx, dark, 14, 17, 6, 8);
-    rect(ctx, edge, 15, 18, 2, 7);
-    for (const [y, x, width] of [[8,7,4],[9,7,6],[10,8,8],[11,8,10],[12,9,11],[13,10,12],[14,11,13],[15,12,13],[16,13,12],[17,15,11],[18,17,8]]) {
-      rect(ctx, ink, x, y, width + 1, 2);
-      rect(ctx, y < 15 ? '#a3a9a1' : '#687779', x, y, width, 1);
+    // Portable broadcast parabolic uplink dish with crisp concave shading & glowing LNB arm
+    r(ctx, '#0b101488', 6, 26, 20, 4);
+    // Weighted steel base & mast
+    r(ctx, ink, 7, 24, 18, 6);
+    r(ctx, steel, 8, 25, 16, 4);
+    r(ctx, hi, 9, 25, 14, 1);
+    r(ctx, dark, 8, 28, 16, 1);
+    r(ctx, ink, 13, 17, 6, 8);
+    r(ctx, steel, 14, 18, 4, 7);
+    r(ctx, spec, 15, 18, 1, 6);
+    // Parabolic dish body tilted upper-right (1px black outline + curved 3D shading!)
+    const dishRows = [
+      [7, 7, 5], [8, 7, 7], [9, 7, 9], [10, 8, 10], [11, 8, 12],
+      [12, 9, 13], [13, 10, 13], [14, 11, 13], [15, 12, 13], [16, 14, 11], [17, 16, 8],
+    ];
+    for (const [y, x, w] of dishRows) r(ctx, ink, x - 1, y - 1, w + 2, 3);
+    for (const [y, x, w] of dishRows) {
+      r(ctx, y < 13 ? '#cddae3' : '#7b919e', x, y, w, 1);
+      if (y < 12) r(ctx, '#eef6fa', x, y, Math.max(2, Math.floor(w * 0.5)), 1);
+      if (y >= 11 && y <= 15) r(ctx, '#4f6573', x + Math.floor(w * 0.5), y, Math.ceil(w * 0.4), 1);
     }
-    rect(ctx, dark, 19, 11, 3, 2);
-    rect(ctx, steel, 21, 8, 2, 4);
-    rect(ctx, edge, 21, 7, 5, 2);
+    // Feedhorn struts & glowing amber-cyan LNB head
+    line(ctx, ink, 16, 13, 23, 7, 2);
+    line(ctx, hi, 16, 13, 22, 8, 1);
+    r(ctx, ink, 20, 5, 7, 5);
+    r(ctx, amber, 21, 6, 5, 3);
+    r(ctx, amberHi, 21, 6, 3, 1);
+    r(ctx, glassHi, 24, 7, 1, 1);
   }
 
   function clapperboard(ctx) {
-    rect(ctx, ink, 7, 15, 18, 12);
-    rect(ctx, dark, 8, 16, 16, 9);
-    rect(ctx, '#6d7b7b', 10, 19, 12, 1);
-    rect(ctx, '#6d7b7b', 10, 22, 8, 1);
+    // Classic film/broadcast director slate board with crisp white-black clapper bar
+    r(ctx, '#0b101488', 5, 25, 22, 4);
+    // Slate body
+    r(ctx, ink, 6, 14, 20, 14);
+    r(ctx, '#222b35', 7, 15, 18, 12);
+    r(ctx, '#33404d', 8, 16, 16, 1);
+    // Crisp white chalk grid & production text lines
+    r(ctx, '#d4e0e8', 9, 18, 14, 1);
+    r(ctx, '#8aa0ad', 9, 21, 6, 1);
+    r(ctx, '#8aa0ad', 17, 21, 6, 1);
+    r(ctx, '#d4e0e8', 9, 24, 10, 1);
+    r(ctx, red, 20, 23, 3, 2);
+    // Hinged angled clapper sticks (black & white diagonal stripes!)
     for (let i = 0; i < 6; i++) {
-      rect(ctx, ink, 7 + i * 3, 14 - i, 3, 3);
-      if (i % 2 === 0) rect(ctx, '#b3afa1', 7 + i * 3, 14 - i, 2, 2);
+      const sx = 6 + i * 3;
+      const sy = 12 - i;
+      r(ctx, ink, sx, sy, 4, 4);
+      r(ctx, i % 2 === 0 ? '#eef4f8' : '#26303b', sx + 1, sy + 1, 2, 2);
     }
-    rect(ctx, red, 8, 16, 1, 1);
+    // Hinge bolt
+    r(ctx, amberHi, 7, 14, 2, 2);
   }
 
   function queueBarrier(ctx) {
-    for (const x of [11, 49]) {
-      rect(ctx, ink, x - 4, 25, 10, 3);
-      rect(ctx, ink, x, 9, 3, 17);
-      rect(ctx, edge, x + 1, 10, 1, 14);
-      rect(ctx, steel, x - 1, 8, 5, 2);
+    // 64x32 (2 tiles) gleaming chrome stanchion posts + taut red-crimson velvet cordon belt!
+    for (const x of [11, 50]) {
+      r(ctx, '#0b101488', x - 5, 25, 12, 4);
+      // Heavy circular base
+      r(ctx, ink, x - 5, 23, 12, 5);
+      r(ctx, steel, x - 4, 24, 10, 3);
+      r(ctx, spec, x - 3, 24, 6, 1);
+      // Gleaming chrome post
+      r(ctx, ink, x - 1, 7, 5, 18);
+      r(ctx, steel, x, 8, 3, 16);
+      r(ctx, spec, x, 8, 1, 15);
+      // Top rounded finial cap
+      r(ctx, ink, x - 2, 6, 7, 4);
+      r(ctx, hi, x - 1, 7, 5, 2);
+      r(ctx, amberHi, x, 7, 3, 1);
     }
-    rect(ctx, '#542f36', 14, 11, 35, 3);
-    rect(ctx, '#9c615e', 14, 11, 35, 1);
-    rect(ctx, tape, 28, 11, 8, 2);
+    // Taut crimson broadcast cordon strap with golden center clasp tag
+    r(ctx, ink, 14, 9, 36, 6);
+    r(ctx, '#7a1f2d', 15, 10, 34, 4);
+    r(ctx, '#cf3a4c', 15, 10, 34, 2);
+    r(ctx, '#ff8f99', 16, 10, 32, 1);
+    // Golden STAFF ONLY center buckle badge
+    r(ctx, ink, 27, 9, 10, 6);
+    r(ctx, amber, 28, 10, 8, 4);
+    r(ctx, amberHi, 29, 10, 6, 1);
+    r(ctx, '#3b2514', 30, 12, 4, 1);
   }
 
   return {

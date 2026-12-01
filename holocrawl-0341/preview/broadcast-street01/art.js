@@ -26,12 +26,12 @@ function createBroadcastArt(atlas, rects, planes) {
           const jointX = (x + column * 32 + (y >= 11 && y < 27 ? 15 : 3)) % 64;
           const joint = jointX === 0 || jointY === 0;
           const bevel = jointX === 1 || jointY === 1;
-          const tone = (joint ? -11 : bevel ? 4 : 0) + (variant % 7) - 3 + Math.floor(noise() * 7);
-          image.data.set([62 + tone, 65 + tone, 67 + tone, 255], (y * size + x) * 4);
+          const tone = (joint ? -13 : bevel ? 5 : 0) + (variant % 7) - 3 + Math.floor(noise() * 7);
+          image.data.set([56 + tone, 60 + tone, 65 + tone, 255], (y * size + x) * 4);
         }
       }
       ctx.putImageData(image, 0, 0);
-      ctx.fillStyle = 'rgba(20,28,32,.12)';
+      ctx.fillStyle = 'rgba(16,22,28,.16)';
       ctx.fillRect(8 + variant % 5, 16, 4, 2);
       ctx.fillRect(21, 28 - variant % 3, 6, 2);
     }));
@@ -54,11 +54,20 @@ function createBroadcastArt(atlas, rects, planes) {
         let tone = original * .47 + 9;
         if (front[py * size + px] === '1') {
           const seam = px === 1 || px === 30;
-          const skirt = py >= 25 ? -13 : py === 24 ? 8 : 0;
-          tone = 80 + original * .17 + skirt + (seam ? -9 : 0) + variant % 4 + grain;
-          image.data.set([tone - 13, tone, tone + 9], i);
+          const topLip = py === 10 || py === 11;
+          const skirt = py >= 26 ? -16 : py === 25 ? 10 : topLip ? 9 : 0;
+          tone = 78 + original * .17 + skirt + (seam ? -11 : 0) + variant % 4 + grain;
+          image.data.set([
+            Math.max(0, Math.min(255, tone - 12)),
+            Math.max(0, Math.min(255, tone + 1)),
+            Math.max(0, Math.min(255, tone + 11)),
+          ], i);
         } else {
-          image.data.set([tone - 4, tone + 1, tone + 5], i);
+          image.data.set([
+            Math.max(0, Math.min(255, tone - 4)),
+            Math.max(0, Math.min(255, tone + 1)),
+            Math.max(0, Math.min(255, tone + 6)),
+          ], i);
         }
       }
       ctx.putImageData(image, 0, 0);
@@ -71,7 +80,7 @@ function createBroadcastArt(atlas, rects, planes) {
     const inset = (frame.canvasW - frame.w) / 2;
     const right = inset + frame.w;
     return sprite(frame.canvasW, frame.h, ctx => {
-      const paint = (color, x, y, width, height) => {
+      const p = (color, x, y, width, height) => {
         ctx.fillStyle = color;
         ctx.fillRect(x, y, width, height);
       };
@@ -79,52 +88,108 @@ function createBroadcastArt(atlas, rects, planes) {
       const panelLeft = inset + jamb;
       const panelRight = right - jamb;
       const seam = frame.canvasW / 2;
+
       for (let column = 0; column < frame.w; column++) {
         const x = inset + column;
         const top = archTop(column);
         const opening = openingTop(column);
-        paint('#86979b', x, top, 1, 1);
-        paint('#4a6068', x, top + 1, 1, opening - top - 1);
+        const isOuter = column === 0 || column === frame.w - 1;
+        // Crisp 1px DCSS dark outline along arch silhouette
+        p('#0d1218', x, top, 1, 1);
+        if (isOuter) {
+          p('#0d1218', x, top, 1, frame.h - top);
+          continue;
+        }
+        // Multi-tone metallic acoustic arch surround (left-lit specular highlight)
+        const archHi = column < frame.w / 2 ? '#a2b7c2' : '#768d99';
+        const archMid = column < frame.w / 2 ? '#59717d' : '#40545e';
+        p(archHi, x, top + 1, 1, 1);
+        p(archMid, x, top + 2, 1, Math.max(0, opening - top - 2));
+        p('#141c24', x, opening - 1, 1, 1);
+
         if (x < panelLeft || x >= panelRight) {
-          const highlight = x === inset + 1 || x === right - 2;
-          paint(highlight ? '#6c7e83' : '#303c42', x, opening, 1, frame.h - opening);
+          const leftJamb = x < panelLeft;
+          const col = leftJamb
+            ? (x === inset + 1 ? '#8fa5b2' : x === inset + 2 ? '#566d78' : '#25323a')
+            : (x === right - 2 ? '#6d828f' : x === right - 3 ? '#3b4d57' : '#1b262e');
+          p(col, x, opening, 1, frame.h - opening);
         } else if (!open) {
-          const color = x === seam - 1 || x === seam ? '#26343a' : '#51646b';
-          paint(color, x, opening, 1, frame.h - opening);
+          // Heavy insulated steel double soundproof leaves with central seam shadow
+          const isSeam = x === seam - 1 || x === seam;
+          const leftLeaf = x < seam;
+          const col = isSeam
+            ? '#121a21'
+            : leftLeaf
+              ? (x === panelLeft ? '#758c99' : x < panelLeft + 3 ? '#586f7c' : '#485d69')
+              : (x === seam + 1 ? '#647b87' : x >= panelRight - 2 ? '#34454f' : '#415561');
+          p(col, x, opening, 1, frame.h - opening);
         } else if (x < panelLeft + 2 || x >= panelRight - 2) {
-          paint('#38494f', x, opening, 1, frame.h - opening);
+          p(x < panelLeft + 2 ? '#455966' : '#2a3842', x, opening, 1, frame.h - opening);
         }
       }
-      paint('#403639', 10, 2, 12, 4);
-      paint('#a0544b', 11, 3, 10, 2);
-      paint('#ec9f88', 12, 3, 8, 1);
+
+      // Glowing crimson ON AIR transom indicator bar atop the arch
+      p('#0d1218', 9, 1, 14, 6);
+      p('#54242b', 10, 2, 12, 4);
+      p('#c73a42', 11, 3, 10, 2);
+      p('#ff9e8a', 12, 3, 8, 1);
+      p('#fff0dc', 13, 3, 2, 1);
+
       if (!open) {
-        for (const x of [8, 19]) {
-          paint('#293e48', x, 10, 5, 11);
-          paint('#4e7884', x + 1, 11, 3, 8);
-          paint('#8da9ab', x + 1, 11, 3, 1);
+        // Recessed aqua-cyan soundproof studio windows with bright diagonal glass reflection
+        for (const x of [7, 19]) {
+          p('#111920', x, 9, 6, 12);
+          p('#7d94a1', x + 1, 10, 4, 1);
+          p('#1e3d4c', x + 1, 11, 4, 9);
+          p('#3c788f', x + 1, 11, 3, 7);
+          p('#6ec2d9', x + 1, 11, 2, 3);
+          p('#cceef7', x + 1, 12, 1, 2);
+          p('#8ad7eb', x + 2, 14, 1, 2);
         }
-        for (const x of [13, 18]) paint('#a2afad', x, 23, 1, 3);
-        paint('#35474e', panelLeft, 28, 9, 3);
-        paint('#35474e', panelRight - 9, 28, 9, 3);
+        // Brushed chrome panic push-bars & vertical pulls
+        for (const x of [12, 18]) {
+          p('#11181f', x, 21, 2, 5);
+          p('#dce6ed', x, 22, 1, 3);
+          p('#92a5b0', x + 1, 22, 1, 3);
+        }
+        // Heavy dark-steel lower acoustic kick-plates
+        p('#162028', panelLeft, 27, 9, 4);
+        p('#2d3e48', panelLeft + 1, 28, 7, 2);
+        p('#526773', panelLeft + 1, 28, 7, 1);
+        p('#162028', panelRight - 9, 27, 9, 4);
+        p('#283842', panelRight - 8, 28, 7, 2);
+        p('#465a66', panelRight - 8, 28, 7, 1);
       }
-      paint('#778b8f', panelLeft, frame.h - 1, panelRight - panelLeft, 1);
-      paint('#1d272d', 26, 17, 4, 7);
-      paint('#a0aaa0', 27, 18, 2, 1);
-      paint('#79b5a8', 27, 20, 2, 1);
+
+      // Metallic threshold sill & wall security badge reader on right jamb
+      p('#11181f', panelLeft, frame.h - 2, panelRight - panelLeft, 2);
+      p('#8ea3b0', panelLeft, frame.h - 1, panelRight - panelLeft, 1);
+      p('#0d1218', 26, 16, 5, 8);
+      p('#3b4a54', 27, 17, 3, 6);
+      p('#d6e2e8', 27, 17, 2, 1);
+      p('#54e0a8', 27, 19, 2, 1);
+      p('#f2b65a', 27, 21, 2, 1);
     });
   }
 
   function fixture(type) {
     return sprite(size, size, ctx => {
+      const p = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
       if (type === 'onAir') {
-        ctx.fillStyle = '#22292e';
-        ctx.fillRect(3, 12, 26, 12);
-        ctx.fillStyle = '#7b4b49';
-        ctx.fillRect(5, 13, 22, 9);
-        ctx.fillStyle = '#a34c48';
-        ctx.fillRect(6, 14, 20, 7);
-        ctx.fillStyle = '#ffb29a';
+        // Soft red ambient spill on broadcast wall
+        p('#e6424a24', 1, 10, 30, 16);
+        // 1px DCSS dark outline & brushed metallic lightbox frame
+        p('#0d1218', 2, 11, 28, 14);
+        p('#6c7f8c', 3, 12, 26, 12);
+        p('#a6bcc7', 4, 12, 24, 1);
+        p('#28333b', 4, 23, 24, 1);
+        // Glowing crimson backlit panel (exact region x:5..27, y:13..22 matches wear.js 14F dim)
+        p('#5e1820', 5, 13, 22, 9);
+        p('#b82832', 6, 14, 20, 7);
+        p('#e34242', 7, 14, 18, 5);
+        p('#ff7b6b', 8, 14, 16, 1);
+        // Crisp ivory-warm ON AIR pixel lettering
+        ctx.fillStyle = '#fff0d8';
         const lettering = [
           '111101101101111',
           '110111111111101',
@@ -139,23 +204,43 @@ function createBroadcastArt(atlas, rects, planes) {
           }
         });
       } else if (type === 'window') {
-        ctx.fillStyle = '#282f33';
-        ctx.fillRect(0, 8, 32, 15);
-        ctx.fillStyle = '#3b515c';
-        ctx.fillRect(2, 10, 28, 10);
-        ctx.fillStyle = '#596e75';
-        ctx.fillRect(3, 11, 26, 1);
-        ctx.fillRect(5, 13, 6, 1);
-        ctx.fillRect(4, 14, 6, 1);
-        ctx.fillStyle = '#6d7c81';
-        ctx.fillRect(0, 21, 32, 1);
+        // Deep soundproof studio observation window (glass x:2..30, y:10..20 matches wear.js cracks)
+        p('#0d1218', 0, 7, 32, 17);
+        p('#607380', 0, 8, 32, 2);
+        p('#9bb0bd', 0, 8, 32, 1);
+        p('#162630', 1, 10, 30, 11);
+        // Deep studio interior glass gradient + distant glowing studio console LEDs inside!
+        p('#224254', 2, 10, 28, 10);
+        p('#2d586e', 2, 10, 28, 5);
+        p('#3e738c', 3, 10, 14, 3);
+        // Faint studio booth glow silhouettes behind soundproof glass
+        p('#182e3b', 4, 16, 24, 4);
+        p('#4cc8e055', 7, 17, 5, 2);
+        p('#f0689644', 18, 17, 4, 2);
+        p('#f2c86644', 24, 18, 2, 1);
+        // Crisp diagonal white-cyan studio glass reflections
+        p('#92d8ed99', 5, 11, 4, 1);
+        p('#92d8ed99', 4, 12, 4, 1);
+        p('#cceef7aa', 4, 11, 2, 1);
+        p('#7ac2d966', 20, 11, 3, 1);
+        p('#7ac2d966', 19, 12, 3, 1);
+        // Heavy sloped aluminum windowsill
+        p('#465863', 0, 21, 32, 2);
+        p('#8da3b0', 0, 21, 32, 1);
+        p('#131a21', 0, 23, 32, 1);
       } else {
-        ctx.fillStyle = '#2b3439';
-        ctx.fillRect(7, 10, 18, 14);
-        ctx.fillStyle = '#576365';
-        ctx.fillRect(8, 11, 16, 11);
-        ctx.fillStyle = '#343e42';
-        for (let y = 13; y <= 19; y += 2) ctx.fillRect(10, y, 12, 1);
+        // Riveted brushed-steel exhaust louver vent with crisp 1px DCSS outline
+        p('#0d1218', 6, 9, 20, 16);
+        p('#6c7f8c', 7, 10, 18, 14);
+        p('#a4b8c4', 8, 10, 16, 1);
+        p('#35444e', 8, 23, 16, 1);
+        p('#1a232b', 9, 12, 14, 10);
+        for (let y = 13; y <= 19; y += 2) {
+          p('#5a6d7a', 10, y, 12, 1);
+          p('#8da1ad', 10, y, 5, 1);
+        }
+        // Corner rivets
+        for (const [rx, ry] of [[8, 11], [23, 11], [8, 22], [23, 22]]) p('#d0dde6', rx, ry, 1, 1);
       }
     });
   }
