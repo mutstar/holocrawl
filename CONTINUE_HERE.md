@@ -4,9 +4,14 @@
 
 ## 2026-12-01 홀로돌죽 진행 위치
 
-- **잔향도시 1-3층 (`공연장 앞 거리`) 돌죽 32×32 리디자인 완료·승인**: [city-street-dcss01](holocrawl-0341/preview/city-street-dcss01/index.html) ([도트 시트](holocrawl-0341/preview/city-street-dcss01/sheet.html) · [D-1 가로/세로문](holocrawl-0341/preview/city-street-dcss01/cs-doors-d1.png) · [소품 스케일](holocrawl-0341/preview/city-street-dcss01/cs-props-scale.png) · [1층 광장](holocrawl-0341/preview/city-street-dcss01/cs-1f-plaza.png)). 120맵 검증 통과(층당 40시드). 가로·세로 동일 `28×32px` **D-1 아치 출입문 규격**(가로 2px 양쪽 벽 돌출 / 세로 위·아래 4px 난간 캡 + 1칸 지붕 슬래브 + 양쪽 2px 난간 돌출 + 열림 천장 음영)과 **대형 시설물 스케일 위계**(가로등 60px, 2칸 자판기 46px, 키오스크 38px vs 분리수거함 20px)를 향후 전 구역 표준으로 확정([CITY_DISTRICT_ART_PROGRESS.md](holocrawl-0341/design/CITY_DISTRICT_ART_PROGRESS.md)).
+- **잔향도시 4-7층 (`굿즈 상점가`) 돌죽 32×32 리디자인 완료·승인**: [city-market-dcss01](holocrawl-0341/preview/city-market-dcss01/index.html) ([도트 시트](holocrawl-0341/preview/city-market-dcss01/sheet.html) · [벽/D-1 문/쇼윈도](holocrawl-0341/preview/city-market-dcss01/cm-walls-doors-sheet.png) · [소품 12종 스케일](holocrawl-0341/preview/city-market-dcss01/cm-props-scale-sheet.png) · [4층](holocrawl-0341/preview/city-market-dcss01/cm-4f-main.png) · [5층](holocrawl-0341/preview/city-market-dcss01/cm-5f-main.png) · [6층](holocrawl-0341/preview/city-market-dcss01/cm-6f-main.png) · [7층](holocrawl-0341/preview/city-market-dcss01/cm-7f-main.png)). 160맵 검증 통과(층당 40시드, 셔터 비율 19%→34%→69%→86%).
+- **잔향도시 1-3층 (`공연장 앞 거리`) 돌죽 32×32 리디자인 완료·승인**: [city-street-dcss01](holocrawl-0341/preview/city-street-dcss01/index.html) (`6b5d59a1`, 120맵 검증 통과).
 - **잔향도시 11-14층 (`뒤틀린 방송 거리`) 돌죽 32×32 리디자인 완료·승인**: [broadcast-street01](holocrawl-0341/preview/broadcast-street01/index.html) (`0e6d1047`).
-- **다음 작업**: 잔향도시 4-7층 (`굿즈 상점가`) 돌죽 32×32 도트 리디자인 진행.
+- **향후 모든 맵·바닥·문 제작 필수 영구 기준** ([CITY_DISTRICT_ART_PROGRESS.md](holocrawl-0341/design/CITY_DISTRICT_ART_PROGRESS.md)):
+  1. **D-1 출입문 규격**: 가로·세로 동일 `28×32px` 아치형 양개문(가로 2px 벽 돌출 / 세로 위·아래 4px 난간 캡 + 1칸 지붕 슬래브 + 양쪽 2px 돌출 + 열림 천장 음영·접힌 문짝).
+  2. **비반복 바닥·균열 3대 시스템 필수 포함**: `RandomFloor`식 **16종(4패턴×4회전) 바닥 타일 믹서** + `Wear110`식 **360° 독립 랜덤워커 외벽·바닥 균열** + 노후 구역 **`FloorOvergrowth` 20종 비반복 새싹**. (동일 균열 스텐실 반복 및 바닥 1-2px 밝은 잡티 금지.)
+  3. **대형 스케일 위계 & 유기적 벽 밀착 배치**: 가로등 60px / 대형 설비 2칸×42-46px vs 소형 소품 20px 대비 + Y정렬 렌더링.
+- **다음 작업**: 잔향도시 **8-10층 (`끝나지 않는 축제`)** 돌죽 32×32 점검 및 10층 파손 노점·잔해·D-1 문·비반복 바닥 리디자인부터 이어서 진행.
 
 슬라임굴 대응 분기(구 ‘금지된 굿즈 창고’)를 세계관에 맞춰 **[코요리의 비밀 연구소 1-3층](holocrawl-0341/preview/forbidden-goods01/index.html)**으로 전면 개편해 브라우저 시안 및 120맵 검증(층당 40시드, 100% 무피해 우회 경로 확보)을 완료하고 사용자 승인을 받았다. ([도트 요소 시트](holocrawl-0341/preview/forbidden-goods01/sheet.html) · [벽/지형 시트](holocrawl-0341/preview/forbidden-goods01/fg-1f-walls-terrain.png) · [설비/드럼 5종 시트](holocrawl-0341/preview/forbidden-goods01/fg-1f-props.png) · [3층 팔각 사일로](holocrawl-0341/preview/forbidden-goods01/fg-3f-map.png) · [3층 코요리 룬 보관고](holocrawl-0341/preview/forbidden-goods01/fg-3f-vault.png))
 

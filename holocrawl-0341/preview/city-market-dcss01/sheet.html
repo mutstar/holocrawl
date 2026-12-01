@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>잔향도시 4-7층 · 굿즈 상점가 도트 요소 시트</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 20px; background: #10151b; color: #e8f0f4; font: 14px/1.4 'Malgun Gothic', system-ui, sans-serif; }
+  h2 { margin: 0 0 12px; font-size: 18px; color: #6ce6f5; }
+  .grid { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 22px; }
+  .card { background: #182028; border: 1px solid #394b59; border-radius: 6px; padding: 10px 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .card canvas { image-rendering: pixelated; border: 1px solid #2b3844; background: #11161c; }
+  .label { font-size: 13px; color: #ebf2f6; font-weight: 600; }
+  .sub { font-size: 11px; color: #9db2bf; text-align: center; }
+  .hidden { display: none; }
+</style>
+<section id="walls-section">
+  <h2>굿즈 상점가 · 기본 외벽(4→7층 노후화) · 아케이드 바닥 · D-1 가로/세로 출입문</h2>
+  <div class="grid" id="base-grid"></div>
+  <h2>상점가 전면 쇼윈도 · 셔터 · 간판 7종 (멤버색 동적 조합 · 22px 벽면 규격)</h2>
+  <div class="grid" id="walls-grid"></div>
+</section>
+<section id="props-section">
+  <h2>굿즈 상점가 소품 12종 (실제 스케일 위계 · 60px 아케이드등 / 46px 가챠 / 44px 진열장 vs 20px 쇼핑백·분리수거함)</h2>
+  <div class="grid" id="props-grid"></div>
+</section>
+<script src="../city-market124/generator.js"></script>
+<script src="../city-market124/members.js"></script>
+<script src="../floor-overgrowth.js"></script>
+<script src="art.js?v=2"></script>
+<script>
+const mode = new URLSearchParams(location.search).get('mode') || 'all';
+if (mode === 'walls') document.getElementById('props-section').classList.add('hidden');
+if (mode === 'props') document.getElementById('walls-section').classList.add('hidden');
+
+function addCard(parentId, title, sub, w, h, scale, drawFn) {
+  const card = document.createElement('div');
+  card.className = 'card';
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  c.style.width = (w * scale) + 'px';
+  c.style.height = (h * scale) + 'px';
+  const ctx = c.getContext('2d');
+  ctx.imageSmoothingEnabled = false;
+  const p = (col, x, y, ww, hh) => { ctx.fillStyle = col; ctx.fillRect(x, y, ww, hh); };
+  drawFn(ctx, p);
+  card.appendChild(c);
+  const lbl = document.createElement('div');
+  lbl.className = 'label';
+  lbl.textContent = title;
+  card.appendChild(lbl);
+  if (sub) {
+    const s = document.createElement('div');
+    s.className = 'sub';
+    s.textContent = sub;
+    card.appendChild(s);
+  }
+  document.getElementById(parentId).appendChild(card);
+}
+
+function renderDoorMini(ctx, rows, door, open) {
+  const h = rows.length, w = rows[0].length;
+  const cells = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) cells[y * w + x] = rows[y][x] === '#' ? StreetGen.WALL : StreetGen.FLOOR;
+  const map = { w, h, cells, level: 4, upstairs: { x: -10, y: -10 }, exit: { x: -10, y: -10 } };
+  const extras = { promenadeTiles: new Set(), looseProps: [], doors: [door] };
+  drawCityMarket(ctx, map, [], [], extras, null, null, { doorsOpen: open });
+}
+
+// 1. Base tiles & D-1 Doors
+addCard('base-grid', '상점가 외벽 (4층 깔끔)', '22px 상업용 패널 벽 + 테라조 바닥', 64, 64, 2.5, (ctx, p) => {
+  for (let x = 0; x < 2; x++) {
+    drawMarketWallTile(p, x * 32, 0, 4, x * 11);
+    drawMarketFloorTile(p, x * 32, 32, x, 1, 4, false);
+  }
+});
+addCard('base-grid', '상점가 외벽 (7층 비반복 균열)', '360° 랜덤워커 외벽·바닥 균열 + 이끼', 128, 64, 2, ctx => {
+  const cells = new Uint8Array(8);
+  for (let x = 0; x < 4; x++) { cells[x] = StreetGen.WALL; cells[4 + x] = StreetGen.FLOOR; }
+  const map = { w: 4, h: 2, cells, level: 7, seed: 'sheet-7f-wear', upstairs: { x: -10, y: -10 }, exit: { x: -10, y: -10 } };
+  drawCityMarket(ctx, map, [], [], { promenadeTiles: new Set(), looseProps: [], doors: [] }, null, null, { doorsOpen: false });
+});
+addCard('base-grid', 'D-1 가로문 (닫힘)', '28×32px · 양쪽 2px 벽 돌출', 96, 96, 2, ctx => {
+  renderDoorMini(ctx, ['...', '#.#', '...'], { x: 1, y: 1, dir: 'horizontal' }, false);
+});
+addCard('base-grid', 'D-1 가로문 (열림)', '접힌 유리 문짝 · 천장 음영', 96, 96, 2, ctx => {
+  renderDoorMini(ctx, ['...', '#.#', '...'], { x: 1, y: 1, dir: 'horizontal' }, true);
+});
+addCard('base-grid', 'D-1 세로문 (닫힘)', '28×32px 동일 크기 · 4px 난간 캡', 96, 96, 2, ctx => {
+  renderDoorMini(ctx, ['.#.', '...', '.#.'], { x: 1, y: 1, dir: 'vertical' }, false);
+});
+addCard('base-grid', 'D-1 세로문 (열림)', '위·아래 난간 캡 + 아치 천장 음영', 96, 96, 2, ctx => {
+  renderDoorMini(ctx, ['.#.', '...', '.#.'], { x: 1, y: 1, dir: 'vertical' }, true);
+});
+
+// 2. Storefront Wall Fixtures (7 types)
+const wallList = [
+  ['acrylic-window', 2, 4, 101, '아크릴 스탠드 쇼윈도', '멤버색 3인 아크릴 피규어 · LED 조명'],
+  ['shirt-window', 2, 4, 202, '멤버색 티셔츠 진열창', '행거 3벌 + 가슴 로고 프린트'],
+  ['goods-awning', 2, 4, 303, '스트라이프 어닝 굿즈 숍', '줄무늬 어닝 + 카운터 봉제·굿즈'],
+  ['poster-wall', 2, 5, 404, '굿즈 발매 포스터 쇼케이스', '멤버색 3종 신작 포스터 게시판'],
+  ['half-shutter', 2, 6, 505, '반쯤 내린 철제 셔터', '셔터 아래로 보이는 어두운 재고 박스'],
+  ['closed-shutter', 2, 7, 606, '닫힌 철제 셔터 (7층)', '자물쇠·폐점 안내지·녹 얼룩 노후화'],
+  ['arcade-sign', 1, 4, 707, '돌출 네온 간판 (4-5층)', '발광 상점 미니 간판'],
+  ['arcade-sign', 1, 7, 808, '셔터 제어반 (6-7층)', '뒷골목·셔터 거리 설비 배전함'],
+];
+for (const [id, span, lvl, seedInt, title, sub] of wallList) {
+  addCard('walls-grid', title, sub, span * 32, 64, 2.5, (ctx, p) => {
+    for (let x = 0; x < span; x++) {
+      drawMarketWallTile(p, x * 32, 0, lvl, x * 13);
+      drawMarketFloorTile(p, x * 32, 32, x + 2, 1, lvl, false);
+    }
+    ctx.drawImage(renderMarketWallFixtureSprite(id, seedInt, lvl), 0, 0);
+  });
+}
+
+// 3. Floor Merch & Logistics Props (12 types, showing true vertical scale hierarchy!)
+const propList = [
+  ['arcade-lamp', 1, 4, 0, 72, 36, '상점가 아케이드등 (60px)', '1×2 수직 오버행 · 쌍구 조명 + GOODS 배너'],
+  ['gacha-bank', 2, 4, 1, 64, 24, '대형 가챠 머신 4연대 (2칸·46px)', '2단 투명 캡슐 돔 + 크롬 다이얼'],
+  ['acrylic-showcase', 2, 4, 2, 64, 24, '대형 유리 아크릴 진열장 (2칸·44px)', 'LED 2단 아크릴 스탠드 + 피규어 박스'],
+  ['cargo-rolltainer', 2, 6, 3, 64, 24, '대형 물류 롤테이너 (2칸·42px)', '6-7층 철망 운반 카트 + 상자·오리콘 적재'],
+  ['apparel-rack', 2, 5, 4, 56, 16, '멤버색 후드·티셔츠 랙 (2칸·38px)', '크롬 행거 5벌 + 하단 접은 의류 선반'],
+  ['badge-pegboard', 1, 5, 5, 56, 16, '캔배지·키링 진열판 (1칸·36px)', '반짝이는 멤버색 캔배지 12종 타공판'],
+  ['plush-wagon', 2, 4, 6, 48, 8, '봉제인형 세일 왜건 (2칸·28px)', '토끼·고양이 귀 인형 5종 + SALE 안내판'],
+  ['poster-bin', 1, 5, 7, 48, 8, '포스터 롤 진열통 (1칸·28px)', '고무줄로 묶인 컬러 라이브 포스터 통'],
+  ['folding-crates', 1, 6, 8, 48, 8, '접이식 물류 컨테이너 (1칸·28px)', '청색·황색 통풍 오리콘 상자 2단'],
+  ['delivery-boxes', 1, 6, 1, 48, 8, '개봉한 굿즈 배송 상자 (1칸·26px)', '컬러 테이프 + 개봉 박스 속 굿즈'],
+  ['shopping-bags', 1, 4, 9, 44, 6, '굿즈 쇼핑백 묶음 (1칸·20px)', '허리 아래 소형 · 로고 종이백 2개'],
+  ['trash-cluster', 1, 6, 10, 44, 6, '쓰레기봉투·폐박스 (1칸·20px)', '6-7층 뒷골목 묶인 봉투 + 접은 박스'],
+];
+for (const [kind, span, lvl, variant, ch, baseY, title, sub] of propList) {
+  addCard('props-grid', title, sub, span * 32 + 16, ch, 2.5, (ctx, p) => {
+    const rows = Math.ceil(ch / 32) + 1;
+    for (let x = 0; x < span + 1; x++) for (let y = 0; y < rows; y++) drawMarketFloorTile(p, x * 32, y * 32, x + 2, y + 2, lvl, false);
+    drawMarketProp(p, kind, 8, baseY, span * 32, lvl, variant);
+  });
+}
+</script>
+</html>
