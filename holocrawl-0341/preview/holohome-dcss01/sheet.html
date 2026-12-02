@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>홀로홈 · 돌죽 32×32 도트 요소 시트 (홀로도리 배치)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #10151b; color: #e8f0f4; font: 14px/1.5 system-ui, sans-serif; padding: 20px; }
+  main { max-width: 1240px; margin: auto; }
+  header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  h1 { margin: 0; font-size: 23px; }
+  h2 { margin: 22px 0 10px; font-size: 16px; color: #8ad8f0; border-bottom: 1px solid #2b3a47; padding-bottom: 4px; }
+  a { color: #8ad8f0; text-decoration: none; border: 1px solid #3c5466; padding: 5px 10px; border-radius: 4px; background: #19242e; }
+  .grid { display: flex; flex-wrap: wrap; gap: 14px; }
+  .card { background: #182028; border: 1px solid #2f3e4d; border-radius: 6px; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+  canvas { image-rendering: pixelated; border: 1px solid #2a3742; background: #0e1318; }
+  .name { font-weight: 700; color: #f2f6fa; font-size: 13px; }
+  .meta { color: #9db2bf; font-size: 11px; text-align: center; }
+</style>
+<main>
+  <header>
+    <h1>홀로홈 · 돌죽 32×32 도트 요소 시트 (홀로도리 배치)</h1>
+    <a href="index.html">← 1층 배치 지도로 돌아가기</a>
+  </header>
+
+  <section id="sec-arch">
+    <h2>1. 시그니처 3칸 아치 입구 · "なかよくしろ" 북쪽 벽 · 전용 2층 계단</h2>
+    <div class="grid" id="arch-grid"></div>
+  </section>
+
+  <section id="sec-furniture">
+    <h2>2. 홀로도리 실내 가구 12종 (16종 크림 대리석 바닥 · 1px 돌죽 윤곽선)</h2>
+    <div class="grid" id="furniture-grid"></div>
+  </section>
+</main>
+<script src="art.js?v=5"></script>
+<script>
+(() => {
+  const archGrid = document.getElementById('arch-grid');
+  const furnGrid = document.getElementById('furniture-grid');
+
+  function makeCard(parent, title, meta, cw, ch, scale, drawFn) {
+    const card = document.createElement('div');
+    card.className = 'card';
+    const c = document.createElement('canvas');
+    c.width = cw;
+    c.height = ch;
+    c.style.width = (cw * scale) + 'px';
+    c.style.height = (ch * scale) + 'px';
+    const ctx = c.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    drawFn(ctx, cw, ch);
+    const n = document.createElement('div');
+    n.className = 'name';
+    n.textContent = title;
+    const m = document.createElement('div');
+    m.className = 'meta';
+    m.textContent = meta;
+    card.append(c, n, m);
+    parent.append(card);
+  }
+
+  for (const open of [false, true]) {
+    makeCard(
+      archGrid,
+      open ? '3칸 아치 입구 (열림)' : '3칸 아치 입구 (닫힘)',
+      '96×48px · 홀로 삼각 엠블럼 · 민트 아치창 · D-1 접힘 문',
+      160, 96, 2,
+      ctx => {
+        for (let ty = 0; ty < 3; ty++) {
+          for (let tx = 0; tx < 5; tx++) {
+            if (ty === 0) drawHoloHomeInteriorFloor(ctx, tx, ty, tx + 5, 10, 15);
+            else {
+              ctx.fillStyle = ((tx + ty) & 1) ? '#3a424a' : '#353d45';
+              ctx.fillRect(tx * 32, ty * 32, 32, 32);
+              ctx.fillStyle = '#252b30';
+              ctx.fillRect(tx * 32, ty * 32 + 31, 32, 1);
+            }
+          }
+        }
+        for (let tx = 0; tx < 5; tx++) drawHoloHomeWallFront(ctx, tx, 1, tx, 11, false);
+        drawHoloHomeWallSconce(ctx, 0, 1);
+        drawHoloHomeWallSconce(ctx, 4, 1);
+        drawHoloHomePortico(ctx, 1, 1, open);
+      }
+    );
+  }
+
+  makeCard(
+    archGrid,
+    '북벽 아치창 & "なかよくしろ" 현판',
+    '5칸 중앙 알코브 상단 · 아치형 민트창 · 스티커 현판',
+    160, 64, 2,
+    ctx => {
+      for (let tx = 0; tx < 5; tx++) {
+        drawHoloHomeWallFront(ctx, tx, 0, tx + 5, 0, true);
+        drawHoloHomeInteriorFloor(ctx, tx, 1, tx + 5, 1, 15);
+      }
+      drawHoloHomeWindow(ctx, 0, 0, true);
+      drawHoloHomeNakayokuPlaque(ctx, 1, 0);
+      drawHoloHomeWindow(ctx, 4, 0, true);
+    }
+  );
+
+  makeCard(
+    archGrid,
+    '전용 2층 하행 계단',
+    '32×32px · 중앙 알코브 배치 · 통행 가능',
+    96, 96, 2,
+    ctx => {
+      for (let ty = 0; ty < 3; ty++) for (let tx = 0; tx < 3; tx++) drawHoloHomeInteriorFloor(ctx, tx, ty, tx + 6, ty + 1, 15);
+      drawHoloHomeDownstair(ctx, 1, 1);
+    }
+  );
+
+  const items = [
+    { kind: 'grand-stair-left', title: '양갈래 대계단 · 좌 (2칸·44px)', meta: '청록 카펫 계단 · 금색 난간', span: 2, tw: 3, th: 3, px: 0.5, py: 1 },
+    { kind: 'grand-stair-right', title: '양갈래 대계단 · 우 (2칸·44px)', meta: '대칭 계단 날개', span: 2, tw: 3, th: 3, px: 0.5, py: 1 },
+    { kind: 'blackboard', title: '포스트잇 칠판 게시판 (2칸·46px)', meta: '민트 프레임 · 컬러 메모지', span: 2, tw: 3, th: 3, px: 0.5, py: 1 },
+    { kind: 'bookcase', title: '마호가니 책장 (2칸·44px)', meta: '북서쪽 대형 책장', span: 2, tw: 3, th: 3, px: 0.5, py: 1 },
+    { kind: 'cafe-table', title: '원형 화이트 테이블 & 벤치 (2칸)', meta: '좌측 휴게 테이블 · 화분·노란 벤치', span: 2, tw: 3, th: 2, px: 0.5, py: 0.6 },
+    { kind: 'kotatsu', title: '다다미 코타츠 · 장기판 (2칸)', meta: '서남쪽 좌식 단상 · 녹색 방석', span: 2, tw: 3, th: 2, px: 0.5, py: 0.6 },
+    { kind: 'tv-corner', title: '와이드 TV & 핑크 냉장고 (2칸)', meta: '동쪽 TV 코너 · 전자레인지', span: 2, tw: 3, th: 3, px: 0.5, py: 1 },
+    { kind: 'tv-sofa', title: 'TV 전용 2인 소파 (2칸)', meta: 'TV를 마주보는 후면 소파', span: 2, tw: 3, th: 2, px: 0.5, py: 0.6 },
+    { kind: 'sofa-south', title: '중앙 사파이어 소파 · 정면 (3칸)', meta: '중앙 청록 카펫 라운지', span: 3, tw: 4, th: 2, px: 0.5, py: 0.6 },
+    { kind: 'sofa-north', title: '중앙 사파이어 소파 · 후면 (3칸)', meta: '3/4 후면 마주보기', span: 3, tw: 4, th: 2, px: 0.5, py: 0.6 },
+    { kind: 'coffee-table', title: '월넛 라운지 테이블 (3칸)', meta: '화분 · 전단 · 머그컵', span: 3, tw: 4, th: 2, px: 0.5, py: 0.6 },
+    { kind: 'umbrella-stand', title: '우산꽂이 (1칸) · 글로브 조명', meta: '동남쪽 입구 옆 우산꽂이', span: 1, tw: 2, th: 2, px: 0.5, py: 0.6 },
+    { kind: 'floor-lamp', title: '황동 글로브 스탠드 조명 (1칸·52px)', meta: '둥근 전구 갓 플로어 램프', span: 1, tw: 2, th: 3, px: 0.5, py: 1 },
+    { kind: 'planter', title: '상아색 실내 화단 (2칸)', meta: '입구 양쪽 코너 화단', span: 2, tw: 3, th: 2, px: 0.5, py: 0.6 },
+  ];
+  for (const it of items) {
+    makeCard(
+      furnGrid, it.title, it.meta, it.tw * 32, it.th * 32, 2,
+      ctx => {
+        for (let ty = 0; ty < it.th; ty++) for (let tx = 0; tx < it.tw; tx++) drawHoloHomeInteriorFloor(ctx, tx, ty, tx + 2, ty + 2, 15);
+        drawHoloHomeProp(ctx, it.kind, it.px, it.py, it.span);
+      }
+    );
+  }
+})();
+</script>
+</html>

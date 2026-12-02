@@ -4,6 +4,10 @@
 
 ## 2026-12-02 홀로돌죽 진행 위치
 
+- **초반 고정지형 돌죽 32×32 비정형 리디자인 진행 중**:
+  - **1번 · 1층 확정 홀로홈 (`holohome-dcss01`) 완료·승인**: [holohome-dcss01](holocrawl-0341/preview/holohome-dcss01/index.html) ([도트 시트](holocrawl-0341/preview/holohome-dcss01/sheet.html) · [입구·현판](holocrawl-0341/preview/holohome-dcss01/hh-sheet-arch.png) · [가구 12종](holocrawl-0341/preview/holohome-dcss01/hh-sheet-furniture.png) · [닫힘](holocrawl-0341/preview/holohome-dcss01/hh-closed.png) · [열림](holocrawl-0341/preview/holohome-dcss01/hh-open.png) · [1층 전체](holocrawl-0341/preview/holohome-dcss01/hh-f1-overview.png)). 비정형 계단형 대저택(`15×12칸`) + 8방향 자동 코핑 + 홀로도리 실제 로비 배치(16종 대리석·중앙 라운지·양갈래 대계단·다다미 코타츠·TV/핑크 냉장고·포스트잇 칠판·우산꽂이·붉은 웰컴 러그) + 1층 40/40 시드 통과.
+  - **고정지형 영구 기준 추가**: 고정지형은 단순 직사각형 박스 대신 각 시설 테마에 맞는 비정형 실루엣(계단형 대저택, 암석 동굴, L/T자, 팔각 광장 등) + 자동 비트마스크 외벽 코핑으로 제작한다.
+  - **다음 작업**: JP 기수별 초반 고정지형 1번 **`0기생 페이스 마운틴`** 비정형 돌죽 32×32 리디자인.
 - **잔향도시 메인 던전 1-14층 돌죽 32×32 리디자인 전체 완료·승인**:
   - **1-3층 (`공연장 앞 거리`)**: [city-street-dcss01](holocrawl-0341/preview/city-street-dcss01/index.html) (`6b5d59a1`, 120맵 검증).
   - **4-7층 (`굿즈 상점가`)**: [city-market-dcss01](holocrawl-0341/preview/city-market-dcss01/index.html) (`9c0188e2`, 160맵 검증).
