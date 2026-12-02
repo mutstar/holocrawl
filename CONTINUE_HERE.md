@@ -2,6 +2,15 @@
 
 “네온 하던 거 이어서”라고 하면 `git rev-parse --git-path neon-session.txt`가 가리키는 로컬 메모에서 마지막 Astra 세션 ID를 확인한다. 그 세션의 마지막 요청과 완료 내역을 로컬 변경 및 GitHub 커밋과 대조하고, 남은 작업부터 이어간다. 네온이 세션을 옮겼다면 같은 프로젝트의 최신 작업 기록을 찾아 로컬 메모를 갱신한다.
 
+## 2026-12-02 홀로돌죽 진행 위치
+
+- **잔향도시 메인 던전 1-14층 돌죽 32×32 리디자인 전체 완료·승인**:
+  - **1-3층 (`공연장 앞 거리`)**: [city-street-dcss01](holocrawl-0341/preview/city-street-dcss01/index.html) (`6b5d59a1`, 120맵 검증).
+  - **4-7층 (`굿즈 상점가`)**: [city-market-dcss01](holocrawl-0341/preview/city-market-dcss01/index.html) (`9c0188e2`, 160맵 검증).
+  - **8-10층 (`끝나지 않는 축제`)**: [city-festival-dcss01](holocrawl-0341/preview/city-festival-dcss01/index.html) ([도트 시트](holocrawl-0341/preview/city-festival-dcss01/sheet.html) · [벽/D-1 문](holocrawl-0341/preview/city-festival-dcss01/cf-walls-doors-sheet.png) · [포장마차 10종](holocrawl-0341/preview/city-festival-dcss01/cf-stalls-sheet.png) · [야구라·소품](holocrawl-0341/preview/city-festival-dcss01/cf-props-yagura-sheet.png) · [8층 광장](holocrawl-0341/preview/city-festival-dcss01/cf-8f-plaza.png) · [10층 폐허 광장](holocrawl-0341/preview/city-festival-dcss01/cf-10f-plaza.png) · [8층 전체](holocrawl-0341/preview/city-festival-dcss01/cf-8f-overview.png) · [9층 전체](holocrawl-0341/preview/city-festival-dcss01/cf-9f-overview.png) · [10층 전체](holocrawl-0341/preview/city-festival-dcss01/cf-10f-overview.png)). 기와 파고다 지붕·발광 초롱 4개·둥근 태고 북 야구라(10층 비대칭 함몰 붕괴), 10종 멤버 포장마차(8-9층 정상 + 10층 교차 방향 붕괴), 16종 회전 비반복 석재 바닥, 360° 랜덤워커 균열, `FloorOvergrowth`, D-1 낡은 삼나무 양개문, 120맵 검증 통과.
+  - **11-14층 (`뒤틀린 방송 거리`)**: [broadcast-street01](holocrawl-0341/preview/broadcast-street01/index.html) ([11층 방송국](holocrawl-0341/preview/broadcast-street01/bs-11f-front.png) · [11층 전체](holocrawl-0341/preview/broadcast-street01/bs-11f-overview.png) · [13층 전체](holocrawl-0341/preview/broadcast-street01/bs-13f-overview.png) · [14층 전체](holocrawl-0341/preview/broadcast-street01/bs-14f-overview.png)). 돌죽 0.34.1 실측 밀도 기준(전투 시인성 보존: 벽 장식 14.1%-14.5%, 바닥 소품 1.58%-1.61%, 평균 41.5개)으로 배치 보강 및 40맵 통행 검증 100% 통과.
+- **다음 작업**: 초반 메인 던전 고정지형 돌죽 32×32 리디자인 순차 진행 (`① 1층 확정 홀로홈` -> `② JP 기수별 9종: 0기생 페이스 마운틴 ~ DEV_IS 출장소`).
+
 ## 2026-12-01 홀로돌죽 진행 위치
 
 - **잔향도시 4-7층 (`굿즈 상점가`) 돌죽 32×32 리디자인 완료·승인**: [city-market-dcss01](holocrawl-0341/preview/city-market-dcss01/index.html) ([도트 시트](holocrawl-0341/preview/city-market-dcss01/sheet.html) · [벽/D-1 문/쇼윈도](holocrawl-0341/preview/city-market-dcss01/cm-walls-doors-sheet.png) · [소품 12종 스케일](holocrawl-0341/preview/city-market-dcss01/cm-props-scale-sheet.png) · [4층](holocrawl-0341/preview/city-market-dcss01/cm-4f-main.png) · [5층](holocrawl-0341/preview/city-market-dcss01/cm-5f-main.png) · [6층](holocrawl-0341/preview/city-market-dcss01/cm-6f-main.png) · [7층](holocrawl-0341/preview/city-market-dcss01/cm-7f-main.png)). 160맵 검증 통과(층당 40시드, 셔터 비율 19%→34%→69%→86%).

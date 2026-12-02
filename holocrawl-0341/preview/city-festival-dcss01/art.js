@@ -1,0 +1,862 @@
+// Residual City 8-10F (Endless Festival / 끝나지 않는 축제) — DCSS 32x32 surface, wall, door & wear renderer.
+// Follows all permanent Residual City art standards:
+// - 22px faded cream-ochre Japanese plaster facade + weathered terracotta brick dado plinth + 4px stone parapet roof borders
+// - 16-variant non-repeating stone flagstone floor mixer (RandomFloor 4 base patterns x 4 rotations, zero noisy 1-2px bright dots)
+// - 360-deg independent random-walker plaster wall cracks & stone floor cracks (Wear110 style) + FloorOvergrowth (stone, 9-10F)
+// - Approved D-1 identical 28x32px aged timber arched double doors (horizontal 2px wall returns / vertical 4px parapet caps + 2px cheeks)
+// - 5 progressive festival wall fixtures (8F warm glow -> 9F flickering dusk -> 10F unlit & broken)
+
+function festivalCoordHash(seedStr, salt, x, y) {
+  let h = 2166136261;
+  const s = `${seedStr}:${salt}`;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  h = Math.imul(h ^ x, 0x85ebca6b);
+  h = Math.imul(h ^ y, 0xc2b2ae35);
+  h ^= h >>> 16;
+  h = Math.imul(h, 0x7feb352d);
+  h ^= h >>> 15;
+  h = Math.imul(h, 0x846ca68b);
+  return (h ^ (h >>> 16)) >>> 0;
+}
+
+function festivalRng(seedStr) {
+  let n = 2166136261;
+  for (let i = 0; i < seedStr.length; i++) n = Math.imul(n ^ seedStr.charCodeAt(i), 16777619);
+  return () => {
+    n = (n + 0x6d2b79f5) | 0;
+    let t = Math.imul(n ^ (n >>> 15), 1 | n);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// ---------- 1. 22PX FADED FESTIVAL PLASTER & BRICK WALLS + 4PX STONE PARAPET ROOFS ----------
+
+function drawFestivalWallTile(p, left, top, level, seedHash, edges) {
+  const { openN, openW, openE } = edges || {};
+  p('#181512', left, top, 32, 32);
+
+  if (openN) {
+    p('#5c5347', left, top, 32, 3);
+    p('#9c907e', left, top, 32, 1);
+    p('#7d7263', left, top + 1, 32, 1);
+    p('#120f0d', left, top + 3, 32, 1);
+  }
+  if (openW) {
+    p('#5c5347', left, top, 4, 6);
+    p('#9c907e', left, top, 1, 6);
+    p('#7d7263', left + 1, top, 1, 6);
+  }
+  if (openE) {
+    p('#50483e', left + 28, top, 4, 6);
+    p('#8c8171', left + 31, top, 1, 6);
+    p('#6b6154', left + 30, top, 1, 6);
+  }
+
+  // Warm sandstone/wooden eaves coping lip (rows 6-9)
+  p('#594c3d', left, top + 6, 32, 4);
+  p('#8f7f69', left, top + 6, 32, 2);
+  p('#b5a58d', left + 1, top + 6, 30, 1);
+  p('#332920', left, top + 9, 32, 1);
+
+  // Upper faded Japanese cream-ochre festival plaster face (rows 10-23)
+  const v = seedHash & 3;
+  const plaster =
+    level >= 10
+      ? (v === 0 ? '#857863' : v === 1 ? '#7d705c' : v === 2 ? '#8a7c66' : '#786b58')
+      : (v === 0 ? '#968770' : v === 1 ? '#8f806a' : v === 2 ? '#9c8c74' : '#8a7b66');
+  const plasterHi = level >= 10 ? '#998b74' : '#ab9b82';
+  p(plaster, left, top + 10, 32, 14);
+  p(plasterHi, left + 1, top + 10, 30, 2);
+  // Subtle traditional vertical cedar timber post seam on panel edges
+  p('#4a382a', left, top + 10, 2, 14);
+  p('#735a45', left + 1, top + 11, 1, 12);
+  p('#3d2e22', left + 31, top + 10, 1, 14);
+  // Subtle plaster water-line trim separating plaster from brick dado
+  p('#3b2c22', left, top + 23, 32, 1);
+
+  // Low weathered terracotta-brick dado / plinth at bottom (rows 24-31, approved festival216 direction!)
+  p('#5e372c', left, top + 24, 32, 7);
+  p('#855342', left, top + 24, 32, 1);
+  // Crisp staggered brick courses (rows 25-27 and 28-30)
+  const brickA = level >= 10 ? '#663c30' : '#754436';
+  const brickB = level >= 10 ? '#593329' : '#693c2f';
+  const mortar = '#36201a';
+  p(mortar, left, top + 27, 32, 1);
+  for (let bx = 0; bx < 32; bx += 8) {
+    p((bx / 8 + v) % 2 === 0 ? brickA : brickB, left + bx + 1, top + 25, 7, 2);
+    p(mortar, left + bx, top + 25, 1, 2);
+  }
+  for (let bx = 0; bx < 32; bx += 8) {
+    const sx = (bx + 4) % 32;
+    p((bx / 8 + v + 1) % 2 === 0 ? brickA : brickB, left + sx + 1, top + 28, Math.min(7, 31 - sx), 3);
+    p(mortar, left + sx, top + 28, 1, 3);
+  }
+  p('#17110e', left, top + 31, 32, 1);
+
+  if (openW) p('#b5a58d', left, top + 6, 1, 25);
+  if (openE) p('#261d17', left + 31, top + 6, 1, 25);
+}
+
+function drawFestivalWallRoof(p, left, top, openN, openW, openE, diagNW, diagNE, capSouth) {
+  const nearEdge = openN || openW || openE || capSouth || diagNW || diagNE;
+  if (!nearEdge) return;
+
+  // Narrow 1-tile stone roof pillars & D-1 vertical door caps get warm stone-slab roof texture (never pitch-black!)
+  if ((openW && openE) || capSouth) {
+    p('#24201b', left, top, 32, 32);
+    p('#2e2923', left + 4, top + 4, 24, 24);
+    p('#1e1b17', left + 5, top + 5, 22, 22);
+    p('#29241e', left + 6, top + 6, 20, 20);
+  }
+
+  if (openN) {
+    p('#5c5347', left, top, 32, 4);
+    p('#9c907e', left, top, 32, 1);
+    p('#7d7263', left, top + 1, 32, 1);
+    p('#120f0d', left, top + 4, 32, 1);
+  }
+  if (capSouth) {
+    // Approved D-1 4px horizontal parapet cap directly above vertical timber door!
+    p('#5c5347', left, top + 28, 32, 4);
+    p('#8c8171', left, top + 28, 32, 1);
+    p('#3b342c', left, top + 31, 32, 1);
+  }
+  if (openW) {
+    p('#5c5347', left, top, 4, 32);
+    p('#9c907e', left, top, 1, 32);
+    p('#7d7263', left + 1, top, 1, 32);
+    p('#120f0d', left + 4, top + (openN ? 4 : 0), 1, 32 - (openN ? 4 : 0) - (capSouth ? 4 : 0));
+  }
+  if (openE) {
+    p('#50483e', left + 28, top, 4, 32);
+    p('#8c8171', left + 31, top, 1, 32);
+    p('#6b6154', left + 30, top, 1, 32);
+    p('#120f0d', left + 27, top + (openN ? 4 : 0), 1, 32 - (openN ? 4 : 0) - (capSouth ? 4 : 0));
+  }
+  if (!openN && !openW && diagNW) {
+    p('#5c5347', left, top, 4, 4);
+    p('#9c907e', left, top, 4, 1);
+    p('#9c907e', left, top, 1, 4);
+    p('#7d7263', left + 1, top + 1, 3, 1);
+    p('#7d7263', left + 1, top + 1, 1, 3);
+  }
+  if (!openN && !openE && diagNE) {
+    p('#50483e', left + 28, top, 4, 4);
+    p('#8c8171', left + 28, top, 4, 1);
+    p('#8c8171', left + 31, top, 1, 4);
+    p('#6b6154', left + 28, top + 1, 3, 1);
+    p('#6b6154', left + 30, top + 1, 1, 3);
+  }
+}
+
+// ---------- 2. 16-VARIANT NON-REPEATING FESTIVAL FLAGSTONE FLOOR MIXER (RandomFloor 4 bases x 4 rotations) ----------
+
+let _festivalFloorVariants = null;
+function getFestivalFloorVariants() {
+  if (_festivalFloorVariants) return _festivalFloorVariants;
+  const bases = [];
+  for (let b = 0; b < 4; b++) {
+    const c = document.createElement('canvas');
+    c.width = 32;
+    c.height = 32;
+    const ctx = c.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    const p = (col, x, y, w, h) => { ctx.fillStyle = col; ctx.fillRect(x, y, w, h); };
+
+    // Warm weathered shrine-festival cut stone flagstones (zero bright noisy dots!)
+    const tones =
+      b === 0
+        ? ['#49423a', '#4d463d', '#453f37', '#4c453c']
+        : b === 1
+          ? ['#4c453c', '#463f37', '#4a433b', '#504940']
+          : b === 2
+            ? ['#474038', '#4e473e', '#453e36', '#4a433a']
+            : ['#4d463e', '#484139', '#4f483f', '#443d36'];
+    p(tones[0], 0, 0, 32, 32);
+
+    if (b === 0) {
+      // Staggered horizontal cut-stone slabs
+      p(tones[1], 16, 0, 16, 16);
+      p(tones[2], 0, 16, 10, 16);
+      p(tones[3], 10, 16, 22, 16);
+      p('#312c26', 0, 0, 32, 1);
+      p('#312c26', 0, 16, 32, 1);
+      p('#312c26', 16, 0, 1, 16);
+      p('#312c26', 10, 16, 1, 16);
+      p('#5d554b', 1, 1, 14, 1);
+      p('#5d554b', 17, 1, 14, 1);
+      p('#5d554b', 1, 17, 8, 1);
+      p('#5d554b', 11, 17, 20, 1);
+    } else if (b === 1) {
+      // Wide courtyard flagstone + 2 smaller inset blocks
+      p(tones[1], 0, 0, 20, 18);
+      p(tones[2], 20, 0, 12, 18);
+      p(tones[3], 0, 18, 32, 14);
+      p('#312c26', 0, 0, 32, 1);
+      p('#312c26', 0, 18, 32, 1);
+      p('#312c26', 0, 0, 1, 32);
+      p('#312c26', 20, 0, 1, 18);
+      p('#5b5349', 1, 1, 18, 1);
+      p('#5b5349', 21, 1, 10, 1);
+      p('#5b5349', 1, 19, 30, 1);
+      p('#403a32', 4, 5, 11, 7);
+    } else if (b === 2) {
+      // Aged 2x2 temple paving with offset lower seam & subtle darker stone variation
+      p(tones[1], 14, 0, 18, 15);
+      p(tones[2], 0, 15, 22, 17);
+      p(tones[3], 22, 15, 10, 17);
+      p('#312c26', 0, 0, 32, 1);
+      p('#312c26', 0, 15, 32, 1);
+      p('#312c26', 14, 0, 1, 15);
+      p('#312c26', 22, 15, 1, 17);
+      p('#5e564c', 1, 1, 12, 1);
+      p('#5e564c', 15, 1, 16, 1);
+      p('#5e564c', 1, 16, 20, 1);
+      p('#5e564c', 23, 16, 8, 1);
+      p('#3f3932', 17, 4, 11, 6);
+    } else {
+      // Classic festival square cobble with weathered bevel & soft recessed corner shadow
+      p(tones[1], 16, 0, 16, 16);
+      p(tones[2], 0, 16, 16, 16);
+      p(tones[3], 16, 16, 16, 16);
+      p('#312c26', 0, 0, 32, 1);
+      p('#312c26', 0, 16, 32, 1);
+      p('#312c26', 0, 0, 1, 32);
+      p('#312c26', 16, 0, 1, 32);
+      p('#595147', 1, 1, 14, 1);
+      p('#595147', 17, 1, 14, 1);
+      p('#595147', 1, 17, 14, 1);
+      p('#595147', 17, 17, 14, 1);
+      p('#3b352e', 11, 11, 5, 5);
+      p('#302b25', 13, 13, 3, 3);
+    }
+    bases.push(c);
+  }
+
+  const variants = [];
+  for (let b = 0; b < 4; b++) {
+    for (let rot = 0; rot < 4; rot++) {
+      const c = document.createElement('canvas');
+      c.width = 32;
+      c.height = 32;
+      const ctx = c.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+      ctx.translate(16, 16);
+      ctx.rotate((rot * Math.PI) / 2);
+      ctx.drawImage(bases[b], -16, -16);
+      variants.push(c);
+    }
+  }
+  _festivalFloorVariants = variants;
+  return variants;
+}
+
+function drawFestivalFloorTile(pOrCtx, left, top, x, y, level, isPlaza, seedStr) {
+  const idx = festivalCoordHash(seedStr || 'festival', 'stone16', x, y) % 16;
+  const tiles = getFestivalFloorVariants();
+  if (pOrCtx && typeof pOrCtx.drawImage === 'function') {
+    pOrCtx.drawImage(tiles[idx], left, top);
+    if (isPlaza) {
+      pOrCtx.fillStyle = 'rgba(210, 185, 140, 0.06)';
+      pOrCtx.fillRect(left, top, 32, 32);
+    }
+    return;
+  }
+  const data = tiles[idx].getContext('2d').getImageData(0, 0, 32, 32).data;
+  for (let py = 0; py < 32; py++) {
+    for (let px = 0; px < 32; px++) {
+      const i = (py * 32 + px) * 4;
+      pOrCtx(`rgb(${data[i]},${data[i + 1]},${data[i + 2]})`, left + px, top + py, 1, 1);
+    }
+  }
+}
+
+// ---------- 3. INDEPENDENT 360-DEG RANDOM-WALKER WALL & FLOOR WEAR + FLOOR OVERGROWTH ----------
+
+function drawFestivalWallWear(ctx, map, level, isSolidFor) {
+  const age = Math.max(0, Math.min(2, level - 8)); // 0=8F, 1=9F, 2=10F
+  const { w, h, cells } = map;
+  const W = w * 32;
+  const H = h * 32;
+  const seed = map.seed || 'festival';
+
+  const frontMask = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      if (cells[y * w + x] === StreetGen.WALL && !isSolidFor(x, y, x, y + 1)) {
+        frontMask[y * w + x] = 1;
+      }
+    }
+  }
+
+  function putWallPx(px, py, col, allowCoping) {
+    const ix = Math.round(px);
+    const iy = Math.round(py);
+    if (ix < 0 || iy < 0 || ix >= W || iy >= H) return;
+    const tx = ix >> 5;
+    const ty = iy >> 5;
+    if (!frontMask[ty * w + tx]) return;
+    const ly = iy & 31;
+    const lx = ix & 31;
+    if (allowCoping) {
+      if (ly < 7 || ly > 9 || lx <= 1 || lx >= 30) return;
+    } else {
+      if (ly < 10 || ly > 30) return;
+    }
+    ctx.fillStyle = col;
+    ctx.fillRect(ix, iy, 1, 1);
+  }
+
+  function drawSeg(a, b, ink, edge, wide) {
+    let x = Math.round(a[0]);
+    let y = Math.round(a[1]);
+    const ex = Math.round(b[0]);
+    const ey = Math.round(b[1]);
+    const dx = Math.abs(ex - x);
+    const sx = x < ex ? 1 : -1;
+    const dy = -Math.abs(ey - y);
+    const sy = y < ey ? 1 : -1;
+    let err = dx + dy;
+    const nrm = Math.abs(b[0] - a[0]) > Math.abs(b[1] - a[1]) ? [0, 1] : [1, 0];
+    for (;;) {
+      if (edge) putWallPx(x + nrm[0], y + nrm[1], edge, false);
+      putWallPx(x, y, ink, false);
+      if (wide) putWallPx(x - nrm[0], y - nrm[1], ink, false);
+      if (x === ex && y === ey) break;
+      const e2 = 2 * err;
+      if (e2 >= dy) { err += dy; x += sx; }
+      if (e2 <= dx) { err += dx; y += sy; }
+    }
+  }
+
+  const density = [0.28, 0.56, 0.86][age];
+  const growth = [0.46, 0.76, 1.0][age];
+
+  for (let ty = 0; ty < h; ty++) {
+    for (let tx = 0; tx < w; tx++) {
+      if (!frontMask[ty * w + tx]) continue;
+      const rng = festivalRng(`${seed}:fest-wall-wear:${tx},${ty}`);
+      if (rng() > density) continue;
+
+      const roll = rng();
+      const kind = roll < 0.30 ? 'hairline' : roll < 0.62 ? 'wandering' : roll < 0.88 ? 'branching' : 'split';
+      let pt = [tx * 32 + 3 + rng() * 26, ty * 32 + 11 + rng() * 14];
+      let angle = rng() * Math.PI * 2;
+      const segCount = (kind === 'hairline' ? 3 : kind === 'split' ? 7 : 5) + Math.floor(rng() * 4);
+      const scale = 0.72 + rng() * 0.85;
+      const points = [pt];
+      const heads = [];
+      const shade = Math.floor(rng() * 10);
+      const ink = `rgb(${44 + shade},${34 + shade},${28 + shade})`;
+      const edge = (kind === 'hairline' && rng() < 0.5) ? null : `rgb(${168 + shade},${154 + shade},${132 + shade})`;
+
+      for (let j = 0; j < segCount; j++) {
+        const step = (kind === 'hairline' ? 1.5 + rng() * 2.4 : 2.0 + rng() * 4.2) * scale;
+        angle += (rng() - 0.5) * (kind === 'split' ? 0.75 : kind === 'wandering' ? 1.85 : 1.35);
+        heads.push(angle);
+        pt = [pt[0] + Math.cos(angle) * step, pt[1] + Math.sin(angle) * step];
+        points.push(pt);
+      }
+
+      const branches = [];
+      const bCount = kind === 'branching' ? 1 + Math.floor(rng() * 3) : (kind === 'wandering' && rng() < 0.35 ? 1 : 0);
+      for (let k = 0; k < bCount; k++) {
+        const at = 1 + Math.floor(rng() * Math.max(1, segCount - 2));
+        const hand = rng() < 0.5 ? -1 : 1;
+        let q = points[at];
+        let ba = heads[at - 1] + hand * (0.55 + rng() * 1.5);
+        const bPts = [q];
+        for (let j = 0; j < 2 + Math.floor(rng() * 3); j++) {
+          ba += (rng() - 0.5) * 1.1;
+          q = [q[0] + Math.cos(ba) * (1.5 + rng() * 3.0) * scale, q[1] + Math.sin(ba) * (1.5 + rng() * 3.0) * scale];
+          bPts.push(q);
+        }
+        branches.push({ at, points: bPts });
+      }
+
+      const steps = Math.max(2, Math.ceil(segCount * growth));
+      for (let j = 1; j <= steps && j < points.length; j++) {
+        drawSeg(points[j - 1], points[j], ink, edge, age === 2 && kind === 'split' && j > 1 && j < steps);
+      }
+      if (age >= 1) {
+        for (const br of branches) {
+          if (br.at >= steps) continue;
+          const bn = Math.max(1, Math.ceil((br.points.length - 1) * growth));
+          for (let j = 1; j <= bn && j < br.points.length; j++) {
+            drawSeg(br.points[j - 1], br.points[j], ink, age >= 2 ? edge : null, false);
+          }
+        }
+      }
+
+      // Peeled plaster blotches exposing dark timber/clay lath underneath (especially 9-10F!)
+      if (age >= 1 && rng() < (age === 1 ? 0.22 : 0.48)) {
+        const px = tx * 32 + 4 + Math.floor(rng() * 18);
+        const py = ty * 32 + 12 + Math.floor(rng() * 8);
+        const pw = 4 + Math.floor(rng() * 7);
+        const ph = 3 + Math.floor(rng() * 4);
+        for (let dy = 0; dy < ph; dy++) {
+          for (let dx = 0; dx < pw; dx++) {
+            if ((dx === 0 || dx === pw - 1) && (dy === 0 || dy === ph - 1)) continue;
+            putWallPx(px + dx, py + dy, dy % 2 === 0 ? '#5c4938' : '#4a392c', false);
+          }
+        }
+        putWallPx(px + 1, py - 1, '#b5a58d', false);
+      }
+
+      // Coping chips & mossy damp brick plinth patches on 9-10F
+      if (age >= 1 && rng() < (age === 1 ? 0.16 : 0.36)) {
+        const cx = tx * 32 + 4 + Math.floor(rng() * 24);
+        putWallPx(cx, ty * 32 + 7 + Math.floor(rng() * 2), '#453a2e', true);
+        putWallPx(cx + 1, ty * 32 + 7 + Math.floor(rng() * 2), '#635443', true);
+      }
+      if (age >= 1 && rng() < (age === 1 ? 0.2 : 0.48)) {
+        const mx = tx * 32 + 3 + Math.floor(rng() * 20);
+        const mw = 4 + Math.floor(rng() * 9);
+        for (let dx = 0; dx < mw; dx++) {
+          if (rng() < 0.72) putWallPx(mx + dx, ty * 32 + 29, '#3a4a36', false);
+          if (age === 2 && rng() < 0.55) putWallPx(mx + dx, ty * 32 + 28, '#536e46', false);
+          if (age === 2 && rng() < 0.35) putWallPx(mx + dx, ty * 32 + 27, '#75915b', false);
+        }
+      }
+    }
+  }
+}
+
+function drawFestivalFloorWear(ctx, map, level, doors) {
+  const age = Math.max(0, Math.min(2, level - 8));
+  const { w, h, cells } = map;
+  const W = w * 32;
+  const H = h * 32;
+  const seed = map.seed || 'festival';
+  const doorSet = new Set(doors.map(d => d.y * w + d.x));
+
+  function isWearFloor(tx, ty) {
+    if (tx < 0 || ty < 0 || tx >= w || ty >= h) return false;
+    const k = ty * w + tx;
+    return cells[k] !== StreetGen.WALL && !doorSet.has(k);
+  }
+  function putFloorPx(px, py, col) {
+    const ix = Math.round(px);
+    const iy = Math.round(py);
+    if (ix < 0 || iy < 0 || ix >= W || iy >= H) return;
+    if (!isWearFloor(ix >> 5, iy >> 5)) return;
+    ctx.fillStyle = col;
+    ctx.fillRect(ix, iy, 1, 1);
+  }
+  function drawSeg(a, b, ink, hi) {
+    let x = Math.round(a[0]);
+    let y = Math.round(a[1]);
+    const ex = Math.round(b[0]);
+    const ey = Math.round(b[1]);
+    const dx = Math.abs(ex - x);
+    const sx = x < ex ? 1 : -1;
+    const dy = -Math.abs(ey - y);
+    const sy = y < ey ? 1 : -1;
+    let err = dx + dy;
+    const nrm = Math.abs(b[0] - a[0]) > Math.abs(b[1] - a[1]) ? [0, 1] : [1, 0];
+    for (;;) {
+      if (hi) putFloorPx(x + nrm[0], y + nrm[1], hi);
+      putFloorPx(x, y, ink);
+      if (x === ex && y === ey) break;
+      const e2 = 2 * err;
+      if (e2 >= dy) { err += dy; x += sx; }
+      if (e2 <= dx) { err += dx; y += sy; }
+    }
+  }
+
+  // Independent 360-deg stone flagstone fractures (never repeating the same crack!)
+  const density = [0.09, 0.24, 0.42][age];
+  for (let gy = 0; gy < H; gy += 48) {
+    for (let gx = 0; gx < W; gx += 48) {
+      const rng = festivalRng(`${seed}:fest-floor-crack:${gx},${gy}`);
+      if (rng() > density) continue;
+
+      const roll = rng();
+      const kind = roll < 0.34 ? 'hairline' : roll < 0.64 ? 'bent' : roll < 0.86 ? 'fork' : 'chip';
+      let pt = [gx + 6 + rng() * 36, gy + 6 + rng() * 36];
+      if (!isWearFloor(Math.floor(pt[0] / 32), Math.floor(pt[1] / 32))) continue;
+
+      const shade = Math.floor(rng() * 8);
+      const ink = `rgb(${36 + shade},${32 + shade},${27 + shade})`;
+      const hi = rng() < 0.6 ? `rgb(${98 + shade},${90 + shade},${78 + shade})` : null;
+
+      if (kind === 'chip') {
+        const cw = 3 + Math.floor(rng() * 4);
+        const ch = 2 + Math.floor(rng() * 3);
+        const fx = rng() < 0.5 ? 1 : -1;
+        const fy = rng() < 0.5 ? 1 : -1;
+        for (let dy = 0; dy < ch; dy++) {
+          for (let dx = 0; dx < cw - dy; dx++) putFloorPx(pt[0] + dx * fx, pt[1] + dy * fy, ink);
+        }
+        if (hi) putFloorPx(pt[0] - fx, pt[1], hi);
+        continue;
+      }
+
+      let angle = rng() * Math.PI * 2;
+      const segs = (kind === 'hairline' ? 2 : 4) + Math.floor(rng() * 3);
+      const pts = [pt];
+      const heads = [];
+      for (let j = 0; j < segs; j++) {
+        angle += (rng() - 0.5) * (kind === 'bent' ? 1.8 : 1.1);
+        heads.push(angle);
+        const step = kind === 'hairline' ? 2.2 + rng() * 3.0 : 2.8 + rng() * 4.8;
+        pt = [pt[0] + Math.cos(angle) * step, pt[1] + Math.sin(angle) * step];
+        pts.push(pt);
+      }
+      for (let j = 1; j < pts.length; j++) drawSeg(pts[j - 1], pts[j], ink, hi);
+      if (kind === 'fork' && pts.length > 2) {
+        const at = 1 + Math.floor(rng() * (pts.length - 2));
+        const hand = rng() < 0.5 ? -1 : 1;
+        let q = pts[at];
+        let ba = heads[at - 1] + hand * (0.65 + rng() * 1.1);
+        for (let j = 0; j < 2 + Math.floor(rng() * 2); j++) {
+          const nq = [q[0] + Math.cos(ba) * (2.5 + rng() * 3.0), q[1] + Math.sin(ba) * (2.5 + rng() * 3.0)];
+          drawSeg(q, nq, ink, null);
+          q = nq;
+          ba += (rng() - 0.5) * 0.9;
+        }
+      }
+    }
+  }
+
+  // Non-repeating FloorOvergrowth stone sprouts (sparse on 9F, rich ruined shrine-festival overgrowth on 10F!)
+  if (age >= 1 && typeof FloorOvergrowth !== 'undefined' && typeof FloorOvergrowth.draw === 'function') {
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        if (!isWearFloor(x, y)) continue;
+        if (age === 1 && (festivalCoordHash(seed, 'f9-sparse', x, y) & 1) === 1) continue;
+        FloorOvergrowth.draw(ctx, 'stone', `${seed}:fest-f${level}`, x, y);
+      }
+    }
+  }
+}
+
+// ---------- 4. APPROVED D-1 AGED FESTIVAL TIMBER ARCHED DOUBLE DOORS (28x32px IDENTICAL HORIZONTAL & VERTICAL) ----------
+
+const FEST_DOOR_ARCH_TOP = col =>
+  Math.round(10 * (1 - Math.sqrt(Math.max(0, 1 - Math.pow((col - 13.5) / 13.5, 2)))));
+const FEST_DOOR_OPENING_TOP = col => FEST_DOOR_ARCH_TOP(col) + 3;
+const _festDoorCache = new Map();
+
+function getFestivalDoorSprite(open) {
+  const key = open ? 'open' : 'closed';
+  if (_festDoorCache.has(key)) return _festDoorCache.get(key);
+  const c = document.createElement('canvas');
+  c.width = 28;
+  c.height = 32;
+  const ctx = c.getContext('2d');
+  ctx.imageSmoothingEnabled = false;
+  const paint = (col, x, y, w, h) => { ctx.fillStyle = col; ctx.fillRect(x, y, w, h); };
+
+  // 28x32 DCSS Aged Cedar-Wood Festival Arched Double Door with Iron Studs & Brass Handles!
+  for (let col = 0; col < 28; col++) {
+    const t = FEST_DOOR_ARCH_TOP(col);
+    const op = FEST_DOOR_OPENING_TOP(col);
+    const edge = Math.min(col, 27 - col);
+    paint('#120c09', col, t, 1, 1);
+    if (edge === 0) {
+      paint('#120c09', col, t, 1, 32 - t);
+      continue;
+    }
+    // Weathered carved cedar arch frame
+    paint(col < 14 ? '#ba9568' : '#8a6845', col, t + 1, 1, 1);
+    paint(col < 14 ? '#785435' : '#523722', col, t + 2, 1, Math.max(1, op - t - 2));
+    if (edge <= 2) {
+      paint(col < 14 ? (edge === 1 ? '#997149' : '#5e3f27') : (edge === 1 ? '#614129' : '#3d2818'), col, op, 1, 32 - op);
+    }
+  }
+  // Wrought-iron arch rivets & timber hinge bands
+  for (const rx of [3, 8, 19, 24]) paint('#e3c898', rx, FEST_DOOR_ARCH_TOP(rx) + 1, 1, 1);
+  for (const ry of [14, 25]) {
+    paint('#3a332d', 1, ry, 2, 2);
+    paint('#c9ad82', 1, ry, 1, 1);
+    paint('#3a332d', 25, ry, 2, 2);
+    paint('#a38a64', 26, ry, 1, 1);
+  }
+
+  ctx.save();
+  ctx.beginPath();
+  for (let col = 3; col <= 24; col++) {
+    const y = FEST_DOOR_OPENING_TOP(col);
+    ctx.rect(col, y, 1, 32 - y);
+  }
+  ctx.clip();
+
+  if (!open) {
+    // Rich vertical timber planks with multi-tone wood grain & iron crossbars
+    paint('#5c3b24', 3, 0, 22, 32);
+    paint('#734d30', 3, 3, 10, 28);
+    paint('#4d301d', 15, 3, 10, 28);
+    // Plank vertical grooves
+    for (const px of [6, 10, 18, 22]) {
+      paint('#362013', px, 4, 1, 27);
+      paint('#8c613e', px + 1, 5, 1, 25);
+    }
+    // Crisp 2px center meeting seam
+    paint('#170e09', 13, 2, 2, 29);
+    // Upper & lower dark wrought-iron cross straps with brass rivets
+    for (const sy of [11, 23]) {
+      paint('#211a16', 3, sy, 22, 3);
+      paint('#5c524a', 4, sy, 9, 1);
+      paint('#453d37', 15, sy, 9, 1);
+      for (const sx of [5, 10, 17, 22]) paint('#d9b673', sx, sy + 1, 1, 1);
+    }
+    // Traditional golden-brass drop-ring handles!
+    paint('#170e09', 10, 16, 3, 5);
+    paint('#e8be66', 11, 17, 1, 3);
+    paint('#fff0b3', 11, 17, 1, 1);
+    paint('#170e09', 15, 16, 3, 5);
+    paint('#d4a650', 16, 17, 1, 3);
+    paint('#ffe699', 16, 17, 1, 1);
+    // Grounded bottom edge (closed state only)
+    paint('#17110e', 3, 31, 22, 1);
+  } else {
+    // Folded open aged timber leaves tucked inside jambs!
+    paint('#170e09', 3, 3, 4, 29);
+    paint('#6e482c', 3, 4, 3, 27);
+    paint('#9e724a', 3, 4, 1, 26);
+    paint('#332b26', 4, 11, 2, 2);
+    paint('#332b26', 4, 23, 2, 2);
+    paint('#e8be66', 5, 17, 1, 3);
+
+    paint('#170e09', 21, 3, 4, 29);
+    paint('#593922', 22, 4, 3, 27);
+    paint('#875e3b', 24, 4, 1, 26);
+    paint('#332b26', 22, 11, 2, 2);
+    paint('#332b26', 22, 23, 2, 2);
+    paint('#d4a650', 22, 17, 1, 3);
+  }
+  ctx.restore();
+
+  _festDoorCache.set(key, c);
+  return c;
+}
+
+function drawFittedFestivalDoor(ctx, baseCanvas, door, open) {
+  const x = door.x * 32;
+  const y = door.y * 32;
+  const sp = getFestivalDoorSprite(open);
+  const dir = door.dir || 'horizontal';
+  ctx.save();
+  ctx.imageSmoothingEnabled = false;
+
+  if (dir === 'horizontal') {
+    const srcLeftX = Math.max(0, x - 4);
+    const srcRightX = Math.min(baseCanvas.width - 1, x + 32 + 3);
+    for (let dx = 0; dx < 2; dx++) {
+      ctx.drawImage(baseCanvas, srcLeftX, y, 1, 32, x + dx, y, 1, 32);
+      ctx.drawImage(baseCanvas, srcRightX, y, 1, 32, x + 30 + dx, y, 1, 32);
+    }
+    for (let col = 0; col < 14; col++) {
+      const h = FEST_DOOR_ARCH_TOP(col);
+      if (h > 0) ctx.drawImage(baseCanvas, srcLeftX, y, 1, h, x + 2 + col, y, 1, h);
+    }
+    for (let col = 14; col < 28; col++) {
+      const h = FEST_DOOR_ARCH_TOP(col);
+      if (h > 0) ctx.drawImage(baseCanvas, srcRightX, y, 1, h, x + 2 + col, y, 1, h);
+    }
+    ctx.fillStyle = 'rgba(18, 12, 9, 0.35)';
+    ctx.fillRect(x + 1, y + 6, 1, 26);
+    ctx.fillRect(x + 30, y + 6, 1, 26);
+    if (open) {
+      for (let col = 3; col <= 24; col++) {
+        const op = FEST_DOOR_OPENING_TOP(col);
+        ctx.fillStyle = 'rgba(12, 9, 7, 0.52)';
+        ctx.fillRect(x + 2 + col, y + op, 1, 2);
+        ctx.fillStyle = 'rgba(12, 9, 7, 0.24)';
+        ctx.fillRect(x + 2 + col, y + op + 2, 1, 2);
+      }
+    }
+    ctx.drawImage(sp, x + 2, y);
+  } else {
+    // Approved D-1 Vertical Door (100% identical 28x32px timber arch + 2px stone parapet cheeks!)
+    const p = (col, rx, ry, rw, rh) => { ctx.fillStyle = col; ctx.fillRect(x + rx, y + ry, rw, rh); };
+    ctx.fillStyle = 'rgba(12, 9, 7, 0.28)';
+    ctx.fillRect(x - 2, y, 2, 32);
+    ctx.fillStyle = 'rgba(12, 9, 7, 0.38)';
+    ctx.fillRect(x + 32, y, 3, 32);
+    for (let col = 0; col < 28; col++) {
+      const ah = FEST_DOOR_ARCH_TOP(col);
+      if (ah > 0) {
+        p('#50483e', 2 + col, 0, 1, ah);
+        p('#332d26', 2 + col, ah - 1, 1, 1);
+      }
+    }
+    p('#5c5347', 0, 0, 2, 32);
+    p('#9c907e', 0, 0, 1, 32);
+    p('#7d7263', 1, 0, 1, 32);
+    p('#50483e', 30, 0, 2, 32);
+    p('#6b6154', 30, 0, 1, 32);
+    p('#8c8171', 31, 0, 1, 32);
+    if (open) {
+      for (let col = 3; col <= 24; col++) {
+        const op = FEST_DOOR_OPENING_TOP(col);
+        p('rgba(12, 9, 7, 0.52)', 2 + col, op, 1, 2);
+        p('rgba(12, 9, 7, 0.24)', 2 + col, op + 2, 1, 2);
+      }
+    }
+    ctx.drawImage(sp, x + 2, y);
+  }
+  ctx.restore();
+}
+
+// ---------- 5. FESTIVAL WALL FIXTURES (5 types, 22px plaster facade alignment, 8F->10F progressive decay!) ----------
+
+function renderFestivalWallFixtureSprite(id, seedInt, level) {
+  const isWide = id !== 'wall-lantern';
+  const w = isWide ? 64 : 32;
+  const sprite = document.createElement('canvas');
+  sprite.width = w;
+  sprite.height = 32;
+  const ctx = sprite.getContext('2d');
+  ctx.imageSmoothingEnabled = false;
+  const p = (c, x, y, ww, hh) => { ctx.fillStyle = c; ctx.fillRect(x, y, ww, hh); };
+  const lit = level === 8;
+  const dim = level === 9;
+  const dead = level >= 10;
+
+  if (id === 'lantern-garland') {
+    // 64x32 Festival Paper Chochin Lantern String draped across plaster wall (glows 8F -> dim 9F -> snapped/dead 10F!)
+    const ys = [11, 13, 14, 13, 11];
+    const xs = [6, 18, 30, 42, 54];
+    // Hanging rope catenary curve (snapped on right end on 10F!)
+    for (let rx = 2; rx < (dead ? 46 : 62); rx++) {
+      const sag = Math.round(Math.sin((rx / 64) * Math.PI) * 3);
+      p('#261d17', rx, 10 + sag, 1, 1);
+      if (dead && rx > 42) p('#261d17', rx, 13 + (rx - 42), 1, 2);
+    }
+    for (let i = 0; i < 5; i++) {
+      if (dead && (i === 3 || i === 4)) continue; // Missing broken lanterns on 10F!
+      const lx = xs[i];
+      const ly = ys[i];
+      const isRed = i % 2 === 0;
+      const isLitHere = lit || (dim && (i + seedInt) % 2 === 0);
+      if (isLitHere) {
+        p(isRed ? 'rgba(255,130,90,0.22)' : 'rgba(255,220,145,0.22)', lx - 3, ly - 1, 12, 12);
+      }
+      // 1px dark outline + lantern caps
+      p('#140d0a', lx, ly, 6, 9);
+      p('#36281f', lx + 1, ly, 4, 1);
+      p('#36281f', lx + 1, ly + 8, 4, 1);
+      if (dead) {
+        // Dark, dirty, torn unlit paper lantern
+        p(isRed ? '#6b3b3b' : '#7a7060', lx + 1, ly + 1, 4, 7);
+        p(isRed ? '#4d2828' : '#574e42', lx + 3, ly + 3, 2, 4);
+      } else if (isLitHere) {
+        p(isRed ? '#d94c4c' : '#e8d5a8', lx + 1, ly + 1, 4, 7);
+        p(isRed ? '#ff8773' : '#fff6d6', lx + 2, ly + 2, 2, 5);
+        p('#ffffffcc', lx + 2, ly + 3, 1, 2);
+      } else {
+        p(isRed ? '#8c3d3d' : '#a8997d', lx + 1, ly + 1, 4, 7);
+        p(isRed ? '#b35b56' : '#c7b89c', lx + 2, ly + 2, 2, 4);
+      }
+    }
+  } else if (id === 'festival-crest-banner') {
+    // 64x32 Traditional Japanese Red-and-White Kohaku-maku Pleated Festival Bunting!
+    p('#140d0a55', 4, 24, 56, 3);
+    p('#140d0a', 3, 10, 58, 15);
+    for (let s = 0; s < 7; s++) {
+      const sx = 4 + s * 8;
+      const sw = s === 6 ? 8 : 8;
+      const isRed = s % 2 === 0;
+      const drop = (dead && (s === 2 || s === 5)) ? 4 : 0; // Torn missing shreds on 10F!
+      const h = 13 - drop;
+      const base = dead
+        ? (isRed ? '#753335' : '#9c9282')
+        : (isRed ? '#b8393e' : '#e8dec8');
+      const hi = dead
+        ? (isRed ? '#914648' : '#b5aa98')
+        : (isRed ? '#de5b5b' : '#fff7e6');
+      const sh = dead
+        ? (isRed ? '#4d1f21' : '#6e6659')
+        : (isRed ? '#7d2226' : '#b8ab93');
+      p(base, sx, 11, sw, h);
+      p(hi, sx + 1, 11, 2, Math.max(2, h - 2));
+      p(sh, sx + sw - 2, 11, 2, h);
+      if (dead && drop > 0) {
+        p('#140d0a', sx + 2, 11 + h, 4, 1);
+      }
+    }
+    // Top braided crimson-gold mounting rope
+    p('#422a1c', 3, 10, 58, 2);
+    p('#e6c26e', 6, 10, 4, 1);
+    p('#e6c26e', 28, 10, 8, 1);
+    p('#e6c26e', 52, 10, 4, 1);
+  } else if (id === 'festival-poster') {
+    // 64x32 Wooden Matsuri Noticeboard holding 3 festival flyers (fireworks, goldfish, idol night!)
+    p('#140d0a66', 5, 28, 55, 3);
+    p('#140d0a', 4, 9, 56, 20);
+    // Cedar wood roofed bulletin frame
+    p('#6e482b', 5, 10, 54, 18);
+    p('#9c6e46', 6, 10, 52, 2);
+    p('#382314', 6, 12, 52, 14);
+    const flyers = [
+      { x: 9, bg: '#263452', top: '#e85b5b', acc: '#ffe07d' },  // Fireworks Night
+      { x: 26, bg: '#1e424d', top: '#4cc8ec', acc: '#ff8a5c' }, // Goldfish Matsuri
+      { x: 43, bg: '#4a243b', top: '#f082b0', acc: '#fff2b8' }, // Summer Idol Live
+    ];
+    for (let i = 0; i < 3; i++) {
+      const f = flyers[i];
+      if (dead && i === 1) {
+        // Torn-off middle poster leaving corner scrap & pin on 10F
+        p('#c9bda3', f.x + 1, 14, 5, 4);
+        p('#e65c5c', f.x + 2, 14, 1, 1);
+        continue;
+      }
+      p('#140e0b', f.x, 13, 13, 12);
+      p(dead ? '#595047' : f.bg, f.x + 1, 14, 11, 10);
+      p(dead ? '#8a6258' : f.top, f.x + 1, 14, 11, 3);
+      p(dead ? '#b5a890' : f.acc, f.x + 4, 18, 5, 3);
+      p('#e8dec8', f.x + 2, 22, 9, 1);
+    }
+  } else if (id === 'wooden-lattice') {
+    // 64x32 Traditional Japanese Wooden Koshi Lattice Festival Window (warm glowing shoji 8F -> dark broken 10F!)
+    p('#140d0a66', 4, 28, 57, 3);
+    p('#140d0a', 3, 9, 58, 19);
+    p('#5c3d25', 4, 10, 56, 17);
+    p('#8c613e', 5, 10, 54, 1);
+    // Glowing warm amber shoji paper behind wooden lattice
+    const glow = lit ? '#e3b868' : dim ? '#7a5d36' : '#1c1814';
+    const glowHi = lit ? '#fff0b8' : dim ? '#a6824e' : '#29221c';
+    p(glow, 6, 12, 52, 13);
+    p(glowHi, 10, 14, 44, 7);
+    // Crisp vertical wooden lattice slats
+    for (let gx = 10; gx <= 54; gx += 4) {
+      if (dead && (gx === 26 || gx === 30)) continue; // Snapped broken slats on 10F!
+      p('#3b2516', gx, 11, 2, 15);
+      p('#6e482b', gx, 12, 1, 13);
+    }
+    // Horizontal cross-rail
+    p('#3b2516', 6, 18, 52, 2);
+    p('#7a5132', 6, 18, 52, 1);
+    if (dead) {
+      // Dark broken hole in shoji paper on 10F
+      p('#0f0c0a', 24, 13, 10, 11);
+      p('#b8ab93', 24, 13, 2, 4);
+      p('#b8ab93', 32, 19, 2, 5);
+    }
+  } else {
+    // 32x32 'wall-lantern': Traditional wooden eaves bracket lantern
+    p('#140d0a', 10, 10, 12, 3);
+    p('#6e482b', 11, 11, 10, 1);
+    if (lit || (dim && seedInt % 2 === 0)) {
+      p('rgba(255,205,120,0.24)', 6, 12, 20, 16);
+    }
+    p('#140d0a', 11, 13, 10, 13);
+    p('#422b1b', 12, 14, 8, 2);
+    p('#422b1b', 12, 24, 8, 2);
+    if (dead) {
+      p('#3b322b', 12, 16, 8, 8);
+      p('#17120f', 14, 17, 4, 6);
+    } else if (lit || (dim && seedInt % 2 === 0)) {
+      p('#e89948', 12, 16, 8, 8);
+      p('#ffdf8a', 13, 17, 6, 6);
+      p('#ffffff', 15, 18, 2, 3);
+    } else {
+      p('#916e48', 12, 16, 8, 8);
+      p('#ba9668', 13, 17, 6, 5);
+    }
+  }
+  return sprite;
+}

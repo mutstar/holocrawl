@@ -163,7 +163,7 @@
         }
         stamp(sprite, x, y);
       }
-      for (const {x, y, type} of layout.groundProps) {
+      for (const {x, y, type} of [...layout.groundProps].sort((a, b) => a.y - b.y || a.x - b.x)) {
         stamp(equipment.ground[type], x, y);
       }
       stamp(up, next.upstairs.x, next.upstairs.y);
