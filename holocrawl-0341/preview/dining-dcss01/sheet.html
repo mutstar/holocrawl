@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>1기생 타라후쿠 저니 · 돌죽 32×32 도트 요소 시트</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #10151b; color: #e8f0f4; font: 14px/1.5 system-ui, sans-serif; padding: 20px; }
+  main { max-width: 1240px; margin: auto; }
+  header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  h1 { margin: 0; font-size: 23px; }
+  h2 { margin: 22px 0 10px; font-size: 16px; color: #f5cc78; border-bottom: 1px solid #3c4654; padding-bottom: 4px; }
+  a { color: #f5cc78; text-decoration: none; border: 1px solid #594b36; padding: 5px 10px; border-radius: 4px; background: #262118; }
+  .grid { display: flex; flex-wrap: wrap; gap: 14px; }
+  .card { background: #182028; border: 1px solid #2f3e4d; border-radius: 6px; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+  canvas { image-rendering: pixelated; border: 1px solid #2a3742; background: #0e1318; }
+  .name { font-weight: 700; color: #f2f6fa; font-size: 13px; }
+  .meta { color: #9db2bf; font-size: 11px; text-align: center; max-width: 240px; }
+</style>
+<main>
+  <header>
+    <h1>1기생 타라후쿠 저니 · 홀로도리 32×32 도트 요소 시트</h1>
+    <a href="index.html">← 던전 배치 지도로 돌아가기</a>
+  </header>
+
+  <section id="sec-exterior">
+    <h2>1. 외관 파사드 · 푸른 어닝 &amp; 에비프라이온·로제대 · 스콘부 붉은 양개문 입구</h2>
+    <div class="grid" id="ext-grid"></div>
+  </section>
+
+  <section id="sec-counter">
+    <h2>2. L자 올리브 카운터 (1기생 4인 소품·피규어) &amp; 오픈 키친 설비</h2>
+    <div class="grid" id="cnt-grid"></div>
+  </section>
+
+  <section id="sec-dining">
+    <h2>3. 5인 초록 사과 테이블 · 하아톤 &amp; 타란툴라 사과나무 · 야외 테라스·홀 소품</h2>
+    <div class="grid" id="din-grid"></div>
+  </section>
+</main>
+<script src="art.js?v=3"></script>
+<script>
+(() => {
+  const eGrid = document.getElementById('ext-grid');
+  const cGrid = document.getElementById('cnt-grid');
+  const dGrid = document.getElementById('din-grid');
+
+  function makeCard(parent, title, meta, cw, ch, scale, drawFn) {
+    const card = document.createElement('div');
+    card.className = 'card';
+    const c = document.createElement('canvas');
+    c.width = cw;
+    c.height = ch;
+    c.style.width = (cw * scale) + 'px';
+    c.style.height = (ch * scale) + 'px';
+    const ctx = c.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    drawFn(ctx, cw, ch);
+    const n = document.createElement('div');
+    n.className = 'name';
+    n.textContent = title;
+    const m = document.createElement('div');
+    m.className = 'meta';
+    m.textContent = meta;
+    card.append(c, n, m);
+    parent.append(card);
+  }
+
+  // 1. Exterior: Blue Awning + Mascots, Red Double Doors (Closed & Open), Red Interior Wall + Garland
+  makeCard(
+    eGrid,
+    '푸른·금색 어닝 & 에비프라이온·로제대 (4칸)',
+    '홀로도리 테라스 파란 어닝 · 리본 · 마츠리 & 아키로제 마스코트',
+    160, 88, 2,
+    ctx => {
+      for (let ty = 0; ty < 3; ty++) {
+        for (let tx = 0; tx < 5; tx++) drawDiningFloorTile(ctx, tx, ty, tx, ty, 'terrace', null);
+      }
+      ctx.save();
+      ctx.translate(16, 18);
+      for (let tx = 0; tx < 4; tx++) drawDiningWallFront(ctx, tx, 0, tx, 0, 'exterior', { openN: true });
+      drawBlueAwningAndMascots(ctx, 0, 0);
+      ctx.restore();
+    }
+  );
+
+  for (const open of [false, true]) {
+    makeCard(
+      eGrid,
+      open ? '타라후쿠 붉은 양개문 입구 (열림)' : '타라후쿠 붉은 양개문 입구 (닫힘)',
+      '스콘부 귀 간판 · "Cheers" 맥주잔 · 붉은 양개문 · 아치형 비스트로 창',
+      160, 84, 2,
+      ctx => {
+        for (let ty = 0; ty < 3; ty++) {
+          for (let tx = 0; tx < 5; tx++) {
+            if (ty === 0) drawDiningFloorTile(ctx, tx, ty, tx, ty, 'dining', null);
+            else {
+              ctx.fillStyle = ((tx + ty) & 1) ? '#3a424a' : '#353d45';
+              ctx.fillRect(tx * 32, ty * 32, 32, 32);
+            }
+          }
+        }
+        ctx.save();
+        ctx.translate(0, 12);
+        for (let tx = 0; tx < 5; tx++) {
+          if (tx !== 2) drawDiningWallFront(ctx, tx, 1, tx, 11, 'exterior', { openN: true });
+        }
+        drawBistroWindow(ctx, 0, 1);
+        drawBistroWindow(ctx, 4, 1);
+        drawTarafukuEntryPortal(ctx, 1, 1, open);
+        ctx.restore();
+      }
+    );
+  }
+
+  makeCard(
+    eGrid,
+    '붉은 비스트로 내벽·가랜드 & 주방 사과 현판',
+    '홀로도리 붉은 다이닝 벽 · 초록 잎 가랜드 · 주방 사과 문양 현판',
+    160, 64, 2,
+    ctx => {
+      for (let tx = 0; tx < 5; tx++) {
+        drawDiningFloorTile(ctx, tx, 1, tx, 1, tx < 3 ? 'kitchen' : 'dining', null);
+        drawDiningWallFront(ctx, tx, 0, tx, 0, tx < 3 ? 'interior-kitchen' : 'interior-red', { openN: true });
+      }
+      drawPendantLampOnWall(ctx, 0, 0);
+      drawAppleWallPlaque(ctx, 1, 0);
+    }
+  );
+
+  // 2. Counter & Kitchen Items
+  const counterItems = [
+    { kind: 'counter-fubuki', title: '카운터 ① 후부키 (2칸)', meta: '유리 도넛 4종 진열장 · 하얀 스콘부 피규어', span: 2, tw: 3, th: 2, floor: 'dining' },
+    { kind: 'counter-haachama', title: '카운터 ② 하쨔마 (2칸)', meta: '타란툴라 라멘 · 노란 하아톤 피규어', span: 2, tw: 3, th: 2, floor: 'dining' },
+    { kind: 'counter-matsuri', title: '카운터 ③ 마츠리 (1칸)', meta: '바삭한 에비프라이온 접시', span: 1, tw: 2, th: 2, floor: 'dining' },
+    { kind: 'counter-aki', title: '카운터 ④ 아키로제 (2칸)', meta: '사과 로제대 · "Cheers" 맥주잔 · 빵 바구니', span: 2, tw: 3, th: 2, floor: 'dining' },
+    { kind: 'counter-return', title: 'L자 카운터 리턴 코너 (1칸)', meta: '과일 타르트 & 유리병', span: 1, tw: 2, th: 2, floor: 'dining' },
+    { kind: 'kitchen-sink', title: '주방 스테인리스 싱크대 (2칸)', meta: '양념 선반 · 국자/뒤집개 걸이 · 식기 건조대', span: 2, tw: 3, th: 2, floor: 'kitchen' },
+    { kind: 'deck-oven', title: '2단 발광 데크 오븐 (2칸·44px)', meta: '따뜻한 호박빛 베이킹 창 · 갓 구운 빵', span: 2, tw: 3, th: 2, floor: 'kitchen' },
+    { kind: 'sticker-fridge', title: '1기생 자석 냉장고 (2칸·46px)', meta: '양문 스테인리스 냉장고 · 1기생 컬러 자석', span: 2, tw: 3, th: 2, floor: 'kitchen' },
+    { kind: 'prep-island', title: '중앙 조리 아일랜드 (2칸)', meta: '도마 · 바게트 빵 · 하얀 법랑 냄비', span: 2, tw: 3, th: 2, floor: 'kitchen' },
+    { kind: 'apple-crates', title: '사과 수확 상자 & 파란 박스 (1칸)', meta: '빨간 사과 가득 종이 박스', span: 1, tw: 2, th: 2, floor: 'kitchen' },
+  ];
+  for (const it of counterItems) {
+    makeCard(
+      cGrid, it.title, it.meta, it.tw * 32, it.th * 32, 2,
+      ctx => {
+        for (let ty = 0; ty < it.th; ty++) for (let tx = 0; tx < it.tw; tx++) drawDiningFloorTile(ctx, tx, ty, tx, ty, it.floor, null);
+        drawDiningProp(ctx, it.kind, 0.5, 0.75, it.span);
+      }
+    );
+  }
+
+  // 3. Dining Hall & Terrace Showstoppers
+  const diningItems = [
+    { kind: 'apple-table-5seat', title: '5인 초록 사과 의자 테이블 (3칸)', meta: '홀로도리 5인 대화석 · 초록 사과 암체어 & 요리 5접시', span: 3, tw: 4, th: 3, px: 0.5, py: 1.0, floor: 'dining' },
+    { kind: 'apple-tree', title: '하아톤 & 타란툴라 사과나무 (2칸·68px)', meta: '숨겨진 업적 사과나무 · 노란 하아톤 · 검은 타란툴라', span: 2, tw: 3, th: 3, px: 0.5, py: 1.75, floor: 'terrace' },
+    { kind: 'wall-banquette', title: '붉은 벽 방케트 벤치 (2칸)', meta: '레드 쿠션 벽면 벤치 & 좁은 레지 테이블', span: 2, tw: 3, th: 2, px: 0.5, py: 0.65, floor: 'dining' },
+    { kind: 'west-ledge-table', title: '비스트로 레지 테이블 & 스툴 (2칸)', meta: '서쪽 벽면 소형 다이닝 석', span: 2, tw: 3, th: 2, px: 0.5, py: 0.65, floor: 'dining' },
+    { kind: 'open-shelf', title: '입구 원목 오픈 선반 (2칸)', meta: '빨간 레시피북 · 도자기 그릇 · 빵 바구니', span: 2, tw: 3, th: 2, px: 0.5, py: 0.75, floor: 'dining' },
+    { kind: 'bistro-table', title: '야외 테라스 비스트로 테이블 (1칸)', meta: '파란 어닝 아래 원형 야외 테이블 & 의자', span: 1, tw: 2, th: 2, px: 0.5, py: 0.65, floor: 'terrace' },
+    { kind: 'chalkboard', title: 'A자형 메뉴 칠판 (1칸)', meta: '테라스 입구 분필 메뉴판', span: 1, tw: 2, th: 2, px: 0.5, py: 0.65, floor: 'terrace' },
+    { kind: 'cactus-planter', title: '사구아로 선인장 화분 (1칸·48px)', meta: '하모니 가든 나무 화분 사막 선인장', span: 1, tw: 2, th: 3, px: 0.5, py: 1.25, floor: 'terrace' },
+    { kind: 'umbrella-stand', title: '1기생 컬러 우산꽂이 (1칸)', meta: '입구 우산꽂이 (하늘·빨강·초록 우산)', span: 1, tw: 2, th: 2, px: 0.5, py: 0.75, floor: 'dining' },
+    { kind: 'potted-plant', title: '테라코타 화분 (1칸)', meta: '비스트로 입구 관엽 화분', span: 1, tw: 2, th: 2, px: 0.5, py: 0.75, floor: 'dining' },
+  ];
+  for (const it of diningItems) {
+    makeCard(
+      dGrid, it.title, it.meta, it.tw * 32, it.th * 32, 2,
+      ctx => {
+        for (let ty = 0; ty < it.th; ty++) for (let tx = 0; tx < it.tw; tx++) drawDiningFloorTile(ctx, tx, ty, tx, ty, it.floor, null);
+        drawDiningProp(ctx, it.kind, it.px, it.py, it.span);
+      }
+    );
+  }
+})();
+</script>
+</html>

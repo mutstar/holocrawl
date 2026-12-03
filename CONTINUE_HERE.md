@@ -4,9 +4,10 @@
 
 ## 2026-12-03 홀로돌죽 진행 위치
 
-- **초반 고정지형 돌죽 32×32 비정형 리디자인 진행 중**:
+- **초반 고정지형 돌죽 32×32 비정형 리디자인 진행 중** *(돌죽 0.34.1 본던전 `D` 비전면 볼트 1,308개 실측 중앙값 `15×13칸` 기준으로 시설 성격에 따라 `13×11 ~ 19×15칸` 변주 운용)*:
+  - **3번 · JP 1기생 타라후쿠 저니 (`dining-dcss01`) 완료·승인**: [dining-dcss01](holocrawl-0341/preview/dining-dcss01/index.html) ([도트 시트](holocrawl-0341/preview/dining-dcss01/sheet.html) · [외관·어닝·입구](holocrawl-0341/preview/dining-dcss01/dn-sheet-exterior.png) · [카운터·주방](holocrawl-0341/preview/dining-dcss01/dn-sheet-counter.png) · [5인 사과 테이블·사과나무](holocrawl-0341/preview/dining-dcss01/dn-sheet-dining.png) · [닫힘](holocrawl-0341/preview/dining-dcss01/dn-closed.png) · [열림](holocrawl-0341/preview/dining-dcss01/dn-open.png) · [카운터 확대](holocrawl-0341/preview/dining-dcss01/dn-counter-zoom.png) · [테라스 확대](holocrawl-0341/preview/dining-dcss01/dn-terrace-zoom.png) · [80×70 전체](holocrawl-0341/preview/dining-dcss01/dn-overview.png)). 비정형 비스트로 & 남서쪽 야외 테라스 중정(`16×12칸`) + 홀로도리 원작 외관(푸른·금색 어닝 & 에비프라이온·로제대, 노란 하아톤·검은 타란툴라 사과나무, 스콘부 귀·"Cheers" 맥주잔 붉은 양개문) + 원작 실내(네이비/크림·크림/베이지 16종 비반복 체크 바닥, 올리브 L자 카운터 1기생 4인 소품·피규어, 3종 카운터 매트·스툴, 5인 초록 사과 의자 테이블, 붉은 벽·가랜드, 오픈 키친 설비) + 1-3층 40/40 시드(실내 79칸·테라스 10칸·닫힘 차단) 통과.
   - **2번 · JP 0기생 페이스 마운틴 (`mountain-dcss01`) 완료·승인**: [mountain-dcss01](holocrawl-0341/preview/mountain-dcss01/index.html) ([도트 시트](holocrawl-0341/preview/mountain-dcss01/sheet.html) · [0기생 5인 3× 확대](holocrawl-0341/preview/mountain-dcss01/mtn-sheet-gen0.png) · [암벽·입구](holocrawl-0341/preview/mountain-dcss01/mtn-sheet-monument.png) · [협곡 소품 7종](holocrawl-0341/preview/mountain-dcss01/mtn-sheet-props.png) · [암벽 확대](holocrawl-0341/preview/mountain-dcss01/mtn-monument-zoom.png) · [닫힘](holocrawl-0341/preview/mountain-dcss01/mtn-closed.png) · [열림](holocrawl-0341/preview/mountain-dcss01/mtn-open.png) · [80×70 전체](holocrawl-0341/preview/mountain-dcss01/mtn-overview.png)). 비정형 다면 암벽 원형극장형 협곡 공원(`15×12칸`) + 홀로도리 붉은 사암 페이스락 스타일 222×86px 일체형 0기생 5인(소라·로보코·AZKi·미코·스이세이, 9px 눈동자 간격·자연 사암 암반 일체화) + 16종 회전 비반복 협곡 바닥·2단 옹벽 & 양쪽 보행 계단 순환 동선·54px 사구아로 선인장·황금 횃불·철제 랜턴·공원 안내판·다크우드 벤치·목재-석조 공원 게이트 + 1-3층 80×70 거리 랜덤 삽입 40/40 시드(실내 통행 74칸·닫힘 차단) 통과.
-  - **다음 작업**: JP 기수별 초반 고정지형 2번 **`1기생 타라후쿠 저니 (dining)`** 비정형 돌죽 32×32 리디자인.
+  - **다음 작업**: JP 기수별 초반 고정지형 3번 **`2기생 극장 (theater)`** 비정형 돌죽 32×32 리디자인.
 
 ## 2026-12-02 홀로돌죽 진행 위치
 
