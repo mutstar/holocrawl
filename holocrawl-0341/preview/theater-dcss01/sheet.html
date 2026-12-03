@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>2기생 극장 · HOLO 시네마즈 32×32 도트 요소 시트</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #10151b; color: #e8f0f4; font: 14px/1.5 system-ui, sans-serif; padding: 20px; }
+  main { max-width: 1240px; margin: auto; }
+  header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  h1 { margin: 0; font-size: 23px; }
+  h2 { margin: 22px 0 10px; font-size: 16px; color: #f5cc78; border-bottom: 1px solid #4a3038; padding-bottom: 4px; }
+  a { color: #f5cc78; text-decoration: none; border: 1px solid #634438; padding: 5px 10px; border-radius: 4px; background: #261a1e; }
+  .grid { display: flex; flex-wrap: wrap; gap: 14px; }
+  .card { background: #182028; border: 1px solid #2f3e4d; border-radius: 6px; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+  canvas { image-rendering: pixelated; border: 1px solid #2a3742; background: #0e1318; }
+  .name { font-weight: 700; color: #f2f6fa; font-size: 13px; }
+  .meta { color: #9db2bf; font-size: 11px; text-align: center; max-width: 260px; }
+</style>
+<main>
+  <header>
+    <h1>2기생 극장 · HOLO 시네마즈 32×32 도트 요소 시트</h1>
+    <a href="index.html">← 던전 배치 지도로 돌아가기</a>
+  </header>
+
+  <section id="sec-facade">
+    <h2>1. 외관 시그니처 · 머슬 스바루도 오리 동상 (마녀모자·쇼콜라) &amp; 「ちょこ刑事」·「余はつらいよ」 배너 · 아치 입구</h2>
+    <div class="grid" id="fac-grid"></div>
+  </section>
+
+  <section id="sec-stage">
+    <h2>2. 대형 시네마 스크린 · 줄무늬 커튼 · 2기생 무대 쇼케이스 (초코·아야메·스바루)</h2>
+    <div class="grid" id="stg-grid"></div>
+  </section>
+
+  <section id="sec-seats">
+    <h2>3. 3단 컬러 객석 (마젠타·옐로우·청록 팝콘석) · 오리 난간 · 영사기 · 사인지 벽면</h2>
+    <div class="grid" id="seat-grid"></div>
+  </section>
+</main>
+<script src="art.js?v=4"></script>
+<script>
+whenTheaterAssetsReady(() => {
+  const fGrid = document.getElementById('fac-grid');
+  const sGrid = document.getElementById('stg-grid');
+  const tGrid = document.getElementById('seat-grid');
+
+  function makeCard(parent, title, meta, cw, ch, scale, drawFn) {
+    const card = document.createElement('div');
+    card.className = 'card';
+    const c = document.createElement('canvas');
+    c.width = cw;
+    c.height = ch;
+    c.style.width = (cw * scale) + 'px';
+    c.style.height = (ch * scale) + 'px';
+    const ctx = c.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    drawFn(ctx, cw, ch);
+    const n = document.createElement('div');
+    n.className = 'name';
+    n.textContent = title;
+    const m = document.createElement('div');
+    m.className = 'meta';
+    m.textContent = meta;
+    card.append(c, n, m);
+    parent.append(card);
+  }
+
+  for (const open of [false, true]) {
+    makeCard(
+      fGrid,
+      open ? 'HOLO 시네마즈 아치 입구 (열림 · 7칸)' : 'HOLO 시네마즈 아치 입구 (닫힘 · 7칸)',
+      'agent-sprite-forge 1x 머슬 스바루도 오리 · ちょこ刑事 / 余はつらいよ 배너 · 붉은 캐노피 양개문',
+      256, 122, 2,
+      ctx => {
+        for (let ty = 0; ty < 4; ty++) {
+          for (let tx = 0; tx < 8; tx++) {
+            ctx.fillStyle = ((tx + ty) & 1) ? '#38404a' : '#333b44';
+            ctx.fillRect(tx * 32, ty * 32, 32, 32);
+          }
+        }
+        ctx.save();
+        ctx.translate(16, 72);
+        for (let tx = 0; tx < 7; tx++) {
+          if (tx !== 3) drawTheaterWallFront(ctx, tx, 0, tx, 12, false, { openN: true });
+        }
+        drawHoloCinemasFacade(ctx, 0, 0, open);
+        ctx.restore();
+      }
+    );
+  }
+
+  // Stage screen + curtains combo
+  makeCard(
+    sGrid,
+    '대형 시네마 스크린 & 줄무늬 커튼 (9칸)',
+    '홀로라이브 상영 화면 · 빨강/검정 줄무늬 커튼 · 금빛 무대 조명',
+    288, 72, 2,
+    ctx => {
+      for (let ty = 0; ty < 3; ty++) for (let tx = 0; tx < 9; tx++) drawTheaterFloorTile(ctx, tx, ty, tx, 2, null);
+      ctx.save();
+      ctx.translate(0, 20);
+      drawTheaterProp(ctx, 'curtain-left', 0, 0, 1);
+      drawTheaterProp(ctx, 'cinema-screen', 1, 0, 7);
+      drawTheaterProp(ctx, 'curtain-right', 8, 0, 1);
+      ctx.restore();
+    }
+  );
+
+  const stageItems = [
+    { kind: 'choco-vanity', title: '초코 · 박쥐날개 하트 분장대 (2칸)', meta: '보라 박쥐날개 · 조명 하트 거울 · 쇼콜라 인형', span: 2, tw: 3, th: 2 },
+    { kind: 'ayame-oni-stand', title: '아야메 · 오니가면/검 & 포요요 (1칸)', meta: '교차 소품검 · 붉은 오니가면 · 공중 부유 포요요', span: 1, tw: 2, th: 2 },
+    { kind: 'subaru-gramophone', title: '스바루 · 3D안경 오리 축음기 (2칸)', meta: 'S모자 & 3D안경 스바루도 오리 · 노랑/초록 축음기 · 필름 릴', span: 2, tw: 3, th: 2 },
+    { kind: 'bamboo-chest', title: '대나무 & 보물상자 15번 (1칸)', meta: '홀로도리 무대 우측 대나무 · 청록/브론즈 상자', span: 1, tw: 2, th: 2 },
+  ];
+  for (const it of stageItems) {
+    makeCard(
+      sGrid, it.title, it.meta, it.tw * 32, it.th * 32, 2,
+      ctx => {
+        for (let ty = 0; ty < it.th; ty++) for (let tx = 0; tx < it.tw; tx++) drawTheaterFloorTile(ctx, tx, ty, tx, 3, null);
+        drawTheaterProp(ctx, it.kind, 0.5, 0.8, it.span);
+      }
+    );
+  }
+
+  const seatItems = [
+    { kind: 'seats-magenta', title: '1열 마젠타 극장 객석 (3칸)', meta: '홀로도리 앞열 핑크-마젠타 좌석 & 컵홀더', span: 3, tw: 4, th: 2 },
+    { kind: 'seats-yellow', title: '2열 머스터드 옐로우 객석 (3칸)', meta: '홀로도리 중간열 옐로우 좌석', span: 3, tw: 4, th: 2 },
+    { kind: 'seats-teal-popcorn', title: '3열 청록 객석 & 팝콘통 (3칸)', meta: '숨겨진 업적 「映画鑑賞」 청록 팝콘 좌석', span: 3, tw: 4, th: 2 },
+    { kind: 'duck-railing', title: '청록·골드 난간 & 스바루도 오리 (2칸)', meta: '좌하단 S모자 스바루도 오리 난간', span: 2, tw: 3, th: 2 },
+    { kind: 'projector-booth', title: '푸른 광선 영사기 콘솔 (2칸)', meta: '뒷벽 트윈 필름릴 & 청백색 영사 렌즈', span: 2, tw: 3, th: 2 },
+  ];
+  for (const it of seatItems) {
+    makeCard(
+      tGrid, it.title, it.meta, it.tw * 32, it.th * 32, 2,
+      ctx => {
+        for (let ty = 0; ty < it.th; ty++) for (let tx = 0; tx < it.tw; tx++) drawTheaterFloorTile(ctx, tx, ty, tx, 5, null);
+        drawTheaterProp(ctx, it.kind, 0.5, 0.65, it.span);
+      }
+    );
+  }
+
+  makeCard(
+    tGrid,
+    '사인지(色紙) & 목재 패널 내벽',
+    '금테 사인지(大空すばる 오리 낙서) & 바닥 업라이트',
+    128, 64, 2,
+    ctx => {
+      for (let tx = 0; tx < 4; tx++) {
+        drawTheaterFloorTile(ctx, tx, 1, tx, 3, null);
+        drawTheaterWallFront(ctx, tx, 0, tx, 1, true, { openN: true });
+      }
+      drawShikishiWallBoard(ctx, 0, 0, false);
+      drawShikishiWallBoard(ctx, 3, 0, true);
+    }
+  );
+});
+</script>
+</html>
