@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>0기생 페이스 마운틴 · 홀로도리 페이스락 32×32 도트 요소 시트</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #10151b; color: #e8f0f4; font: 14px/1.5 system-ui, sans-serif; padding: 20px; }
+  main { max-width: 1240px; margin: auto; }
+  header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  h1 { margin: 0; font-size: 23px; }
+  h2 { margin: 22px 0 10px; font-size: 16px; color: #f0b59c; border-bottom: 1px solid #3d2c28; padding-bottom: 4px; }
+  a { color: #f0b59c; text-decoration: none; border: 1px solid #593e36; padding: 5px 10px; border-radius: 4px; background: #261b18; }
+  .grid { display: flex; flex-wrap: wrap; gap: 14px; }
+  .card { background: #182028; border: 1px solid #2f3e4d; border-radius: 6px; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+  canvas { image-rendering: pixelated; border: 1px solid #2a3742; background: #0e1318; }
+  .name { font-weight: 700; color: #f2f6fa; font-size: 13px; }
+  .meta { color: #9db2bf; font-size: 11px; text-align: center; max-width: 220px; }
+</style>
+<main>
+  <header>
+    <h1>0기생 페이스 마운틴 · 홀로도리 페이스락 32×32 도트 요소 시트</h1>
+    <a href="index.html">← 던전 배치 지도로 돌아가기</a>
+  </header>
+
+  <section id="sec-gen0">
+    <h2>1. 0기생 5인 단색 사암 페이스락 조각 (3× 확대 검수)</h2>
+    <div class="grid" id="gen0-grid"></div>
+  </section>
+
+  <section id="sec-monument">
+    <h2>2. 0기생 페이스 마운틴 일체형 붉은 사암 암벽 (218×86px · 7칸) &amp; 협곡 공원 입구</h2>
+    <div class="grid" id="monument-grid"></div>
+  </section>
+
+  <section id="sec-props">
+    <h2>3. 홀로도리 붉은 사암 협곡 소품 7종 (16종 비반복 협곡 바닥 · 54px 선인장 스케일 위계)</h2>
+    <div class="grid" id="props-grid"></div>
+  </section>
+</main>
+<script src="gen0-busts.js?v=18"></script>
+<script src="art.js?v=8"></script>
+<script>
+(() => {
+  const gGrid = document.getElementById('gen0-grid');
+  const mGrid = document.getElementById('monument-grid');
+  const pGrid = document.getElementById('props-grid');
+
+  function makeCard(parent, title, meta, cw, ch, scale, drawFn) {
+    const card = document.createElement('div');
+    card.className = 'card';
+    const c = document.createElement('canvas');
+    c.width = cw;
+    c.height = ch;
+    c.style.width = (cw * scale) + 'px';
+    c.style.height = (ch * scale) + 'px';
+    const ctx = c.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    drawFn(ctx, cw, ch);
+    const n = document.createElement('div');
+    n.className = 'name';
+    n.textContent = title;
+    const m = document.createElement('div');
+    m.className = 'meta';
+    m.textContent = meta;
+    card.append(c, n, m);
+    parent.append(card);
+  }
+
+  // 3x Zoomed Gen 0 5-Member Monochrome Terracotta Face Rock Sculptures
+  for (let i = 0; i < GEN0_BUSTS.length; i++) {
+    const b = GEN0_BUSTS[i];
+    const cw = b.w + 8;
+    const ch = 88;
+    makeCard(
+      gGrid,
+      b.name,
+      b.subtitle,
+      cw, ch, 3,
+      ctx => {
+        ctx.fillStyle = '#1b2633';
+        ctx.fillRect(0, 0, cw, ch);
+        ctx.fillStyle = '#243547';
+        ctx.fillRect(2, 2, cw - 4, ch - 14);
+        ctx.fillStyle = '#6e3a2c';
+        ctx.fillRect(2, ch - 12, cw - 4, 10);
+        drawGen0Bust(ctx, i, 4, ch - 2 - b.h, 1);
+      }
+    );
+  }
+
+  // Monument 2x closeup (9x4 tiles = 288x128)
+  makeCard(
+    mGrid,
+    '0기생 페이스 마운틴 붉은 사암 암벽 (소라 · 로보코 · AZKi · 미코 · 스이세이)',
+    '7칸 폭(218×86px) 일체형 사암 조각 · 정상 목재 난간 · 바닥 스포트라이트 7기 · 분홍 모래 광장',
+    288, 128, 2,
+    ctx => {
+      ctx.fillStyle = '#1f262e';
+      ctx.fillRect(0, 0, 288, 128);
+      for (let tx = 0; tx < 9; tx++) {
+        drawMountainCliffFront(ctx, tx, 0.85, tx, 0, true, { openN: true, openW: false, openE: false });
+        ctx.fillStyle = '#dbb8a9';
+        ctx.fillRect(tx * 32, 58, 32, 70);
+      }
+      drawGen0FaceMonument(ctx, 1, 1.85);
+    }
+  );
+
+  for (const open of [false, true]) {
+    makeCard(
+      mGrid,
+      open ? '협곡 목재·사암 아치 입구 (열림)' : '협곡 목재·사암 아치 입구 (닫힘)',
+      '96×48px · 붉은 사암 기둥 · 다크우드 지붕 · D-1 철띠 양개문',
+      160, 96, 2,
+      ctx => {
+        for (let ty = 0; ty < 3; ty++) {
+          for (let tx = 0; tx < 5; tx++) {
+            if (ty === 0) drawMountainInteriorFloor(ctx, tx, ty, tx, 10, null);
+            else {
+              ctx.fillStyle = ((tx + ty) & 1) ? '#3a424a' : '#353d45';
+              ctx.fillRect(tx * 32, ty * 32, 32, 32);
+              ctx.fillStyle = '#252b30';
+              ctx.fillRect(tx * 32, ty * 32 + 31, 32, 1);
+            }
+          }
+        }
+        for (let tx = 0; tx < 5; tx++) drawMountainCliffFront(ctx, tx, 1, tx, 11, false, { openN: true });
+        drawMountainParkGate(ctx, 1, 1, open);
+      }
+    );
+  }
+
+  const items = [
+    { kind: 'alpine-pine', title: '협곡 사구아로 선인장 (1칸·54px)', meta: '홀로도리 하모니 가든 사막 선인장', span: 1, tw: 2, th: 3, px: 0.5, py: 1 },
+    { kind: 'retaining-ledge', title: '붉은 사암 옹벽 & X자 목재 난간 (3칸)', meta: '협곡 경사로 X자 보강 나무 울타리', span: 3, tw: 4, th: 2, px: 0.5, py: 0.6 },
+    { kind: 'trail-sign', title: '협곡 공원 안내판 (2칸·38px)', meta: '지붕형 0기생 페이스락 미니 지도', span: 2, tw: 3, th: 3, px: 0.5, py: 1 },
+    { kind: 'telescope', title: '황금 횃불 기둥 (1칸·38px)', meta: '홀로도리 진입로 붉은 불꽃 토치', span: 1, tw: 2, th: 3, px: 0.5, py: 1 },
+    { kind: 'stone-lantern', title: '매달린 철제 랜턴 가로등 (1칸·42px)', meta: '협곡 전망대 목재 기둥 랜턴', span: 1, tw: 2, th: 3, px: 0.5, py: 1 },
+    { kind: 'park-bench', title: '다크우드 공원 벤치 (2칸·24px)', meta: '협곡 전망대 나무 벤치', span: 2, tw: 3, th: 2, px: 0.5, py: 0.6 },
+    { kind: 'boulder', title: '붉은 사암 바위 & 용설란 (1칸·22px)', meta: '층상 사암 자연석 & 사막 관목', span: 1, tw: 2, th: 2, px: 0.5, py: 0.6 },
+  ];
+  for (const it of items) {
+    makeCard(
+      pGrid, it.title, it.meta, it.tw * 32, it.th * 32, 2,
+      ctx => {
+        for (let ty = 0; ty < it.th; ty++) for (let tx = 0; tx < it.tw; tx++) drawMountainInteriorFloor(ctx, tx, ty, tx, ty, null);
+        drawMountainProp(ctx, it.kind, it.px, it.py, it.span);
+      }
+    );
+  }
+})();
+</script>
+</html>

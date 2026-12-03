@@ -2,6 +2,12 @@
 
 “네온 하던 거 이어서”라고 하면 `git rev-parse --git-path neon-session.txt`가 가리키는 로컬 메모에서 마지막 Astra 세션 ID를 확인한다. 그 세션의 마지막 요청과 완료 내역을 로컬 변경 및 GitHub 커밋과 대조하고, 남은 작업부터 이어간다. 네온이 세션을 옮겼다면 같은 프로젝트의 최신 작업 기록을 찾아 로컬 메모를 갱신한다.
 
+## 2026-12-03 홀로돌죽 진행 위치
+
+- **초반 고정지형 돌죽 32×32 비정형 리디자인 진행 중**:
+  - **2번 · JP 0기생 페이스 마운틴 (`mountain-dcss01`) 완료·승인**: [mountain-dcss01](holocrawl-0341/preview/mountain-dcss01/index.html) ([도트 시트](holocrawl-0341/preview/mountain-dcss01/sheet.html) · [0기생 5인 3× 확대](holocrawl-0341/preview/mountain-dcss01/mtn-sheet-gen0.png) · [암벽·입구](holocrawl-0341/preview/mountain-dcss01/mtn-sheet-monument.png) · [협곡 소품 7종](holocrawl-0341/preview/mountain-dcss01/mtn-sheet-props.png) · [암벽 확대](holocrawl-0341/preview/mountain-dcss01/mtn-monument-zoom.png) · [닫힘](holocrawl-0341/preview/mountain-dcss01/mtn-closed.png) · [열림](holocrawl-0341/preview/mountain-dcss01/mtn-open.png) · [80×70 전체](holocrawl-0341/preview/mountain-dcss01/mtn-overview.png)). 비정형 다면 암벽 원형극장형 협곡 공원(`15×12칸`) + 홀로도리 붉은 사암 페이스락 스타일 222×86px 일체형 0기생 5인(소라·로보코·AZKi·미코·스이세이, 9px 눈동자 간격·자연 사암 암반 일체화) + 16종 회전 비반복 협곡 바닥·2단 옹벽 & 양쪽 보행 계단 순환 동선·54px 사구아로 선인장·황금 횃불·철제 랜턴·공원 안내판·다크우드 벤치·목재-석조 공원 게이트 + 1-3층 80×70 거리 랜덤 삽입 40/40 시드(실내 통행 74칸·닫힘 차단) 통과.
+  - **다음 작업**: JP 기수별 초반 고정지형 2번 **`1기생 타라후쿠 저니 (dining)`** 비정형 돌죽 32×32 리디자인.
+
 ## 2026-12-02 홀로돌죽 진행 위치
 
 - **초반 고정지형 돌죽 32×32 비정형 리디자인 진행 중**:
