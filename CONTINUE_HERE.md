@@ -2,6 +2,12 @@
 
 “네온 하던 거 이어서”라고 하면 `git rev-parse --git-path neon-session.txt`가 가리키는 로컬 메모에서 마지막 Astra 세션 ID를 확인한다. 그 세션의 마지막 요청과 완료 내역을 로컬 변경 및 GitHub 커밋과 대조하고, 남은 작업부터 이어간다. 네온이 세션을 옮겼다면 같은 프로젝트의 최신 작업 기록을 찾아 로컬 메모를 갱신한다.
 
+## 2026-12-04 홀로돌죽 진행 위치
+
+- **영구 도트 표준 격상 · `agent-sprite-forge` 풀버전 (`Full Sprite-Forge`) 확정** ([scripts/sprite-forge/README.md](holocrawl-0341/scripts/sprite-forge/README.md)): 게이머즈 폐역에서 `100% 코드` vs `하이브리드` vs `17종 전체 agent-sprite-forge 풀버전` 3종을 비교해, **반복 바닥·8방향 코핑 외벽·반투명 오버레이만 코드로 두고 모든 건물·동상·차량·가구·소품·캐릭터를 `pixel_look.py cast` 1x 돌죽 격자 PNG(32색, 공통 `statue_angel.png` 자)로 통일하는 풀버전**으로 방향을 확정했다. 기존 코드 기반으로 먼저 제작했던 고정지형(`holohome-dcss01`·`mountain-dcss01`·`dining-dcss01`·`theater-dcss01` 나머지 소품)과 기존 잔향도시 소품도 순차적으로 `agent-sprite-forge` 풀버전으로 업그레이드할 예정이다.
+- **5번 · JP 게이머즈 폐역 (`gamers-dcss01`) 완료·승인 (최초 17종 Full `agent-sprite-forge` 적용)**: [gamers-dcss01](holocrawl-0341/preview/gamers-dcss01/index.html) ([도트 시트](holocrawl-0341/preview/gamers-dcss01/sheet.html) · [외관·정류장](holocrawl-0341/preview/gamers-dcss01/gm-sheet-facade.png) · [폐선로·역무실](holocrawl-0341/preview/gamers-dcss01/gm-sheet-tracks.png) · [4인 소품](holocrawl-0341/preview/gamers-dcss01/gm-sheet-props.png) · [입구 확대](holocrawl-0341/preview/gamers-dcss01/gm-facade-zoom.png) · [선로·역무실 확대](holocrawl-0341/preview/gamers-dcss01/gm-platform-zoom.png) · [닫힘](holocrawl-0341/preview/gamers-dcss01/gm-closed.png) · [열림](holocrawl-0341/preview/gamers-dcss01/gm-open.png) · [80×70 전체](holocrawl-0341/preview/gamers-dcss01/gm-overview.png)). 비정형 해안 역사 & 야외 붉은 벽돌 광장(`17×13칸`) + 홀로도리 ゲーマーズステーション 원작 외관(거대 하토타우로스 & 죄수 오니기랴 2마리, 코발트 지붕 매표소, 유리 정류장 스콘부·오카유 고양이 & 코로네스키 벤치 4좌석, `▶` 표지판, 4인 머리 초록 게시판·화단, 보물상자 16번, 목재 벤치) + 폐역 내부(북서 침하 폐선로·구형 전동차·후부키 흰여우 신호등, 북동 오크 역무실·미오 타로 데스크·라임그린 회전의자·서류함·「1000本ノック」 `ミオ` 뒷문, 오카유 주먹밥 자판기, 코로네 아케이드·코로네빵 진열대, 스콘부 분실물 안내대, IC 개찰기) 17종 스프라이트 전부 `pixel_look.py` 1x 격자 스냅(`32색`, `warnings=[]`) + 40/40 시드(실내 통행 60칸·야외 광장 47칸·닫힘 차단) 통과.
+- **다음 작업 (사용자 선택 대기)**: ① 기존 완료 고정지형 4종(`holohome-dcss01` → `mountain-dcss01` → `dining-dcss01` → `theater-dcss01` 소품) `agent-sprite-forge` 풀버전 리트로핏부터 진행할지, ② 남은 초반 고정지형(`fantasy` 3기생 → `wheel` 4기생 → `market` 5기생 → `holox` → `dev`)부터 풀버전으로 마치고 기존 시설을 일괄 전환할지 결정 후 착수.
+
 ## 2026-12-03 홀로돌죽 진행 위치
 
 - **초반 고정지형 돌죽 32×32 비정형 리디자인 진행 중** *(돌죽 0.34.1 본던전 `D` 비전면 볼트 1,308개 실측 중앙값 `15×13칸` 기준으로 시설 성격에 따라 `13×11 ~ 19×15칸` 변주 운용)*:

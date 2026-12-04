@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>게이머즈 폐역 · ゲーマーズステーション 32×32 하이브리드 도트 요소 시트</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #10151b; color: #e8f0f4; font: 14px/1.5 system-ui, sans-serif; padding: 20px; }
+  main { max-width: 1240px; margin: auto; }
+  header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  h1 { margin: 0; font-size: 23px; }
+  h2 { margin: 22px 0 10px; font-size: 16px; color: #7cc9ff; border-bottom: 1px solid #2b4a66; padding-bottom: 4px; }
+  a { color: #7cc9ff; text-decoration: none; border: 1px solid #355a7d; padding: 5px 10px; border-radius: 4px; background: #162433; }
+  .grid { display: flex; flex-wrap: wrap; gap: 14px; }
+  .card { background: #182028; border: 1px solid #2f3e4d; border-radius: 6px; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+  canvas { image-rendering: pixelated; border: 1px solid #2a3742; background: #0e1318; }
+  .name { font-weight: 700; color: #f2f6fa; font-size: 13px; }
+  .meta { color: #9db2bf; font-size: 11px; text-align: center; max-width: 280px; }
+</style>
+<main>
+  <header>
+    <h1>게이머즈 폐역 · ゲーマーズステーション 32×32 하이브리드 도트 요소 시트</h1>
+    <a href="index.html">← 던전 배치 지도로 돌아가기</a>
+  </header>
+
+  <section id="sec-facade">
+    <h2>1. 외관 시그니처 · 하토타우로스 &amp; 죄수 오니기랴 매표소 · 유리 버스정류장 (스콘부·오카유 고양이·코로네스키)</h2>
+    <div class="grid" id="fac-grid"></div>
+  </section>
+
+  <section id="sec-tracks">
+    <h2>2. 북서 폐선로 (구형 전동차·후부키 흰여우 신호등) &amp; 북동 역무실 (미오 타로 데스크·「1000本ノック」 뒷문)</h2>
+    <div class="grid" id="trk-grid"></div>
+  </section>
+
+  <section id="sec-props">
+    <h2>3. 게이머즈 4인 실내·광장 소품 (오카유 주먹밥 자판기 · 코로네 아케이드 · 스콘부 안내대 · 4인 게시판 · 보물상자 16)</h2>
+    <div class="grid" id="prp-grid"></div>
+  </section>
+</main>
+<script src="art.js?v=3"></script>
+<script>
+whenGamersAssetsReady(() => {
+  const fGrid = document.getElementById('fac-grid');
+  const tGrid = document.getElementById('trk-grid');
+  const pGrid = document.getElementById('prp-grid');
+
+  function makeCard(parent, title, meta, cw, ch, scale, drawFn) {
+    const card = document.createElement('div');
+    card.className = 'card';
+    const c = document.createElement('canvas');
+    c.width = cw;
+    c.height = ch;
+    c.style.width = (cw * scale) + 'px';
+    c.style.height = (ch * scale) + 'px';
+    const ctx = c.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    drawFn(ctx, cw, ch);
+    const n = document.createElement('div');
+    n.className = 'name';
+    n.textContent = title;
+    const m = document.createElement('div');
+    m.className = 'meta';
+    m.textContent = meta;
+    card.append(c, n, m);
+    parent.append(card);
+  }
+
+  for (const open of [false, true]) {
+    makeCard(
+      fGrid,
+      open ? '게이머즈 매표소 입구 (열림 · 5칸)' : '게이머즈 매표소 입구 (닫힘 · 5칸)',
+      'agent-sprite-forge 1x 하토타우로스 & 죄수 오니기랴 + 코발트 매표소 건물',
+      192, 136, 2,
+      ctx => {
+        for (let ty = 0; ty < 5; ty++) {
+          for (let tx = 0; tx < 6; tx++) drawGamersBrickTile(ctx, tx, ty);
+        }
+        ctx.save();
+        ctx.translate(16, 94);
+        drawGamersKioskFacade(ctx, 0, 0, open);
+        ctx.restore();
+      }
+    );
+  }
+
+  makeCard(
+    fGrid,
+    '유리 정류장 셸터 & 스콘부·오카유 고양이 (4칸)',
+    'agent-sprite-forge 1x 스콘부+고양이 + 코로네스키 벤치 4좌석 + ▶ 표지판',
+    192, 128, 2,
+    ctx => {
+      for (let ty = 0; ty < 4; ty++) {
+        for (let tx = 0; tx < 6; tx++) drawGamersBrickTile(ctx, tx, ty);
+      }
+      ctx.save();
+      ctx.translate(16, 76);
+      drawGamersProp(ctx, 'blue-signpost', 0, 0, 1);
+      drawGamersProp(ctx, 'glass-shelter', 1, 0, 4);
+      ctx.restore();
+    }
+  );
+
+  // Track & Train showcase
+  makeCard(
+    tGrid,
+    '폐선로 구형 전동차 전면 & 후부키 흰여우 신호등',
+    'agent-sprite-forge 1x 구형 전동차(116×53) · 흰여우 신호등(28×53) · 자갈/침목/잡초',
+    224, 96, 2,
+    ctx => {
+      for (let ty = 0; ty < 2; ty++) for (let tx = 0; tx < 7; tx++) drawGamersTrackTile(ctx, tx, ty, tx + 2, ty + 1);
+      for (let tx = 0; tx < 7; tx++) drawGamersFloorTile(ctx, tx, 2, tx + 2, 3, 'I', null);
+      drawGamersProp(ctx, 'abandoned-train', 0.2, 0.25, 4);
+      drawGamersProp(ctx, 'fubuki-signal', 5.6, 1.05, 1);
+    }
+  );
+
+  const officeItems = [
+    { kind: 'mio-tarot-desk', title: '미오 · 붉은 타로 데스크 (2칸)', meta: 'agent-sprite-forge 1x 미오파 늑대·타로 3장·램프·수정구 (60×40)', span: 2, tw: 3, th: 2.25 },
+    { kind: 'holowork-cabinet', title: '홀로워크 서류함 (1칸)', meta: 'agent-sprite-forge 1x 베이지 서류장 & 출장 파일 (27×50)', span: 1, tw: 2, th: 2.25 },
+    { kind: 'lime-office-chair', title: '라임그린 회전 의자 (1칸)', meta: 'agent-sprite-forge 1x 연두색 사무용 회전의자 (24×38)', span: 1, tw: 2, th: 2.25 },
+  ];
+  for (const it of officeItems) {
+    makeCard(
+      tGrid, it.title, it.meta, Math.round(it.tw * 32), Math.round(it.th * 32), 2,
+      ctx => {
+        for (let ty = 0; ty < 3; ty++) for (let tx = 0; tx < 3; tx++) drawGamersFloorTile(ctx, tx, ty, tx + 12, ty + 1, 'O', null);
+        drawGamersProp(ctx, it.kind, 0.5, 1.05, it.span);
+      }
+    );
+  }
+
+  const propItems = [
+    { kind: 'okayu-vending', title: '오카유 · 주먹밥 자판기 (1칸)', meta: 'agent-sprite-forge 1x 보라 오니기리 자판기 (20×34)', span: 1, tw: 2, th: 2.25, floor: 'I' },
+    { kind: 'korone-arcade', title: '코로네 · 레트로 아케이드 & 코로네빵 (2칸)', meta: 'agent-sprite-forge 1x 게임기 & 초코 코로네빵 진열대 (69×50)', span: 2, tw: 3, th: 2.25, floor: 'I' },
+    { kind: 'sukonbu-counter', title: '후부키 · 스콘부 분실물 안내대 (2칸)', meta: 'agent-sprite-forge 1x 민트 안내대 & 미니 스콘부 (50×36)', span: 2, tw: 3, th: 2.25, floor: 'I' },
+    { kind: 'indoor-koronesuki-bench', title: '실내 코로네스키 벤치 (2칸)', meta: 'agent-sprite-forge 1x 코로네스키 벤치 2석 (30×32 ×2)', span: 2, tw: 3, th: 2.25, floor: 'I' },
+    { kind: 'ticket-gate', title: '게이머즈 IC 개찰기 (1칸)', meta: 'agent-sprite-forge 1x 청록 스틸 IC 개찰기 (33×31)', span: 1, tw: 2, th: 2.25, floor: 'I' },
+    { kind: 'gamers-notice-board', title: '게이머즈 4인 게시판 & 화단 (2칸)', meta: 'agent-sprite-forge 1x 4인 인형 게시판 & 붉은 꽃화단 (48×45)', span: 2, tw: 3, th: 2.25, floor: 'P' },
+    { kind: 'treasure-chest-16', title: '하모니 가든 보물상자 16번 (1칸)', meta: 'agent-sprite-forge 1x 파란·금색 보물상자 #16 (29×24)', span: 1, tw: 2, th: 2.25, floor: 'P' },
+    { kind: 'park-bench', title: '해안 광장 목재 벤치 (2칸)', meta: 'agent-sprite-forge 1x 붉은 벽돌 광장 휴식 벤치 (55×25)', span: 2, tw: 3, th: 2.25, floor: 'P' },
+  ];
+  for (const it of propItems) {
+    makeCard(
+      pGrid, it.title, it.meta, Math.round(it.tw * 32), Math.round(it.th * 32), 2,
+      ctx => {
+        for (let ty = 0; ty < 3; ty++) {
+          for (let tx = 0; tx < 3; tx++) {
+            if (it.floor === 'P') drawGamersBrickTile(ctx, tx, ty);
+            else drawGamersFloorTile(ctx, tx, ty, tx + 3, ty + 4, 'I', null);
+          }
+        }
+        drawGamersProp(ctx, it.kind, 0.5, 1.05, it.span);
+      }
+    );
+  }
+});
+</script>
+</html>

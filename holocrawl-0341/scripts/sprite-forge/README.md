@@ -2,15 +2,16 @@
 
 본 폴더는 [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) (MIT License)의 `pixel_look.py` 핵심 도구를 HoloCrawl(DCSS 0.34.1 기반)의 32×32 픽셀 아트 제작 흐름에 맞게 내재화한 도구 세트다.
 
-## 1. 2-Way 하이브리드 분업 기준
+## 1. 영구 풀-포지(`Full Sprite-Forge`) 분업 기준 (2026-12-04 확정)
 
-향후 모든 고정지형·시설·캐릭터·몬스터 도트 작업은 두 방식을 역할에 따라 결합한다.
+2026-12-04 게이머즈 폐역(`preview/gamers-dcss01/`, 17종 풀버전) 3종 A/B/C 비교 검증을 통해, **건물·동상·소품 전체를 `agent-sprite-forge`로 통일하는 풀버전 방식**이 질감 단차 없이 가장 높은 완성도를 보임을 확인해 영구 표준으로 격상했다.
 
-1. **생 `<canvas>` 코드 도트 (`art.js`) — 건축·타일·구조물**
-   - 8방향 자동 비트마스크 외벽·지붕 코핑, 16종 비반복 바닥(`RandomFloor` + `Wear110`), D-1 출입문(`28×32px`), LED 계단·조명·모듈 가구, 건물/배너와 픽셀 단위로 정확히 맞물려야 하는 구조 요소.
-2. **`agent-sprite-forge` (`pixel_look.py cast`) — 시그니처 조형물·마스코트·캐릭터·적**
-   - 대형 입구 동상·시설 핵심 마스코트(예: 2기생 극장 `macho-subarudo-duck.png`), 향후 32×32 홀로멤 플레이어·NPC·몬스터·보스 스프라이트.
-   - 실제 DCSS 원본 32×32 타일(`engine/upstream/crawl-ref/source/rltiles/...`)을 `--master` 픽셀 격자 자(ruler)로 사용해, AI 생성 결과물을 1x DCSS 픽셀 격자에 오차 없이 스냅한다.
+1. **생 `<canvas>` 코드 도트 (`art.js`) — 반복 타일·구조 코핑·반투명 연출 전용**
+   - 8방향 자동 비트마스크 외벽·지붕 코핑, 16종 비반복 바닥(`RandomFloor` + `Wear110` + `FloorOvergrowth`), 선로/수면/러그, 반투명 유리 지붕·조명 광선 등 알파 블렌딩이 필요한 타일·오버레이.
+2. **`agent-sprite-forge` (`pixel_look.py cast`) — 모든 건물 파사드·동상·마스코트·차량·가구·소품·캐릭터·적**
+   - 시설의 대형 동상·마스코트뿐만 아니라 매표소/입구 건물, 전동차, 벤치, 게시판, 보물상자, 자판기, 데스크, 아케이드, 개찰기 등 **모든 오브젝트와 향후 32×32 홀로멤/몬스터**를 `pixel_look.py cast` 1x 돌죽 격자 PNG로 일괄 제작한다.
+   - 실제 DCSS 원본 32×32 타일(`engine/upstream/crawl-ref/source/rltiles/dngn/statues/statue_angel.png` 등)을 공통 `--master` 픽셀 자(ruler)로 통일해 모든 소품 간 픽셀 밀도와 외곽선 두께를 100% 일치시킨다.
+   - **크로마키 색 선택 규칙**: 초록 덩굴·게시판·연두색 의자 등 초록색이 포함된 오브젝트는 `--key magenta`를, 보라·분홍·갈색·파랑 위주 오브젝트는 `--key green`을 사용해 색 손실을 방지한다.
 
 ## 2. 표준 실행 절차 (실전 예시: 2기생 극장 머슬 스바루도 오리)
 
