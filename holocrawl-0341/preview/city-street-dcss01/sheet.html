@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <meta charset="utf-8">
+<link rel="icon" href="data:,">
 <title>잔향도시 1-3층 · 공연장 앞 거리 도트 요소 시트</title>
 <style>
   * { box-sizing: border-box; }
@@ -20,11 +21,12 @@
   <div class="grid" id="walls-grid"></div>
 </section>
 <section id="props-section">
-  <h2>공연장 앞 거리 소품 9종 (1x 실제 크기 가독성 &amp; 3/4 입체감)</h2>
+  <h2>공연장 앞 거리 소품 9종 · 12변형 (agent-sprite-forge 1x · 3/4 입체감)</h2>
   <div class="grid" id="props-grid"></div>
 </section>
-<script src="art.js?v=7"></script>
+<script src="art.js?v=9"></script>
 <script>
+whenCityStreetAssetsReady(() => {
 const mode = new URLSearchParams(location.search).get('mode') || 'all';
 if (mode === 'walls') document.getElementById('props-section').classList.add('hidden');
 if (mode === 'props') document.getElementById('walls-section').classList.add('hidden');
@@ -40,6 +42,7 @@ function addCard(parentId, title, sub, w, h, scale, drawFn) {
   const ctx = c.getContext('2d');
   ctx.imageSmoothingEnabled = false;
   const p = (col, x, y, ww, hh) => { ctx.fillStyle = col; ctx.fillRect(x, y, ww, hh); };
+  p.ctx = ctx;
   drawFn(ctx, p);
   card.appendChild(c);
   const lbl = document.createElement('div');
@@ -94,17 +97,18 @@ for (const item of createCityStreetWallArt()) {
 
 // 3. Street props (9 kinds — true scale hierarchy: 60px lamp > 46px 2-tile vending > 38px kiosk > 20-24px ground props!)
 const propList = [
-  ['street-lamp', 1, 0, 72, 36, '라이브 배너 가로등 (청록 · 60px)', '1×2칸 수직 오버행 · 큰 라이브 배너 + 상단 가로등'],
-  ['street-lamp', 1, 1, 72, 36, '라이브 배너 가로등 (분홍 · 60px)', '청록·분홍·황금 3종 배너 자동 혼합'],
-  ['vending-machine', 2, 0, 64, 24, '대형 와이드 자판기 (2칸 · 46px)', '3단 음료·굿즈 진열창 + IC카드 단말 (분리수거함의 2.3배 높이)'],
-  ['vending-machine', 2, 1, 64, 24, '쌍둥이 일본식 자판기 (2칸 · 46px)', '청록 + 분홍 2대 나란히 배치 변형'],
-  ['kiosk-sign', 1, 0, 56, 16, '공연장 안내 키오스크 (38px)', '성인 키 높이 발광 LIVE HALL 방향 토템'],
-  ['queue-fence', 2, 0, 48, 8, '공연장 대기 펜스 (2칸)', '허리 높이 크롬 바리케이드 + WAIT LINE 안내판'],
-  ['street-bench', 2, 0, 48, 8, '거리 휴게 벤치 (2칸)', '목재 슬랫 + 주철 팔걸이 + 놓인 공연 전단'],
-  ['planter', 1, 0, 48, 8, '가로수 화분 (1칸)', '석재 화단 + 4단계 명암 관목·꽃 포인트'],
-  ['delivery-boxes', 1, 0, 48, 8, '공연 반입 상자 (1칸)', '컬러 테이프 + 운송 라벨 택배 박스 3단'],
-  ['traffic-cones', 1, 0, 48, 8, '안전 콘·차단봉 (1칸)', '반사띠 주황 콘 2개 + 흑황 안전바'],
-  ['trash-bin', 1, 0, 48, 8, '도시 분리수거함 (1칸 · 소형)', '허리 아래 높이 · 자판기와 선명한 크기 대비'],
+  ['street-lamp', 1, 0, 74, 42, '라이브 배너 가로등 (청록 · 69px)', 'agent-sprite-forge 1x · 1×2칸 수직 오버행 라이브 배너 가로등'],
+  ['street-lamp', 1, 1, 74, 42, '라이브 배너 가로등 (분홍 · 65px)', 'agent-sprite-forge 1x · 청록·분홍·황금 3종 배너 자동 혼합'],
+  ['street-lamp', 1, 2, 74, 42, '라이브 배너 가로등 (황금 · 63px)', 'agent-sprite-forge 1x · 황금 앙코르 배너 변형'],
+  ['vending-machine', 2, 0, 64, 26, '대형 와이드 자판기 (2칸 · 49px)', 'agent-sprite-forge 1x · 3단 음료·굿즈 진열창 + IC카드 단말'],
+  ['vending-machine', 2, 1, 64, 26, '쌍둥이 일본식 자판기 (2칸 · 47px)', 'agent-sprite-forge 1x · 청록 + 분홍 2대 나란히 배치 변형'],
+  ['kiosk-sign', 1, 0, 58, 20, '공연장 안내 키오스크 (43px)', 'agent-sprite-forge 1x · 발광 LIVE HALL 방향 토템'],
+  ['queue-fence', 2, 0, 48, 8, '공연장 대기 펜스 (2칸)', 'agent-sprite-forge 1x · 크롬 바리케이드 + WAIT LINE 안내판'],
+  ['street-bench', 2, 0, 48, 8, '거리 휴게 벤치 (2칸)', 'agent-sprite-forge 1x · 목재 슬랫 + 주철 팔걸이 + 공연 전단'],
+  ['planter', 1, 0, 48, 8, '가로수 화분 (1칸)', 'agent-sprite-forge 1x · 석재 화단 + 관목·꽃 포인트'],
+  ['delivery-boxes', 1, 0, 48, 8, '공연 반입 상자 (1칸)', 'agent-sprite-forge 1x · 컬러 테이프 + 운송 라벨 택배 박스 3단'],
+  ['traffic-cones', 1, 0, 48, 8, '안전 콘·차단봉 (1칸)', 'agent-sprite-forge 1x · 반사띠 주황 콘 2개 + 흑황 안전바'],
+  ['trash-bin', 1, 0, 48, 8, '도시 분리수거함 (1칸 · 소형)', 'agent-sprite-forge 1x · 허리 아래 높이 · 자판기와 선명한 크기 대비'],
 ];
 for (const [kind, span, variant, ch, baseY, title, sub] of propList) {
   addCard('props-grid', title, sub, span * 32 + 16, ch, 2.5, (ctx, p) => {
@@ -113,5 +117,6 @@ for (const [kind, span, variant, ch, baseY, title, sub] of propList) {
     drawCityStreetProp(p, kind, 8, baseY, span * 32, variant);
   });
 }
+});
 </script>
 </html>

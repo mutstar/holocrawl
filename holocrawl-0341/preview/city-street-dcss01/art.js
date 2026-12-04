@@ -1,6 +1,73 @@
-// Residual City 1-3F (Concert Venue Approach Street) — DCSS 32x32 pixel-art renderer.
-// Crisp 1px dark outlines, 3/4 depth, cool slate concrete walls (22px front face),
-// urban sidewalk paving, arched glass doors, 6 venue wall fixtures, and 9 crisp street props.
+// Residual City 1-3F (Concert Venue Approach Street) — DCSS 32x32 Full Sprite-Forge Renderer.
+// Repeating concrete walls (22px front face), sidewalk paving, and D-1 arched glass doors in Canvas code;
+// all 6 venue wall fixtures and 12 street prop variants rendered as crisp 1x agent-sprite-forge PNGs!
+
+const CS_ASSET_BASE = (() => {
+  const s = document.currentScript && document.currentScript.src;
+  return s ? s.replace(/[^/]*$/, '') + 'assets/forge/' : 'assets/forge/';
+})();
+const CS_FORGE_ENABLED = new URLSearchParams(location.search).get('art') !== 'code';
+const CS_FORGE_NAMES = [
+  'lamp_cyan', 'lamp_pink', 'lamp_gold',
+  'vending_wide', 'vending_twin', 'kiosk_sign',
+  'queue_fence', 'street_bench', 'planter',
+  'delivery_boxes', 'traffic_cones', 'trash_bin',
+  'wall_live_poster', 'wall_ticket_window', 'wall_venue_monitor',
+  'wall_ac_unit', 'wall_vent', 'wall_power_box',
+];
+const CS_FORGE_SPRITES = {};
+const CS_ASSET_LISTENERS = [];
+const CS_WALL_CANVASES = [];
+
+function isCityStreetForgeReady(name) {
+  if (!CS_FORGE_ENABLED) return false;
+  const img = CS_FORGE_SPRITES[name];
+  return Boolean(img && img.complete && img.naturalWidth > 0);
+}
+function allCityStreetSpritesComplete() {
+  if (!CS_FORGE_ENABLED) return true;
+  for (const n of CS_FORGE_NAMES) {
+    if (!CS_FORGE_SPRITES[n] || !CS_FORGE_SPRITES[n].complete) return false;
+  }
+  return true;
+}
+function paintWallSpriteCanvas(entry) {
+  const key = 'wall_' + entry.id.replace(/-/g, '_');
+  if (!isCityStreetForgeReady(key)) return false;
+  const img = CS_FORGE_SPRITES[key];
+  const ctx = entry.sprite.getContext('2d');
+  ctx.clearRect(0, 0, entry.w, 32);
+  ctx.imageSmoothingEnabled = false;
+  const dx = Math.floor((entry.w - img.naturalWidth) / 2);
+  const dy = Math.min(31 - img.naturalHeight, Math.max(8, 30 - img.naturalHeight));
+  // Subtle wall drop shadow behind fixture
+  ctx.fillStyle = 'rgba(12, 17, 23, 0.35)';
+  ctx.fillRect(dx + 1, dy + img.naturalHeight - 1, img.naturalWidth - 2, 2);
+  ctx.drawImage(img, dx, dy);
+  return true;
+}
+function checkCityStreetAssets() {
+  if (allCityStreetSpritesComplete()) {
+    for (const entry of CS_WALL_CANVASES) paintWallSpriteCanvas(entry);
+    for (const fn of CS_ASSET_LISTENERS.splice(0)) fn();
+  }
+}
+if (CS_FORGE_ENABLED) {
+  for (const n of CS_FORGE_NAMES) {
+    const img = new Image();
+    img.onload = img.onerror = checkCityStreetAssets;
+    img.src = `${CS_ASSET_BASE}${n}.png?v=2`;
+    CS_FORGE_SPRITES[n] = img;
+  }
+}
+function whenCityStreetAssetsReady(fn) {
+  if (allCityStreetSpritesComplete()) {
+    for (const entry of CS_WALL_CANVASES) paintWallSpriteCanvas(entry);
+    fn();
+  } else {
+    CS_ASSET_LISTENERS.push(fn);
+  }
+}
 
 function createCityStreetWallArt() {
   const specs = [
@@ -155,7 +222,10 @@ function createCityStreetWallArt() {
       p('#151b21', 15, 16, 1, 2);
       p('#dce8f0', 21, 17, 2, 3);
     }
-    return { ...spec, sprite };
+    const entry = { ...spec, sprite };
+    CS_WALL_CANVASES.push(entry);
+    paintWallSpriteCanvas(entry);
+    return entry;
   });
 }
 
@@ -536,6 +606,37 @@ function drawCityStreetProp(paint, kind, left, top, width, variantOverride) {
   h = (h ^ (h >>> 13)) >>> 0;
   const v = typeof variantOverride === 'number' ? variantOverride : h % 3;
 
+  // FULL SPRITE-FORGE MODE: draw 1x DCSS forged PNG directly onto canvas context!
+  if (CS_FORGE_ENABLED && paint && paint.ctx) {
+    let key = null;
+    if (kind === 'street-lamp') key = ['lamp_cyan', 'lamp_pink', 'lamp_gold'][v % 3];
+    else if (kind === 'vending-machine') key = (v % 2 === 1) ? 'vending_twin' : 'vending_wide';
+    else if (kind === 'kiosk-sign') key = 'kiosk_sign';
+    else if (kind === 'queue-fence') key = 'queue_fence';
+    else if (kind === 'street-bench') key = 'street_bench';
+    else if (kind === 'planter') key = 'planter';
+    else if (kind === 'delivery-boxes') key = 'delivery_boxes';
+    else if (kind === 'traffic-cones') key = 'traffic_cones';
+    else key = 'trash_bin';
+
+    if (key && isCityStreetForgeReady(key)) {
+      const img = CS_FORGE_SPRITES[key];
+      const ctx = paint.ctx;
+      ctx.imageSmoothingEnabled = false;
+      // Preserve warm translucent halo glow behind tall streetlamp heads!
+      if (kind === 'street-lamp') {
+        p('#ffe49922', 0, -34, 32, 18);
+        p('#ffe49914', -4, -30, 40, 22);
+      }
+      const shadowW = Math.min(width - 2, img.naturalWidth - 2);
+      p('#0b101688', Math.floor((width - shadowW) / 2), 26, shadowW, 4);
+      const dx = Math.floor((width - img.naturalWidth) / 2);
+      const dy = 29 - img.naturalHeight;
+      ctx.drawImage(img, left + dx, top + dy);
+      return;
+    }
+  }
+
   // Soft ground cast shadow (anchored to base tile row `top`)
   p('#0b101688', 2, 25, width - 4, 5);
 
@@ -915,6 +1016,7 @@ function drawCityStreet(context, map, zones, wallDecorations, extras, stairsUp, 
     context.fillStyle = color;
     context.fillRect(x, y, width, height);
   };
+  paint.ctx = context;
 
   // Wall fixtures (placed on clean 22px concrete walls)
   for (const { sprite, x, y } of wallDecorations) {

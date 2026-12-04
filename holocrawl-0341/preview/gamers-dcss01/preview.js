@@ -114,7 +114,7 @@
   let started = false;
   let loaded = 0;
   const checkReady = () => {
-    if (!started && loaded >= 3) {
+    if (!started && loaded >= 4) {
       started = true;
       generate();
     }
@@ -123,5 +123,6 @@
   if (stairsUp.complete) loaded++; else stairsUp.onload = stairsUp.onerror = onAsset;
   if (stairsDown.complete) loaded++; else stairsDown.onload = stairsDown.onerror = onAsset;
   whenGamersAssetsReady(onAsset);
+  if (typeof whenCityStreetAssetsReady === 'function') whenCityStreetAssetsReady(onAsset); else loaded++;
   checkReady();
 })();
