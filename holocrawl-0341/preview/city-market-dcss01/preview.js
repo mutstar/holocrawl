@@ -109,9 +109,17 @@
       draw();
     };
   }
+  let started = false;
   let loaded = 0;
-  const ready = () => { if (++loaded >= 2) generate(); };
-  stairsUp.onload = stairsUp.onerror = ready;
-  stairsDown.onload = stairsDown.onerror = ready;
-  if (stairsUp.complete && stairsDown.complete) generate();
+  const checkReady = () => {
+    if (!started && loaded >= 3) {
+      started = true;
+      generate();
+    }
+  };
+  const onAsset = () => { loaded++; checkReady(); };
+  if (stairsUp.complete) loaded++; else stairsUp.onload = stairsUp.onerror = onAsset;
+  if (stairsDown.complete) loaded++; else stairsDown.onload = stairsDown.onerror = onAsset;
+  if (typeof whenCityMarketAssetsReady === 'function') whenCityMarketAssetsReady(onAsset); else loaded++;
+  checkReady();
 })();

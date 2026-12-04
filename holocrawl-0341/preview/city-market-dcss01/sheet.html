@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <meta charset="utf-8">
+<link rel="icon" href="data:,">
 <title>잔향도시 4-7층 · 굿즈 상점가 도트 요소 시트</title>
 <style>
   * { box-sizing: border-box; }
@@ -26,8 +27,9 @@
 <script src="../city-market124/generator.js"></script>
 <script src="../city-market124/members.js"></script>
 <script src="../floor-overgrowth.js"></script>
-<script src="art.js?v=2"></script>
+<script src="art.js?v=4"></script>
 <script>
+whenCityMarketAssetsReady(() => {
 const mode = new URLSearchParams(location.search).get('mode') || 'all';
 if (mode === 'walls') document.getElementById('props-section').classList.add('hidden');
 if (mode === 'props') document.getElementById('walls-section').classList.add('hidden');
@@ -43,6 +45,7 @@ function addCard(parentId, title, sub, w, h, scale, drawFn) {
   const ctx = c.getContext('2d');
   ctx.imageSmoothingEnabled = false;
   const p = (col, x, y, ww, hh) => { ctx.fillStyle = col; ctx.fillRect(x, y, ww, hh); };
+  p.ctx = ctx;
   drawFn(ctx, p);
   card.appendChild(c);
   const lbl = document.createElement('div');
@@ -95,14 +98,16 @@ addCard('base-grid', 'D-1 세로문 (열림)', '위·아래 난간 캡 + 아치 
 
 // 2. Storefront Wall Fixtures (7 types)
 const wallList = [
-  ['acrylic-window', 2, 4, 101, '아크릴 스탠드 쇼윈도', '멤버색 3인 아크릴 피규어 · LED 조명'],
-  ['shirt-window', 2, 4, 202, '멤버색 티셔츠 진열창', '행거 3벌 + 가슴 로고 프린트'],
-  ['goods-awning', 2, 4, 303, '스트라이프 어닝 굿즈 숍', '줄무늬 어닝 + 카운터 봉제·굿즈'],
-  ['poster-wall', 2, 5, 404, '굿즈 발매 포스터 쇼케이스', '멤버색 3종 신작 포스터 게시판'],
-  ['half-shutter', 2, 6, 505, '반쯤 내린 철제 셔터', '셔터 아래로 보이는 어두운 재고 박스'],
-  ['closed-shutter', 2, 7, 606, '닫힌 철제 셔터 (7층)', '자물쇠·폐점 안내지·녹 얼룩 노후화'],
-  ['arcade-sign', 1, 4, 707, '돌출 네온 간판 (4-5층)', '발광 상점 미니 간판'],
-  ['arcade-sign', 1, 7, 808, '셔터 제어반 (6-7층)', '뒷골목·셔터 거리 설비 배전함'],
+  ['acrylic-window', 2, 4, 101, '아크릴 스탠드 쇼윈도', 'Astra + sprite-forge · 3인 아크릴 피규어 LED 조명'],
+  ['shirt-window', 2, 4, 202, '멤버색 티셔츠 진열창', 'Astra + sprite-forge · 행거 3벌 + 가슴 로고 프린트'],
+  ['goods-awning', 2, 4, 304, '스트라이프 어닝 굿즈 숍 (청록)', 'Astra + sprite-forge · 시안 줄무늬 어닝 + 굿즈 카운터'],
+  ['goods-awning', 2, 4, 303, '스트라이프 어닝 굿즈 숍 (크림슨)', 'Astra + sprite-forge · 레드 줄무늬 어닝 + 굿즈 카운터'],
+  ['poster-wall', 2, 5, 404, '굿즈 발매 포스터 쇼케이스', 'Astra + sprite-forge · 3종 신작 포스터 게시판'],
+  ['half-shutter', 2, 6, 505, '반쯤 내린 철제 셔터', 'Astra + sprite-forge · 셔터 아래 어두운 재고 박스'],
+  ['closed-shutter', 2, 5, 601, '닫힌 철제 셔터 (4-5층)', 'Astra + sprite-forge · 깔끔한 아연 셔터 + 자물쇠'],
+  ['closed-shutter', 2, 7, 608, '닫힌 철제 셔터 (7층 노후)', 'Astra + sprite-forge · 폐점 안내지·녹 얼룩 노후화'],
+  ['arcade-sign', 1, 4, 707, '돌출 네온 간판 (4-5층)', 'Astra + sprite-forge · 발광 상점 미니 간판'],
+  ['arcade-sign', 1, 7, 808, '셔터 제어반 (6-7층)', 'Astra + sprite-forge · 뒷골목·셔터 거리 설비 배전함'],
 ];
 for (const [id, span, lvl, seedInt, title, sub] of wallList) {
   addCard('walls-grid', title, sub, span * 32, 64, 2.5, (ctx, p) => {
@@ -114,20 +119,25 @@ for (const [id, span, lvl, seedInt, title, sub] of wallList) {
   });
 }
 
-// 3. Floor Merch & Logistics Props (12 types, showing true vertical scale hierarchy!)
+// 3. Floor Merch & Logistics Props (12 kinds · 17 Astra+sprite-forge variants, true vertical scale hierarchy!)
 const propList = [
-  ['arcade-lamp', 1, 4, 0, 72, 36, '상점가 아케이드등 (60px)', '1×2 수직 오버행 · 쌍구 조명 + GOODS 배너'],
-  ['gacha-bank', 2, 4, 1, 64, 24, '대형 가챠 머신 4연대 (2칸·46px)', '2단 투명 캡슐 돔 + 크롬 다이얼'],
-  ['acrylic-showcase', 2, 4, 2, 64, 24, '대형 유리 아크릴 진열장 (2칸·44px)', 'LED 2단 아크릴 스탠드 + 피규어 박스'],
-  ['cargo-rolltainer', 2, 6, 3, 64, 24, '대형 물류 롤테이너 (2칸·42px)', '6-7층 철망 운반 카트 + 상자·오리콘 적재'],
-  ['apparel-rack', 2, 5, 4, 56, 16, '멤버색 후드·티셔츠 랙 (2칸·38px)', '크롬 행거 5벌 + 하단 접은 의류 선반'],
-  ['badge-pegboard', 1, 5, 5, 56, 16, '캔배지·키링 진열판 (1칸·36px)', '반짝이는 멤버색 캔배지 12종 타공판'],
-  ['plush-wagon', 2, 4, 6, 48, 8, '봉제인형 세일 왜건 (2칸·28px)', '토끼·고양이 귀 인형 5종 + SALE 안내판'],
-  ['poster-bin', 1, 5, 7, 48, 8, '포스터 롤 진열통 (1칸·28px)', '고무줄로 묶인 컬러 라이브 포스터 통'],
-  ['folding-crates', 1, 6, 8, 48, 8, '접이식 물류 컨테이너 (1칸·28px)', '청색·황색 통풍 오리콘 상자 2단'],
-  ['delivery-boxes', 1, 6, 1, 48, 8, '개봉한 굿즈 배송 상자 (1칸·26px)', '컬러 테이프 + 개봉 박스 속 굿즈'],
-  ['shopping-bags', 1, 4, 9, 44, 6, '굿즈 쇼핑백 묶음 (1칸·20px)', '허리 아래 소형 · 로고 종이백 2개'],
-  ['trash-cluster', 1, 6, 10, 44, 6, '쓰레기봉투·폐박스 (1칸·20px)', '6-7층 뒷골목 묶인 봉투 + 접은 박스'],
+  ['arcade-lamp', 1, 4, 0, 76, 44, '상점가 아케이드등 (오렌지 · 68px)', 'Astra + sprite-forge 1x · 쌍구 조명 + GOODS 배너'],
+  ['arcade-lamp', 1, 4, 1, 76, 44, '상점가 아케이드등 (분홍 · 68px)', 'Astra + sprite-forge 1x · 4-6층 분홍 배너 변형'],
+  ['arcade-lamp', 1, 7, 0, 76, 44, '상점가 아케이드등 (7층 소등 · 68px)', 'Astra + sprite-forge 1x · 폐점 7층 불 꺼진 가로등'],
+  ['gacha-bank', 2, 4, 1, 66, 28, '대형 가챠 머신 4연대 (2칸·52px)', 'Astra + sprite-forge 1x · 2단 투명 캡슐 돔 + 크롬 다이얼'],
+  ['acrylic-showcase', 2, 4, 2, 66, 28, '대형 유리 아크릴 진열장 (2칸·48px)', 'Astra + sprite-forge 1x · LED 2단 아크릴 스탠드 + 피규어 박스'],
+  ['cargo-rolltainer', 2, 6, 3, 66, 28, '대형 물류 롤테이너 (2칸·48px)', 'Astra + sprite-forge 1x · 6-7층 철망 운반 카트 + 상자·오리콘'],
+  ['apparel-rack', 2, 5, 0, 58, 18, '멤버색 후드·티셔츠 랙 (2칸·41px)', 'Astra + sprite-forge 1x · 크롬 행거 5벌 + 하단 접은 의류'],
+  ['apparel-rack', 2, 7, 1, 58, 18, '반쯤 빈 의류 랙 (7층 · 42px)', 'Astra + sprite-forge 1x · 폐점 7층 빈 행거 3개 + 남은 후드 1벌'],
+  ['badge-pegboard', 1, 5, 5, 58, 18, '캔배지·키링 진열판 (1칸·40px)', 'Astra + sprite-forge 1x · 반짝이는 캔배지 12종 타공판'],
+  ['plush-wagon', 2, 4, 6, 52, 12, '봉제인형 세일 왜건 (2칸·34px)', 'Astra + sprite-forge 1x · 토끼·고양이 인형 5종 + SALE 안내판'],
+  ['poster-bin', 1, 5, 7, 50, 10, '포스터 롤 진열통 (1칸·30px)', 'Astra + sprite-forge 1x · 고무줄로 묶인 컬러 라이브 포스터 통'],
+  ['folding-crates', 1, 6, 8, 50, 10, '접이식 물류 컨테이너 (1칸·29px)', 'Astra + sprite-forge 1x · 청색·황색 통풍 오리콘 상자 2단'],
+  ['delivery-boxes', 1, 6, 1, 50, 10, '개봉한 굿즈 배송 상자 (1칸·28px)', 'Astra + sprite-forge 1x · 컬러 테이프 + 개봉 박스 속 굿즈'],
+  ['delivery-boxes', 1, 6, 0, 50, 10, '밀봉 굿즈 배송 상자 (1칸·26px)', 'Astra + sprite-forge 1x · 컬러 테이프 3단 밀봉 배송 상자'],
+  ['shopping-bags', 1, 4, 9, 44, 6, '굿즈 쇼핑백 묶음 (1칸·22px)', 'Astra + sprite-forge 1x · 허리 아래 소형 · 로고 종이백 2개'],
+  ['trash-cluster', 1, 4, 10, 44, 6, '아케이드 분리수거함 (4-5층·21px)', 'Astra + sprite-forge 1x · 4-5층 깔끔한 실내 분리수거함'],
+  ['trash-cluster', 1, 6, 10, 44, 6, '쓰레기봉투·폐박스 (6-7층·19px)', 'Astra + sprite-forge 1x · 6-7층 뒷골목 묶인 봉투 + 접은 박스'],
 ];
 for (const [kind, span, lvl, variant, ch, baseY, title, sub] of propList) {
   addCard('props-grid', title, sub, span * 32 + 16, ch, 2.5, (ctx, p) => {
@@ -136,5 +146,6 @@ for (const [kind, span, lvl, variant, ch, baseY, title, sub] of propList) {
     drawMarketProp(p, kind, 8, baseY, span * 32, lvl, variant);
   });
 }
+});
 </script>
 </html>

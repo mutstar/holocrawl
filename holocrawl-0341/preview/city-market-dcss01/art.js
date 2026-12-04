@@ -1,10 +1,58 @@
-// Residual City 4-7F (Goods Shopping Arcade) — DCSS 32x32 pixel-art renderer.
-// Follows approved Residual City standards:
-// - 22px front-face commercial arcade tile walls + 4px concrete parapet roof borders (progressive 4F->7F wear)
-// - Clean dark terrazzo shopping arcade floor (zero 1-2px noisy dots)
-// - Approved D-1 identical 28x32px arched double doors (horizontal 2px wall returns / vertical 4px parapet caps + 2px cheeks)
-// - 7 crisp storefront wall fixtures using live MarketMembers color palettes (progressive 4F->7F shutter ratio)
-// - 12 crisp DCSS props with true architectural vertical scale hierarchy (60px lamp > 46px gacha > 44px showcase > 42px rolltainer > 38px apparel > 20px bags/bins)
+// Residual City 4-7F (Goods Shopping Arcade) — DCSS 32x32 Astra + Full Sprite-Forge Renderer.
+// Repeating 22px commercial arcade walls, calm large-slab 32x32/64x32 terrazzo floor, 360-deg random-walker wear,
+// FloorOvergrowth, and D-1 28x32 arched glass doors in Canvas code;
+// all 17 merch/logistics prop variants and 10 storefront/shutter/sign wall fixtures as 1x Astra+sprite-forge PNGs!
+
+const CM_ASSET_BASE = (() => {
+  const s = document.currentScript && document.currentScript.src;
+  return s ? s.replace(/[^/]*$/, '') + 'assets/forge/' : 'assets/forge/';
+})();
+const CM_FORGE_ENABLED = new URLSearchParams(location.search).get('art') !== 'code';
+const CM_FORGE_NAMES = [
+  'arcade_lamp_orange', 'arcade_lamp_pink', 'arcade_lamp_dim',
+  'gacha_bank', 'acrylic_showcase', 'cargo_rolltainer',
+  'apparel_rack_full', 'apparel_rack_empty', 'badge_pegboard',
+  'plush_wagon', 'poster_bin', 'folding_crates',
+  'boxes_open', 'boxes_closed', 'shopping_bags',
+  'trash_bags', 'recycling_bin',
+  'wall_acrylic_window', 'wall_shirt_window',
+  'wall_goods_awning_cyan', 'wall_goods_awning_red',
+  'wall_poster_wall', 'wall_half_shutter',
+  'wall_closed_shutter', 'wall_closed_shutter_aged',
+  'wall_arcade_sign', 'wall_shutter_box',
+];
+const CM_FORGE_SPRITES = {};
+const CM_ASSET_LISTENERS = [];
+
+function isCityMarketForgeReady(name) {
+  if (!CM_FORGE_ENABLED) return false;
+  const img = CM_FORGE_SPRITES[name];
+  return Boolean(img && img.complete && img.naturalWidth > 0);
+}
+function allCityMarketSpritesComplete() {
+  if (!CM_FORGE_ENABLED) return true;
+  for (const n of CM_FORGE_NAMES) {
+    if (!CM_FORGE_SPRITES[n] || !CM_FORGE_SPRITES[n].complete) return false;
+  }
+  return true;
+}
+function checkCityMarketAssets() {
+  if (allCityMarketSpritesComplete()) {
+    for (const fn of CM_ASSET_LISTENERS.splice(0)) fn();
+  }
+}
+if (CM_FORGE_ENABLED) {
+  for (const n of CM_FORGE_NAMES) {
+    const img = new Image();
+    img.onload = img.onerror = checkCityMarketAssets;
+    img.src = `${CM_ASSET_BASE}${n}.png?v=1`;
+    CM_FORGE_SPRITES[n] = img;
+  }
+}
+function whenCityMarketAssetsReady(fn) {
+  if (allCityMarketSpritesComplete()) fn();
+  else CM_ASSET_LISTENERS.push(fn);
+}
 
 const MARKET_FALLBACK_COLORS = [
   '#49E0F4', '#FF8FDF', '#7EC2FE', '#FEE039', '#BA2C2B', '#B190FC',
@@ -61,6 +109,34 @@ function renderMarketWallFixtureSprite(id, seedInt, level) {
   const p = (c, x, y, ww, hh) => { ctx.fillStyle = c; ctx.fillRect(x, y, ww, hh); };
   const cols = pickMarketColors(seedInt, 4);
   const dim = level >= 7;
+
+  // FULL SPRITE-FORGE MODE: draw 1x Astra+sprite-forge storefront/shutter PNG centered cleanly in 22px wall face!
+  if (CM_FORGE_ENABLED) {
+    const mixBit = ((seedInt >>> 3) ^ (seedInt >>> 7) ^ (seedInt >>> 11)) & 1;
+    let key = null;
+    if (id === 'acrylic-window') key = 'wall_acrylic_window';
+    else if (id === 'shirt-window') key = 'wall_shirt_window';
+    else if (id === 'goods-awning') key = mixBit === 0 ? 'wall_goods_awning_cyan' : 'wall_goods_awning_red';
+    else if (id === 'poster-wall') key = 'wall_poster_wall';
+    else if (id === 'half-shutter') key = 'wall_half_shutter';
+    else if (id === 'closed-shutter') key = (level >= 6 && mixBit === 0) ? 'wall_closed_shutter_aged' : 'wall_closed_shutter';
+    else key = (level <= 5 || (seedInt % 3 === 0)) ? 'wall_arcade_sign' : 'wall_shutter_box';
+
+    if (key && isCityMarketForgeReady(key)) {
+      const img = CM_FORGE_SPRITES[key];
+      const dx = Math.floor((w - img.naturalWidth) / 2);
+      const dy = Math.min(31 - img.naturalHeight, Math.max(8, 30 - img.naturalHeight));
+      ctx.fillStyle = 'rgba(12, 17, 23, 0.36)';
+      ctx.fillRect(dx + 1, dy + img.naturalHeight - 1, img.naturalWidth - 2, 2);
+      ctx.drawImage(img, dx, dy);
+      // Subtle dimmed glass mood on abandoned 7F open shopfronts
+      if (dim && id !== 'closed-shutter' && id !== 'half-shutter' && key !== 'wall_shutter_box') {
+        ctx.fillStyle = 'rgba(14, 20, 28, 0.24)';
+        ctx.fillRect(dx + 2, dy + 2, Math.max(1, img.naturalWidth - 4), Math.max(1, img.naturalHeight - 4));
+      }
+      return sprite;
+    }
+  }
 
   if (id === 'acrylic-window') {
     // 64x32 illuminated Hololive Acrylic Stand Glass Shopfront Showcase
@@ -395,8 +471,10 @@ function marketRng(seedStr) {
 let _marketFloorVariants = null;
 function getMarketFloorVariants() {
   if (_marketFloorVariants) return _marketFloorVariants;
-  // 4 distinct base arcade terrazzo tile patterns x 4 rotations (0, 90, 180, 270) = 16 seamless variants!
-  const bases = [];
+  // Calm large-slab (32x32 & 64x32 wide) brushed commercial arcade terrazzo paving:
+  // 4 broad subtle warm slate-indigo terrazzo washes x 4 rotations = 16 seamless non-repeating slab faces!
+  // Zero tiny 16px quartered sub-squares or dizzy patchwork!
+  const surfaces = [];
   for (let b = 0; b < 4; b++) {
     const c = document.createElement('canvas');
     c.width = 32;
@@ -405,61 +483,29 @@ function getMarketFloorVariants() {
     ctx.imageSmoothingEnabled = false;
     const p = (col, x, y, w, h) => { ctx.fillStyle = col; ctx.fillRect(x, y, w, h); };
 
-    // Base terrazzo tone subtle variation across quadrants (no bright 1-2px confetti specks!)
-    const qCols =
-      b === 0
-        ? ['#333843', '#363c48', '#353b47', '#323742']
-        : b === 1
-          ? ['#353b46', '#313641', '#343a45', '#373d49']
-          : b === 2
-            ? ['#323843', '#363c47', '#333944', '#313640']
-            : ['#363c48', '#333843', '#373e4a', '#323742'];
-    p(qCols[0], 0, 0, 16, 16);
-    p(qCols[1], 16, 0, 16, 16);
-    p(qCols[2], 0, 16, 16, 16);
-    p(qCols[3], 16, 16, 16, 16);
+    // Distinct commercial shopping-arcade brushed indigo-charcoal terrazzo tone (warmer/richer than 1-3F outdoor slate!)
+    const baseCol = b === 0 ? '#333844' : b === 1 ? '#363b48' : b === 2 ? '#313642' : '#353a46';
+    p(baseCol, 0, 0, 32, 32);
 
-    // Subtle matte stone-slab tonal bands inside specific base tiles so floor never feels plastic-flat
-    if (b === 1) {
-      p('#2e333d', 2, 3, 11, 5);
-      p('#3b424f', 19, 20, 10, 6);
+    // Broad calm satin terrazzo tonal wash (2-3 steps from base, ZERO noisy 1-2px bright confetti!)
+    if (b === 0) {
+      p('#2f3440', 3, 4, 15, 11);
+      p('#383e4c', 14, 16, 14, 12);
+      p('#2e333e', 5, 22, 9, 6);
+    } else if (b === 1) {
+      p('#3a404e', 4, 3, 18, 9);
+      p('#303541', 12, 14, 16, 13);
+      p('#393f4d', 3, 21, 11, 7);
     } else if (b === 2) {
-      p('#3b424f', 2, 19, 12, 7);
-      p('#2e333d', 18, 4, 11, 8);
-    } else if (b === 3) {
-      p('#2d323c', 4, 4, 9, 9);
-      p('#3c4350', 18, 18, 10, 9);
-    }
-
-    // Crisp commercial terrazzo grout seams (varied slightly on b===2 for natural offset rhythm!)
-    p('#232730', 0, 0, 32, 1);
-    p('#232730', 0, 16, 32, 1);
-    p('#232730', 0, 0, 1, 32);
-    if (b === 2) {
-      // Staggered half-brick commercial slab on upper half, full slab on lower half
-      p('#232730', 16, 0, 1, 16);
-      p('#232730', 24, 16, 1, 16);
+      p('#373d4a', 11, 5, 17, 12);
+      p('#2d323e', 3, 14, 14, 13);
+      p('#353b47', 18, 22, 10, 6);
     } else {
-      p('#232730', 16, 0, 1, 32);
+      p('#2f3440', 14, 3, 14, 14);
+      p('#383e4c', 4, 12, 16, 14);
+      p('#2e333f', 15, 21, 12, 7);
     }
-
-    // Soft top-left architectural bevels (varies subtly per base variant)
-    const hi = b === 3 ? '#404755' : '#434a58';
-    p(hi, 1, 1, 14, 1);
-    p(hi, 17, 1, 14, 1);
-    if (b === 2) {
-      p(hi, 1, 17, 22, 1);
-      p(hi, 25, 17, 6, 1);
-    } else {
-      p(hi, 1, 17, 14, 1);
-      p(hi, 17, 17, 14, 1);
-    }
-    // Subtle corner wear shading on b === 3
-    if (b === 3) {
-      p('#282d37', 12, 12, 4, 4);
-      p('#20242d', 14, 14, 2, 2);
-    }
-    bases.push(c);
+    surfaces.push(c);
   }
 
   const variants = [];
@@ -470,9 +516,15 @@ function getMarketFloorVariants() {
       c.height = 32;
       const ctx = c.getContext('2d');
       ctx.imageSmoothingEnabled = false;
+      ctx.save();
       ctx.translate(16, 16);
       ctx.rotate((rot * Math.PI) / 2);
-      ctx.drawImage(bases[b], -16, -16);
+      ctx.drawImage(surfaces[b], -16, -16);
+      ctx.restore();
+
+      const p = (col, x, y, w, h) => { ctx.fillStyle = col; ctx.fillRect(x, y, w, h); };
+      if ((b + rot) % 5 === 0) p('#2b303b', 26, 26, 4, 4);
+      else if ((b + rot) % 7 === 0) p('#3b4250', 3, 3, 6, 4);
       variants.push(c);
     }
   }
@@ -481,19 +533,66 @@ function getMarketFloorVariants() {
 }
 
 function drawMarketFloorTile(pOrCtx, left, top, x, y, level, isPromenade, seedStr) {
-  const idx = marketCoordHash(seedStr || 'market', 'floor16', x, y) % 16;
-  if (pOrCtx && typeof pOrCtx.drawImage === 'function') {
-    const tiles = getMarketFloorVariants();
-    pOrCtx.drawImage(tiles[idx], left, top);
-    if (isPromenade) {
-      pOrCtx.fillStyle = 'rgba(130, 148, 172, 0.08)';
-      pOrCtx.fillRect(left, top, 32, 32);
+  const seed = seedStr || 'market';
+  const idx = marketCoordHash(seed, 'floor16', x, y) % 16;
+  const tiles = getMarketFloorVariants();
+
+  // Calm large commercial terrazzo slabs (32x32 & occasional 64x32 wide mall tiles — ZERO tiny busy grid!)
+  const rowShift = (y & 1);
+  const pairIndex = Math.floor((x + rowShift) / 2);
+  const isRightHalfOfPair = ((x + rowShift) & 1) === 1;
+  const mergeWithLeft = isRightHalfOfPair && (marketCoordHash(seed, 'wide64', pairIndex, y) % 100) < 48;
+  const subtleTint = marketCoordHash(seed, 'slabTone', mergeWithLeft ? x - 1 : x, y) % 5;
+
+  function paintSlabOnto(ctx) {
+    ctx.drawImage(tiles[idx], left, top);
+    if (subtleTint === 0) {
+      ctx.fillStyle = 'rgba(18, 22, 30, 0.09)';
+      ctx.fillRect(left, top, 32, 32);
+    } else if (subtleTint === 1) {
+      ctx.fillStyle = 'rgba(165, 178, 208, 0.05)';
+      ctx.fillRect(left, top, 32, 32);
     }
+    if (isPromenade) {
+      ctx.fillStyle = 'rgba(148, 166, 196, 0.08)';
+      ctx.fillRect(left, top, 32, 32);
+    }
+    // Soft low-contrast satin brass-tinted mall joint & gentle top bevel
+    ctx.fillStyle = '#252934';
+    ctx.fillRect(left, top, 32, 1);
+    ctx.fillStyle = '#3f4555';
+    ctx.fillRect(left + (mergeWithLeft ? 0 : 1), top + 1, mergeWithLeft ? 32 : 31, 1);
+    if (!mergeWithLeft) {
+      ctx.fillStyle = '#252934';
+      ctx.fillRect(left, top, 1, 32);
+      ctx.fillStyle = 'rgba(160, 174, 204, 0.07)';
+      ctx.fillRect(left + 1, top + 2, 1, 29);
+    }
+  }
+
+  if (pOrCtx && typeof pOrCtx.drawImage === 'function') {
+    paintSlabOnto(pOrCtx);
     return;
   }
-  // Fallback paint-fn path (used by sheet.html small cards)
-  const tiles = getMarketFloorVariants();
-  const data = tiles[idx].getContext('2d').getImageData(0, 0, 32, 32).data;
+  if (pOrCtx && pOrCtx.ctx && typeof pOrCtx.ctx.drawImage === 'function') {
+    paintSlabOnto(pOrCtx.ctx);
+    return;
+  }
+  const tmp = document.createElement('canvas');
+  tmp.width = 32;
+  tmp.height = 32;
+  const tctx = tmp.getContext('2d');
+  tctx.imageSmoothingEnabled = false;
+  tctx.drawImage(tiles[idx], 0, 0);
+  tctx.fillStyle = '#252934';
+  tctx.fillRect(0, 0, 32, 1);
+  tctx.fillStyle = '#3f4555';
+  tctx.fillRect(mergeWithLeft ? 0 : 1, 1, mergeWithLeft ? 32 : 31, 1);
+  if (!mergeWithLeft) {
+    tctx.fillStyle = '#252934';
+    tctx.fillRect(0, 0, 1, 32);
+  }
+  const data = tctx.getImageData(0, 0, 32, 32).data;
   for (let py = 0; py < 32; py++) {
     for (let px = 0; px < 32; px++) {
       const i = (py * 32 + px) * 4;
@@ -939,6 +1038,43 @@ function drawMarketProp(paint, kind, left, top, width, level, variantOverride) {
   const v = typeof variantOverride === 'number' ? variantOverride : h % 6;
   const cols = pickMarketColors(h + (variantOverride || 0) * 19, 6);
   const dim = level >= 7;
+
+  // FULL SPRITE-FORGE MODE: draw 1x Astra+sprite-forge merch & logistics PNG directly onto canvas!
+  if (CM_FORGE_ENABLED && paint && paint.ctx) {
+    let key = null;
+    if (kind === 'arcade-lamp') {
+      key = dim ? 'arcade_lamp_dim' : (v % 2 === 0 ? 'arcade_lamp_orange' : 'arcade_lamp_pink');
+    } else if (kind === 'gacha-bank') key = 'gacha_bank';
+    else if (kind === 'acrylic-showcase') key = 'acrylic_showcase';
+    else if (kind === 'cargo-rolltainer') key = 'cargo_rolltainer';
+    else if (kind === 'apparel-rack') {
+      key = (level >= 7 && (typeof variantOverride === 'number' ? variantOverride % 2 === 1 : h % 2 === 1))
+        ? 'apparel_rack_empty'
+        : 'apparel_rack_full';
+    } else if (kind === 'badge-pegboard') key = 'badge_pegboard';
+    else if (kind === 'plush-wagon') key = 'plush_wagon';
+    else if (kind === 'poster-bin') key = 'poster_bin';
+    else if (kind === 'folding-crates') key = 'folding_crates';
+    else if (kind === 'delivery-boxes') key = (v % 2 === 0) ? 'boxes_closed' : 'boxes_open';
+    else if (kind === 'shopping-bags') key = 'shopping_bags';
+    else key = (level <= 5) ? 'recycling_bin' : 'trash_bags';
+
+    if (key && isCityMarketForgeReady(key)) {
+      const img = CM_FORGE_SPRITES[key];
+      const ctx = paint.ctx;
+      ctx.imageSmoothingEnabled = false;
+      if (kind === 'arcade-lamp' && !dim) {
+        p('#ffe8a624', 0, -34, 32, 18);
+        p('#ffe8a614', -4, -30, 40, 22);
+      }
+      const shadowW = Math.min(width - 2, img.naturalWidth - 2);
+      p('#0b101688', Math.floor((width - shadowW) / 2), 26, shadowW, 4);
+      const dx = Math.floor((width - img.naturalWidth) / 2);
+      const dy = 29 - img.naturalHeight;
+      ctx.drawImage(img, left + dx, top + dy);
+      return;
+    }
+  }
 
   // Ground contact shadow anchored cleanly to base tile row
   p('#0b101688', 2, 25, width - 4, 5);
@@ -1435,6 +1571,7 @@ function drawCityMarket(context, map, zones, wallDecorations, extras, stairsUp, 
     context.fillStyle = color;
     context.fillRect(x, y, width, height);
   };
+  paint.ctx = context;
 
   // Storefront wall fixtures (windows, awnings, posters, half/closed shutters)
   for (const dec of wallDecorations) {
