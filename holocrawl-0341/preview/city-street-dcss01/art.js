@@ -56,7 +56,7 @@ if (CS_FORGE_ENABLED) {
   for (const n of CS_FORGE_NAMES) {
     const img = new Image();
     img.onload = img.onerror = checkCityStreetAssets;
-    img.src = `${CS_ASSET_BASE}${n}.png?v=2`;
+    img.src = `${CS_ASSET_BASE}${n}.png?v=3`;
     CS_FORGE_SPRITES[n] = img;
   }
 }
@@ -287,20 +287,8 @@ function drawCityWallTile(p, left, top, level, seedHash, edges) {
     p('#202830', left + 31, top + 6, 1, 25);
   }
 
-  // Subtle floor-progressive urban wear (1F pristine, 2F slight hairline crack, 3F deeper cracks/scuffs)
-  if (level >= 2 && (seedHash % 5 === 0)) {
-    const cx = 8 + (seedHash % 14);
-    p('#232c33', left + cx, top + 15, 1, 4);
-    p('#232c33', left + cx + 1, top + 19, 1, 4);
-    p('#6d7f8a', left + cx + 1, top + 16, 1, 3);
-  }
-  if (level >= 3 && (seedHash % 4 === 1)) {
-    const cx = 6 + (seedHash % 16);
-    p('#1c242b', left + cx, top + 12, 2, 1);
-    p('#1c242b', left + cx + 2, top + 13, 1, 5);
-    p('#1c242b', left + cx + 3, top + 18, 2, 3);
-    p('#3c4a46', left + cx, top + 27, 6, 2);
-  }
+  // Wall weathering (2F-3F) is applied map-wide via independent 360-deg random-walker fractures (drawCityWallWear),
+  // avoiding any repeated per-tile crack stencil!
 }
 
 function drawCityWallRoof(p, left, top, openN, openW, openE, diagNW, diagNE, capSouth) {
@@ -357,32 +345,400 @@ function drawCityWallRoof(p, left, top, openN, openW, openE, diagNW, diagNE, cap
   }
 }
 
-function drawCityFloorTile(p, left, top, x, y, level, isPlaza) {
-  // Clean dark urban concert-approach sidewalk flagstones (zero noisy stray dots!)
-  const v = (x * 17 + y * 29 + x * y) & 7;
-  const col = isPlaza
-    ? (v % 2 === 0 ? '#3a414b' : '#3e4650')
-    : (v % 2 === 0 ? '#30363f' : '#343b44');
-  p(col, left, top, 32, 32);
-  // Interlocking rectangular paving joints (staggered brick sidewalk pattern)
-  p('#22272f', left, top, 32, 1);
-  p('#22272f', left, top + 16, 32, 1);
-  const seam1 = (y % 2 === 0) ? 0 : 16;
-  const seam2 = (y % 2 === 0) ? 16 : 0;
-  p('#22272f', left + seam1, top, 1, 16);
-  p('#22272f', left + seam2, top + 16, 1, 16);
-  // Subtle top bevel along flagstones (plaza uses warmer clean cut-stone edge)
-  p(isPlaza ? '#4d5663' : '#404854', left + 1, top + 1, 30, 1);
-  p(isPlaza ? '#4d5663' : '#404854', left + 1, top + 17, 30, 1);
+// ---------- 16-VARIANT NON-REPEATING URBAN SIDEWALK MIXER (RandomFloor 4 bases x 4 rotations) ----------
 
-  // Subtle floor-progressive architectural pavement wear only (2F hairline crack, 3F deeper crack + tiny moss)
-  const h = (x * 31 + y * 13) & 63;
-  if (level >= 2 && h % 13 === 0) {
-    p('#1d2229', left + 8, top + 20, 6, 1);
-    p('#1d2229', left + 13, top + 21, 3, 2);
-    if (level >= 3 && h % 26 === 0) {
-      p('#3f6142', left + 12, top + 19, 2, 2);
-      p('#629459', left + 12, top + 18, 1, 1);
+function cityCoordHash(seedStr, salt, x, y) {
+  let h = 2166136261;
+  const s = `${seedStr}:${salt}`;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  h = Math.imul(h ^ x, 0x85ebca6b);
+  h = Math.imul(h ^ y, 0xc2b2ae35);
+  h ^= h >>> 16;
+  h = Math.imul(h, 0x7feb352d);
+  h ^= h >>> 15;
+  h = Math.imul(h, 0x846ca68b);
+  return (h ^ (h >>> 16)) >>> 0;
+}
+
+function cityRng(seedStr) {
+  let n = 2166136261;
+  for (let i = 0; i < seedStr.length; i++) n = Math.imul(n ^ seedStr.charCodeAt(i), 16777619);
+  return () => {
+    n = (n + 0x6d2b79f5) | 0;
+    let t = Math.imul(n ^ (n >>> 15), 1 | n);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+let _cityFloorVariants = null;
+function getCityFloorVariants() {
+  if (_cityFloorVariants) return _cityFloorVariants;
+  // Calm large-slab (32x32 full flagstone) urban concert-approach paving:
+  // 4 broad organic granite surface washes x 4 rotations = 16 subtle non-repeating stone faces!
+  // Outer grout & bevel are applied AFTER rotation so lighting stays unified top-left and zero tiny sub-blocks cause eye fatigue!
+  const surfaces = [];
+  for (let b = 0; b < 4; b++) {
+    const c = document.createElement('canvas');
+    c.width = 32;
+    c.height = 32;
+    const ctx = c.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    const p = (col, x, y, w, h) => { ctx.fillStyle = col; ctx.fillRect(x, y, w, h); };
+
+    const baseCol = b === 0 ? '#313842' : b === 1 ? '#333a44' : b === 2 ? '#2f3640' : '#343b45';
+    p(baseCol, 0, 0, 32, 32);
+
+    // Broad calm natural granite clouding (low contrast, 2-3 steps from base — ZERO tiny sub-grid cuts, ZERO bright specks!)
+    if (b === 0) {
+      p('#2e343e', 3, 4, 15, 11);
+      p('#353c47', 14, 16, 14, 12);
+      p('#2c323b', 5, 22, 9, 6);
+    } else if (b === 1) {
+      p('#373f4a', 4, 3, 18, 9);
+      p('#2f353f', 12, 14, 16, 13);
+      p('#38404b', 3, 21, 11, 7);
+    } else if (b === 2) {
+      p('#343b46', 11, 5, 17, 12);
+      p('#2c323c', 3, 14, 14, 13);
+      p('#333a44', 18, 22, 10, 6);
+    } else {
+      p('#2e353f', 14, 3, 14, 14);
+      p('#363e49', 4, 12, 16, 14);
+      p('#2d333d', 15, 21, 12, 7);
+    }
+    surfaces.push(c);
+  }
+
+  const variants = [];
+  for (let b = 0; b < 4; b++) {
+    for (let rot = 0; rot < 4; rot++) {
+      const c = document.createElement('canvas');
+      c.width = 32;
+      c.height = 32;
+      const ctx = c.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+      ctx.save();
+      ctx.translate(16, 16);
+      ctx.rotate((rot * Math.PI) / 2);
+      ctx.drawImage(surfaces[b], -16, -16);
+      ctx.restore();
+
+      // Gentle single-slab subtle corner tone variation (keeps every 32x32 slab unified, calm & readable)
+      const p = (col, x, y, w, h) => { ctx.fillStyle = col; ctx.fillRect(x, y, w, h); };
+      if ((b + rot) % 5 === 0) {
+        p('#2a3039', 26, 26, 4, 4);
+      } else if ((b + rot) % 7 === 0) {
+        p('#39414d', 3, 3, 6, 4);
+      }
+      variants.push(c);
+    }
+  }
+  _cityFloorVariants = variants;
+  return variants;
+}
+
+function drawCityFloorTile(pOrCtx, left, top, x, y, level, isPlaza, seedStr) {
+  const seed = seedStr || 'city-street';
+  const idx = cityCoordHash(seed, 'floor16', x, y) % 16;
+  const tiles = getCityFloorVariants();
+
+  // Calm architectural large-flagstone joints:
+  // Full 32x32 horizontal courses with occasional 64x32 double-wide slabs (never tiny 14px patchwork!)
+  // A tile omits its left vertical seam when the pair (x-1, x) forms a unified 64x32 double flagstone.
+  const rowShift = (y & 1);
+  const pairIndex = Math.floor((x + rowShift) / 2);
+  const isRightHalfOfPair = ((x + rowShift) & 1) === 1;
+  const mergeWithLeft = isRightHalfOfPair && (cityCoordHash(seed, 'wide64', pairIndex, y) % 100) < 52;
+  const subtleTint = (cityCoordHash(seed, 'slabTone', mergeWithLeft ? x - 1 : x, y) % 5);
+
+  function paintSlabOnto(ctx) {
+    ctx.drawImage(tiles[idx], left, top);
+    // Gentle unified macro-slab tint so wide 64x32 slabs read as one peaceful large stone!
+    if (subtleTint === 0) {
+      ctx.fillStyle = 'rgba(18, 22, 28, 0.10)';
+      ctx.fillRect(left, top, 32, 32);
+    } else if (subtleTint === 1) {
+      ctx.fillStyle = 'rgba(155, 175, 198, 0.05)';
+      ctx.fillRect(left, top, 32, 32);
+    }
+    if (isPlaza) {
+      ctx.fillStyle = 'rgba(130, 152, 176, 0.08)';
+      ctx.fillRect(left, top, 32, 32);
+    }
+    // Soft low-contrast horizontal course seam & subtle top edge bevel (calm, zero harsh grid flicker!)
+    ctx.fillStyle = '#242a33';
+    ctx.fillRect(left, top, 32, 1);
+    ctx.fillStyle = '#3b4350';
+    ctx.fillRect(left + (mergeWithLeft ? 0 : 1), top + 1, mergeWithLeft ? 32 : 31, 1);
+    // Soft vertical flagstone seam (omitted on merged 64x32 large slabs!)
+    if (!mergeWithLeft) {
+      ctx.fillStyle = '#242a33';
+      ctx.fillRect(left, top, 1, 32);
+      ctx.fillStyle = 'rgba(145, 165, 190, 0.08)';
+      ctx.fillRect(left + 1, top + 2, 1, 29);
+    }
+  }
+
+  if (pOrCtx && typeof pOrCtx.drawImage === 'function') {
+    paintSlabOnto(pOrCtx);
+    return;
+  }
+  if (pOrCtx && pOrCtx.ctx && typeof pOrCtx.ctx.drawImage === 'function') {
+    paintSlabOnto(pOrCtx.ctx);
+    return;
+  }
+  // Fallback paint-fn path (for downstream callers passing raw paint closure)
+  const tmp = document.createElement('canvas');
+  tmp.width = 32;
+  tmp.height = 32;
+  const tctx = tmp.getContext('2d');
+  tctx.imageSmoothingEnabled = false;
+  const origLeft = left, origTop = top;
+  // Render onto temp 32x32 canvas at (0,0)
+  tctx.drawImage(tiles[idx], 0, 0);
+  tctx.fillStyle = '#242a33';
+  tctx.fillRect(0, 0, 32, 1);
+  tctx.fillStyle = '#3b4350';
+  tctx.fillRect(mergeWithLeft ? 0 : 1, 1, mergeWithLeft ? 32 : 31, 1);
+  if (!mergeWithLeft) {
+    tctx.fillStyle = '#242a33';
+    tctx.fillRect(0, 0, 1, 32);
+  }
+  const data = tctx.getImageData(0, 0, 32, 32).data;
+  for (let py = 0; py < 32; py++) {
+    for (let px = 0; px < 32; px++) {
+      const i = (py * 32 + px) * 4;
+      pOrCtx(`rgb(${data[i]},${data[i + 1]},${data[i + 2]})`, origLeft + px, origTop + py, 1, 1);
+    }
+  }
+}
+
+// ---------- INDEPENDENT 360-DEG RANDOM-WALKER WALL & FLOOR WEAR (Wear110 + FloorOvergrowth) ----------
+
+function drawCityWallWear(ctx, map, level, isSolidFor) {
+  const age = Math.max(0, Math.min(2, (Number(level) || 1) - 1));
+  if (age === 0) return; // 1F pristine concert entrance!
+  const { w, h, cells } = map;
+  const W = w * 32;
+  const H = h * 32;
+  const seed = map.seed || 'city-street';
+
+  const frontMask = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      if (cells[y * w + x] === StreetGen.WALL && !isSolidFor(x, y, x, y + 1)) {
+        frontMask[y * w + x] = 1;
+      }
+    }
+  }
+
+  function putWallPx(px, py, col, allowCoping) {
+    const ix = Math.round(px);
+    const iy = Math.round(py);
+    if (ix < 0 || iy < 0 || ix >= W || iy >= H) return;
+    if (!frontMask[(iy >> 5) * w + (ix >> 5)]) return;
+    const ly = iy & 31;
+    const lx = ix & 31;
+    if (allowCoping) {
+      if (ly < 7 || ly > 9 || lx <= 1 || lx >= 30) return;
+    } else if (ly < 10 || ly > 30) {
+      return;
+    }
+    ctx.fillStyle = col;
+    ctx.fillRect(ix, iy, 1, 1);
+  }
+
+  function drawCrackSeg(a, b, ink, edge) {
+    let x = Math.round(a[0]);
+    let y = Math.round(a[1]);
+    const ex = Math.round(b[0]);
+    const ey = Math.round(b[1]);
+    const dx = Math.abs(ex - x);
+    const sx = x < ex ? 1 : -1;
+    const dy = -Math.abs(ey - y);
+    const sy = y < ey ? 1 : -1;
+    let err = dx + dy;
+    const nrm = Math.abs(b[0] - a[0]) > Math.abs(b[1] - a[1]) ? [0, 1] : [1, 0];
+    for (;;) {
+      if (edge) putWallPx(x + nrm[0], y + nrm[1], edge, false);
+      putWallPx(x, y, ink, false);
+      if (x === ex && y === ey) break;
+      const e2 = 2 * err;
+      if (e2 >= dy) { err += dy; x += sx; }
+      if (e2 <= dx) { err += dx; y += sy; }
+    }
+  }
+
+  const density = [0, 0.22, 0.46][age];
+  const growth = [0, 0.48, 0.85][age];
+  for (let ty = 0; ty < h; ty++) {
+    for (let tx = 0; tx < w; tx++) {
+      if (!frontMask[ty * w + tx]) continue;
+      const rng = cityRng(`${seed}:wall-wear110:${tx},${ty}`);
+      if (rng() > density) continue;
+
+      const roll = rng();
+      const kind = roll < 0.35 ? 'hairline' : roll < 0.72 ? 'wandering' : 'branching';
+      let pt = [tx * 32 + 3 + rng() * 26, ty * 32 + 11 + rng() * 17];
+      let angle = rng() * Math.PI * 2;
+      const segCount = (kind === 'hairline' ? 3 : 5) + Math.floor(rng() * 3);
+      const scale = 0.7 + rng() * 0.8;
+      const points = [pt];
+      const heads = [];
+      const shade = Math.floor(rng() * 10);
+      const ink = `rgb(${22 + shade},${28 + shade},${34 + shade})`;
+      const edge = rng() < 0.55 ? `rgb(${100 + shade},${116 + shade},${128 + shade})` : null;
+
+      for (let j = 0; j < segCount; j++) {
+        const step = (kind === 'hairline' ? 1.5 + rng() * 2.2 : 2.0 + rng() * 3.8) * scale;
+        angle += (rng() - 0.5) * (kind === 'wandering' ? 1.8 : 1.2);
+        heads.push(angle);
+        pt = [pt[0] + Math.cos(angle) * step, pt[1] + Math.sin(angle) * step];
+        points.push(pt);
+      }
+
+      const steps = Math.max(2, Math.ceil(segCount * growth));
+      for (let j = 1; j <= steps && j < points.length; j++) {
+        drawCrackSeg(points[j - 1], points[j], ink, edge);
+      }
+
+      if (age >= 2 && kind === 'branching' && points.length > 3) {
+        const at = 1 + Math.floor(rng() * Math.max(1, steps - 2));
+        let q = points[at];
+        let ba = heads[at - 1] + (rng() < 0.5 ? -1 : 1) * (0.6 + rng() * 1.4);
+        for (let j = 0; j < 2 + Math.floor(rng() * 2); j++) {
+          const nq = [q[0] + Math.cos(ba) * (1.8 + rng() * 2.6), q[1] + Math.sin(ba) * (1.8 + rng() * 2.6)];
+          drawCrackSeg(q, nq, ink, null);
+          q = nq;
+          ba += (rng() - 0.5) * 1.0;
+        }
+      }
+
+      // Subtle 3F plinth dampness / coping chip (never identical!)
+      if (age >= 2 && rng() < 0.16) {
+        const cx = tx * 32 + 4 + Math.floor(rng() * 24);
+        putWallPx(cx, ty * 32 + 7 + Math.floor(rng() * 2), '#33404a', true);
+      }
+      if (age >= 2 && rng() < 0.24) {
+        const mx = tx * 32 + 4 + Math.floor(rng() * 18);
+        const mw = 4 + Math.floor(rng() * 8);
+        for (let dx = 0; dx < mw; dx++) {
+          if (rng() < 0.72) putWallPx(mx + dx, ty * 32 + 29, '#344741', false);
+          if (rng() < 0.45) putWallPx(mx + dx, ty * 32 + 28, '#3d544c', false);
+        }
+      }
+    }
+  }
+}
+
+function drawCityFloorWear(ctx, map, level, doors) {
+  const age = Math.max(0, Math.min(2, (Number(level) || 1) - 1));
+  if (age === 0) return; // 1F pristine concert plaza!
+  const { w, h, cells } = map;
+  const W = w * 32;
+  const H = h * 32;
+  const seed = map.seed || 'city-street';
+  const doorSet = new Set((doors || []).map(d => d.y * w + d.x));
+
+  function isWearFloor(tx, ty) {
+    if (tx < 0 || ty < 0 || tx >= w || ty >= h) return false;
+    const k = ty * w + tx;
+    return cells[k] !== StreetGen.WALL && !doorSet.has(k);
+  }
+  function putFloorPx(px, py, col) {
+    const ix = Math.round(px);
+    const iy = Math.round(py);
+    if (ix < 0 || iy < 0 || ix >= W || iy >= H) return;
+    if (!isWearFloor(ix >> 5, iy >> 5)) return;
+    ctx.fillStyle = col;
+    ctx.fillRect(ix, iy, 1, 1);
+  }
+  function drawFloorSeg(a, b, ink, hi) {
+    let x = Math.round(a[0]);
+    let y = Math.round(a[1]);
+    const ex = Math.round(b[0]);
+    const ey = Math.round(b[1]);
+    const dx = Math.abs(ex - x);
+    const sx = x < ex ? 1 : -1;
+    const dy = -Math.abs(ey - y);
+    const sy = y < ey ? 1 : -1;
+    let err = dx + dy;
+    const nrm = Math.abs(b[0] - a[0]) > Math.abs(b[1] - a[1]) ? [0, 1] : [1, 0];
+    for (;;) {
+      if (hi) putFloorPx(x + nrm[0], y + nrm[1], hi);
+      putFloorPx(x, y, ink);
+      if (x === ex && y === ey) break;
+      const e2 = 2 * err;
+      if (e2 >= dy) { err += dy; x += sx; }
+      if (e2 <= dx) { err += dx; y += sy; }
+    }
+  }
+
+  // Independent 360-deg floor fracture walkers across 48px jittered grid (ZERO repeated stencils!)
+  const density = [0, 0.11, 0.24][age];
+  for (let gy = 0; gy < H; gy += 48) {
+    for (let gx = 0; gx < W; gx += 48) {
+      const rng = cityRng(`${seed}:floor-crack:${gx},${gy}`);
+      if (rng() > density) continue;
+
+      const roll = rng();
+      const kind = roll < 0.42 ? 'hairline' : roll < 0.72 ? 'bent' : roll < 0.88 ? 'fork' : 'chip';
+      let pt = [gx + 6 + rng() * 36, gy + 6 + rng() * 36];
+      if (!isWearFloor(Math.floor(pt[0] / 32), Math.floor(pt[1] / 32))) continue;
+
+      const shade = Math.floor(rng() * 8);
+      const ink = `rgb(${22 + shade},${27 + shade},${34 + shade})`;
+      const hi = rng() < 0.55 ? `rgb(${70 + shade},${80 + shade},${92 + shade})` : null;
+
+      if (kind === 'chip') {
+        const cw = 3 + Math.floor(rng() * 3);
+        const ch = 2 + Math.floor(rng() * 3);
+        const fx = rng() < 0.5 ? 1 : -1;
+        const fy = rng() < 0.5 ? 1 : -1;
+        for (let dy = 0; dy < ch; dy++) {
+          for (let dx = 0; dx < cw - dy; dx++) putFloorPx(pt[0] + dx * fx, pt[1] + dy * fy, ink);
+        }
+        if (hi) putFloorPx(pt[0] - fx, pt[1], hi);
+        continue;
+      }
+
+      let angle = rng() * Math.PI * 2;
+      const segs = (kind === 'hairline' ? 2 : 3) + Math.floor(rng() * 3);
+      const pts = [pt];
+      const heads = [];
+      for (let j = 0; j < segs; j++) {
+        const step = kind === 'hairline' ? 2.0 + rng() * 2.8 : 2.5 + rng() * 4.2;
+        angle += (rng() - 0.5) * (kind === 'bent' ? 1.7 : 1.0);
+        heads.push(angle);
+        pt = [pt[0] + Math.cos(angle) * step, pt[1] + Math.sin(angle) * step];
+        pts.push(pt);
+      }
+      for (let j = 1; j < pts.length; j++) drawFloorSeg(pts[j - 1], pts[j], ink, hi);
+      if (kind === 'fork' && pts.length > 2) {
+        const at = 1 + Math.floor(rng() * (pts.length - 2));
+        let q = pts[at];
+        let ba = heads[at - 1] + (rng() < 0.5 ? -1 : 1) * (0.6 + rng() * 1.1);
+        for (let j = 0; j < 2; j++) {
+          const nq = [q[0] + Math.cos(ba) * (2.2 + rng() * 2.6), q[1] + Math.sin(ba) * (2.2 + rng() * 2.6)];
+          drawFloorSeg(q, nq, ink, null);
+          q = nq;
+          ba += (rng() - 0.5) * 0.9;
+        }
+      }
+    }
+  }
+
+  // On 3F (approaching older street), layer FloorOvergrowth (20 non-repeating sprout shapes, never adjacent!)
+  if (age >= 2 && typeof FloorOvergrowth !== 'undefined' && typeof FloorOvergrowth.draw === 'function') {
+    for (let y = 1; y < h - 1; y++) {
+      for (let x = 1; x < w - 1; x++) {
+        if (!isWearFloor(x, y)) continue;
+        // Lighter sprout density on 3F (~45% of 7F density) using deterministic gate
+        if ((cityCoordHash(seed, 'f3-sprout', x, y) % 100) < 48) {
+          FloorOvergrowth.draw(ctx, 'tile', `${seed}:f3`, x, y);
+        }
+      }
     }
   }
 }
@@ -993,7 +1349,7 @@ function drawCityStreet(context, map, zones, wallDecorations, extras, stairsUp, 
       const top = y * size;
       const k = y * w + x;
       if (isRawFloor(x, y)) {
-        drawCityFloorTile(bpaint, left, top, x, y, level, plazaTiles.has(k));
+        drawCityFloorTile(bctx, left, top, x, y, level, plazaTiles.has(k), map.seed || 'city-street');
       } else {
         const openS = !isSolidFor(x, y, x, y + 1);
         const openN = !isSolidFor(x, y, x, y - 1);
@@ -1009,6 +1365,10 @@ function drawCityStreet(context, map, zones, wallDecorations, extras, stairsUp, 
       }
     }
   }
+
+  // Map-wide 360-deg independent random-walker wall/floor wear + 3F FloorOvergrowth BEFORE fixtures & doors!
+  drawCityWallWear(bctx, map, level, isSolidFor);
+  drawCityFloorWear(bctx, map, level, doors);
 
   context.imageSmoothingEnabled = false;
   context.drawImage(baseCanvas, 0, 0);

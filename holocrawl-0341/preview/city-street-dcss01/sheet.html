@@ -24,7 +24,9 @@
   <h2>공연장 앞 거리 소품 9종 · 12변형 (agent-sprite-forge 1x · 3/4 입체감)</h2>
   <div class="grid" id="props-grid"></div>
 </section>
-<script src="art.js?v=9"></script>
+<script src="../city-market124/generator.js?v=2"></script>
+<script src="../floor-overgrowth.js?v=1"></script>
+<script src="art.js?v=12"></script>
 <script>
 whenCityStreetAssetsReady(() => {
 const mode = new URLSearchParams(location.search).get('mode') || 'all';
@@ -65,14 +67,14 @@ addCard('base-grid', '콘크리트 외벽 (1층 깔끔)', '22px 정면 · 프리
     drawCityFloorTile(p, x * 32, 32, x, 1, 1, false);
   }
 });
-addCard('base-grid', '콘크리트 외벽 (3층 균열)', '2-3층 진행 시 미세 균열·이끼', 64, 64, 2.5, (ctx, p) => {
-  for (let x = 0; x < 2; x++) {
-    drawCityWallTile(p, x * 32, 0, 3, 5 + x * 4);
-    drawCityFloorTile(p, x * 32, 32, x + 2, 1, 3, false);
-  }
+addCard('base-grid', '콘크리트 외벽 (3층 비반복 균열)', '360° 랜덤워커 외벽·바닥 균열 + 이끼', 128, 64, 2, ctx => {
+  const cells = new Uint8Array(8);
+  for (let x = 0; x < 4; x++) { cells[x] = StreetGen.WALL; cells[4 + x] = StreetGen.FLOOR; }
+  const map = { w: 4, h: 2, cells, level: 3, seed: 'cs-sheet-3f-wear', upstairs: { x: -10, y: -10 }, exit: { x: -10, y: -10 } };
+  drawCityStreet(ctx, map, [], [], { plazaTiles: new Set(), looseProps: [], doors: [] }, null, null, { doorsOpen: false });
 });
-addCard('base-grid', '공연장 진입 보도블록', '깔끔한 도시 보도 석재 타일 (잡티 없음)', 64, 64, 2.5, (ctx, p) => {
-  for (let y = 0; y < 2; y++) for (let x = 0; x < 2; x++) drawCityFloorTile(p, x * 32, y * 32, x + 4, y + 4, 1, false);
+addCard('base-grid', '공연장 진입 보도 (대형 판석 16종)', '32×32·64×32 대형 석재 판석 + 은은한 표면 16종', 96, 64, 2, (ctx, p) => {
+  for (let y = 0; y < 2; y++) for (let x = 0; x < 3; x++) drawCityFloorTile(ctx, x * 32, y * 32, x + 4, y + 4, 1, false, 'sheet-floor16');
 });
 addCard('base-grid', '아치형 유리 양개문', '닫힘 / 열림 · 양쪽 접힌 문짝', 64, 64, 2.5, (ctx, p) => {
   drawCityFloorTile(p, 0, 0, 0, 0, 1, false);
@@ -97,18 +99,18 @@ for (const item of createCityStreetWallArt()) {
 
 // 3. Street props (9 kinds — true scale hierarchy: 60px lamp > 46px 2-tile vending > 38px kiosk > 20-24px ground props!)
 const propList = [
-  ['street-lamp', 1, 0, 74, 42, '라이브 배너 가로등 (청록 · 69px)', 'agent-sprite-forge 1x · 1×2칸 수직 오버행 라이브 배너 가로등'],
-  ['street-lamp', 1, 1, 74, 42, '라이브 배너 가로등 (분홍 · 65px)', 'agent-sprite-forge 1x · 청록·분홍·황금 3종 배너 자동 혼합'],
-  ['street-lamp', 1, 2, 74, 42, '라이브 배너 가로등 (황금 · 63px)', 'agent-sprite-forge 1x · 황금 앙코르 배너 변형'],
-  ['vending-machine', 2, 0, 64, 26, '대형 와이드 자판기 (2칸 · 49px)', 'agent-sprite-forge 1x · 3단 음료·굿즈 진열창 + IC카드 단말'],
-  ['vending-machine', 2, 1, 64, 26, '쌍둥이 일본식 자판기 (2칸 · 47px)', 'agent-sprite-forge 1x · 청록 + 분홍 2대 나란히 배치 변형'],
-  ['kiosk-sign', 1, 0, 58, 20, '공연장 안내 키오스크 (43px)', 'agent-sprite-forge 1x · 발광 LIVE HALL 방향 토템'],
-  ['queue-fence', 2, 0, 48, 8, '공연장 대기 펜스 (2칸)', 'agent-sprite-forge 1x · 크롬 바리케이드 + WAIT LINE 안내판'],
-  ['street-bench', 2, 0, 48, 8, '거리 휴게 벤치 (2칸)', 'agent-sprite-forge 1x · 목재 슬랫 + 주철 팔걸이 + 공연 전단'],
-  ['planter', 1, 0, 48, 8, '가로수 화분 (1칸)', 'agent-sprite-forge 1x · 석재 화단 + 관목·꽃 포인트'],
-  ['delivery-boxes', 1, 0, 48, 8, '공연 반입 상자 (1칸)', 'agent-sprite-forge 1x · 컬러 테이프 + 운송 라벨 택배 박스 3단'],
-  ['traffic-cones', 1, 0, 48, 8, '안전 콘·차단봉 (1칸)', 'agent-sprite-forge 1x · 반사띠 주황 콘 2개 + 흑황 안전바'],
-  ['trash-bin', 1, 0, 48, 8, '도시 분리수거함 (1칸 · 소형)', 'agent-sprite-forge 1x · 허리 아래 높이 · 자판기와 선명한 크기 대비'],
+  ['street-lamp', 1, 0, 74, 42, '라이브 배너 가로등 (청록 · 68px)', 'Astra + sprite-forge 1x · 1×2칸 수직 오버행 라이브 배너 가로등'],
+  ['street-lamp', 1, 1, 74, 42, '라이브 배너 가로등 (분홍 · 68px)', 'Astra + sprite-forge 1x · 청록·분홍·황금 3종 배너 자동 혼합'],
+  ['street-lamp', 1, 2, 74, 42, '라이브 배너 가로등 (황금 · 68px)', 'Astra + sprite-forge 1x · 황금 앙코르 배너 변형'],
+  ['vending-machine', 2, 0, 64, 26, '대형 와이드 자판기 (2칸 · 50px)', 'Astra + sprite-forge 1x · 3단 음료·굿즈 진열창 + IC카드 단말'],
+  ['vending-machine', 2, 1, 64, 26, '쌍둥이 일본식 자판기 (2칸 · 50px)', 'Astra + sprite-forge 1x · 청록 + 분홍 2대 나란히 배치 변형'],
+  ['kiosk-sign', 1, 0, 58, 22, '공연장 안내 키오스크 (46px)', 'Astra + sprite-forge 1x · 발광 LIVE HALL 방향 토템'],
+  ['queue-fence', 2, 0, 48, 8, '공연장 대기 펜스 (2칸)', 'Astra + sprite-forge 1x · 크롬 바리케이드 + WAIT LINE 안내판'],
+  ['street-bench', 2, 0, 48, 8, '거리 휴게 벤치 (2칸)', 'Astra + sprite-forge 1x · 목재 슬랫 + 주철 팔걸이 + 공연 전단'],
+  ['planter', 1, 0, 48, 8, '가로수 화분 (1칸)', 'Astra + sprite-forge 1x · 석재 화단 + 관목·꽃 포인트'],
+  ['delivery-boxes', 1, 0, 48, 8, '공연 반입 상자 (1칸)', 'Astra + sprite-forge 1x · 컬러 테이프 + 운송 라벨 택배 박스 3단'],
+  ['traffic-cones', 1, 0, 48, 8, '안전 콘·차단봉 (1칸)', 'Astra + sprite-forge 1x · 반사띠 주황 콘 2개 + 흑황 안전바'],
+  ['trash-bin', 1, 0, 48, 8, '도시 분리수거함 (1칸 · 소형)', 'Astra + sprite-forge 1x · 허리 아래 높이 · 자판기와 선명한 크기 대비'],
 ];
 for (const [kind, span, variant, ch, baseY, title, sub] of propList) {
   addCard('props-grid', title, sub, span * 32 + 16, ch, 2.5, (ctx, p) => {
