@@ -1,59 +1,87 @@
-# HoloCrawl 하이브리드 도트 파이프라인 (`Canvas` 코드 + `agent-sprite-forge`)
+# HoloCrawl 영구 도트 파이프라인 (Neon 추리 + Astra 도트 + `agent-sprite-forge`)
 
-본 폴더는 [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) (MIT License)의 `pixel_look.py` 핵심 도구를 HoloCrawl(DCSS 0.34.1 기반)의 32×32 픽셀 아트 제작 흐름에 맞게 내재화한 도구 세트다.
+본 폴더는 [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge) (MIT License)의 `pixel_look.py` · `forge_pixelgrid.py` · `SKILL.md` · `pixel-looks.md`를 HoloCrawl(DCSS 0.34.1 기반) 32×32 픽셀 아트 제작 흐름에 맞게 내재화한 도구 세트다.
 
-## 1. 영구 풀-포지(`Full Sprite-Forge`) 분업 기준 (2026-12-04 확정)
+---
 
-2026-12-04 게이머즈 폐역(`preview/gamers-dcss01/`, 17종 풀버전) 3종 A/B/C 비교 검증을 통해, **건물·동상·소품 전체를 `agent-sprite-forge`로 통일하는 풀버전 방식**이 질감 단차 없이 가장 높은 완성도를 보임을 확인해 영구 표준으로 격상했다.
+## 1. 사용할 스킬 및 MCP 도구 (2026-12-04 확정 표준)
 
-1. **생 `<canvas>` 코드 도트 (`art.js`) — 반복 타일·구조 코핑·반투명 연출 전용**
-   - 8방향 자동 비트마스크 외벽·지붕 코핑, 16종 비반복 바닥(`RandomFloor` + `Wear110` + `FloorOvergrowth`), 선로/수면/러그, 반투명 유리 지붕·조명 광선 등 알파 블렌딩이 필요한 타일·오버레이.
-2. **`agent-sprite-forge` (`pixel_look.py cast`) — 모든 건물 파사드·동상·마스코트·차량·가구·소품·캐릭터·적**
-   - 시설의 대형 동상·마스코트뿐만 아니라 매표소/입구 건물, 전동차, 벤치, 게시판, 보물상자, 자판기, 데스크, 아케이드, 개찰기 등 **모든 오브젝트와 향후 32×32 홀로멤/몬스터**를 `pixel_look.py cast` 1x 돌죽 격자 PNG로 일괄 제작한다.
-   - 실제 DCSS 원본 32×32 타일(`engine/upstream/crawl-ref/source/rltiles/dngn/statues/statue_angel.png` 등)을 공통 `--master` 픽셀 자(ruler)로 통일해 모든 소품 간 픽셀 밀도와 외곽선 두께를 100% 일치시킨다.
-   - **크로마키 색 선택 규칙**: 초록 덩굴·게시판·연두색 의자 등 초록색이 포함된 오브젝트는 `--key magenta`를, 보라·분홍·갈색·파랑 위주 오브젝트는 `--key green`을 사용해 색 손실을 방지한다.
+도트 작업을 재개할 때는 아래 **2개 스킬 / 도구 조합**을 기본으로 사용한다.
 
-## 2. 표준 실행 절차 (실전 예시: 2기생 극장 머슬 스바루도 오리)
+1. **`codex-astra` 스킬 & `codex-astra` MCP (`codex_exec`)** — *원본 3:2 16비트 도트 이미지 생성 (Astra, `gpt-6.2-astra`)*
+   - Antigravity(Neon)는 설계·추리·프롬프트 작성·`ask-cast`/`cast` 후보정·타일 핏·Canvas 연동·Playwright 검증·육안 QA를 담당한다.
+   - 실제 도트 이미지는 `codex-astra` MCP의 `codex_exec` (`model` 기본값 `gpt-6.2-astra`, `sandbox: "read-only"`, `reasoning_effort: "low"`, `cwd: "<레포 절대경로>"`)를 병렬 6~8개 배치로 호출해 Astra 내장 `image_gen` (`1536x1024`, 3:2)으로 생성한다.
+   - **다른 PC에서 작업 시**: `codex-astra` 플러그인이 설치·로그인되어 있으면 동일하게 `codex_exec` 사용. 로컬 Codex CLI(`codex`) 직접 실행이나 Antigravity 기본 `image-generator`로도 동일한 `ask-cast` → `cast` 파이프라인을 그대로 쓸 수 있다.
+2. **내재화 `agent-sprite-forge` 스킬 (`holocrawl-0341/scripts/sprite-forge/SKILL.md`, `pixel_look.py`)** — *1× DCSS 픽셀 격자 스냅·크로마키 정제·외곽선 닫기*
+   - 반드시 먼저 `holocrawl-0341/scripts/sprite-forge/SKILL.md`와 본 문서를 참고해 `ask-cast` → 이미지 생성 → `cast` 순서로 처리한다.
+   - **공통 픽셀 자(`--master`)**: `holocrawl-0341/engine/upstream/crawl-ref/source/rltiles/dngn/statues/statue_angel.png` (`31×31`). 모든 구역·고정지형 스프라이트의 픽셀 밀도와 1px 어두운 외곽선 두께를 통일한다.
 
-### ① 격자 기준 요청 생성 (`ask-cast`)
-- 일반 32×32~72px 스프라이트: `--cell 14` (기본)
-- 가로로 넓은 와이드 동상·특수 포즈(`100~125px` 폭): `--cell 10`
+---
+
+## 2. 영구 풀-포지(`Full Sprite-Forge`) 분업 & 바닥 기준
+
+1. **생 `<canvas>` 코드 도트 (`art.js`) — 반복 바닥·구조 코핑·D-1 문·반투명 광원 전용**
+   - **차분한 대형 판석 바닥 (`32×32` + 병합 `64×32`)**: 14~16px 자잘한 격자 분할과 1~2px 밝은 잡티 점을 금지한다. 4종 저대비 넓은 표면 워시 × 90° 회전 4방향 = 16종을 좌표 해시로 섞고, 회전 **이후**에 통일된 좌상단 베벨과 연한 줄눈을 얹으며 약 48% 확률로 가로 `64×32` 대형 판석으로 병합한다.
+   - **비반복 마모 2종**: 맵 전역 360° 독립 랜덤워커 외벽·바닥 균열(`Wear110` 방식) + 노후/폐허층 `preview/floor-overgrowth.js`(`FloorOvergrowth`).
+   - **외벽·문·글로우**: 22px 8방향 코핑 외벽, D-1 `28×32px` 아치형 양개문, `createRadialGradient` 기반 부드러운 원형 방사형 조명 광원(반드시 스프라이트 로컬 좌표 기준으로 배치).
+2. **Astra + `pixel_look.py cast` — 모든 건물·입구·동상·차량·포장마차·가구·소품·외벽 장식·캐릭터**
+   - **프롬프트 및 레퍼런스 규칙 (2026-12-04 A/B 검증 확정 · 제약 없이 작성)**:
+     - **일반 소품·상점가·포장마차·차량·구조물**: `ask_<name>/reference.png`(왼쪽에 `statue_angel.png` 자가 놓인 크로마키 보드) **단 1장만 첨부**한다. **기존 코드 도트 PNG를 2번 레퍼런스로 넣지 않는다**(코드 도트의 투박한 사각형을 모델이 그대로 복제함). 대신 풍부하고 구체적인 16비트 다크 판타지 로그라이크 픽셀 아트 텍스트 묘사를 제약 없이 전달한다.
+     - **홀로도리(hololive DREAMS) 원작 캐릭터 얼굴·마스코트·건물(고정지형)**: `ask_<name>/reference.png`와 함께 고해상도 원작 스크린샷 크롭을 첨부한다.
+     - 배경에는 절대 그림자·발광 헤일로·텍스트·테두리를 그리지 말고 순수 단색 크로마키만 쓰도록 명시한다.
+
+---
+
+## 3. `--cell` · `--key` · 타일 핏 핵심 규격
+
+### ① `--cell` 크기 선택 (`MIN_CELL = 8` 미만 거부 방지)
+`1536×1024` 캔버스 기준, 모델이 격자를 약간 줄여도 `MIN_CELL=8` 밑으로 떨어지지 않게 반드시 `--cell >= 10`을 쓴다.
+- `--cell 14`: 1칸(`32×32`) 소형/중형 바닥 소품, 1칸 벽 장식
+- `--cell 12`: 2칸(`64×32`) 바닥 소품, `54~68px` 세로형 가로등·제등·노보리 깃발, 2칸 벽 장식
+- `--cell 10`: 3칸 포장마차(`96×58`), 중계차(`96×77`), 중앙 야구라(`96×97`), 대형 입구(`curtain_entrance`, 동상 등)
+
+### ② `--key` 크로마키 색 선택 (`green` / `magenta` / `blue`)
+- `--key green` (`#00FF00`): 붉은색·분홍·보라·파랑·금색·목재·회색 계열 (프롬프트에 `ZERO green color anywhere inside the sprite` 명시)
+- `--key magenta` (`#FF00FF`): 초록 잎·이끼·모자·초록 오실로스코프·SMPTE 초록 바가 있는 스프라이트 (프롬프트에 `ZERO magenta or pink color anywhere inside the sprite` 명시)
+- `--key blue` (`#0000FF`): 초록과 분홍을 동시에 써야 하는 특수 스프라이트
+
+### ③ 표준 실행 명령어 (`python -B`로 `__pycache__` 생성 방지)
 
 ```powershell
-python holocrawl-0341/scripts/sprite-forge/pixel_look.py ask-cast `
+# 1) ask-cast 크로마키 픽셀 자 보드 생성
+python -B holocrawl-0341/scripts/sprite-forge/pixel_look.py ask-cast `
   --master "holocrawl-0341/engine/upstream/crawl-ref/source/rltiles/dngn/statues/statue_angel.png" `
-  --who "<원화_크롭_레퍼런스.png>" `
-  --subject "<캐릭터·조형물 디자인 및 색상 설명 (배경·소품 제외 명시)>" `
-  --pose "<정면/와이드/파지 등 정확한 포즈 설명>" `
-  --size "about 1.8 times as tall and 4 times as wide as the first figure" `
-  --cell 10 `
+  --who "holocrawl-0341/engine/upstream/crawl-ref/source/rltiles/dngn/statues/statue_angel.png" `
+  --subject "<스프라이트 영문명>" `
+  --size "about as wide and as tall as the stone statue" `
+  --cell 14 `
   --key green `
-  --output-dir "<작업폴더>/ask_cast"
-```
+  --output-dir "<작업폴더>/ask_<name>"
 
-### ② 이미지 생성 (3:2 와이드 페어 이미지)
-- 생성된 `<작업폴더>/ask_cast/reference.png`(1번 레퍼런스)와 원화 `<원화_크롭_레퍼런스.png>`(2번 레퍼런스), 그리고 `prompt.txt`를 이미지 생성 모델에 그대로 전달해 3:2 이미지 1장을 생성한다.
+# 2) Astra(codex_exec, read-only, reasoning_effort="low")로 ask_<name>/reference.png 편집 (1536x1024)
 
-### ③ 1x DCSS 격자 스냅 & 크로마키/외곽선 정제 (`cast`)
-
-```powershell
-python holocrawl-0341/scripts/sprite-forge/pixel_look.py cast `
-  --image "<생성된_3대2_이미지>" `
-  --request "<작업폴더>/ask_cast" `
-  --name "<출력_스텀>" `
+# 3) 1x DCSS 격자 스냅 & 크로마키/외곽선 정제
+python -B holocrawl-0341/scripts/sprite-forge/pixel_look.py cast `
+  --image "<Astra가_생성한_PNG>" `
+  --request "<작업폴더>/ask_<name>" `
+  --name "<name>" `
   --colors 32 `
-  --ground "#2d3442" `
-  --output-dir "<작업폴더>/out"
+  --ground "#383e45" `
+  --output-dir "<작업폴더>/out_<name>"
 ```
 
-### ④ 필수 통과 기준
-- `rulerEqualShare == 1.0` (원본 DCSS 타일과 1x 픽셀 격자 100% 일치)
-- `outlineClosed == true`, `warnings == []`
-- `<출력>-grounds.png` 4배경(밝은색·회색·어두운색·인게임 바닥색) 육안 검수에서 초록 키 잔여물(fringe) 0개 확인.
+### ④ 타일 핏 & 외곽선 보존 (`crisp_fit_pixel_sprite`)
+- 1× 추출 결과가 타일 폭을 조금 넘을 때(예: 1칸 소품 > 30px, 2칸 > 60px, 3칸 > 94px, 22px 벽 장식 높이 > 22~23px), `PIL.Image.NEAREST` 축소 후 `forge_pixelgrid.rule_outline(resized, line)`으로 1px 어두운 외곽선을 다시 닫아 선명도를 유지한다.
+- 최종 PNG는 각 프리뷰 폴더의 `assets/forge/<name>.png`에 저장한다.
 
-## 3. 브라우저 프리뷰(`art.js`) 결합 규칙
+---
 
-- 최종 1x PNG를 각 프리뷰 폴더의 `assets/<name>.png`에 저장한다. (예: `preview/theater-dcss01/assets/macho-subarudo-duck.png`)
-- `ctx.imageSmoothingEnabled = false` 상태에서 정수 좌표로 **1:1 원본 픽셀 그대로**(`ctx.drawImage(img, x, y)`) 그린다. (비정수 스케일링 금지)
-- 구조물(봉·줄·아치·배너)과 맞물릴 경우, 추출된 PNG의 실제 픽셀 좌표(주먹/발/허리 경계)를 측정해 코드 레이어를 전·후면에 나눠 얹는다.
-- **캐시 재로드 레이스 방지 필수**: 브라우저 메모리 캐시에서는 `img.complete`가 `onload`보다 먼저 `true`가 될 수 있으므로, `ready` 플래그만 믿지 말고 반드시 `img.complete && img.naturalWidth > 0`을 함께 확인한다.
+## 4. 필수 통과 기준 & 브라우저 연동 규칙
+
+1. **추출 QA**: `warnings == []`, `outlineClosed == true`, `rulerEqualShare >= 0.88` (일반적으로 `0.95~1.0`), 전체 컨택트 시트 육안 검수 필수.
+2. **브라우저 연동**:
+   - `ASSET_BASE`는 반드시 `document.currentScript.src` 기준으로 계산해 타 프리뷰 교차 로드 시에도 경로가 깨지지 않게 한다.
+   - `?art=code` 쿼리로 기존 코드 도트 폴백(Before 비교용)을 유지한다.
+   - 이미지 준비 여부는 반드시 `img.complete && img.naturalWidth > 0`으로 확인한다.
+   - `sheet.html` / `index.html`에 `<link rel="icon" href="data:,">`을 넣어 404 콘솔 오류를 없앤다.
+3. **Playwright 실렌더 검증**: 로컬 서버는 `socketserver.ThreadingTCPServer` (`request_queue_size = 128`)를 사용해 동시 다수 PNG 로드를 안정화하고, 전체 스프라이트 로드율 100% + 층당 40시드 맵 검증 + `ERRORS: []` / `BAD_RESP: []` + 렌더링 스크린샷 전수 육안 확인 후 최종 보고한다.

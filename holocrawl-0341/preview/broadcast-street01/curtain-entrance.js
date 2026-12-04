@@ -1,10 +1,27 @@
-function createCurtainEntrance(art) {
+function createCurtainEntrance(art, forgeMap) {
   const {frame, archTop} = DoorFit159;
   const tile = frame.canvasW;
   const inset = (tile - frame.w) / 2;
   const width = 2 * (tile - inset);
   const center = tile * 2;
   const threshold = tile + frame.h - 1;
+
+  if (forgeMap && forgeMap.curtain_entrance) {
+    const img = forgeMap.curtain_entrance;
+    return art.sprite(tile * 4, tile * 2, ctx => {
+      const dx = Math.round((tile * 4 - img.naturalWidth) / 2);
+      const dy = tile * 2 - img.naturalHeight;
+      // Soft warm golden sconce glows flanking the grand Curtain Call archway
+      for (const gx of [dx + 8, dx + img.naturalWidth - 8]) {
+        const g = ctx.createRadialGradient(gx, dy + Math.round(img.naturalHeight * 0.52), 2, gx, dy + Math.round(img.naturalHeight * 0.52), 18);
+        g.addColorStop(0, 'rgba(255, 198, 102, 0.30)');
+        g.addColorStop(1, 'rgba(255, 198, 102, 0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(Math.max(0, gx - 18), Math.max(0, dy + 12), 36, 36);
+      }
+      ctx.drawImage(img, dx, dy);
+    });
+  }
 
   return art.sprite(tile * 4, tile * 2, ctx => {
     const p = (color, x, y, w, h) => {

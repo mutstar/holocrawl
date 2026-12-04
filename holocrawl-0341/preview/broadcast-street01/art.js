@@ -1,7 +1,52 @@
-function createBroadcastArt(atlas, rects, planes) {
+const BS_ASSET_BASE = (() => {
+  const s = document.currentScript && document.currentScript.src;
+  return s ? s.replace(/[^/]*$/, '') + 'assets/forge/' : 'assets/forge/';
+})();
+const BS_FORGE_ENABLED = new URLSearchParams(location.search).get('art') !== 'code';
+const BS_FORGE_NAMES = [
+  'ob_van', 'curtain_entrance', 'stage_entrance',
+  'tripod_camera', 'monitor_rack_live', 'monitor_rack_dead',
+  'equipment_cases', 'coiled_cable', 'studio_light_lit', 'studio_light_off',
+  'equipment_cart', 'satellite_dish', 'clapperboard', 'queue_barrier',
+  'wall_on_air_lit', 'wall_on_air_off', 'wall_window_intact', 'wall_window_cracked',
+  'wall_vent', 'wall_speaker', 'wall_signal_box', 'wall_cctv',
+  'wall_station_emblem', 'wall_schedule_lit', 'wall_schedule_glitch',
+  'wall_program_poster', 'wall_conduit',
+  'wall_noise_screen_13f', 'wall_noise_screen_14f',
+];
+
+async function loadBroadcastForgeSprites() {
+  if (!BS_FORGE_ENABLED) return {};
+  const entries = await Promise.all(BS_FORGE_NAMES.map(name => new Promise(resolve => {
+    const img = new Image();
+    img.onload = () => resolve([name, img.naturalWidth > 0 ? img : null]);
+    img.onerror = () => resolve([name, null]);
+    img.src = `${BS_ASSET_BASE}${name}.png?v=1`;
+  })));
+  const map = {};
+  for (const [k, v] of entries) if (v) map[k] = v;
+  window.BS_FORGE_LOADED_MAP = map;
+  return map;
+}
+
+function broadcastCoordHash(seedStr, salt, x, y) {
+  let h = 2166136261;
+  const s = `${seedStr}:${salt}`;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  h = Math.imul(h ^ x, 0x85ebca6b);
+  h = Math.imul(h ^ y, 0xc2b2ae35);
+  h ^= h >>> 16;
+  h = Math.imul(h, 0x7feb352d);
+  h ^= h >>> 15;
+  h = Math.imul(h, 0x846ca68b);
+  return (h ^ (h >>> 16)) >>> 0;
+}
+
+function createBroadcastArt(atlas, rects, planes, forgeMap) {
   const size = 32;
   const walls = new Map();
   const floors = new Map();
+  let slabBases = null;
 
   function sprite(width, height, paint) {
     const canvas = document.createElement('canvas');
@@ -13,28 +58,89 @@ function createBroadcastArt(atlas, rects, planes) {
     return canvas;
   }
 
-  function floorTile(seed, worldX, worldY) {
-    const variant = Math.floor(StreetGen.random(`${seed}:paving:${worldX},${worldY}`)() * 24);
-    const column = worldX % 2;
-    const key = variant * 2 + column;
-    if (!floors.has(key)) floors.set(key, sprite(size, size, ctx => {
-      const noise = StreetGen.random(`broadcast-paving-${key}`);
-      const image = ctx.createImageData(size, size);
-      for (let y = 0; y < size; y++) {
-        const jointY = (y + 5) % 16;
-        for (let x = 0; x < size; x++) {
-          const jointX = (x + column * 32 + (y >= 11 && y < 27 ? 15 : 3)) % 64;
-          const joint = jointX === 0 || jointY === 0;
-          const bevel = jointX === 1 || jointY === 1;
-          const tone = (joint ? -13 : bevel ? 5 : 0) + (variant % 7) - 3 + Math.floor(noise() * 7);
-          image.data.set([56 + tone, 60 + tone, 65 + tone, 255], (y * size + x) * 4);
+  function getSlabBases() {
+    if (slabBases) return slabBases;
+    const surfaces = [];
+    for (let b = 0; b < 4; b++) {
+      surfaces.push(sprite(size, size, ctx => {
+        const p = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
+        // Calm cool brushed slate-concrete base for 11-14F Broadcast Street (zero busy 16px stripes, zero noisy pixel static)
+        const base = b === 0 ? '#393f46' : b === 1 ? '#3b4148' : b === 2 ? '#373d44' : '#3a4047';
+        p(base, 0, 0, 32, 32);
+        if (b === 0) {
+          p('#343a40', 3, 4, 15, 11);
+          p('#3f464e', 14, 16, 14, 12);
+          p('#33393f', 5, 22, 9, 6);
+        } else if (b === 1) {
+          p('#40474f', 4, 3, 18, 9);
+          p('#353b41', 12, 14, 16, 13);
+          p('#3e454d', 3, 21, 11, 7);
+        } else if (b === 2) {
+          p('#3e444c', 11, 5, 17, 12);
+          p('#32383e', 3, 14, 14, 13);
+          p('#3c424a', 18, 22, 10, 6);
+        } else {
+          p('#343a41', 14, 3, 14, 14);
+          p('#3f464e', 4, 12, 16, 14);
+          p('#333940', 15, 21, 12, 7);
         }
+      }));
+    }
+    slabBases = [];
+    for (let b = 0; b < 4; b++) {
+      for (let rot = 0; rot < 4; rot++) {
+        slabBases.push(sprite(size, size, ctx => {
+          ctx.save();
+          ctx.translate(16, 16);
+          ctx.rotate((rot * Math.PI) / 2);
+          ctx.drawImage(surfaces[b], -16, -16);
+          ctx.restore();
+          if ((b + rot) % 5 === 0) {
+            ctx.fillStyle = '#30363c';
+            ctx.fillRect(26, 26, 4, 4);
+          } else if ((b + rot) % 7 === 0) {
+            ctx.fillStyle = '#424952';
+            ctx.fillRect(3, 3, 6, 4);
+          }
+        }));
       }
-      ctx.putImageData(image, 0, 0);
-      ctx.fillStyle = 'rgba(16,22,28,.16)';
-      ctx.fillRect(8 + variant % 5, 16, 4, 2);
-      ctx.fillRect(21, 28 - variant % 3, 6, 2);
-    }));
+    }
+    return slabBases;
+  }
+
+  function floorTile(seed, worldX, worldY) {
+    const s = String(seed || 'broadcast');
+    const idx = broadcastCoordHash(s, 'slab16', worldX, worldY) % 16;
+    const rowShift = worldY & 1;
+    const pairIndex = Math.floor((worldX + rowShift) / 2);
+    const isRightHalf = ((worldX + rowShift) & 1) === 1;
+    const mergeWithLeft = isRightHalf && (broadcastCoordHash(s, 'wide64', pairIndex, worldY) % 100) < 48;
+    const subtleTint = broadcastCoordHash(s, 'slabTone', mergeWithLeft ? worldX - 1 : worldX, worldY) % 5;
+    const key = (idx << 4) | (mergeWithLeft ? 8 : 0) | subtleTint;
+    if (!floors.has(key)) {
+      const bases = getSlabBases();
+      floors.set(key, sprite(size, size, ctx => {
+        ctx.drawImage(bases[idx], 0, 0);
+        if (subtleTint === 0) {
+          ctx.fillStyle = 'rgba(14, 18, 24, 0.09)';
+          ctx.fillRect(0, 0, 32, 32);
+        } else if (subtleTint === 1) {
+          ctx.fillStyle = 'rgba(150, 172, 194, 0.05)';
+          ctx.fillRect(0, 0, 32, 32);
+        }
+        // Calm architectural concrete expansion joint & unified top-left bevel
+        ctx.fillStyle = '#252b31';
+        ctx.fillRect(0, 0, 32, 1);
+        ctx.fillStyle = '#474f58';
+        ctx.fillRect(mergeWithLeft ? 0 : 1, 1, mergeWithLeft ? 32 : 31, 1);
+        if (!mergeWithLeft) {
+          ctx.fillStyle = '#252b31';
+          ctx.fillRect(0, 0, 1, 32);
+          ctx.fillStyle = 'rgba(158, 178, 198, 0.07)';
+          ctx.fillRect(1, 2, 1, 29);
+        }
+      }));
+    }
     return floors.get(key);
   }
 
@@ -172,7 +278,31 @@ function createBroadcastArt(atlas, rects, planes) {
     });
   }
 
+  function wrapWallForge(img, glowRgba) {
+    return sprite(size, size, ctx => {
+      const dx = Math.floor((size - img.naturalWidth) / 2);
+      const dy = Math.max(8, Math.min(30 - img.naturalHeight, Math.round(19 - img.naturalHeight / 2)));
+      if (glowRgba) {
+        const g = ctx.createRadialGradient(size / 2, dy + img.naturalHeight / 2, 2, size / 2, dy + img.naturalHeight / 2, 16);
+        g.addColorStop(0, glowRgba);
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 4, size, 26);
+      }
+      ctx.fillStyle = 'rgba(10, 14, 19, 0.34)';
+      ctx.fillRect(dx + 1, dy + img.naturalHeight - 1, Math.max(2, img.naturalWidth - 2), 2);
+      ctx.drawImage(img, dx, dy);
+    });
+  }
+
   function fixture(type) {
+    if (forgeMap) {
+      if (type === 'onAir' && forgeMap.wall_on_air_lit) return wrapWallForge(forgeMap.wall_on_air_lit, 'rgba(235, 65, 75, 0.32)');
+      if (type === 'onAirOff' && forgeMap.wall_on_air_off) return wrapWallForge(forgeMap.wall_on_air_off, null);
+      if (type === 'window' && forgeMap.wall_window_intact) return wrapWallForge(forgeMap.wall_window_intact, null);
+      if (type === 'windowCracked' && forgeMap.wall_window_cracked) return wrapWallForge(forgeMap.wall_window_cracked, null);
+      if (type === 'vent' && forgeMap.wall_vent) return wrapWallForge(forgeMap.wall_vent, null);
+    }
     return sprite(size, size, ctx => {
       const p = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
       if (type === 'onAir') {
@@ -249,5 +379,9 @@ function createBroadcastArt(atlas, rects, planes) {
     floorTile, wallTile, sprite,
     doors: [door(false), door(true)],
     fixtures: {onAir: fixture('onAir'), window: fixture('window'), vent: fixture('vent')},
+    fixturesAlt: forgeMap ? {
+      onAirOff: forgeMap.wall_on_air_off ? fixture('onAirOff') : null,
+      windowCracked: forgeMap.wall_window_cracked ? fixture('windowCracked') : null,
+    } : null,
   };
 }

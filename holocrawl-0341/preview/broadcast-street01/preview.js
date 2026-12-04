@@ -11,19 +11,28 @@
     if (!response.ok) throw Error(url);
     return response.json();
   };
-  const [atlas, rects, planes, up, down] = await Promise.all([
+  const [atlas, rects, planes, up, down, forgeMap] = await Promise.all([
     loadImage('../wall-height121/wall22.png'),
     readJson('../wall-height121/rects121.json'),
     readJson('../wall-height121/planes121.json'),
     loadImage('../city-random15/assets/crawl-stairs-up-mirrored32.png'),
     loadImage('../city-random15/assets/crawl-stairs-down-mirrored32.png'),
+    typeof loadBroadcastForgeSprites === 'function' ? loadBroadcastForgeSprites() : Promise.resolve({}),
   ]);
-  const art = createBroadcastArt(atlas, rects, planes);
-  const propArt = createBroadcastPropArt(art.sprite);
+  const hasForge = forgeMap && Object.keys(forgeMap).length === BS_FORGE_NAMES.length;
+  const art = createBroadcastArt(atlas, rects, planes, hasForge ? forgeMap : null);
+  const propArt = createBroadcastPropArt(art.sprite, hasForge ? forgeMap : null);
   const wallArt = {...art.fixtures, ...propArt.wall};
-  const wear = createBroadcastWear(art, wallArt, propArt.ground);
-  const curtainEntrance = createCurtainEntrance(art);
-  const stageEntrance = createStageEntrance(art);
+  const forgeVariants = hasForge ? {
+    onAirOff: art.fixturesAlt && art.fixturesAlt.onAirOff,
+    windowCracked: art.fixturesAlt && art.fixturesAlt.windowCracked,
+    scheduleBoardGlitch: propArt.wallAlt && propArt.wallAlt.scheduleBoardGlitch,
+    monitorRackDead: propArt.groundAlt && propArt.groundAlt.monitorRackDead,
+    studioLightOff: propArt.groundAlt && propArt.groundAlt.studioLightOff,
+  } : null;
+  const wear = createBroadcastWear(art, wallArt, propArt.ground, forgeVariants);
+  const curtainEntrance = createCurtainEntrance(art, hasForge ? forgeMap : null);
+  const stageEntrance = createStageEntrance(art, hasForge ? forgeMap : null);
   const tileSize = 32;
   const neighbors = [[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1]];
   const seedInput = byId('seed');
@@ -114,7 +123,7 @@
       layer.fillStyle = '#171c20';
       layer.fillRect(0, 0, w * tileSize, h * tileSize);
       function stamp(tile, x, y) {
-        layer.drawImage(tile, x * tileSize, y * tileSize);
+        layer.drawImage(tile, x * tileSize, y * tileSize - (tile.overhangY || 0));
       }
       for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
         if (wall(x, y)) {
@@ -136,7 +145,9 @@
           }
         } else {
           stamp(art.floorTile(seed, x, y), x, y);
-          FloorOvergrowth.draw(layer, 'tile', seed+':'+floor, x, y);
+          if (age >= 1 || ((broadcastCoordHash(seed, 'f11-moss', x, y) & 1) === 0)) {
+            FloorOvergrowth.draw(layer, 'tile', seed+':'+floor, x, y);
+          }
           if (age) {
             const random = StreetGen.random(`${seed}:${floor}:paving-wear:${x},${y}`);
             if (random() < age * .16) {
@@ -215,10 +226,12 @@
     const title = `잔향도시 ${floor}층 · 뒤틀린 방송 거리`;
     byId('floor-title').textContent = document.title = title;
     field.setAttribute('aria-label', title + ' 지도');
-    const query = '?' + new URLSearchParams({seed, floor});
+    const qs = new URLSearchParams({seed, floor});
+    const artMode = query.get('art');
+    if (artMode) qs.set('art', artMode);
     const focus = (showStage && stage) || (showCurtain && map.exitDoor && map.exit) || front;
     const hash = focus === stage ? '#stage' : focus === map.exit ? '#curtain' : '';
-    history.replaceState(null, '', query + hash);
+    history.replaceState(null, '', '?' + qs + hash);
     draw(focus);
   }
 
@@ -249,40 +262,56 @@
     addSample('samples', label, art.sprite(64,32,paint));
   }
   const wallSamples = [
-    ['ON AIR 표시등', art.fixtures.onAir],
-    ['방음창', art.fixtures.window, true],
+    ['ON AIR 표시등 (11-13층)', art.fixtures.onAir],
+    ...(forgeVariants && forgeVariants.onAirOff ? [['ON AIR 소등 (14층)', forgeVariants.onAirOff]] : []),
+    ['방음창 (정상)', art.fixtures.window, true],
+    ...(forgeVariants && forgeVariants.windowCracked ? [['방음창 (13-14층 파손)', forgeVariants.windowCracked, true]] : []),
     ['환기구', art.fixtures.vent],
     ['안내 방송 스피커', propArt.wall.speaker],
     ['송출 단자함', propArt.wall.signalBox],
     ['벽걸이 CCTV', propArt.wall.securityCamera],
     ['방송국 로고', propArt.wall.stationEmblem],
     ['편성표 전광판', propArt.wall.scheduleBoard],
+    ...(forgeVariants && forgeVariants.scheduleBoardGlitch ? [['편성표 고장 (13-14층)', forgeVariants.scheduleBoardGlitch]] : []),
     ['프로그램 포스터', propArt.wall.programPoster],
     ['벽면 케이블 덕트', propArt.wall.conduit],
   ];
   const groundSamples = [
     ['중계차 · 3×2칸', propArt.ground.van],
+    ['커튼콜 입구 · 14층', curtainEntrance],
+    ['방송 지하무대 입구 · 11-12층', stageEntrance],
     ['삼각대 카메라 · 1칸', propArt.ground.camera],
-    ['모니터 랙 · 1칸', propArt.ground.monitorRack],
+    ['모니터 랙 (가동) · 1칸', propArt.ground.monitorRack],
+    ...(forgeVariants && forgeVariants.monitorRackDead ? [['모니터 랙 (13-14층 파손)', forgeVariants.monitorRackDead]] : []),
     ['장비 케이스 · 1칸', propArt.ground.equipmentCases],
     ['말린 케이블 · 1칸', propArt.ground.cable],
-    ['스튜디오 조명 · 1칸', propArt.ground.studioLight],
+    ['스튜디오 조명 (점등) · 1칸', propArt.ground.studioLight],
+    ...(forgeVariants && forgeVariants.studioLightOff ? [['스튜디오 조명 (14층 소등)', forgeVariants.studioLightOff]] : []),
     ['장비 운반 카트 · 1칸', propArt.ground.equipmentCart],
     ['위성 안테나 · 1칸', propArt.ground.satelliteDish],
     ['슬레이트 · 1칸', propArt.ground.clapperboard],
     ['대기줄 차단봉 · 2×1칸', propArt.ground.queueBarrier],
   ];
   function propSample(prop, onWall, repeat) {
-    return art.sprite(96, 64, ctx => {
+    const cw = prop.width > 96 ? 128 : 96;
+    const ch = prop.height > 64 ? 84 : 64;
+    return art.sprite(cw, ch, ctx => {
       ctx.fillStyle = '#171c20';
-      ctx.fillRect(0, 0, 96, 64);
-      for (let x = 0; x < 3; x++) {
-        const tile = onWall ? art.wallTile(68, x, 0) : art.floorTile('sample', x, 0);
-        ctx.drawImage(tile, x * 32, 0);
-        ctx.drawImage(art.floorTile('sample', x, 1), x * 32, 32);
-        if (repeat) ctx.drawImage(prop, x * 32, 0);
+      ctx.fillRect(0, 0, cw, ch);
+      const cols = Math.ceil(cw / 32);
+      const rows = Math.ceil(ch / 32);
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          const tile = (onWall && y === 0) ? art.wallTile(68, x, 0) : art.floorTile('sample', x, y);
+          ctx.drawImage(tile, x * 32, y * 32);
+          if (repeat && y === 0) ctx.drawImage(prop, x * 32, 0);
+        }
       }
-      if (!repeat) ctx.drawImage(prop, (96 - prop.width) / 2, onWall || prop.height === 64 ? 0 : 16);
+      if (!repeat) {
+        const dx = Math.round((cw - prop.width) / 2);
+        const dy = onWall ? 0 : Math.max(0, Math.round((ch - prop.height) / 2));
+        ctx.drawImage(prop, dx, dy);
+      }
     });
   }
   for (const [label, prop, repeat] of wallSamples) {
@@ -314,6 +343,13 @@
     const x = Math.floor(((event.clientX - rect.left) * field.width / rect.width - view.x) / (tileSize * view.scale));
     const y = Math.floor(((event.clientY - rect.top) * field.height / rect.height - view.y) / (tileSize * view.scale));
     if (x >= 0 && y >= 0 && x < map.w && y < map.h) draw({x,y});
+  };
+  window._BS_DEBUG = {
+    generateMap,
+    renderMap,
+    hasForge,
+    forgeLoadedCount: forgeMap ? Object.keys(forgeMap).length : 0,
+    forgeTotalCount: typeof BS_FORGE_NAMES !== 'undefined' ? BS_FORGE_NAMES.length : 0,
   };
   generate();
 })().catch(error => {

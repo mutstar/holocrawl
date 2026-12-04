@@ -1,4 +1,102 @@
-function createBroadcastPropArt(sprite) {
+function createBroadcastPropArt(sprite, forgeMap) {
+  // FULL SPRITE-FORGE MODE: wrap 1x Astra+sprite-forge PNGs cleanly into tile-aligned canvases with vertical scale overhang!
+  if (forgeMap && Object.keys(forgeMap).length > 0) {
+    function wallWrap(img, tilesW, glowRgba) {
+      const w = tilesW * 32;
+      const h = 32;
+      return sprite(w, h, ctx => {
+        const dx = Math.floor((w - img.naturalWidth) / 2);
+        const dy = Math.max(7, Math.min(30 - img.naturalHeight, Math.round(19 - img.naturalHeight / 2)));
+        if (glowRgba) {
+          const cx = w / 2;
+          const cy = dy + img.naturalHeight / 2;
+          const rad = Math.max(14, Math.round(img.naturalWidth * 0.55));
+          const g = ctx.createRadialGradient(cx, cy, 2, cx, cy, rad);
+          g.addColorStop(0, glowRgba);
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 4, w, 26);
+        }
+        ctx.fillStyle = 'rgba(10, 14, 19, 0.34)';
+        ctx.fillRect(dx + 1, dy + img.naturalHeight - 1, Math.max(2, img.naturalWidth - 2), 2);
+        ctx.drawImage(img, dx, dy);
+      });
+    }
+
+    function groundWrap(img, footW, footH, glowSpec) {
+      const w = footW * 32;
+      const baseH = footH * 32;
+      const h = Math.max(baseH, img.naturalHeight + 4);
+      const out = sprite(w, h, ctx => {
+        const dx = Math.round((w - img.naturalWidth) / 2);
+        const dy = h - 3 - img.naturalHeight;
+        // Grounded cast shadow under base footprint
+        const shH = footH >= 2 ? 9 : 4;
+        const shW = Math.min(w - 4, Math.max(14, img.naturalWidth - 2));
+        ctx.fillStyle = 'rgba(9, 13, 18, 0.52)';
+        ctx.fillRect(Math.round((w - shW) / 2), h - shH - 1, shW, shH);
+        if (glowSpec) {
+          const cx = dx + Math.round(img.naturalWidth * glowSpec.rx);
+          const cy = dy + Math.round(img.naturalHeight * glowSpec.ry);
+          const g = ctx.createRadialGradient(cx, cy, 1, cx, cy, glowSpec.r);
+          g.addColorStop(0, glowSpec.rgba);
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = g;
+          ctx.fillRect(Math.max(0, cx - glowSpec.r), Math.max(0, cy - glowSpec.r), glowSpec.r * 2, glowSpec.r * 2);
+        }
+        ctx.drawImage(img, dx, dy);
+      });
+      out.overhangY = h - baseH;
+      return out;
+    }
+
+    const haveAll = [
+      'ob_van', 'tripod_camera', 'monitor_rack_live', 'monitor_rack_dead',
+      'equipment_cases', 'coiled_cable', 'studio_light_lit', 'studio_light_off',
+      'equipment_cart', 'satellite_dish', 'clapperboard', 'queue_barrier',
+      'wall_speaker', 'wall_signal_box', 'wall_cctv', 'wall_station_emblem',
+      'wall_schedule_lit', 'wall_schedule_glitch', 'wall_program_poster',
+      'wall_conduit', 'wall_noise_screen_13f', 'wall_noise_screen_14f',
+    ].every(k => Boolean(forgeMap[k]));
+
+    if (haveAll) {
+      return {
+        noiseScreen: floor => wallWrap(
+          floor === 14 ? forgeMap.wall_noise_screen_14f : forgeMap.wall_noise_screen_13f,
+          2,
+          floor === 14 ? 'rgba(180, 90, 150, 0.16)' : 'rgba(95, 220, 240, 0.22)'
+        ),
+        wall: {
+          speaker: wallWrap(forgeMap.wall_speaker, 1, null),
+          signalBox: wallWrap(forgeMap.wall_signal_box, 1, null),
+          securityCamera: wallWrap(forgeMap.wall_cctv, 1, null),
+          stationEmblem: wallWrap(forgeMap.wall_station_emblem, 1, 'rgba(90, 225, 245, 0.24)'),
+          scheduleBoard: wallWrap(forgeMap.wall_schedule_lit, 1, 'rgba(110, 210, 240, 0.16)'),
+          programPoster: wallWrap(forgeMap.wall_program_poster, 1, null),
+          conduit: wallWrap(forgeMap.wall_conduit, 1, null),
+        },
+        wallAlt: {
+          scheduleBoardGlitch: wallWrap(forgeMap.wall_schedule_glitch, 1, null),
+        },
+        ground: {
+          van: groundWrap(forgeMap.ob_van, 3, 2, null),
+          camera: groundWrap(forgeMap.tripod_camera, 1, 1, null),
+          monitorRack: groundWrap(forgeMap.monitor_rack_live, 1, 1, null),
+          equipmentCases: groundWrap(forgeMap.equipment_cases, 1, 1, null),
+          cable: groundWrap(forgeMap.coiled_cable, 1, 1, null),
+          studioLight: groundWrap(forgeMap.studio_light_lit, 1, 1, {rx: 0.5, ry: 0.34, r: 15, rgba: 'rgba(255, 224, 140, 0.30)'}),
+          equipmentCart: groundWrap(forgeMap.equipment_cart, 1, 1, null),
+          satelliteDish: groundWrap(forgeMap.satellite_dish, 1, 1, null),
+          clapperboard: groundWrap(forgeMap.clapperboard, 1, 1, null),
+          queueBarrier: groundWrap(forgeMap.queue_barrier, 2, 1, null),
+        },
+        groundAlt: {
+          monitorRackDead: groundWrap(forgeMap.monitor_rack_dead, 1, 1, null),
+          studioLightOff: groundWrap(forgeMap.studio_light_off, 1, 1, null),
+        },
+      };
+    }
+  }
   // Authentic DCSS 32x32 pixel-art palette: crisp #0d1218 1px outlines,
   // brushed studio steel highlights, vivid holo-cyan / crimson ON AIR / amber lighting accents.
   const ink = '#0d1218';

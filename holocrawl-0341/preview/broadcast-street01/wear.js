@@ -1,4 +1,4 @@
-function createBroadcastWear(art, wallArt, groundArt) {
+function createBroadcastWear(art, wallArt, groundArt, forgeVariants) {
   function marks(ctx, random, count, color, width, top, height) {
     ctx.fillStyle = color;
     for (let i = 0; i < count; i++) {
@@ -62,13 +62,26 @@ function createBroadcastWear(art, wallArt, groundArt) {
 
   function weathered(source, type, level, variant = 0) {
     if (!level) return source;
-    const {width, height} = source;
-    return art.sprite(width, height, ctx => {
-      ctx.drawImage(source, 0, 0);
+    const isForge = Boolean(forgeVariants);
+    let base = source;
+    if (isForge) {
+      if (level >= 2 && type === 'window' && variant > 0 && forgeVariants.windowCracked) base = forgeVariants.windowCracked;
+      else if (level >= 2 && type === 'monitorRack' && forgeVariants.monitorRackDead) base = forgeVariants.monitorRackDead;
+      else if (level >= 2 && type === 'scheduleBoard' && forgeVariants.scheduleBoardGlitch) base = forgeVariants.scheduleBoardGlitch;
+      else if (level === 3 && type === 'onAir' && forgeVariants.onAirOff) base = forgeVariants.onAirOff;
+      else if (level === 3 && type === 'studioLight' && forgeVariants.studioLightOff) base = forgeVariants.studioLightOff;
+    }
+    const {width, height} = base;
+    const out = art.sprite(width, height, ctx => {
+      ctx.drawImage(base, 0, 0);
       ctx.globalCompositeOperation = 'source-atop';
-      ctx.fillStyle = 'rgba(23,24,22,' + (level * .1) + ')';
+      ctx.fillStyle = 'rgba(20,23,25,' + (level * (isForge ? .06 : .1)) + ')';
       ctx.fillRect(0, 0, width, height);
       const random = StreetGen.random('broadcast-equipment:' + type + ':' + variant);
+      if (isForge) {
+        marks(ctx, random, level * (width > 32 ? 6 : 2), 'rgba(116,102,82,.26)', width, 7, Math.max(4, height - 12));
+        return;
+      }
       marks(ctx, random, level * (width > 32 ? 13 : 5), 'rgba(126,106,80,.40)', width, 7, height - 12);
       if (level >= 2 && type === 'window' && variant > 0) {
         const starts = [[8, 10, 0, 1], [24, 19, 0, -1], [5, 16, 1, 0]];
@@ -100,6 +113,8 @@ function createBroadcastWear(art, wallArt, groundArt) {
         ctx.fillRect(11, 9, 9, 6);
       }
     });
+    if (base.overhangY) out.overhangY = base.overhangY;
+    return out;
   }
 
   function equipment(level) {
