@@ -39,7 +39,10 @@
       toggleDoorsBtn.setAttribute('aria-pressed', String(doorsOpen));
       toggleDoorsBtn.textContent = doorsOpen ? '문 닫기' : '문 열기';
     }
-    history.replaceState(null, '', '?' + new URLSearchParams({ seed: currentSeed, floor, view, open: doorsOpen ? '1' : '0' }));
+    const params = new URLSearchParams({ seed: currentSeed, floor, view, open: doorsOpen ? '1' : '0' });
+    const artMode = query.get('art');
+    if (artMode) params.set('art', artMode);
+    history.replaceState(null, '', '?' + params);
   }
 
   function renderMap() {
@@ -108,9 +111,24 @@
       draw();
     };
   }
-  let loaded = 0;
-  const ready = () => { if (++loaded >= 2) generate(); };
-  stairsUp.onload = stairsUp.onerror = ready;
-  stairsDown.onload = stairsDown.onerror = ready;
-  if (stairsUp.complete && stairsDown.complete) generate();
+  let stairsReady = 0;
+  let forgeReady = false;
+  let started = false;
+  const tryStart = () => {
+    if (!started && stairsReady >= 2 && forgeReady) {
+      started = true;
+      generate();
+    }
+  };
+  const onStair = () => { stairsReady++; tryStart(); };
+  stairsUp.onload = stairsUp.onerror = onStair;
+  stairsDown.onload = stairsDown.onerror = onStair;
+  if (stairsUp.complete) stairsReady++;
+  if (stairsDown.complete) stairsReady++;
+  if (typeof whenCityFestivalAssetsReady === 'function') {
+    whenCityFestivalAssetsReady(() => { forgeReady = true; tryStart(); });
+  } else {
+    forgeReady = true;
+    tryStart();
+  }
 })();

@@ -1,10 +1,69 @@
-// Residual City 8-10F (Endless Festival / 끝나지 않는 축제) — DCSS 32x32 surface, wall, door & wear renderer.
+// Residual City 8-10F (Endless Festival / 끝나지 않는 축제) — DCSS 32x32 Astra + Full Sprite-Forge Renderer.
 // Follows all permanent Residual City art standards:
 // - 22px faded cream-ochre Japanese plaster facade + weathered terracotta brick dado plinth + 4px stone parapet roof borders
-// - 16-variant non-repeating stone flagstone floor mixer (RandomFloor 4 base patterns x 4 rotations, zero noisy 1-2px bright dots)
+// - Calm large-slab 32x32 / 64x32 warm weathered shrine-plaza flagstones (16 non-repeating low-contrast washes, zero noisy sub-tile grid)
 // - 360-deg independent random-walker plaster wall cracks & stone floor cracks (Wear110 style) + FloorOvergrowth (stone, 9-10F)
 // - Approved D-1 identical 28x32px aged timber arched double doors (horizontal 2px wall returns / vertical 4px parapet caps + 2px cheeks)
-// - 5 progressive festival wall fixtures (8F warm glow -> 9F flickering dusk -> 10F unlit & broken)
+// - All 51 sprites (2 Yaguras, 10 intact + 10 broken Hololive member stalls, 19 festival floor props, 10 wall fixtures) as 1x Astra+sprite-forge PNGs!
+
+const CF_ASSET_BASE = (() => {
+  const s = document.currentScript && document.currentScript.src;
+  return s ? s.replace(/[^/]*$/, '') + 'assets/forge/' : 'assets/forge/';
+})();
+const CF_FORGE_ENABLED = new URLSearchParams(location.search).get('art') !== 'code';
+const CF_FORGE_NAMES = [
+  'yagura_intact', 'yagura_collapsed',
+  'stall_matsuri', 'stall_subaru', 'stall_aki', 'stall_gura', 'stall_tsuzuri',
+  'stall_lamy', 'stall_watame', 'stall_okayu', 'stall_polka', 'stall_miko',
+  'stall_matsuri_broken', 'stall_subaru_broken', 'stall_aki_broken', 'stall_gura_broken', 'stall_tsuzuri_broken',
+  'stall_lamy_broken', 'stall_watame_broken', 'stall_okayu_broken', 'stall_polka_broken', 'stall_miko_broken',
+  'lantern_pole_red', 'lantern_pole_cream', 'lantern_pole_broken',
+  'nobori_red', 'nobori_blue', 'nobori_gold', 'nobori_tattered',
+  'mask_rack_intact', 'mask_rack_broken',
+  'toro_lantern_lit', 'toro_lantern_unlit',
+  'cart_intact', 'cart_broken',
+  'taiko_drum_intact', 'taiko_drum_torn',
+  'sakadaru_barrel',
+  'festival_bench_intact', 'festival_bench_torn',
+  'lantern_debris',
+  'wall_garland_lit', 'wall_garland_broken',
+  'wall_kohaku_intact', 'wall_kohaku_torn',
+  'wall_lattice_lit', 'wall_lattice_broken',
+  'wall_poster_intact', 'wall_poster_torn',
+  'wall_eaves_lantern_lit', 'wall_eaves_lantern_unlit',
+];
+const CF_FORGE_SPRITES = {};
+const CF_ASSET_LISTENERS = [];
+
+function isCityFestivalForgeReady(name) {
+  if (!CF_FORGE_ENABLED) return false;
+  const img = CF_FORGE_SPRITES[name];
+  return Boolean(img && img.complete && img.naturalWidth > 0);
+}
+function allCityFestivalSpritesComplete() {
+  if (!CF_FORGE_ENABLED) return true;
+  for (const n of CF_FORGE_NAMES) {
+    if (!CF_FORGE_SPRITES[n] || !CF_FORGE_SPRITES[n].complete) return false;
+  }
+  return true;
+}
+function checkCityFestivalAssets() {
+  if (allCityFestivalSpritesComplete()) {
+    for (const fn of CF_ASSET_LISTENERS.splice(0)) fn();
+  }
+}
+if (CF_FORGE_ENABLED) {
+  for (const n of CF_FORGE_NAMES) {
+    const img = new Image();
+    img.onload = img.onerror = checkCityFestivalAssets;
+    img.src = `${CF_ASSET_BASE}${n}.png?v=1`;
+    CF_FORGE_SPRITES[n] = img;
+  }
+}
+function whenCityFestivalAssetsReady(fn) {
+  if (allCityFestivalSpritesComplete()) fn();
+  else CF_ASSET_LISTENERS.push(fn);
+}
 
 function festivalCoordHash(seedStr, salt, x, y) {
   let h = 2166136261;
@@ -150,12 +209,12 @@ function drawFestivalWallRoof(p, left, top, openN, openW, openE, diagNW, diagNE,
   }
 }
 
-// ---------- 2. 16-VARIANT NON-REPEATING FESTIVAL FLAGSTONE FLOOR MIXER (RandomFloor 4 bases x 4 rotations) ----------
+// ---------- 2. CALM LARGE-SLAB 32x32 / 64x32 FESTIVAL FLAGSTONE FLOOR (16 non-repeating broad washes) ----------
 
 let _festivalFloorVariants = null;
 function getFestivalFloorVariants() {
   if (_festivalFloorVariants) return _festivalFloorVariants;
-  const bases = [];
+  const surfaces = [];
   for (let b = 0; b < 4; b++) {
     const c = document.createElement('canvas');
     c.width = 32;
@@ -164,74 +223,29 @@ function getFestivalFloorVariants() {
     ctx.imageSmoothingEnabled = false;
     const p = (col, x, y, w, h) => { ctx.fillStyle = col; ctx.fillRect(x, y, w, h); };
 
-    // Warm weathered shrine-festival cut stone flagstones (zero bright noisy dots!)
-    const tones =
-      b === 0
-        ? ['#49423a', '#4d463d', '#453f37', '#4c453c']
-        : b === 1
-          ? ['#4c453c', '#463f37', '#4a433b', '#504940']
-          : b === 2
-            ? ['#474038', '#4e473e', '#453e36', '#4a433a']
-            : ['#4d463e', '#484139', '#4f483f', '#443d36'];
-    p(tones[0], 0, 0, 32, 32);
+    // Calm warm weathered shrine-plaza limestone base (zero busy 16px checkerboard, zero bright confetti!)
+    const base = b === 0 ? '#49423a' : b === 1 ? '#4b443c' : b === 2 ? '#474038' : '#4a433b';
+    p(base, 0, 0, 32, 32);
 
+    // Broad low-contrast natural weathered stone washes (2-3 tonal steps from base)
     if (b === 0) {
-      // Staggered horizontal cut-stone slabs
-      p(tones[1], 16, 0, 16, 16);
-      p(tones[2], 0, 16, 10, 16);
-      p(tones[3], 10, 16, 22, 16);
-      p('#312c26', 0, 0, 32, 1);
-      p('#312c26', 0, 16, 32, 1);
-      p('#312c26', 16, 0, 1, 16);
-      p('#312c26', 10, 16, 1, 16);
-      p('#5d554b', 1, 1, 14, 1);
-      p('#5d554b', 17, 1, 14, 1);
-      p('#5d554b', 1, 17, 8, 1);
-      p('#5d554b', 11, 17, 20, 1);
+      p('#433d35', 3, 4, 15, 11);
+      p('#4f483f', 14, 16, 14, 12);
+      p('#423c34', 5, 22, 9, 6);
     } else if (b === 1) {
-      // Wide courtyard flagstone + 2 smaller inset blocks
-      p(tones[1], 0, 0, 20, 18);
-      p(tones[2], 20, 0, 12, 18);
-      p(tones[3], 0, 18, 32, 14);
-      p('#312c26', 0, 0, 32, 1);
-      p('#312c26', 0, 18, 32, 1);
-      p('#312c26', 0, 0, 1, 32);
-      p('#312c26', 20, 0, 1, 18);
-      p('#5b5349', 1, 1, 18, 1);
-      p('#5b5349', 21, 1, 10, 1);
-      p('#5b5349', 1, 19, 30, 1);
-      p('#403a32', 4, 5, 11, 7);
+      p('#514a41', 4, 3, 18, 9);
+      p('#443e36', 12, 14, 16, 13);
+      p('#4f483f', 3, 21, 11, 7);
     } else if (b === 2) {
-      // Aged 2x2 temple paving with offset lower seam & subtle darker stone variation
-      p(tones[1], 14, 0, 18, 15);
-      p(tones[2], 0, 15, 22, 17);
-      p(tones[3], 22, 15, 10, 17);
-      p('#312c26', 0, 0, 32, 1);
-      p('#312c26', 0, 15, 32, 1);
-      p('#312c26', 14, 0, 1, 15);
-      p('#312c26', 22, 15, 1, 17);
-      p('#5e564c', 1, 1, 12, 1);
-      p('#5e564c', 15, 1, 16, 1);
-      p('#5e564c', 1, 16, 20, 1);
-      p('#5e564c', 23, 16, 8, 1);
-      p('#3f3932', 17, 4, 11, 6);
+      p('#4e473e', 11, 5, 17, 12);
+      p('#413b33', 3, 14, 14, 13);
+      p('#4c453c', 18, 22, 10, 6);
     } else {
-      // Classic festival square cobble with weathered bevel & soft recessed corner shadow
-      p(tones[1], 16, 0, 16, 16);
-      p(tones[2], 0, 16, 16, 16);
-      p(tones[3], 16, 16, 16, 16);
-      p('#312c26', 0, 0, 32, 1);
-      p('#312c26', 0, 16, 32, 1);
-      p('#312c26', 0, 0, 1, 32);
-      p('#312c26', 16, 0, 1, 32);
-      p('#595147', 1, 1, 14, 1);
-      p('#595147', 17, 1, 14, 1);
-      p('#595147', 1, 17, 14, 1);
-      p('#595147', 17, 17, 14, 1);
-      p('#3b352e', 11, 11, 5, 5);
-      p('#302b25', 13, 13, 3, 3);
+      p('#433c35', 14, 3, 14, 14);
+      p('#504940', 4, 12, 16, 14);
+      p('#423b34', 15, 21, 12, 7);
     }
-    bases.push(c);
+    surfaces.push(c);
   }
 
   const variants = [];
@@ -242,9 +256,15 @@ function getFestivalFloorVariants() {
       c.height = 32;
       const ctx = c.getContext('2d');
       ctx.imageSmoothingEnabled = false;
+      ctx.save();
       ctx.translate(16, 16);
       ctx.rotate((rot * Math.PI) / 2);
-      ctx.drawImage(bases[b], -16, -16);
+      ctx.drawImage(surfaces[b], -16, -16);
+      ctx.restore();
+
+      const p = (col, x, y, w, h) => { ctx.fillStyle = col; ctx.fillRect(x, y, w, h); };
+      if ((b + rot) % 5 === 0) p('#3e3830', 26, 26, 4, 4);
+      else if ((b + rot) % 7 === 0) p('#534b42', 3, 3, 6, 4);
       variants.push(c);
     }
   }
@@ -253,17 +273,66 @@ function getFestivalFloorVariants() {
 }
 
 function drawFestivalFloorTile(pOrCtx, left, top, x, y, level, isPlaza, seedStr) {
-  const idx = festivalCoordHash(seedStr || 'festival', 'stone16', x, y) % 16;
+  const seed = seedStr || 'festival';
+  const idx = festivalCoordHash(seed, 'stone16', x, y) % 16;
   const tiles = getFestivalFloorVariants();
-  if (pOrCtx && typeof pOrCtx.drawImage === 'function') {
-    pOrCtx.drawImage(tiles[idx], left, top);
-    if (isPlaza) {
-      pOrCtx.fillStyle = 'rgba(210, 185, 140, 0.06)';
-      pOrCtx.fillRect(left, top, 32, 32);
+
+  // Calm large weathered temple-plaza flagstones (32x32 & merged 64x32 slabs — ZERO dizzy mini-grid!)
+  const rowShift = (y & 1);
+  const pairIndex = Math.floor((x + rowShift) / 2);
+  const isRightHalfOfPair = ((x + rowShift) & 1) === 1;
+  const mergeWithLeft = isRightHalfOfPair && (festivalCoordHash(seed, 'wide64', pairIndex, y) % 100) < 48;
+  const subtleTint = festivalCoordHash(seed, 'slabTone', mergeWithLeft ? x - 1 : x, y) % 5;
+
+  function paintSlabOnto(ctx) {
+    ctx.drawImage(tiles[idx], left, top);
+    if (subtleTint === 0) {
+      ctx.fillStyle = 'rgba(22, 18, 14, 0.09)';
+      ctx.fillRect(left, top, 32, 32);
+    } else if (subtleTint === 1) {
+      ctx.fillStyle = 'rgba(218, 198, 164, 0.05)';
+      ctx.fillRect(left, top, 32, 32);
     }
+    if (isPlaza) {
+      ctx.fillStyle = 'rgba(222, 194, 146, 0.07)';
+      ctx.fillRect(left, top, 32, 32);
+    }
+    // Calm weathered stone mortar seam & unified top-left bevel applied AFTER rotation
+    ctx.fillStyle = '#332d27';
+    ctx.fillRect(left, top, 32, 1);
+    ctx.fillStyle = '#5a5248';
+    ctx.fillRect(left + (mergeWithLeft ? 0 : 1), top + 1, mergeWithLeft ? 32 : 31, 1);
+    if (!mergeWithLeft) {
+      ctx.fillStyle = '#332d27';
+      ctx.fillRect(left, top, 1, 32);
+      ctx.fillStyle = 'rgba(214, 196, 168, 0.07)';
+      ctx.fillRect(left + 1, top + 2, 1, 29);
+    }
+  }
+
+  if (pOrCtx && typeof pOrCtx.drawImage === 'function') {
+    paintSlabOnto(pOrCtx);
     return;
   }
-  const data = tiles[idx].getContext('2d').getImageData(0, 0, 32, 32).data;
+  if (pOrCtx && pOrCtx.ctx && typeof pOrCtx.ctx.drawImage === 'function') {
+    paintSlabOnto(pOrCtx.ctx);
+    return;
+  }
+  const tmp = document.createElement('canvas');
+  tmp.width = 32;
+  tmp.height = 32;
+  const tctx = tmp.getContext('2d');
+  tctx.imageSmoothingEnabled = false;
+  tctx.drawImage(tiles[idx], 0, 0);
+  tctx.fillStyle = '#332d27';
+  tctx.fillRect(0, 0, 32, 1);
+  tctx.fillStyle = '#5a5248';
+  tctx.fillRect(mergeWithLeft ? 0 : 1, 1, mergeWithLeft ? 32 : 31, 1);
+  if (!mergeWithLeft) {
+    tctx.fillStyle = '#332d27';
+    tctx.fillRect(0, 0, 1, 32);
+  }
+  const data = tctx.getImageData(0, 0, 32, 32).data;
   for (let py = 0; py < 32; py++) {
     for (let px = 0; px < 32; px++) {
       const i = (py * 32 + px) * 4;
@@ -715,6 +784,46 @@ function renderFestivalWallFixtureSprite(id, seedInt, level) {
   const lit = level === 8;
   const dim = level === 9;
   const dead = level >= 10;
+
+  // FULL SPRITE-FORGE MODE: draw 1x Astra+sprite-forge festival wall fixtures cleanly inside the 22px plaster face!
+  if (CF_FORGE_ENABLED) {
+    const mixVal = ((seedInt >>> 3) ^ (seedInt >>> 7) ^ (seedInt >>> 11)) & 3;
+    let key = null;
+    let glowMode = 0; // 0=none, 1=soft dusk, 2=warm 8F glow
+    if (id === 'lantern-garland') {
+      const useBroken = dead || (dim && mixVal === 0);
+      key = useBroken ? 'wall_garland_broken' : 'wall_garland_lit';
+      if (!useBroken) glowMode = lit ? 2 : 1;
+    } else if (id === 'festival-crest-banner') {
+      const useTorn = dead || (dim && mixVal === 0);
+      key = useTorn ? 'wall_kohaku_torn' : 'wall_kohaku_intact';
+    } else if (id === 'wooden-lattice') {
+      const useBroken = dead || (dim && mixVal === 0);
+      key = useBroken ? 'wall_lattice_broken' : 'wall_lattice_lit';
+      if (!useBroken) glowMode = lit ? 2 : 1;
+    } else if (id === 'festival-poster') {
+      const useTorn = dead || (dim && mixVal === 0);
+      key = useTorn ? 'wall_poster_torn' : 'wall_poster_intact';
+    } else {
+      const useUnlit = dead || (dim && (mixVal & 1) === 1);
+      key = useUnlit ? 'wall_eaves_lantern_unlit' : 'wall_eaves_lantern_lit';
+      if (!useUnlit) glowMode = lit ? 2 : 1;
+    }
+
+    if (key && isCityFestivalForgeReady(key)) {
+      const img = CF_FORGE_SPRITES[key];
+      const dx = Math.floor((w - img.naturalWidth) / 2);
+      const dy = Math.min(31 - img.naturalHeight, Math.max(9, 30 - img.naturalHeight));
+      if (glowMode > 0) {
+        ctx.fillStyle = glowMode === 2 ? 'rgba(255, 195, 105, 0.20)' : 'rgba(255, 180, 95, 0.11)';
+        ctx.fillRect(Math.max(1, dx - 2), Math.max(8, dy - 1), Math.min(w - 2, img.naturalWidth + 4), Math.min(23, img.naturalHeight + 2));
+      }
+      ctx.fillStyle = 'rgba(20, 13, 10, 0.34)';
+      ctx.fillRect(dx + 1, dy + img.naturalHeight - 1, Math.max(2, img.naturalWidth - 2), 2);
+      ctx.drawImage(img, dx, dy);
+      return sprite;
+    }
+  }
 
   if (id === 'lantern-garland') {
     // 64x32 Festival Paper Chochin Lantern String draped across plaster wall (glows 8F -> dim 9F -> snapped/dead 10F!)

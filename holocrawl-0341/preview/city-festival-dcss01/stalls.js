@@ -101,6 +101,27 @@ function drawStallMascotEmblem(p, id, cx, cy, faded) {
   }
 }
 
+const FESTIVAL_STALL_FORGE_KEYS = {
+  'matsuri-takoyaki': 'stall_matsuri',
+  'subaru-yakisoba': 'stall_subaru',
+  'aki-ringoame': 'stall_aki',
+  'gura-goldfish': 'stall_gura',
+  'tsuzuri-shooting': 'stall_tsuzuri',
+  'lamy-shaved-ice': 'stall_lamy',
+  'watame-cotton-candy': 'stall_watame',
+  'okayu-onigiri': 'stall_okayu',
+  'polka-ring-toss': 'stall_polka',
+  'miko-omikuji': 'stall_miko',
+};
+
+function drawSoftFestivalGlow(ctx, cx, cy, r, rgbaInner) {
+  const g = ctx.createRadialGradient(cx, cy, 1, cx, cy, r);
+  g.addColorStop(0, rgbaInner);
+  g.addColorStop(1, 'rgba(255, 190, 95, 0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(Math.floor(cx - r), Math.floor(cy - r), Math.ceil(r * 2), Math.ceil(r * 2));
+}
+
 function drawFestivalStall(paint, spec, left, top, level, broken) {
   // 3x1 base footprint (width 96px), overhanging upward to top - 28 (tall 58px Yatai booth!)
   const p = (c, x, y, w, h) => paint(c, left + x, top + y, w, h);
@@ -109,6 +130,34 @@ function drawFestivalStall(paint, spec, left, top, level, broken) {
 
   // Soft cast ground shadow
   p('#100b0888', 2, 24, 92, 6);
+
+  // FULL SPRITE-FORGE MODE: draw 1x Astra+sprite-forge Hololive Member Yatai Stall (intact or 10F broken)!
+  const baseKey = FESTIVAL_STALL_FORGE_KEYS[spec.id];
+  const forgeKey = baseKey ? (broken ? `${baseKey}_broken` : baseKey) : null;
+  if (forgeKey && paint && paint.ctx && typeof isCityFestivalForgeReady === 'function' && isCityFestivalForgeReady(forgeKey)) {
+    const sp = CF_FORGE_SPRITES[forgeKey];
+    const dx = Math.round((96 - sp.naturalWidth) / 2);
+    const dy = top + 29 - sp.naturalHeight;
+    const ctx = paint.ctx;
+    if (lit) {
+      drawSoftFestivalGlow(ctx, left + 16, dy + Math.round(sp.naturalHeight * 0.45), 18, 'rgba(255, 200, 110, 0.24)');
+      drawSoftFestivalGlow(ctx, left + 80, dy + Math.round(sp.naturalHeight * 0.45), 18, 'rgba(255, 200, 110, 0.24)');
+    } else if (dim) {
+      drawSoftFestivalGlow(ctx, left + 16, dy + Math.round(sp.naturalHeight * 0.45), 14, 'rgba(255, 180, 95, 0.14)');
+      drawSoftFestivalGlow(ctx, left + 80, dy + Math.round(sp.naturalHeight * 0.45), 14, 'rgba(255, 180, 95, 0.14)');
+    }
+    ctx.save();
+    ctx.imageSmoothingEnabled = false;
+    if (broken && (((left >> 5) + (top >> 5)) & 1) === 1) {
+      ctx.translate(left + dx + sp.naturalWidth, dy);
+      ctx.scale(-1, 1);
+      ctx.drawImage(sp, 0, 0);
+    } else {
+      ctx.drawImage(sp, left + dx, dy);
+    }
+    ctx.restore();
+    return;
+  }
 
   if (broken) {
     // DRAMATIC 10F SMASHED / COLLAPSED HOLOLIVE MEMBER YATAI WRECKAGE!
@@ -437,6 +486,22 @@ function drawFestivalYagura(paint, left, top, level, collapsed) {
 
   p('#100b0899', 1, 53, 94, 10);
 
+  // FULL SPRITE-FORGE MODE: draw 1x Astra+sprite-forge Central Yagura Tower (intact or 10F collapsed)!
+  const yKey = collapsed ? 'yagura_collapsed' : 'yagura_intact';
+  if (paint && paint.ctx && typeof isCityFestivalForgeReady === 'function' && isCityFestivalForgeReady(yKey)) {
+    const sp = CF_FORGE_SPRITES[yKey];
+    const dx = Math.round((96 - sp.naturalWidth) / 2);
+    const dy = top + 61 - sp.naturalHeight;
+    if (lit) {
+      drawSoftFestivalGlow(paint.ctx, left + 48, dy + 28, 52, 'rgba(255, 195, 95, 0.24)');
+    } else if (dim) {
+      drawSoftFestivalGlow(paint.ctx, left + 40, dy + 28, 38, 'rgba(255, 175, 85, 0.14)');
+    }
+    paint.ctx.imageSmoothingEnabled = false;
+    paint.ctx.drawImage(sp, left + dx, dy);
+    return;
+  }
+
   if (collapsed) {
     // 10F DRAMATIC ASYMMETRIC COLLAPSED YAGURA RUIN (organic splintered cave-in, NOT a ruler-straight ramp!)
     // Shattered base stone/wood platform & torn red-white Kohaku skirt remnants
@@ -628,6 +693,55 @@ function drawFestivalProp(paint, kind, left, top, width, level, variantOverride)
   const ruined = level >= 10;
 
   p('#100b0888', 2, 25, width - 4, 5);
+
+  // FULL SPRITE-FORGE MODE: draw 1x Astra+sprite-forge Festival Floor Props!
+  if (paint && paint.ctx && typeof isCityFestivalForgeReady === 'function') {
+    let key = null;
+    let glowKind = null;
+    if (kind === 'festival-lantern-pole') {
+      if (ruined || (dim && v === 2)) {
+        key = 'lantern_pole_broken';
+      } else {
+        key = (v % 2 === 0) ? 'lantern_pole_red' : 'lantern_pole_cream';
+        glowKind = lit ? 'pole-lit' : 'pole-dim';
+      }
+    } else if (kind === 'nobori-banner') {
+      key = ruined ? 'nobori_tattered' : ['nobori_red', 'nobori_blue', 'nobori_gold'][v % 3];
+    } else if (kind === 'mask-rack') {
+      key = ruined ? 'mask_rack_broken' : 'mask_rack_intact';
+    } else if (kind === 'toro-stone-lantern') {
+      key = ruined ? 'toro_lantern_unlit' : 'toro_lantern_lit';
+      if (!ruined) glowKind = lit ? 'toro-lit' : 'toro-dim';
+    } else if (kind === 'festival-cart') {
+      key = ruined ? 'cart_broken' : 'cart_intact';
+    } else if (kind === 'taiko-drum') {
+      key = ruined ? 'taiko_drum_torn' : 'taiko_drum_intact';
+    } else if (kind === 'sakadaru-barrel') {
+      key = 'sakadaru_barrel';
+    } else if (kind === 'festival-bench') {
+      key = ruined ? 'festival_bench_torn' : 'festival_bench_intact';
+    } else {
+      key = 'lantern_debris';
+    }
+
+    if (key && isCityFestivalForgeReady(key)) {
+      const sp = CF_FORGE_SPRITES[key];
+      const dx = Math.round((width - sp.naturalWidth) / 2);
+      const dy = top + 29 - sp.naturalHeight;
+      if (glowKind === 'pole-lit') {
+        drawSoftFestivalGlow(paint.ctx, left + dx + Math.round(sp.naturalWidth * 0.72), dy + 22, 18, 'rgba(255, 195, 105, 0.30)');
+      } else if (glowKind === 'pole-dim') {
+        drawSoftFestivalGlow(paint.ctx, left + dx + Math.round(sp.naturalWidth * 0.72), dy + 22, 14, 'rgba(255, 180, 95, 0.18)');
+      } else if (glowKind === 'toro-lit') {
+        drawSoftFestivalGlow(paint.ctx, left + Math.round(width / 2), dy + 17, 15, 'rgba(255, 190, 95, 0.28)');
+      } else if (glowKind === 'toro-dim') {
+        drawSoftFestivalGlow(paint.ctx, left + Math.round(width / 2), dy + 17, 12, 'rgba(255, 175, 85, 0.16)');
+      }
+      paint.ctx.imageSmoothingEnabled = false;
+      paint.ctx.drawImage(sp, left + dx, dy);
+      return;
+    }
+  }
 
   if (kind === 'festival-lantern-pole') {
     // TALL 60px (1x2 vertical overhang) Cedar Festival Lantern Pillar with Glowing Chochin & Wooden Tag!
@@ -958,6 +1072,7 @@ function drawCityFestival(context, map, zones, wallDecorations, extras, stairsUp
     context.fillStyle = color;
     context.fillRect(x, y, width, height);
   };
+  paint.ctx = context;
 
   // Festival wall fixtures (lantern garlands, kohaku-maku bunting, posters, shoji windows, eaves lanterns)
   for (const dec of wallDecorations) {

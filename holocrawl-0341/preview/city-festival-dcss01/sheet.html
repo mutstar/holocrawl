@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <meta charset="utf-8">
+<link rel="icon" href="data:,">
 <title>잔향도시 8-10층 · 끝나지 않는 축제 도트 요소 시트</title>
 <style>
   * { box-sizing: border-box; }
@@ -20,7 +21,7 @@
   <div class="grid" id="walls-grid"></div>
 </section>
 <section id="stalls-section">
-  <h2>홀로멤 축제 포장마차 10종 (3×1칸 · 돌죽 32×32 리디자인 · 상단 정상 8층 / 하단 10층 파손 샘플)</h2>
+  <h2>홀로멤 축제 포장마차 10종 (3×1칸 · Astra + sprite-forge · 상단 정상 8–9층 / 하단 10층 파손 10종 전체)</h2>
   <div class="grid" id="stalls-grid"></div>
 </section>
 <section id="props-section">
@@ -29,8 +30,8 @@
 </section>
 <script src="../city-market124/generator.js"></script>
 <script src="../floor-overgrowth.js"></script>
-<script src="art.js?v=1"></script>
-<script src="stalls.js?v=2"></script>
+<script src="art.js?v=2"></script>
+<script src="stalls.js?v=3"></script>
 <script>
 const mode = new URLSearchParams(location.search).get('mode') || 'all';
 if (mode === 'walls') {
@@ -55,6 +56,7 @@ function addCard(parentId, title, sub, w, h, scale, drawFn) {
   const ctx = c.getContext('2d');
   ctx.imageSmoothingEnabled = false;
   const p = (col, x, y, ww, hh) => { ctx.fillStyle = col; ctx.fillRect(x, y, ww, hh); };
+  p.ctx = ctx;
   drawFn(ctx, p);
   card.appendChild(c);
   const lbl = document.createElement('div');
@@ -78,8 +80,9 @@ function renderDoorMini(ctx, rows, door, open) {
   drawCityFestival(ctx, map, [], [], { plazaTiles: new Set(), yaguras: [], stalls: [], looseProps: [], doors: [door] }, null, null, { doorsOpen: open });
 }
 
+function renderAllCards() {
 // 1. Base tiles & D-1 Timber Doors
-addCard('base-grid', '축제 회벽·벽돌 (8층)', '22px 빛바랜 회벽 + 벽돌 기단 + 16종 돌바닥', 128, 64, 2, ctx => {
+addCard('base-grid', '축제 회벽·벽돌 (8층)', '22px 빛바랜 회벽 + 벽돌 기단 + 대형 돌바닥', 128, 64, 2, ctx => {
   const cells = new Uint8Array(8);
   for (let x = 0; x < 4; x++) { cells[x] = StreetGen.WALL; cells[4 + x] = StreetGen.FLOOR; }
   const map = { w: 4, h: 2, cells, level: 8, seed: 'sheet-8f', upstairs: { x: -10, y: -10 }, exit: { x: -10, y: -10 } };
@@ -104,7 +107,7 @@ addCard('base-grid', 'D-1 나무 세로문 (열림)', '위·아래 석재 난간
   renderDoorMini(ctx, ['.#.', '...', '.#.'], { x: 1, y: 1, dir: 'vertical' }, true);
 });
 
-// 2. Festival Wall Fixtures (8F lit vs 10F decayed)
+// 2. Festival Wall Fixtures (8F lit vs 10F decayed — all 10 states)
 const wallList = [
   ['lantern-garland', 2, 8, 10, '초롱줄 장식 (8층 발광)', '따뜻한 홍백 종이 초롱 5개'],
   ['lantern-garland', 2, 10, 11, '끊어진 초롱줄 (10층)', '끊어진 줄 · 소등 파손 초롱'],
@@ -112,8 +115,10 @@ const wallList = [
   ['festival-crest-banner', 2, 10, 21, '찢어진 홍백막 (10층)', '빛바랜 색감 + 뜯긴 자락'],
   ['wooden-lattice', 2, 8, 30, '목재 격자 창지문 (8층)', '은은한 창호지 등불 발광'],
   ['wooden-lattice', 2, 10, 31, '부서진 격자 창 (10층)', '부러진 창살 + 찢긴 구멍'],
-  ['festival-poster', 2, 8, 40, '축제 목재 게시판', '불꽃·금붕어·라이브 포스터 3종'],
+  ['festival-poster', 2, 8, 40, '축제 목재 게시판 (8층)', '불꽃·금붕어·라이브 포스터 3종'],
+  ['festival-poster', 2, 10, 41, '뜯긴 게시판 (10층)', '빛바랜 포스터 · 중앙 찢김'],
   ['wall-lantern', 1, 8, 50, '벽걸이 등롱 (8층)', '따뜻한 처마 등불'],
+  ['wall-lantern', 1, 10, 51, '꺼진 등롱 (10층)', '소등된 낡은 처마 등롱'],
 ];
 for (const [id, span, lvl, seedInt, title, sub] of wallList) {
   addCard('walls-grid', title, sub, span * 32, 64, 2.5, (ctx, p) => {
@@ -125,41 +130,46 @@ for (const [id, span, lvl, seedInt, title, sub] of wallList) {
   });
 }
 
-// 3. All 10 Hololive Member Stalls (Intact 8F) + 5 Ruined 10F Stalls
+// 3. All 10 Hololive Member Stalls (Intact 8F) + All 10 Ruined 10F Stalls
 for (const spec of FESTIVAL_STALL_SPECS) {
-  addCard('stalls-grid', spec.name, '정상 8-9층 (3×1칸 · 58px 높이)', 112, 72, 2.0, (ctx, p) => {
+  addCard('stalls-grid', spec.name, '정상 8-9층 (3×1칸 · Astra 1x)', 112, 74, 2.0, (ctx, p) => {
     for (let y = 0; y < 3; y++) for (let x = 0; x < 4; x++) drawFestivalFloorTile(ctx, x * 32, y * 32, x + 1, y + 1, 8, false, 'sheet-s');
-    drawFestivalStall(p, spec, 8, 36, 8, false);
+    drawFestivalStall(p, spec, 8, 40, 8, false);
   });
 }
-for (const spec of FESTIVAL_STALL_SPECS.slice(0, 5)) {
-  addCard('stalls-grid', `${spec.name} (10층 파손)`, '부러진 기둥 · 기울어진 천막 잔해', 112, 64, 2.0, (ctx, p) => {
-    for (let y = 0; y < 2; y++) for (let x = 0; x < 4; x++) drawFestivalFloorTile(ctx, x * 32, y * 32, x + 5, y + 3, 10, false, 'sheet-b');
-    drawFestivalStall(p, spec, 8, 28, 10, true);
+for (const spec of FESTIVAL_STALL_SPECS) {
+  addCard('stalls-grid', `${spec.name} (10층 파손)`, '부러진 기둥 · 기울어진 천막 잔해', 112, 68, 2.0, (ctx, p) => {
+    for (let y = 0; y < 3; y++) for (let x = 0; x < 4; x++) drawFestivalFloorTile(ctx, x * 32, y * 32, x + 5, y + 3, 10, false, 'sheet-b');
+    drawFestivalStall(p, spec, 8, 34, 10, true);
   });
 }
 
 // 4. Yagura (Intact & Collapsed) + 9 Festival Scale Props
 addCard('props-grid', '중앙 야구라 무대 (8층 정상)', '3×2칸 바닥 · 기와 지붕·4초롱·둥근 큰북 초대형 랜드마크', 112, 116, 2.0, (ctx, p) => {
   for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) drawFestivalFloorTile(ctx, x * 32, y * 32, x, y, 8, false, 'sheet-y');
-  drawFestivalYagura(p, 8, 46, 8, false);
+  drawFestivalYagura(p, 8, 48, 8, false);
 });
 addCard('props-grid', '무너진 야구라 무대 (10층 붕괴)', '비대칭 붕괴 단상 · 쓰러진 지붕 · 찢긴 둥근 태고 북', 112, 116, 2.0, (ctx, p) => {
   for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) drawFestivalFloorTile(ctx, x * 32, y * 32, x + 3, y + 2, 10, false, 'sheet-yc');
-  drawFestivalYagura(p, 8, 46, 10, true);
+  drawFestivalYagura(p, 8, 48, 10, true);
 });
 const propList = [
-  ['festival-lantern-pole', 1, 8, 0, 72, 36, '축제 제등 기둥 (60px)', '1×2 수직 오버행 · 홍백 발광 초롱'],
-  ['festival-lantern-pole', 1, 10, 0, 72, 36, '부러진 제등 기둥 (10층)', '꺾인 목재 기둥 · 소등 초롱'],
-  ['nobori-banner', 1, 8, 0, 68, 32, '축제 노보리 깃발 (54px)', '대나무 깃대 + 3색 문양 세로 깃발'],
-  ['mask-rack', 2, 8, 0, 56, 16, '홀로 가면 진열대 (2칸·38px)', '여우·도깨비·토끼 가면 3종'],
-  ['toro-stone-lantern', 1, 8, 0, 56, 16, '이끼 낀 석등롱 (1칸·36px)', '지붕 이끼 + 은은한 불빛'],
-  ['festival-cart', 2, 8, 0, 56, 16, '멈춘 축제 수레 (2칸·36px)', '태고 북·홍백천 적재 목재 수레'],
-  ['festival-cart', 2, 10, 0, 56, 16, '쓰러진 축제 수레 (10층)', '부러진 바퀴 · 쏟아진 천'],
-  ['taiko-drum', 1, 8, 0, 48, 8, '낡은 태고 북 (1칸·28px)', '붉은 몸통 + 크림 북면 + 북채'],
-  ['sakadaru-barrel', 1, 8, 0, 48, 8, '축제 술통 사카다루 (1칸·24px)', '짚 거적 + 붉은 문양 + 밧줄'],
-  ['festival-bench', 2, 8, 0, 44, 6, '붉은 천 축제 평상 (2칸·22px)', '허리 아래 높이 · 전통 모센 천'],
-  ['lantern-debris', 1, 10, 0, 44, 6, '꺼진 초롱·잔해 (1칸·18px)', '찢긴 붉은 천 + 찌그러진 초롱'],
+  ['festival-lantern-pole', 1, 8, 0, 74, 40, '축제 제등 기둥 (62px)', '1×2 수직 오버행 · 홍백 발광 초롱'],
+  ['festival-lantern-pole', 1, 10, 0, 74, 40, '부러진 제등 기둥 (10층)', '꺾인 목재 기둥 · 소등 초롱'],
+  ['nobori-banner', 1, 8, 0, 70, 36, '축제 노보리 깃발 (57px)', '대나무 깃대 + 3색 문양 세로 깃발'],
+  ['nobori-banner', 1, 10, 0, 70, 36, '찢어진 노보리 (10층)', '휘어진 깃대 · 뜯긴 깃발'],
+  ['mask-rack', 2, 8, 0, 56, 18, '홀로 가면 진열대 (2칸·35px)', '여우·도깨비·토끼 가면 3종'],
+  ['mask-rack', 2, 10, 0, 56, 18, '부서진 가면 진열대 (10층)', '떨어져 금 간 도깨비 가면'],
+  ['toro-stone-lantern', 1, 8, 0, 56, 20, '이끼 낀 석등롱 (1칸·41px)', '지붕 이끼 + 따뜻한 불빛'],
+  ['toro-stone-lantern', 1, 10, 0, 56, 20, '꺼진 석등롱 (10층)', '짙은 이끼 + 어두운 화구'],
+  ['festival-cart', 2, 8, 0, 56, 18, '멈춘 축제 수레 (2칸·32px)', '태고 북·홍백천 적재 목재 수레'],
+  ['festival-cart', 2, 10, 0, 56, 18, '쓰러진 축제 수레 (10층)', '부러진 바퀴 · 쏟아진 천'],
+  ['taiko-drum', 1, 8, 0, 48, 14, '낡은 태고 북 (1칸·30px)', '붉은 몸통 + 크림 북면 + 북채'],
+  ['taiko-drum', 1, 10, 0, 48, 14, '찢긴 태고 북 (10층)', '찢어진 북면 · 부러진 북채'],
+  ['sakadaru-barrel', 1, 8, 0, 48, 10, '축제 술통 사카다루 (1칸·23px)', '짚 거적 + 붉은 문양 + 밧줄'],
+  ['festival-bench', 2, 8, 0, 44, 8, '붉은 천 축제 평상 (2칸·16px)', '허리 아래 높이 · 전통 모센 천'],
+  ['festival-bench', 2, 10, 0, 44, 8, '헤진 축제 평상 (10층)', '찢어진 모센 천 · 노출된 나무'],
+  ['lantern-debris', 1, 10, 0, 44, 8, '꺼진 초롱·잔해 (1칸·13px)', '찢긴 붉은 천 + 찌그러진 초롱'],
 ];
 for (const [kind, span, lvl, variant, ch, baseY, title, sub] of propList) {
   addCard('props-grid', title, sub, span * 32 + 16, ch, 2.2, (ctx, p) => {
@@ -167,6 +177,12 @@ for (const [kind, span, lvl, variant, ch, baseY, title, sub] of propList) {
     for (let x = 0; x < span + 1; x++) for (let y = 0; y < rows; y++) drawFestivalFloorTile(ctx, x * 32, y * 32, x + 2, y + 2, lvl, false, 'sheet-p');
     drawFestivalProp(p, kind, 8, baseY, span * 32, lvl, variant);
   });
+}
+}
+if (typeof whenCityFestivalAssetsReady === 'function') {
+  whenCityFestivalAssetsReady(renderAllCards);
+} else {
+  renderAllCards();
 }
 </script>
 </html>
