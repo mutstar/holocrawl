@@ -11,15 +11,18 @@ function createCurtainEntrance(art, forgeMap) {
     return art.sprite(tile * 4, tile * 2, ctx => {
       const dx = Math.round((tile * 4 - img.naturalWidth) / 2);
       const dy = tile * 2 - img.naturalHeight;
-      // Soft warm golden sconce glows flanking the grand Curtain Call archway
-      for (const gx of [dx + 8, dx + img.naturalWidth - 8]) {
-        const g = ctx.createRadialGradient(gx, dy + Math.round(img.naturalHeight * 0.52), 2, gx, dy + Math.round(img.naturalHeight * 0.52), 18);
-        g.addColorStop(0, 'rgba(255, 198, 102, 0.30)');
-        g.addColorStop(1, 'rgba(255, 198, 102, 0)');
-        ctx.fillStyle = g;
-        ctx.fillRect(Math.max(0, gx - 18), Math.max(0, dy + 12), 36, 36);
-      }
       ctx.drawImage(img, dx, dy);
+      // Subtle dim backstage wall-sconce warmth on the left/right outer pilasters
+      const sconceInset = 4.5;
+      const gy = dy + Math.round(img.naturalHeight * 0.49) + 0.5;
+      for (const gx of [dx + sconceInset, dx + img.naturalWidth - sconceInset - 0.5]) {
+        const g = ctx.createRadialGradient(gx, gy, 1, gx, gy, 9);
+        g.addColorStop(0, 'rgba(235, 182, 108, 0.24)');
+        g.addColorStop(0.5, 'rgba(210, 152, 84, 0.08)');
+        g.addColorStop(1, 'rgba(210, 152, 84, 0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(Math.max(0, Math.floor(gx - 9)), Math.max(0, Math.floor(gy - 9)), 18, 18);
+      }
     });
   }
 

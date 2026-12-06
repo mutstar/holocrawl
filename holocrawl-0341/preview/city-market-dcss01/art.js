@@ -338,107 +338,197 @@ function renderMarketWallFixtureSprite(id, seedInt, level) {
 
 // ---------- 2. WALLS, ROOFS & FLOORS (22px Commercial Arcade Facade + 4px Parapet Roof) ----------
 
+function marketWallMix(a, b, c) {
+  let h = (Math.imul(a | 0, 374761393) ^ Math.imul(b | 0, 668265263) ^ Math.imul(c | 0, 2246822519)) >>> 0;
+  h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0;
+  return (h ^ (h >>> 16)) >>> 0;
+}
+
 function drawMarketWallTile(p, left, top, level, seedHash, edges) {
+  // 16-bit DCSS Commercial Goods Arcade Wall: Glazed Ceramic Fascia + Brushed Champagne-Steel Trim + Stone Cladding
   const { openN, openW, openE } = edges || {};
+  const gx = left >> 5;
+  const gy = top >> 5;
+  const h = marketWallMix(gx, gy, seedHash ^ (level * 101));
+  const v = h & 3;
+  const aged = level >= 6 ? 1 : 0;
+
   p('#14191f', left, top, 32, 32);
 
   if (openN) {
-    p('#4f5b66', left, top, 32, 3);
-    p('#8997a3', left, top, 32, 1);
-    p('#6a7885', left, top + 1, 32, 1);
-    p('#0d1218', left, top + 3, 32, 1);
+    p('#0d1218', left, top, 32, 1);
+    p('#95a3b0', left, top + 1, 32, 1);
+    p('#667380', left, top + 2, 32, 1);
+    p('#3a434d', left, top + 3, 32, 1);
+    p('#0d1218', left, top + 4, 32, 1);
+    for (let sx = 7; sx < 32; sx += 8) p('#2c343d', left + sx, top + 1, 1, 2);
   }
   if (openW) {
-    p('#4f5b66', left, top, 4, 6);
-    p('#8997a3', left, top, 1, 6);
-    p('#6a7885', left + 1, top, 1, 6);
+    p('#0d1218', left, top, 1, 6);
+    p('#95a3b0', left + 1, top, 1, 6);
+    p('#667380', left + 2, top, 1, 6);
+    p('#3a434d', left + 3, top, 1, 6);
   }
   if (openE) {
-    p('#45505a', left + 28, top, 4, 6);
-    p('#7d8b96', left + 31, top, 1, 6);
-    p('#5b6873', left + 30, top, 1, 6);
+    p('#3a434d', left + 28, top, 1, 6);
+    p('#5b6873', left + 29, top, 1, 6);
+    p('#818f9c', left + 30, top, 1, 6);
+    p('#0d1218', left + 31, top, 1, 6);
   }
 
-  // Commercial arcade wall top coping (slightly warmer brushed taupe-slate than 1-3F outdoor street!)
-  p('#505a63', left, top + 6, 32, 4);
-  p('#83909b', left, top + 6, 32, 2);
-  p('#a6b4bf', left + 1, top + 6, 30, 1);
-  p('#2c343c', left, top + 9, 32, 1);
+  // Commercial Arcade Parapet Cap & Champagne-Slate Cornice (rows 6-9)
+  p('#10151b', left, top + 6, 32, 1);
+  p('#a6b4bf', left, top + 7, 32, 1);
+  p('#727f8c', left, top + 8, 32, 1);
+  for (let cx = 0; cx < 32; cx += 8) {
+    p('#b6c3ce', left + cx + 1, top + 7, 6, 1);
+    p('#444e59', left + cx, top + 7, 1, 2);
+    if (cx + 1 < 32) p('#8b98a6', left + cx + 1, top + 8, 3, 1);
+  }
+  p('#262e36', left, top + 9, 32, 1);
 
-  // 22px Glazed Commercial Arcade Facade Tile (rows 10-31)
-  const v = seedHash & 3;
-  const base = v === 0 ? '#525b64' : v === 1 ? '#57606a' : v === 2 ? '#4f5861' : '#59636d';
-  p(base, left, top + 10, 32, 17);
-  p('#6a7580', left + 1, top + 10, 30, 2);
-  // Subtle horizontal commercial cladding course line (distinguishes shopping arcade from raw street concrete!)
-  p('#3c454e', left, top + 18, 32, 1);
-  p('#65707a', left + 1, top + 19, 30, 1);
-  // Vertical panel seams
-  p('#384049', left, top + 10, 1, 17);
-  p('#6f7b85', left + 1, top + 11, 1, 15);
-  p('#384049', left + 31, top + 10, 1, 17);
+  // Course 1 (rows 10-14): Glazed 8px Commercial Arcade Ceramic Fascia Tiles
+  const tileTones = aged
+    ? ['#515a63', '#4b545d', '#56606a', '#48515a']
+    : ['#58626c', '#525b65', '#5e6873', '#4e5761'];
+  const tileHi = aged ? '#6c7682' : '#74808c';
+  p('#2e363f', left, top + 14, 32, 1);
+  for (let tx = 0; tx < 32; tx += 8) {
+    const tv = (v + (tx >> 3)) & 3;
+    const th = marketWallMix(gx * 4 + (tx >> 3), gy, seedHash ^ 211);
+    p(tileTones[tv], left + tx, top + 10, 8, 4);
+    p(tileHi, left + tx + 1, top + 10, 6, 1);
+    p('#414a54', left + tx, top + 13, 8, 1);
+    p('#323a44', left + tx, top + 10, 1, 5);
+    if ((th & 3) === 0) p('#7f8c99', left + tx + 2 + (th % 4), top + 11, 2, 1);
+    if (aged && (th & 7) < 3) p('#3b434d', left + tx + 2 + ((th >> 3) % 4), top + 12, 2, 1);
+  }
 
-  // Dark commercial granite base plinth (rows 27-31)
-  p('#2d343d', left, top + 27, 32, 4);
-  p('#65707a', left, top + 27, 32, 1);
-  p('#14191f', left, top + 31, 32, 1);
+  // Horizontal Brushed Champagne-Steel Commercial Trim Molding Rail (rows 15-16)
+  p('#8895a1', left, top + 15, 32, 1);
+  p('#414b54', left, top + 16, 32, 1);
+  for (let mx = 0; mx < 32; mx += 16) {
+    p('#a1aeb9', left + mx + 1, top + 15, 13, 1);
+    p('#2c343d', left + mx, top + 15, 1, 2);
+  }
 
-  if (openW) p('#91a0ad', left, top + 6, 1, 25);
-  if (openE) p('#20262e', left + 31, top + 6, 1, 25);
+  // Courses 2-3 (rows 17-26): Staggered 16px Brushed Architectural Stone-Composite Shopfront Cladding
+  const cladTones = aged
+    ? ['#4c555f', '#464f59', '#525b66', '#434c55']
+    : ['#525b65', '#4c555f', '#58626c', '#49525c'];
+  const cladHi = aged ? '#66717d' : '#6e7a86';
+  const courses = [
+    { y: 17, h: 5, off: 0 },
+    { y: 22, h: 5, off: 8 },
+  ];
+  for (let ci = 0; ci < courses.length; ci++) {
+    const { y: cy, h: ch, off } = courses[ci];
+    p('#2d353e', left, top + cy + ch - 1, 32, 1);
+    for (let bi = -1; bi < 3; bi++) {
+      const bx0 = bi * 16 + off;
+      const xStart = Math.max(0, bx0);
+      const xEnd = Math.min(32, bx0 + 16);
+      if (xEnd <= xStart) continue;
+      const bw = xEnd - xStart;
+      const bh = marketWallMix(gx * 5 + bi, gy * 5 + ci, seedHash ^ 307);
+      const bv = (v + ci * 2 + bi + 4) & 3;
+      p(cladTones[bv], left + xStart, top + cy, bw, ch - 1);
+      p(cladHi, left + xStart, top + cy, bw, 1);
+      p('#3d4650', left + xStart, top + cy + ch - 2, bw, 1);
+      if (bx0 > 0 && bx0 < 32) {
+        p('#2a323b', left + bx0, top + cy, 1, ch);
+        if (bx0 + 1 < 32) p('#727f8c', left + bx0 + 1, top + cy, 1, ch - 2);
+      }
+      if (bw > 6) {
+        const sx = xStart + 2 + (bh % (bw - 4));
+        p('#3e4751', left + sx, top + cy + 2, 2, 1);
+        if ((bh & 3) === 0) p('#6b7784', left + xStart + 1 + ((bh >> 5) % (bw - 2)), top + cy + 1, 2, 1);
+        if (aged && (bh & 7) < 4) p('#333b44', left + sx, top + cy + 3, 1, 1);
+      }
+    }
+  }
+  p('#2e363f99', left, top + 10, 1, 17);
+  p('#2e363f99', left + 31, top + 10, 1, 17);
 
-  // Wall weathering (5F-7F) is applied map-wide via independent 360-deg random-walker fractures (drawMarketWallWear),
-  // avoiding any repeated per-tile crack stencil!
+  // Polished Dark Charcoal-Granite Commercial Base Plinth Blocks (rows 27-31)
+  p('#1d232b', left, top + 27, 32, 1);
+  p('#65717e', left, top + 28, 32, 1);
+  for (let bx = 0; bx < 32; bx += 16) {
+    const gv = ((bx >> 4) + v) & 1;
+    p(gv ? '#313943' : '#2b323b', left + bx, top + 29, 16, 2);
+    p('#56626e', left + bx + 1, top + 28, 14, 1);
+    p('#1a2027', left + bx, top + 28, 1, 3);
+    p('#20262e', left + bx, top + 30, 16, 1);
+    if ((h >> (bx >> 3)) & 1) p('#444e5a', left + bx + 4, top + 29, 3, 1);
+  }
+  p('#0f141a', left, top + 31, 32, 1);
+
+  if (openW) {
+    p('#0f141a', left, top + 6, 1, 26);
+    p('#95a3b0', left + 1, top + 7, 1, 23);
+  }
+  if (openE) {
+    p('#20262e', left + 30, top + 7, 1, 23);
+    p('#0f141a', left + 31, top + 6, 1, 26);
+  }
 }
 
 function drawMarketWallRoof(p, left, top, openN, openW, openE, diagNW, diagNE, capSouth) {
   const nearEdge = openN || openW || openE || capSouth || diagNW || diagNE;
   if (!nearEdge) return;
 
-  // Narrow 1-tile vertical pillars & D-1 door caps get subtle concrete roof slab texture (never pitch black!)
+  // Narrow 1-tile vertical pillars & D-1 door caps get subtle architectural roof-deck panel seams
   if ((openW && openE) || capSouth) {
-    p('#1f262f', left, top, 32, 32);
-    p('#272f39', left + 4, top + 4, 24, 24);
-    p('#1a2028', left + 5, top + 5, 22, 22);
-    p('#222a34', left + 6, top + 6, 20, 20);
+    p('#1c222a', left, top, 32, 32);
+    p('#242c36', left + 4, top + 4, 24, 24);
+    p('#191f27', left + 5, top + 5, 22, 22);
+    p('#212832', left + 6, top + 6, 20, 20);
+    p('#2b3440', left + 6, top + 15, 20, 1);
+    p('#2b3440', left + 15, top + 6, 1, 20);
   }
 
   if (openN) {
-    p('#4f5b66', left, top, 32, 4);
-    p('#8997a3', left, top, 32, 1);
-    p('#6a7885', left, top + 1, 32, 1);
+    p('#0d1218', left, top, 32, 1);
+    p('#95a3b0', left, top + 1, 32, 1);
+    p('#667380', left, top + 2, 32, 1);
+    p('#3c4550', left, top + 3, 32, 1);
     p('#11161c', left, top + 4, 32, 1);
+    for (let sx = 7; sx < 32; sx += 8) p('#2c343d', left + sx, top + 1, 1, 2);
   }
   if (capSouth) {
-    // Approved D-1 crisp 4px horizontal parapet cap directly above vertical door!
-    p('#4f5b66', left, top + 28, 32, 4);
-    p('#7d8b96', left, top + 28, 32, 1);
-    p('#323c46', left, top + 31, 32, 1);
+    // Approved D-1 crisp 4px segmented horizontal parapet cap directly above vertical door!
+    p('#11161c', left, top + 27, 32, 1);
+    p('#818f9c', left, top + 28, 32, 1);
+    p('#566370', left, top + 29, 32, 1);
+    p('#323c46', left, top + 30, 32, 1);
+    p('#0d1218', left, top + 31, 32, 1);
+    for (let sx = 7; sx < 32; sx += 8) p('#2c343d', left + sx, top + 28, 1, 2);
   }
   if (openW) {
-    p('#4f5b66', left, top, 4, 32);
-    p('#8997a3', left, top, 1, 32);
-    p('#6a7885', left + 1, top, 1, 32);
+    p('#0d1218', left, top, 1, 32);
+    p('#95a3b0', left + 1, top, 1, 32);
+    p('#667380', left + 2, top, 1, 32);
+    p('#3c4550', left + 3, top, 1, 32);
     p('#11161c', left + 4, top + (openN ? 4 : 0), 1, 32 - (openN ? 4 : 0) - (capSouth ? 4 : 0));
+    for (let sy = 7; sy < 32; sy += 8) p('#2c343d', left + 1, top + sy, 2, 1);
   }
   if (openE) {
-    p('#45505a', left + 28, top, 4, 32);
-    p('#7d8b96', left + 31, top, 1, 32);
-    p('#5b6873', left + 30, top, 1, 32);
     p('#11161c', left + 27, top + (openN ? 4 : 0), 1, 32 - (openN ? 4 : 0) - (capSouth ? 4 : 0));
+    p('#363f48', left + 28, top, 1, 32);
+    p('#586572', left + 29, top, 1, 32);
+    p('#818f9c', left + 30, top, 1, 32);
+    p('#0d1218', left + 31, top, 1, 32);
+    for (let sy = 7; sy < 32; sy += 8) p('#283038', left + 29, top + sy, 2, 1);
   }
   if (!openN && !openW && diagNW) {
-    p('#4f5b66', left, top, 4, 4);
-    p('#8997a3', left, top, 4, 1);
-    p('#8997a3', left, top, 1, 4);
-    p('#6a7885', left + 1, top + 1, 3, 1);
-    p('#6a7885', left + 1, top + 1, 1, 3);
+    p('#3c4550', left, top, 4, 4);
+    p('#95a3b0', left + 1, top + 1, 2, 2);
+    p('#0d1218', left, top, 1, 1);
   }
   if (!openN && !openE && diagNE) {
-    p('#45505a', left + 28, top, 4, 4);
-    p('#7d8b96', left + 28, top, 4, 1);
-    p('#7d8b96', left + 31, top, 1, 4);
-    p('#5b6873', left + 28, top + 1, 3, 1);
-    p('#5b6873', left + 30, top + 1, 1, 3);
+    p('#363f48', left + 28, top, 4, 4);
+    p('#818f9c', left + 29, top + 1, 2, 2);
+    p('#0d1218', left + 31, top, 1, 1);
   }
 }
 

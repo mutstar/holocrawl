@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,">
-<title>2기생 극장 · HOLO 시네마즈 32×32 도트 요소 시트</title>
+<title>2기생 극장 · HOLO 시네마즈 Astra 16비트 도트 요소 시트</title>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: #10151b; color: #e8f0f4; font: 14px/1.5 system-ui, sans-serif; padding: 20px; }
@@ -20,7 +20,7 @@
 </style>
 <main>
   <header>
-    <h1>2기생 극장 · HOLO 시네마즈 32×32 도트 요소 시트</h1>
+    <h1>2기생 극장 · HOLO 시네마즈 Astra 순수 1× 도트 요소 시트 (15종)</h1>
     <a href="index.html">← 던전 배치 지도로 돌아가기</a>
   </header>
 
@@ -39,7 +39,7 @@
     <div class="grid" id="seat-grid"></div>
   </section>
 </main>
-<script src="art.js?v=4"></script>
+<script src="art.js?v=5"></script>
 <script>
 whenTheaterAssetsReady(() => {
   const fGrid = document.getElementById('fac-grid');
@@ -71,7 +71,7 @@ whenTheaterAssetsReady(() => {
     makeCard(
       fGrid,
       open ? 'HOLO 시네마즈 아치 입구 (열림 · 7칸)' : 'HOLO 시네마즈 아치 입구 (닫힘 · 7칸)',
-      'agent-sprite-forge 1x 머슬 스바루도 오리 · ちょこ刑事 / 余はつらいよ 배너 · 붉은 캐노피 양개문',
+      '순수 1× 머슬 스바루도 오리(116×72) · 아치문(86×52) · ちょこ刑事 / 余はつらいよ 배너',
       256, 122, 2,
       ctx => {
         for (let ty = 0; ty < 4; ty++) {
@@ -81,7 +81,7 @@ whenTheaterAssetsReady(() => {
           }
         }
         ctx.save();
-        ctx.translate(16, 72);
+        ctx.translate(16, 74);
         for (let tx = 0; tx < 7; tx++) {
           if (tx !== 3) drawTheaterWallFront(ctx, tx, 0, tx, 12, false, { openN: true });
         }
@@ -91,16 +91,16 @@ whenTheaterAssetsReady(() => {
     );
   }
 
-  // Stage screen + curtains combo
+  // Stage screen + pure-1x pleated velvet curtains combo
   makeCard(
     sGrid,
-    '대형 시네마 스크린 & 줄무늬 커튼 (9칸)',
-    '홀로라이브 상영 화면 · 빨강/검정 줄무늬 커튼 · 금빛 무대 조명',
-    288, 72, 2,
+    '대형 시네마 스크린 & 주름 벨벳 커튼 (9칸)',
+    '16비트 아르데코 상영 화면 · 33×59 순수 1× 벨벳 커튼 · 무대 풋라이트',
+    288, 84, 2,
     ctx => {
       for (let ty = 0; ty < 3; ty++) for (let tx = 0; tx < 9; tx++) drawTheaterFloorTile(ctx, tx, ty, tx, 2, null);
       ctx.save();
-      ctx.translate(0, 20);
+      ctx.translate(0, 34);
       drawTheaterProp(ctx, 'curtain-left', 0, 0, 1);
       drawTheaterProp(ctx, 'cinema-screen', 1, 0, 7);
       drawTheaterProp(ctx, 'curtain-right', 8, 0, 1);
@@ -109,34 +109,34 @@ whenTheaterAssetsReady(() => {
   );
 
   const stageItems = [
-    { kind: 'choco-vanity', title: '초코 · 박쥐날개 하트 분장대 (2칸)', meta: '보라 박쥐날개 · 조명 하트 거울 · 쇼콜라 인형', span: 2, tw: 3, th: 2 },
-    { kind: 'ayame-oni-stand', title: '아야메 · 오니가면/검 & 포요요 (1칸)', meta: '교차 소품검 · 붉은 오니가면 · 공중 부유 포요요', span: 1, tw: 2, th: 2 },
-    { kind: 'subaru-gramophone', title: '스바루 · 3D안경 오리 축음기 (2칸)', meta: 'S모자 & 3D안경 스바루도 오리 · 노랑/초록 축음기 · 필름 릴', span: 2, tw: 3, th: 2 },
-    { kind: 'bamboo-chest', title: '대나무 & 보물상자 15번 (1칸)', meta: '홀로도리 무대 우측 대나무 · 청록/브론즈 상자', span: 1, tw: 2, th: 2 },
+    { kind: 'choco-vanity', title: '초코 · 박쥐날개 하트 분장대 (2칸)', meta: '55×48 순수 1× · 보라 박쥐날개 · 조명 하트 거울 · 쇼콜라', span: 2, tw: 3, th: 3, py: 1.55 },
+    { kind: 'ayame-oni-stand', title: '아야메 · 오니가면/검 & 포요요 (1칸)', meta: '41×55 순수 1× · 교차 소품검 · 붉은 오니가면 · 부유 포요요', span: 1, tw: 2, th: 3, py: 1.65 },
+    { kind: 'subaru-gramophone', title: '스바루 · 3D안경 오리 축음기 (2칸)', meta: '63×53 순수 1× · S모자 & 3D안경 스바루도 · 필름 릴', span: 2, tw: 3, th: 3, py: 1.60 },
+    { kind: 'bamboo-chest', title: '대나무 & 보물상자 15번 (1칸)', meta: '37×59 순수 1× · 대나무 · 청록/브론즈 보물상자', span: 1, tw: 2, th: 3, py: 1.70 },
   ];
   for (const it of stageItems) {
     makeCard(
       sGrid, it.title, it.meta, it.tw * 32, it.th * 32, 2,
       ctx => {
         for (let ty = 0; ty < it.th; ty++) for (let tx = 0; tx < it.tw; tx++) drawTheaterFloorTile(ctx, tx, ty, tx, 3, null);
-        drawTheaterProp(ctx, it.kind, 0.5, 0.8, it.span);
+        drawTheaterProp(ctx, it.kind, 0.5, it.py, it.span);
       }
     );
   }
 
   const seatItems = [
-    { kind: 'seats-magenta', title: '1열 마젠타 극장 객석 (3칸)', meta: '홀로도리 앞열 핑크-마젠타 좌석 & 컵홀더', span: 3, tw: 4, th: 2 },
-    { kind: 'seats-yellow', title: '2열 머스터드 옐로우 객석 (3칸)', meta: '홀로도리 중간열 옐로우 좌석', span: 3, tw: 4, th: 2 },
-    { kind: 'seats-teal-popcorn', title: '3열 청록 객석 & 팝콘통 (3칸)', meta: '숨겨진 업적 「映画鑑賞」 청록 팝콘 좌석', span: 3, tw: 4, th: 2 },
-    { kind: 'duck-railing', title: '청록·골드 난간 & 스바루도 오리 (2칸)', meta: '좌하단 S모자 스바루도 오리 난간', span: 2, tw: 3, th: 2 },
-    { kind: 'projector-booth', title: '푸른 광선 영사기 콘솔 (2칸)', meta: '뒷벽 트윈 필름릴 & 청백색 영사 렌즈', span: 2, tw: 3, th: 2 },
+    { kind: 'seats-magenta', title: '1열 마젠타 극장 객석 (3칸)', meta: '27×28 순수 1× · 앞열 로즈 마젠타 벨벳 객석 & 컵홀더', span: 3, tw: 4, th: 2, py: 0.72 },
+    { kind: 'seats-yellow', title: '2열 머스터드 옐로우 객석 (3칸)', meta: '26×27 순수 1× · 중간열 머스터드 골드 객석', span: 3, tw: 4, th: 2, py: 0.72 },
+    { kind: 'seats-teal-popcorn', title: '3열 청록 객석 & 팝콘통 (3칸)', meta: '순수 1× · 숨겨진 업적 「映画鑑賞」 청록 팝콘 좌석', span: 3, tw: 4, th: 2, py: 0.72 },
+    { kind: 'duck-railing', title: '청록·골드 난간 & 스바루도 오리 (2칸)', meta: '70×39 순수 1× · 좌하단 S모자 스바루도 오리 난간', span: 2, tw: 3, th: 2, py: 0.85 },
+    { kind: 'projector-booth', title: '푸른 광선 영사기 콘솔 (2칸)', meta: '53×54 순수 1× · 뒷벽 트윈 필름릴 & 청백색 영사 렌즈', span: 2, tw: 3, th: 3, py: 1.60 },
   ];
   for (const it of seatItems) {
     makeCard(
       tGrid, it.title, it.meta, it.tw * 32, it.th * 32, 2,
       ctx => {
         for (let ty = 0; ty < it.th; ty++) for (let tx = 0; tx < it.tw; tx++) drawTheaterFloorTile(ctx, tx, ty, tx, 5, null);
-        drawTheaterProp(ctx, it.kind, 0.5, 0.65, it.span);
+        drawTheaterProp(ctx, it.kind, 0.5, it.py, it.span);
       }
     );
   }
@@ -144,7 +144,7 @@ whenTheaterAssetsReady(() => {
   makeCard(
     tGrid,
     '사인지(色紙) & 목재 패널 내벽',
-    '금테 사인지(大空すばる 오리 낙서) & 바닥 업라이트',
+    '16비트 플루티드 마호가니 내벽 · 금테 사인지 & 업라이트',
     128, 64, 2,
     ctx => {
       for (let tx = 0; tx < 4; tx++) {
@@ -155,6 +155,7 @@ whenTheaterAssetsReady(() => {
       drawShikishiWallBoard(ctx, 3, 0, true);
     }
   );
+  window._TH_SHEET_READY = true;
 });
 </script>
 </html>

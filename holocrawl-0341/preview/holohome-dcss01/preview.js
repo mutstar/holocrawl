@@ -25,7 +25,7 @@
     if (!rendered || !lastBuilt) return;
     const { home } = lastBuilt;
     const overview = view === 'overview';
-    const scale = overview ? 0.28125 : view === 'portico' ? 2.5 : 1.5;
+    const scale = overview ? 0.3125 : view === 'portico' ? 3 : 2;
     const wPx = rendered.width * scale;
     const hPx = rendered.height * scale;
 
@@ -112,9 +112,26 @@
     };
   }
 
+  window._HH_PREVIEW = {
+    generate,
+    renderFullMap,
+    getLastBuilt: () => lastBuilt,
+    setDoorsOpen: open => { doorsOpen = Boolean(open); renderFullMap(); },
+    setView: v => { view = v; drawView(); },
+  };
+
+  let started = false;
   let loaded = 0;
-  const ready = () => { if (++loaded >= 2) generate(); };
-  stairsUp.onload = stairsUp.onerror = ready;
-  stairsDown.onload = stairsDown.onerror = ready;
-  if (stairsUp.complete && stairsDown.complete) generate();
+  const checkReady = () => {
+    if (!started && loaded >= 4) {
+      started = true;
+      generate();
+    }
+  };
+  const onAsset = () => { loaded++; checkReady(); };
+  if (stairsUp.complete) loaded++; else stairsUp.onload = stairsUp.onerror = onAsset;
+  if (stairsDown.complete) loaded++; else stairsDown.onload = stairsDown.onerror = onAsset;
+  if (typeof whenHoloHomeAssetsReady === 'function') whenHoloHomeAssetsReady(onAsset); else loaded++;
+  if (typeof whenCityStreetAssetsReady === 'function') whenCityStreetAssetsReady(onAsset); else loaded++;
+  checkReady();
 })();

@@ -8,10 +8,10 @@
 
 도트 작업을 재개할 때는 아래 **2개 스킬 / 도구 조합**을 기본으로 사용한다.
 
-1. **`codex-astra` 스킬 & `codex-astra` MCP (`codex_exec`)** — *원본 3:2 16비트 도트 이미지 생성 (Astra, `gpt-6.2-astra`)*
+1. **`codex-astra` 스킬 · 6–8병렬 배치 러너 (`astra_batch.mjs`)** — *원본 3:2 16비트 도트 이미지 생성 (Astra, `gpt-6.2-astra`)*
    - Antigravity(Neon)는 설계·추리·프롬프트 작성·`ask-cast`/`cast` 후보정·타일 핏·Canvas 연동·Playwright 검증·육안 QA를 담당한다.
-   - 실제 도트 이미지는 `codex-astra` MCP의 `codex_exec` (`model` 기본값 `gpt-6.2-astra`, `sandbox: "read-only"`, `reasoning_effort: "low"`, `cwd: "<레포 절대경로>"`)를 병렬 6~8개 배치로 호출해 Astra 내장 `image_gen` (`1536x1024`, 3:2)으로 생성한다.
-   - **다른 PC에서 작업 시**: `codex-astra` 플러그인이 설치·로그인되어 있으면 동일하게 `codex_exec` 사용. 로컬 Codex CLI(`codex`) 직접 실행이나 Antigravity 기본 `image-generator`로도 동일한 `ask-cast` → `cast` 파이프라인을 그대로 쓸 수 있다.
+   - 다수 스프라이트 일괄 생성 시 단일 MCP 서버 직렬화 병목을 피하기 위해 **`node holocrawl-0341/scripts/sprite-forge/astra_batch.mjs <jobs.json> --concurrency 7`** (`--ignore-user-config`, `-c service_tier="priority"`, `sandbox: "read-only"`, `reasoning_effort: "low"`) 또는 `codex-astra` MCP의 `codex_exec_batch`를 사용한다(실측 13장 72.7초 · 장당 5.6초).
+   - **다른 PC에서 작업 시**: `codex-astra` 플러그인이나 로컬 Codex CLI(`codex.exe`) 로그인 상태면 동일하게 `astra_batch.mjs` / `codex_exec_batch` 사용 가능.
 2. **내재화 `agent-sprite-forge` 스킬 (`holocrawl-0341/scripts/sprite-forge/SKILL.md`, `pixel_look.py`)** — *1× DCSS 픽셀 격자 스냅·크로마키 정제·외곽선 닫기*
    - 반드시 먼저 `holocrawl-0341/scripts/sprite-forge/SKILL.md`와 본 문서를 참고해 `ask-cast` → 이미지 생성 → `cast` 순서로 처리한다.
    - **공통 픽셀 자(`--master`)**: `holocrawl-0341/engine/upstream/crawl-ref/source/rltiles/dngn/statues/statue_angel.png` (`31×31`). 모든 구역·고정지형 스프라이트의 픽셀 밀도와 1px 어두운 외곽선 두께를 통일한다.

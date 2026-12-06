@@ -21,7 +21,7 @@ async function loadBroadcastForgeSprites() {
     const img = new Image();
     img.onload = () => resolve([name, img.naturalWidth > 0 ? img : null]);
     img.onerror = () => resolve([name, null]);
-    img.src = `${BS_ASSET_BASE}${name}.png?v=1`;
+    img.src = `${BS_ASSET_BASE}${name}.png?v=4`;
   })));
   const map = {};
   for (const [k, v] of entries) if (v) map[k] = v;
@@ -145,35 +145,163 @@ function createBroadcastArt(atlas, rects, planes, forgeMap) {
   }
 
   function wallTile(mask, x, y) {
-    const variant = (x * 7 + y * 11) % 8;
+    const variant = (x * 7 + y * 11) & 7;
     const key = mask * 8 + variant;
     if (!walls.has(key)) walls.set(key, sprite(size, size, ctx => {
       ctx.drawImage(atlas, ...rects[`${mask}:0`], 0, 0, size, size);
       const image = ctx.getImageData(0, 0, size, size);
       const front = planes[String(mask)];
-      const noise = StreetGen.random(`broadcast-facade-${variant}`);
-      for (let py = 0; py < size; py++) for (let px = 0; px < size; px++) {
-        const i = (py * size + px) * 4;
-        const grain = Math.floor(noise() * 7) - 3;
-        if (!image.data[i + 3]) continue;
-        const original = image.data[i] * .21 + image.data[i + 1] * .72 + image.data[i + 2] * .07;
-        let tone = original * .47 + 9;
-        if (front[py * size + px] === '1') {
-          const seam = px === 1 || px === 30;
-          const topLip = py === 10 || py === 11;
-          const skirt = py >= 26 ? -16 : py === 25 ? 10 : topLip ? 9 : 0;
-          tone = 78 + original * .17 + skirt + (seam ? -11 : 0) + variant % 4 + grain;
-          image.data.set([
-            Math.max(0, Math.min(255, tone - 12)),
-            Math.max(0, Math.min(255, tone + 1)),
-            Math.max(0, Math.min(255, tone + 11)),
-          ], i);
-        } else {
-          image.data.set([
-            Math.max(0, Math.min(255, tone - 4)),
-            Math.max(0, Math.min(255, tone + 1)),
-            Math.max(0, Math.min(255, tone + 6)),
-          ], i);
+      const openW = (mask & 64) === 0;
+      const openE = (mask & 4) === 0;
+      const v = variant & 3;
+      const setRGB = (i, r, g, b) => {
+        image.data[i] = r;
+        image.data[i + 1] = g;
+        image.data[i + 2] = b;
+      };
+      const mix = (a, b, c) => {
+        let h = (Math.imul(a | 0, 374761393) ^ Math.imul(b | 0, 668265263) ^ Math.imul(c | 0, 2246822519)) >>> 0;
+        h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0;
+        return (h ^ (h >>> 16)) >>> 0;
+      };
+
+      // 1) Crisp 16-bit DCSS Brushed Steel-Slate Parapet Coping & Roof (preserving exact wall22.png bitmask!)
+      for (let py = 0; py < size; py++) {
+        for (let px = 0; px < size; px++) {
+          const i = (py * size + px) * 4;
+          if (!image.data[i + 3]) continue;
+          if (front[py * size + px] === '1') continue;
+          const lum = image.data[i] * 0.21 + image.data[i + 1] * 0.72 + image.data[i + 2] * 0.07;
+          const isEdgeJoint = ((px & 7) === 7 && (py <= 3 || py >= 6)) || ((py & 7) === 7 && (px <= 3 || px >= 28));
+          if (lum > 135) {
+            // Crisp top coping highlight lip with 8px expansion joint ticks
+            if (isEdgeJoint) setRGB(i, 52, 65, 76);
+            else setRGB(i, 138, 158, 171);
+          } else if (lum > 95) {
+            // Mid-upper coping cap bevel
+            if (isEdgeJoint) setRGB(i, 44, 55, 65);
+            else setRGB(i, 96, 114, 128);
+          } else if (lum > 62) {
+            // Lower coping bevel body
+            if (isEdgeJoint) setRGB(i, 34, 43, 52);
+            else setRGB(i, 66, 80, 92);
+          } else if (lum > 30) {
+            // Inner coping shadow crease
+            setRGB(i, 24, 31, 38);
+          } else {
+            // Calm dark broadcast studio roof deck
+            const seam = (py === 15 || px === 15) && px >= 5 && px <= 26 && py >= 5 && py <= 26;
+            setRGB(i, seam ? 32 : 22, seam ? 39 : 28, seam ? 47 : 34);
+          }
+        }
+      }
+
+      // 2) 16-bit DCSS Broadcast Station Acoustic-Concrete Cladding & Reinforced Basalt Plinth on front plane (y=10..31)
+      const panelTones = [
+        [68, 83, 95], [63, 77, 89], [73, 89, 102], [60, 74, 85],
+      ];
+      const lowPanelTones = [
+        [62, 76, 88], [58, 71, 83], [67, 82, 94], [55, 68, 79],
+      ];
+      for (let py = 0; py < size; py++) {
+        for (let px = 0; px < size; px++) {
+          if (front[py * size + px] !== '1') continue;
+          const i = (py * size + px) * 4;
+          const leftEdge = (px === 0 && openW) || (px > 0 && front[py * size + px - 1] !== '1');
+          const rightEdge = (px === 31 && openE) || (px < 31 && front[py * size + px + 1] !== '1');
+          const leftBevel = (px === 1 && openW) || (px > 1 && front[py * size + px - 1] === '1' && front[py * size + px - 2] !== '1');
+          const rightBevel = (px === 30 && openE) || (px < 30 && front[py * size + px + 1] === '1' && front[py * size + px + 2] !== '1');
+
+          if (py === 31 || leftEdge || rightEdge) {
+            setRGB(i, 16, 22, 28); // crisp 1px DCSS dark outline
+            continue;
+          }
+          if (py === 10) {
+            // Brushed steel flashing cap with 8px bracket joints
+            if ((px & 7) === 0) setRGB(i, 52, 65, 76);
+            else if ((px & 7) <= 5) setRGB(i, 152, 173, 188);
+            else setRGB(i, 128, 148, 162);
+            continue;
+          }
+          if (py === 11) {
+            if ((px & 7) === 0) setRGB(i, 42, 53, 63);
+            else if ((px & 7) <= 2) setRGB(i, 110, 129, 143);
+            else setRGB(i, 88, 105, 118);
+            continue;
+          }
+          if (py === 12) {
+            setRGB(i, 36, 46, 56); // deep under-cornice shadow groove
+            continue;
+          }
+          if (py === 26) {
+            setRGB(i, 28, 37, 45); // heavy plinth top shadow lip
+            continue;
+          }
+          if (py === 27) {
+            // Beveled dark-basalt plinth top catch-light with 16px block joints
+            if ((px & 15) === 0) setRGB(i, 28, 37, 45);
+            else setRGB(i, 90, 108, 122);
+            continue;
+          }
+          if (py >= 28 && py <= 30) {
+            // Staggered 16px reinforced dark basalt studio plinth blocks
+            const bi = ((px + 8) >> 4) + v;
+            const seam = ((px + 8) & 15) === 0;
+            if (seam) {
+              setRGB(i, 22, 30, 38);
+            } else if (py === 30) {
+              setRGB(i, 28, 37, 46);
+            } else {
+              const bh = mix(px >> 2, py, variant ^ 401);
+              if ((bh & 7) === 0) setRGB(i, 58, 72, 84);
+              else if (bi & 1) setRGB(i, 44, 56, 66);
+              else setRGB(i, 38, 49, 58);
+            }
+            continue;
+          }
+
+          // Staggered Studio Acoustic-Concrete Cladding Courses: Course 1 (py=13..18), Course 2 (py=19..25)
+          const isCourse1 = py <= 18;
+          const cy = isCourse1 ? py - 13 : py - 19;
+          const ch = isCourse1 ? 6 : 7;
+          const off = isCourse1 ? 0 : 8;
+          const sx = px + off;
+          const bi = sx >> 4;
+          const localX = sx & 15;
+          const bv = (v + bi + (isCourse1 ? 0 : 2)) & 3;
+          const base = isCourse1 ? panelTones[bv] : lowPanelTones[bv];
+          const bh = mix(bi * 7 + variant, isCourse1 ? 1 : 2, 733);
+
+          if (leftBevel) {
+            setRGB(i, 124, 144, 158);
+          } else if (rightBevel) {
+            setRGB(i, 36, 46, 55);
+          } else if (cy === ch - 1) {
+            setRGB(i, 34, 44, 53); // crisp horizontal panel course joint
+          } else if (localX === 0 && px > 0) {
+            setRGB(i, 32, 42, 51); // crisp recessed vertical panel joint
+          } else if (localX === 1 && px > 1 && cy < ch - 2) {
+            setRGB(i, 104, 123, 138); // left vertical panel bevel catch-light
+          } else if (cy === 0) {
+            setRGB(i, isCourse1 ? 98 : 90, isCourse1 ? 117 : 108, isCourse1 ? 132 : 122); // top catch-light
+          } else if (cy === ch - 2) {
+            setRGB(i, 48, 60, 70); // lower weathering bevel
+          } else if ((localX === 3 || localX === 12) && (cy === 2 || cy === 3)) {
+            // Subtle recessed steel acoustic anchor rivets
+            if (cy === 2) setRGB(i, 114, 134, 148);
+            else setRGB(i, 34, 44, 53);
+          } else {
+            // Subtle deterministic 16-bit weathered studio concrete grain (zero messy static!)
+            const spX = 4 + (bh % 8);
+            const spY = 1 + ((bh >> 4) % (ch - 3));
+            if (localX >= spX && localX <= spX + 1 && cy === spY) {
+              setRGB(i, base[0] - 12, base[1] - 12, base[2] - 11);
+            } else if (localX === (5 + ((bh >> 7) % 6)) && cy === 1 && (bh & 3) === 0) {
+              setRGB(i, base[0] + 14, base[1] + 15, base[2] + 15);
+            } else {
+              setRGB(i, base[0], base[1], base[2]);
+            }
+          }
         }
       }
       ctx.putImageData(image, 0, 0);

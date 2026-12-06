@@ -229,119 +229,201 @@ function createCityStreetWallArt() {
   });
 }
 
+function cityWallMix(a, b, c) {
+  let h = (Math.imul(a | 0, 374761393) ^ Math.imul(b | 0, 668265263) ^ Math.imul(c | 0, 2246822519)) >>> 0;
+  h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0;
+  return (h ^ (h >>> 16)) >>> 0;
+}
+
 function drawCityWallTile(p, left, top, level, seedHash, edges) {
-  // Approved 22px front face concrete facade style (top 10px recessed coping/roof, bottom 22px front concrete wall)
+  // 16-bit DCSS Weathered Precast Concrete & Carved Urban Granite 22px Wall (matching 1-3F Astra+Neon sprites!)
   const { openN, openW, openE } = edges || {};
+  const gx = left >> 5;
+  const gy = top >> 5;
+  const h = cityWallMix(gx, gy, seedHash ^ (level * 97));
+  const v = h & 3;
+  const aged = level >= 2 ? 1 : 0;
+
   p('#14191f', left, top, 32, 32);
 
   // North roof coping lip when floor sits immediately above this wall (1-tile-thick horizontal walls)
   if (openN) {
-    p('#4e5d68', left, top, 32, 3);
-    p('#8598a4', left, top, 32, 1);
-    p('#677985', left, top + 1, 32, 1);
-    p('#0d1218', left, top + 3, 32, 1);
+    p('#0d1218', left, top, 32, 1);
+    p('#8fa3b0', left, top + 1, 32, 1);
+    p('#60727e', left, top + 2, 32, 1);
+    p('#38454e', left, top + 3, 32, 1);
+    p('#0d1218', left, top + 4, 32, 1);
+    for (let sx = 7; sx < 32; sx += 8) p('#2b363e', left + sx, top + 1, 1, 2);
   }
-  // Upper side roof edges (rows 0-5) when floor sits left or right of this wall
+  // Upper side roof coping edges (rows 0-5)
   if (openW) {
-    p('#4e5d68', left, top, 4, 6);
-    p('#8598a4', left, top, 1, 6);
-    p('#677985', left + 1, top, 1, 6);
+    p('#0d1218', left, top, 1, 6);
+    p('#8fa3b0', left + 1, top, 1, 6);
+    p('#60727e', left + 2, top, 1, 6);
+    p('#38454e', left + 3, top, 1, 6);
   }
   if (openE) {
-    p('#45535d', left + 28, top, 4, 6);
-    p('#7b8e9a', left + 31, top, 1, 6);
-    p('#5a6b76', left + 30, top, 1, 6);
+    p('#38454e', left + 28, top, 1, 6);
+    p('#5a6b76', left + 29, top, 1, 6);
+    p('#7b8e9a', left + 30, top, 1, 6);
+    p('#0d1218', left + 31, top, 1, 6);
   }
 
-  // Top horizontal coping lip (rows 6-9)
-  p('#4b5861', left, top + 6, 32, 4);
-  p('#7c8e99', left, top + 6, 32, 2);
-  p('#9eb1bc', left + 1, top + 6, 30, 1);
-  p('#2a343b', left, top + 9, 32, 1);
-
-  // 22px architectural poured-concrete wall front face (rows 10-31)
-  const v = seedHash & 3;
-  const base = v === 0 ? '#4d5b63' : v === 1 ? '#515f68' : v === 2 ? '#4a5860' : '#53626b';
-  p(base, left, top + 10, 32, 19);
-  p('#63737d', left + 1, top + 10, 30, 2);
-  // Clean precast concrete panel vertical joint & form-tie dimples
-  p('#354148', left, top + 10, 1, 19);
-  p('#6c7d87', left + 1, top + 11, 1, 17);
-  p('#354148', left + 31, top + 10, 1, 19);
-  for (const bx of [6, 25]) {
-    p('#323d45', left + bx, top + 14, 2, 2);
-    p('#6c7d87', left + bx, top + 14, 1, 1);
-    p('#323d45', left + bx, top + 24, 2, 2);
-    p('#6c7d87', left + bx, top + 24, 1, 1);
+  // Carved Precast Concrete Cornice Cap with segmented coping joints (rows 6-9)
+  p('#10151b', left, top + 6, 32, 1);
+  p('#9bb0bc', left, top + 7, 32, 1);
+  p('#6c7e8a', left, top + 8, 32, 1);
+  for (let cx = 0; cx < 32; cx += 8) {
+    p('#aec2ce', left + cx + 1, top + 7, 6, 1);
+    p('#425059', left + cx, top + 7, 1, 2);
+    if (cx + 1 < 32) p('#8599a6', left + cx + 1, top + 8, 2, 1);
   }
-  // Darker urban granite plinth skirting at bottom (rows 27-31)
-  p('#2d373e', left, top + 27, 32, 4);
-  p('#63737d', left, top + 27, 32, 1);
-  p('#141a20', left, top + 31, 32, 1);
+  p('#263038', left, top + 9, 32, 1);
 
-  // Crisp outer edge bevel when concrete wall terminates next to floor on west/east
+  // 3 Staggered Courses of Weathered 16-bit DCSS Architectural Precast Concrete Ashlar Blocks (rows 10-26)
+  const tones = aged
+    ? ['#4c5a63', '#46545d', '#51606a', '#435059']
+    : ['#516069', '#4b5a63', '#566670', '#48565f'];
+  const hiTones = aged
+    ? ['#687985', '#61717d', '#6d7f8b', '#5d6d78']
+    : ['#6e808c', '#677884', '#748794', '#637480'];
+  const courses = [
+    { y: 10, h: 5, off: 0 },
+    { y: 15, h: 6, off: 8 },
+    { y: 21, h: 6, off: 0 },
+  ];
+  for (let ci = 0; ci < courses.length; ci++) {
+    const { y: cy, h: ch, off } = courses[ci];
+    // Horizontal recessed mortar / panel seam below course
+    p('#2b363e', left, top + cy + ch - 1, 32, 1);
+    for (let bi = -1; bi < 3; bi++) {
+      const bx0 = bi * 16 + off;
+      const xStart = Math.max(0, bx0);
+      const xEnd = Math.min(32, bx0 + 16);
+      if (xEnd <= xStart) continue;
+      const bw = xEnd - xStart;
+      const bh = cityWallMix(gx * 5 + bi, gy * 5 + ci, seedHash ^ 131);
+      const bv = (v + ci * 3 + bi + 4) & 3;
+      const baseCol = ci === 2 ? (bv & 1 ? '#45535c' : '#4a5861') : tones[bv];
+      p(baseCol, left + xStart, top + cy, bw, ch - 1);
+      // Top bevel catch-light on each carved concrete block
+      p(ci === 2 ? '#5d6e79' : hiTones[bv], left + xStart, top + cy, bw, 1);
+      // Subtle lower weathering bevel above mortar joint
+      p('#3a464f', left + xStart, top + cy + ch - 2, bw, 1);
+      // Recessed vertical joint seam + bright left catch-edge
+      if (bx0 > 0 && bx0 < 32) {
+        p('#273139', left + bx0, top + cy, 1, ch);
+        if (bx0 + 1 < 32) p('#6b7d89', left + bx0 + 1, top + cy, 1, ch - 2);
+      }
+      // Subtle recessed architectural form-tie anchor dimples on full-width blocks
+      if (bw >= 12 && (ci === 0 || ci === 2)) {
+        const px1 = xStart + 3;
+        const px2 = xEnd - 5;
+        for (const px of [px1, px2]) {
+          p('#252f37', left + px, top + cy + 2, 2, 2);
+          p('#738694', left + px, top + cy + 2, 1, 1);
+        }
+      }
+      // Controlled 16-bit concrete mineral aggregate & subtle vertical rain-stain speckles
+      if (bw > 6) {
+        const sx = xStart + 2 + (bh % (bw - 4));
+        const sy = cy + 1 + ((bh >> 5) % Math.max(1, ch - 2));
+        p('#39454e', left + sx, top + sy, 2, 1);
+        if ((bh & 3) === 0) {
+          p('#657783', left + xStart + 1 + ((bh >> 8) % (bw - 2)), top + cy + 1, 2, 1);
+        }
+        if (aged && (bh & 7) < 4) {
+          p('#313c44', left + sx, top + sy + 1, 1, Math.min(2, cy + ch - 2 - sy));
+        }
+      }
+    }
+  }
+  // Subtle tile-edge vertical architectural seam
+  p('#29333b99', left, top + 10, 1, 17);
+  p('#29333b99', left + 31, top + 10, 1, 17);
+
+  // Carved Dark Urban Granite Plinth Skirting Blocks (rows 27-31)
+  p('#1c242b', left, top + 27, 32, 1);
+  p('#5a6b77', left, top + 28, 32, 1);
+  for (let bx = 0; bx < 32; bx += 16) {
+    const gv = ((bx >> 4) + v) & 1;
+    p(gv ? '#323e47' : '#2c3740', left + bx, top + 29, 16, 2);
+    p('#4e5f6b', left + bx + 1, top + 28, 14, 1);
+    p('#1a2229', left + bx, top + 28, 1, 3);
+    p('#212a32', left + bx, top + 30, 16, 1);
+    if ((h >> (bx >> 3)) & 1) p('#414f5a', left + bx + 5, top + 29, 3, 1);
+  }
+  p('#0f141a', left, top + 31, 32, 1);
+
+  // Crisp outer edge outline & carved stone bevel when wall terminates next to floor on west/east
   if (openW) {
-    p('#8fa3b0', left, top + 6, 1, 25);
+    p('#0f141a', left, top + 6, 1, 26);
+    p('#8fa3b0', left + 1, top + 7, 1, 23);
   }
   if (openE) {
-    p('#202830', left + 31, top + 6, 1, 25);
+    p('#202830', left + 30, top + 7, 1, 23);
+    p('#0f141a', left + 31, top + 6, 1, 26);
   }
-
-  // Wall weathering (2F-3F) is applied map-wide via independent 360-deg random-walker fractures (drawCityWallWear),
-  // avoiding any repeated per-tile crack stencil!
 }
 
 function drawCityWallRoof(p, left, top, openN, openW, openE, diagNW, diagNE, capSouth) {
-  // Architectural concrete roof tile with 4px beveled parapet trims along open floor edges
+  // Architectural carved concrete roof parapet with 8px segmented coping stone joints & crisp outlines
   const nearEdge = openN || openW || openE || capSouth || diagNW || diagNE;
-  if (!nearEdge) return; // Keep deep unexposed wall void clean #14191f
+  if (!nearEdge) return;
 
-  // Narrow 1-tile concrete roof pillars & door-adjacent caps get subtle concrete roof slab texture (never a black void!)
+  // Narrow 1-tile concrete roof pillars & D-1 door caps get subtle concrete roof slab joints (never a flat void!)
   if ((openW && openE) || capSouth) {
-    p('#1e262e', left, top, 32, 32);
-    p('#252f38', left + 4, top + 4, 24, 24);
-    p('#1a2128', left + 5, top + 5, 22, 22);
-    p('#212a33', left + 6, top + 6, 20, 20);
+    p('#1b222a', left, top, 32, 32);
+    p('#232c35', left + 4, top + 4, 24, 24);
+    p('#192027', left + 5, top + 5, 22, 22);
+    p('#202932', left + 6, top + 6, 20, 20);
+    p('#2a343f', left + 6, top + 15, 20, 1);
+    p('#2a343f', left + 15, top + 6, 1, 20);
   }
 
   if (openN) {
-    p('#4e5d68', left, top, 32, 4);
-    p('#8598a4', left, top, 32, 1);
-    p('#677985', left, top + 1, 32, 1);
+    p('#0d1218', left, top, 32, 1);
+    p('#8ea2af', left, top + 1, 32, 1);
+    p('#5e707c', left, top + 2, 32, 1);
+    p('#3b4852', left, top + 3, 32, 1);
     p('#11161c', left, top + 4, 32, 1);
+    for (let sx = 7; sx < 32; sx += 8) p('#2c3740', left + sx, top + 1, 1, 2);
   }
   if (capSouth) {
-    // D-1 crisp 4px horizontal parapet cap directly above a vertical doorway (grounded, zero floating back-wall!)
-    p('#4e5d68', left, top + 28, 32, 4);
+    // D-1 crisp 4px segmented horizontal parapet cap directly above a vertical doorway
+    p('#11161c', left, top + 27, 32, 1);
     p('#7b8e9a', left, top + 28, 32, 1);
-    p('#323e47', left, top + 31, 32, 1);
+    p('#52626e', left, top + 29, 32, 1);
+    p('#323e47', left, top + 30, 32, 1);
+    p('#0d1218', left, top + 31, 32, 1);
+    for (let sx = 7; sx < 32; sx += 8) p('#2c3740', left + sx, top + 28, 1, 2);
   }
   if (openW) {
-    p('#4e5d68', left, top, 4, 32);
-    p('#8598a4', left, top, 1, 32);
-    p('#677985', left + 1, top, 1, 32);
+    p('#0d1218', left, top, 1, 32);
+    p('#8ea2af', left + 1, top, 1, 32);
+    p('#5e707c', left + 2, top, 1, 32);
+    p('#3b4852', left + 3, top, 1, 32);
     p('#11161c', left + 4, top + (openN ? 4 : 0), 1, 32 - (openN ? 4 : 0) - (capSouth ? 4 : 0));
+    for (let sy = 7; sy < 32; sy += 8) p('#2c3740', left + 1, top + sy, 2, 1);
   }
   if (openE) {
-    p('#45535d', left + 28, top, 4, 32);
-    p('#7b8e9a', left + 31, top, 1, 32);
-    p('#5a6b76', left + 30, top, 1, 32);
     p('#11161c', left + 27, top + (openN ? 4 : 0), 1, 32 - (openN ? 4 : 0) - (capSouth ? 4 : 0));
+    p('#36424b', left + 28, top, 1, 32);
+    p('#546570', left + 29, top, 1, 32);
+    p('#7b8e9a', left + 30, top, 1, 32);
+    p('#0d1218', left + 31, top, 1, 32);
+    for (let sy = 7; sy < 32; sy += 8) p('#28323a', left + 29, top + sy, 2, 1);
   }
   // Inner concave roof corners so 4px parapet borders never break at 90-degree turns
   if (!openN && !openW && diagNW) {
-    p('#4e5d68', left, top, 4, 4);
-    p('#8598a4', left, top, 4, 1);
-    p('#8598a4', left, top, 1, 4);
-    p('#677985', left + 1, top + 1, 3, 1);
-    p('#677985', left + 1, top + 1, 1, 3);
+    p('#3b4852', left, top, 4, 4);
+    p('#8ea2af', left + 1, top + 1, 2, 2);
+    p('#0d1218', left, top, 1, 1);
   }
   if (!openN && !openE && diagNE) {
-    p('#45535d', left + 28, top, 4, 4);
-    p('#7b8e9a', left + 28, top, 4, 1);
-    p('#7b8e9a', left + 31, top, 1, 4);
-    p('#5a6b76', left + 28, top + 1, 3, 1);
-    p('#5a6b76', left + 30, top + 1, 1, 3);
+    p('#36424b', left + 28, top, 4, 4);
+    p('#7b8e9a', left + 29, top + 1, 2, 2);
+    p('#0d1218', left + 31, top, 1, 1);
   }
 }
 

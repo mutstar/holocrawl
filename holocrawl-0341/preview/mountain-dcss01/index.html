@@ -15,7 +15,7 @@
   button { cursor: pointer; }
   button[aria-pressed="true"] { background: #264a5e; border-color: #5ce6f5; }
   input { width: 9rem; }
-  canvas { display: block; width: 100%; height: auto; border: 1px solid #3c4f5c; image-rendering: pixelated; }
+  canvas { display: block; width: 1088px; max-width: 100%; height: auto; border: 1px solid #3c4f5c; image-rendering: pixelated; }
   #status { margin: 7px 0; color: #b5cad4; }
   @media (max-width: 600px) { main { padding: 12px; } }
 </style>
@@ -32,15 +32,15 @@
     <button type="button" id="toggleDoors" aria-pressed="false">입구 열기</button>
     <a href="sheet.html">도트 요소 시트</a>
   </form>
-  <canvas id="map" width="1100" height="680" role="img" aria-label="0기생 페이스 마운틴 비정형 지도"></canvas>
+  <canvas id="map" width="1088" height="800" role="img" aria-label="0기생 페이스 마운틴 비정형 지도"></canvas>
   <p id="status" role="status">페이스 마운틴 지도를 생성하는 중…</p>
 </main>
 <script src="../city-market124/generator.js?v=2"></script>
 <script src="../broadcast-stage01/wall-decoration.js?v=3"></script>
 <script src="../city-street-dcss01/layout.js?v=5"></script>
-<script src="../city-street-dcss01/art.js?v=7"></script>
+<script src="../city-street-dcss01/art.js?v=13"></script>
 <script src="gen0-busts.js?v=18"></script>
-<script src="art.js?v=8"></script>
+<script src="art.js?v=10"></script>
 <script src="layout.js?v=3"></script>
-<script src="preview.js?v=1"></script>
+<script src="preview.js?v=2"></script>
 </html>

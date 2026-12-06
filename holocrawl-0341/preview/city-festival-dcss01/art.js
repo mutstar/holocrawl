@@ -91,121 +91,208 @@ function festivalRng(seedStr) {
 
 // ---------- 1. 22PX FADED FESTIVAL PLASTER & BRICK WALLS + 4PX STONE PARAPET ROOFS ----------
 
+function festivalWallMix(a, b, c) {
+  let h = (Math.imul(a | 0, 374761393) ^ Math.imul(b | 0, 668265263) ^ Math.imul(c | 0, 2246822519)) >>> 0;
+  h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0;
+  return (h ^ (h >>> 16)) >>> 0;
+}
+
 function drawFestivalWallTile(p, left, top, level, seedHash, edges) {
+  // 16-bit DCSS Weathered Edo-Shrine Shikkui Plaster, Grained Cedar Timber & Mottled Terracotta Brick Wall
   const { openN, openW, openE } = edges || {};
+  const gx = left >> 5;
+  const gy = top >> 5;
+  const h = festivalWallMix(gx, gy, seedHash ^ (level * 89));
+  const v = h & 3;
+  const ruined = level >= 10 ? 1 : 0;
+
   p('#181512', left, top, 32, 32);
 
   if (openN) {
-    p('#5c5347', left, top, 32, 3);
-    p('#9c907e', left, top, 32, 1);
-    p('#7d7263', left, top + 1, 32, 1);
-    p('#120f0d', left, top + 3, 32, 1);
+    p('#120f0d', left, top, 32, 1);
+    p('#a89b87', left, top + 1, 32, 1);
+    p('#7a6f5f', left, top + 2, 32, 1);
+    p('#4c443a', left, top + 3, 32, 1);
+    p('#120f0d', left, top + 4, 32, 1);
+    for (let sx = 7; sx < 32; sx += 8) p('#3b342c', left + sx, top + 1, 1, 2);
   }
   if (openW) {
-    p('#5c5347', left, top, 4, 6);
-    p('#9c907e', left, top, 1, 6);
-    p('#7d7263', left + 1, top, 1, 6);
+    p('#120f0d', left, top, 1, 6);
+    p('#a89b87', left + 1, top, 1, 6);
+    p('#7a6f5f', left + 2, top, 1, 6);
+    p('#4c443a', left + 3, top, 1, 6);
   }
   if (openE) {
-    p('#50483e', left + 28, top, 4, 6);
-    p('#8c8171', left + 31, top, 1, 6);
-    p('#6b6154', left + 30, top, 1, 6);
+    p('#4c443a', left + 28, top, 1, 6);
+    p('#6b6154', left + 29, top, 1, 6);
+    p('#948877', left + 30, top, 1, 6);
+    p('#120f0d', left + 31, top, 1, 6);
   }
 
-  // Warm sandstone/wooden eaves coping lip (rows 6-9)
-  p('#594c3d', left, top + 6, 32, 4);
-  p('#8f7f69', left, top + 6, 32, 2);
-  p('#b5a58d', left + 1, top + 6, 30, 1);
-  p('#332920', left, top + 9, 32, 1);
+  // Carved Shrine Sandstone & Cedar Rafter Eaves Coping Lip (rows 6-9)
+  p('#14100d', left, top + 6, 32, 1);
+  p('#baa990', left, top + 7, 32, 1);
+  p('#857661', left, top + 8, 32, 1);
+  for (let cx = 0; cx < 32; cx += 8) {
+    p('#cab99f', left + cx + 1, top + 7, 6, 1);
+    p('#4f4437', left + cx, top + 7, 1, 2);
+  }
+  // Tiny carved cedar rafter-end brackets under stone eaves
+  for (let rx = 2; rx < 31; rx += 4) {
+    p('#523d2d', left + rx, top + 8, 2, 1);
+    p('#6b513d', left + rx, top + 8, 1, 1);
+  }
+  p('#261d17', left, top + 9, 32, 1);
 
-  // Upper faded Japanese cream-ochre festival plaster face (rows 10-23)
-  const v = seedHash & 3;
-  const plaster =
-    level >= 10
-      ? (v === 0 ? '#857863' : v === 1 ? '#7d705c' : v === 2 ? '#8a7c66' : '#786b58')
-      : (v === 0 ? '#968770' : v === 1 ? '#8f806a' : v === 2 ? '#9c8c74' : '#8a7b66');
-  const plasterHi = level >= 10 ? '#998b74' : '#ab9b82';
-  p(plaster, left, top + 10, 32, 14);
-  p(plasterHi, left + 1, top + 10, 30, 2);
-  // Subtle traditional vertical cedar timber post seam on panel edges
-  p('#4a382a', left, top + 10, 2, 14);
-  p('#735a45', left + 1, top + 11, 1, 12);
-  p('#3d2e22', left + 31, top + 10, 1, 14);
-  // Subtle plaster water-line trim separating plaster from brick dado
-  p('#3b2c22', left, top + 23, 32, 1);
+  // Upper Weathered Lime-Ochre Shikkui Plaster Face (rows 10-22)
+  const plasterBase = ruined
+    ? ['#847762', '#7d705c', '#8a7c67', '#786b58']
+    : ['#968770', '#8f806a', '#9d8d75', '#8a7b66'];
+  const plasterHi = ruined ? '#998b74' : '#ae9e85';
+  const plasterLo = ruined ? '#695e4d' : '#7a6d5a';
+  p(plasterBase[v], left, top + 10, 32, 13);
 
-  // Low weathered terracotta-brick dado / plinth at bottom (rows 24-31, approved festival216 direction!)
-  p('#5e372c', left, top + 24, 32, 7);
-  p('#855342', left, top + 24, 32, 1);
-  // Crisp staggered brick courses (rows 25-27 and 28-30)
-  const brickA = level >= 10 ? '#663c30' : '#754436';
-  const brickB = level >= 10 ? '#593329' : '#693c2f';
-  const mortar = '#36201a';
+  // Horizontal upper aged-cedar nageshi tie-beam & eaves cast shadow (rows 10-11)
+  p('#594331', left, top + 10, 32, 1);
+  p('#785c45', left + 2, top + 10, 28, 1);
+  p(plasterLo, left, top + 11, 32, 1);
+  p(plasterHi, left + 2, top + 12, 28, 1);
+
+  // Broad hand-troweled weathered stucco patches + subtle aged plaster grain (zero flat digital slab!)
+  const patchX = 4 + (h % 14);
+  const patchW = 8 + ((h >> 4) % 7);
+  p(plasterHi, left + patchX, top + 13 + ((h >> 7) & 3), Math.min(patchW, 29 - patchX), 3);
+  const darkX = 3 + ((h >> 9) % 16);
+  p(plasterLo, left + darkX, top + 16 + ((h >> 12) & 3), Math.min(9, 29 - darkX), 3);
+  // Subtle damp aging gradient just above stone water-table ledge
+  p(plasterLo, left + 2, top + 21, 28, 2);
+  for (let si = 0; si < (ruined ? 5 : 3); si++) {
+    const sh = festivalWallMix(gx * 7 + si, gy * 7 + v, seedHash ^ 419);
+    const sx = 3 + (sh % 25);
+    const sy = 12 + ((sh >> 5) % 9);
+    p((sh & 1) ? plasterLo : plasterHi, left + sx, top + sy, 2, 1);
+    if (ruined && (sh & 3) === 0) p('#524638', left + sx, top + sy + 1, 1, 1);
+  }
+
+  // Grained Traditional Vertical Aged-Cedar Timber Posts flanking each bay (x=0..2, x=30..31)
+  p('#3b2b1e', left, top + 10, 1, 13);
+  p('#634b38', left + 1, top + 10, 1, 13);
+  p('#7d6149', left + 1, top + 11, 1, 11);
+  p('#423123', left + 2, top + 10, 1, 13);
+  p('#4f3b2b', left + 30, top + 10, 1, 13);
+  p('#33251a', left + 31, top + 10, 1, 13);
+  // Subtle wood-grain ticks & iron nail-cap pegs on cedar posts
+  p('#261b13', left + 1, top + 12, 1, 1);
+  p('#261b13', left + 1, top + 20, 1, 1);
+
+  // Carved Stone Water-Table Ledge separating plaster from brick dado (rows 23-24)
+  p('#33251c', left, top + 23, 32, 1);
+  p(ruined ? '#8f816d' : '#a3937b', left, top + 24, 32, 1);
+  for (let lx = 8; lx < 32; lx += 16) p('#574b3e', left + lx, top + 24, 1, 1);
+
+  // Mottled 16-Bit Weathered Terracotta Brick Dado (rows 25-31)
+  const bricks = ruined
+    ? ['#6c3f32', '#61372c', '#734436', '#593228']
+    : ['#7d493a', '#704032', '#864f3f', '#66392c'];
+  const brickHi = ruined ? '#855343' : '#9c6350';
+  const brickLo = ruined ? '#45251d' : '#4f2b21';
+  const mortar = '#2d1a14';
+
+  p(mortar, left, top + 25, 32, 6);
+  // Course 1 bricks (rows 25-27)
+  for (let bx = 0; bx < 32; bx += 8) {
+    const bi = bx >> 3;
+    const bh = festivalWallMix(gx * 4 + bi, gy * 2, seedHash ^ 521);
+    const bv = (bi + v + (bh & 1)) & 3;
+    p(bricks[bv], left + bx + 1, top + 25, 7, 2);
+    p(brickHi, left + bx + 1, top + 25, 6, 1);
+    p(brickLo, left + bx + 1, top + 26, 7, 1);
+    if ((bh & 3) === 0) p(brickHi, left + bx + 2 + (bh % 4), top + 26, 1, 1);
+    if ((bh & 3) === 2) p(brickLo, left + bx + 2 + ((bh >> 2) % 4), top + 25, 1, 1);
+  }
   p(mortar, left, top + 27, 32, 1);
-  for (let bx = 0; bx < 32; bx += 8) {
-    p((bx / 8 + v) % 2 === 0 ? brickA : brickB, left + bx + 1, top + 25, 7, 2);
-    p(mortar, left + bx, top + 25, 1, 2);
+  // Course 2 staggered bricks (rows 28-30, offset by 4px)
+  for (let bi = -1; bi < 4; bi++) {
+    const bx0 = bi * 8 + 4;
+    const xStart = Math.max(0, bx0 + 1);
+    const xEnd = Math.min(32, bx0 + 8);
+    if (xEnd <= xStart) continue;
+    const bw = xEnd - xStart;
+    const bh = festivalWallMix(gx * 4 + bi, gy * 2 + 1, seedHash ^ 631);
+    const bv = (bi + v + 2 + (bh & 1)) & 3;
+    p(bricks[bv], left + xStart, top + 28, bw, 3);
+    p(brickHi, left + xStart, top + 28, Math.max(1, bw - 1), 1);
+    p(brickLo, left + xStart, top + 30, bw, 1);
+    if (bw > 3 && (bh & 3) === 1) p(brickLo, left + xStart + 1 + (bh % (bw - 2)), top + 29, 2, 1);
   }
-  for (let bx = 0; bx < 32; bx += 8) {
-    const sx = (bx + 4) % 32;
-    p((bx / 8 + v + 1) % 2 === 0 ? brickA : brickB, left + sx + 1, top + 28, Math.min(7, 31 - sx), 3);
-    p(mortar, left + sx, top + 28, 1, 3);
-  }
-  p('#17110e', left, top + 31, 32, 1);
+  p('#140f0c', left, top + 31, 32, 1);
 
-  if (openW) p('#b5a58d', left, top + 6, 1, 25);
-  if (openE) p('#261d17', left + 31, top + 6, 1, 25);
+  if (openW) {
+    p('#140f0c', left, top + 6, 1, 26);
+    p('#baa990', left + 1, top + 7, 1, 23);
+  }
+  if (openE) {
+    p('#261d17', left + 30, top + 7, 1, 23);
+    p('#140f0c', left + 31, top + 6, 1, 26);
+  }
 }
 
 function drawFestivalWallRoof(p, left, top, openN, openW, openE, diagNW, diagNE, capSouth) {
   const nearEdge = openN || openW || openE || capSouth || diagNW || diagNE;
   if (!nearEdge) return;
 
-  // Narrow 1-tile stone roof pillars & D-1 vertical door caps get warm stone-slab roof texture (never pitch-black!)
+  // Narrow 1-tile stone roof pillars & D-1 vertical door caps get warm carved stone-slab roof joints
   if ((openW && openE) || capSouth) {
     p('#24201b', left, top, 32, 32);
     p('#2e2923', left + 4, top + 4, 24, 24);
     p('#1e1b17', left + 5, top + 5, 22, 22);
     p('#29241e', left + 6, top + 6, 20, 20);
+    p('#362f27', left + 6, top + 15, 20, 1);
+    p('#362f27', left + 15, top + 6, 1, 20);
   }
 
   if (openN) {
-    p('#5c5347', left, top, 32, 4);
-    p('#9c907e', left, top, 32, 1);
-    p('#7d7263', left, top + 1, 32, 1);
+    p('#120f0d', left, top, 32, 1);
+    p('#a89b87', left, top + 1, 32, 1);
+    p('#7a6f5f', left, top + 2, 32, 1);
+    p('#4e463b', left, top + 3, 32, 1);
     p('#120f0d', left, top + 4, 32, 1);
+    for (let sx = 7; sx < 32; sx += 8) p('#3b342c', left + sx, top + 1, 1, 2);
   }
   if (capSouth) {
-    // Approved D-1 4px horizontal parapet cap directly above vertical timber door!
-    p('#5c5347', left, top + 28, 32, 4);
-    p('#8c8171', left, top + 28, 32, 1);
-    p('#3b342c', left, top + 31, 32, 1);
+    // Approved D-1 4px segmented horizontal stone parapet cap directly above vertical timber door!
+    p('#120f0d', left, top + 27, 32, 1);
+    p('#948877', left, top + 28, 32, 1);
+    p('#695f52', left, top + 29, 32, 1);
+    p('#3b342c', left, top + 30, 32, 1);
+    p('#120f0d', left, top + 31, 32, 1);
+    for (let sx = 7; sx < 32; sx += 8) p('#332c25', left + sx, top + 28, 1, 2);
   }
   if (openW) {
-    p('#5c5347', left, top, 4, 32);
-    p('#9c907e', left, top, 1, 32);
-    p('#7d7263', left + 1, top, 1, 32);
+    p('#120f0d', left, top, 1, 32);
+    p('#a89b87', left + 1, top, 1, 32);
+    p('#7a6f5f', left + 2, top, 1, 32);
+    p('#4e463b', left + 3, top, 1, 32);
     p('#120f0d', left + 4, top + (openN ? 4 : 0), 1, 32 - (openN ? 4 : 0) - (capSouth ? 4 : 0));
+    for (let sy = 7; sy < 32; sy += 8) p('#3b342c', left + 1, top + sy, 2, 1);
   }
   if (openE) {
-    p('#50483e', left + 28, top, 4, 32);
-    p('#8c8171', left + 31, top, 1, 32);
-    p('#6b6154', left + 30, top, 1, 32);
     p('#120f0d', left + 27, top + (openN ? 4 : 0), 1, 32 - (openN ? 4 : 0) - (capSouth ? 4 : 0));
+    p('#463f35', left + 28, top, 1, 32);
+    p('#6b6154', left + 29, top, 1, 32);
+    p('#948877', left + 30, top, 1, 32);
+    p('#120f0d', left + 31, top, 1, 32);
+    for (let sy = 7; sy < 32; sy += 8) p('#332c25', left + 29, top + sy, 2, 1);
   }
   if (!openN && !openW && diagNW) {
-    p('#5c5347', left, top, 4, 4);
-    p('#9c907e', left, top, 4, 1);
-    p('#9c907e', left, top, 1, 4);
-    p('#7d7263', left + 1, top + 1, 3, 1);
-    p('#7d7263', left + 1, top + 1, 1, 3);
+    p('#4e463b', left, top, 4, 4);
+    p('#a89b87', left + 1, top + 1, 2, 2);
+    p('#120f0d', left, top, 1, 1);
   }
   if (!openN && !openE && diagNE) {
-    p('#50483e', left + 28, top, 4, 4);
-    p('#8c8171', left + 28, top, 4, 1);
-    p('#8c8171', left + 31, top, 1, 4);
-    p('#6b6154', left + 28, top + 1, 3, 1);
-    p('#6b6154', left + 30, top + 1, 1, 3);
+    p('#463f35', left + 28, top, 4, 4);
+    p('#948877', left + 29, top + 1, 2, 2);
+    p('#120f0d', left + 31, top, 1, 1);
   }
 }
 

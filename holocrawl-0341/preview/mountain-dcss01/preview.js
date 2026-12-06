@@ -25,15 +25,16 @@
     if (!rendered || !lastBuilt) return;
     const { mtn } = lastBuilt;
     const overview = view === 'overview';
-    const scale = overview ? 0.28125 : view === 'monument' ? 2.5 : view === 'gate' ? 2.5 : 1.5;
+    // Exact integer zoom scales (2x full mountain, 3x monument/gate closeups) — zero fractional pixel distortion!
+    const scale = overview ? 0.3125 : view === 'monument' ? 3 : view === 'gate' ? 3 : 2;
     const wPx = rendered.width * scale;
     const hPx = rendered.height * scale;
 
     const focus =
       view === 'monument'
-        ? { x: mtn.x + 7, y: mtn.y + 1.3 }
+        ? { x: mtn.x + 7, y: mtn.y + 1.25 }
         : view === 'gate'
-          ? { x: mtn.entrance.x, y: mtn.entrance.y - 0.3 }
+          ? { x: mtn.entrance.x, y: mtn.entrance.y - 0.5 }
           : { x: mtn.x + (mtn.w - 1) / 2, y: mtn.y + (mtn.h - 1) / 2 };
 
     const offset = (coord, screen, extent) =>
@@ -111,9 +112,31 @@
     };
   }
 
-  let loaded = 0;
-  const ready = () => { if (++loaded >= 2) generate(); };
-  stairsUp.onload = stairsUp.onerror = ready;
-  stairsDown.onload = stairsDown.onerror = ready;
-  if (stairsUp.complete && stairsDown.complete) generate();
+  window._MTN_PREVIEW = {
+    generate,
+    renderFullMap,
+    setView(v) { view = v; drawView(); },
+    setDoorsOpen(v) { doorsOpen = Boolean(v); renderFullMap(); },
+    get status() { return statusEl.textContent; },
+  };
+
+  let pending = 2;
+  let generated = false;
+  const finishOne = () => {
+    pending -= 1;
+    if (pending <= 0 && !generated) {
+      generated = true;
+      generate();
+    }
+  };
+  if (typeof whenMountainAssetsReady === 'function') {
+    pending += 1;
+    whenMountainAssetsReady(finishOne);
+  }
+  if (typeof whenCityStreetAssetsReady === 'function') {
+    pending += 1;
+    whenCityStreetAssetsReady(finishOne);
+  }
+  if (stairsUp.complete) finishOne(); else stairsUp.onload = stairsUp.onerror = finishOne;
+  if (stairsDown.complete) finishOne(); else stairsDown.onload = stairsDown.onerror = finishOne;
 })();

@@ -34,9 +34,9 @@
     <div class="grid" id="furniture-grid"></div>
   </section>
 </main>
-<script src="art.js?v=5"></script>
+<script src="art.js?v=9"></script>
 <script>
-(() => {
+whenHoloHomeAssetsReady(() => {
   const archGrid = document.getElementById('arch-grid');
   const furnGrid = document.getElementById('furniture-grid');
 
@@ -139,6 +139,7 @@
       }
     );
   }
-})();
+  window._HH_SHEET_READY = true;
+});
 </script>
 </html>

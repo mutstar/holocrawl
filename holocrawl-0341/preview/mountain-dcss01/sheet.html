@@ -35,14 +35,14 @@
   </section>
 
   <section id="sec-props">
-    <h2>3. 홀로도리 붉은 사암 협곡 소품 7종 (16종 비반복 협곡 바닥 · 54px 선인장 스케일 위계)</h2>
+    <h2>3. 홀로도리 붉은 사암 협곡 소품 8종 (16비트 순정 1× Astra · 66px 선인장 스케일 위계)</h2>
     <div class="grid" id="props-grid"></div>
   </section>
 </main>
 <script src="gen0-busts.js?v=18"></script>
-<script src="art.js?v=8"></script>
+<script src="art.js?v=10"></script>
 <script>
-(() => {
+whenMountainAssetsReady(() => {
   const gGrid = document.getElementById('gen0-grid');
   const mGrid = document.getElementById('monument-grid');
   const pGrid = document.getElementById('props-grid');
@@ -112,7 +112,7 @@
     makeCard(
       mGrid,
       open ? '협곡 목재·사암 아치 입구 (열림)' : '협곡 목재·사암 아치 입구 (닫힘)',
-      '96×48px · 붉은 사암 기둥 · 다크우드 지붕 · D-1 철띠 양개문',
+      '110×61px 순정 1× · 붉은 사암 기둥 · 다크우드 지붕 · D-1 철띠 양개문',
       160, 96, 2,
       ctx => {
         for (let ty = 0; ty < 3; ty++) {
@@ -133,12 +133,12 @@
   }
 
   const items = [
-    { kind: 'alpine-pine', title: '협곡 사구아로 선인장 (1칸·54px)', meta: '홀로도리 하모니 가든 사막 선인장', span: 1, tw: 2, th: 3, px: 0.5, py: 1 },
+    { kind: 'alpine-pine', title: '협곡 사구아로 선인장 (1칸·66px)', meta: '홀로도리 하모니 가든 사막 선인장', span: 1, tw: 2, th: 3, px: 0.5, py: 1.55 },
     { kind: 'retaining-ledge', title: '붉은 사암 옹벽 & X자 목재 난간 (3칸)', meta: '협곡 경사로 X자 보강 나무 울타리', span: 3, tw: 4, th: 2, px: 0.5, py: 0.6 },
-    { kind: 'trail-sign', title: '협곡 공원 안내판 (2칸·38px)', meta: '지붕형 0기생 페이스락 미니 지도', span: 2, tw: 3, th: 3, px: 0.5, py: 1 },
-    { kind: 'telescope', title: '황금 횃불 기둥 (1칸·38px)', meta: '홀로도리 진입로 붉은 불꽃 토치', span: 1, tw: 2, th: 3, px: 0.5, py: 1 },
-    { kind: 'stone-lantern', title: '매달린 철제 랜턴 가로등 (1칸·42px)', meta: '협곡 전망대 목재 기둥 랜턴', span: 1, tw: 2, th: 3, px: 0.5, py: 1 },
-    { kind: 'park-bench', title: '다크우드 공원 벤치 (2칸·24px)', meta: '협곡 전망대 나무 벤치', span: 2, tw: 3, th: 2, px: 0.5, py: 0.6 },
+    { kind: 'trail-sign', title: '협곡 공원 안내판 (2칸·44px)', meta: '지붕형 0기생 페이스락 미니 지도', span: 2, tw: 3, th: 3, px: 0.5, py: 1.1 },
+    { kind: 'telescope', title: '황금 횃불 기둥 (1칸·43px)', meta: '홀로도리 진입로 붉은 불꽃 토치', span: 1, tw: 2, th: 3, px: 0.5, py: 1.1 },
+    { kind: 'stone-lantern', title: '매달린 철제 랜턴 가로등 (1칸·49px)', meta: '협곡 전망대 목재 기둥 랜턴', span: 1, tw: 2, th: 3, px: 0.5, py: 1.2 },
+    { kind: 'park-bench', title: '다크우드 공원 벤치 (2칸·29px)', meta: '협곡 전망대 나무 벤치', span: 2, tw: 3, th: 2, px: 0.5, py: 0.6 },
     { kind: 'boulder', title: '붉은 사암 바위 & 용설란 (1칸·22px)', meta: '층상 사암 자연석 & 사막 관목', span: 1, tw: 2, th: 2, px: 0.5, py: 0.6 },
   ];
   for (const it of items) {
@@ -150,6 +150,17 @@
       }
     );
   }
-})();
+  makeCard(
+    pGrid, '협곡 사암·목재 계단 (2칸·30px)', '16비트 돌죽 순정 1× 보행 계단', 96, 64, 2,
+    ctx => {
+      for (let ty = 0; ty < 2; ty++) for (let tx = 0; tx < 3; tx++) drawMountainInteriorFloor(ctx, tx, ty, tx, ty, null);
+      if (isMountainForgeReady('canyon_stair')) {
+        const img = MTN_FORGE_SPRITES.canyon_stair;
+        ctx.drawImage(img, Math.round((96 - img.naturalWidth) / 2), Math.round((64 - img.naturalHeight) / 2));
+      }
+    }
+  );
+  window._MTN_SHEET_READY = true;
+});
 </script>
 </html>

@@ -1,16 +1,64 @@
-// HoloHome (Floor 1 Guaranteed 15x12 Fixed Facility) — Authentic DCSS 32x32 Pixel-Art Renderer
+// HoloHome (Floor 1 Guaranteed 15x12 Fixed Facility) — Full Astra + agent-sprite-forge DCSS 32x32 Renderer
 // Faithfully modeled after Hololive DREAMS (Holo-dori) HoloHome interior & exterior references:
-// - Signature 3-tile classical ivory arch portico entrance (96x48px) with Holo-cyan triangle emblem,
-//   navy-gold "HOLO HOME" pediment, paired mint-green arched windows & D-1 folding cedar double doors
-// - 16-variant non-repeating warm cream-ivory veined marble lobby floor (RandomFloor 4x4 mixer + Wear110 scuffs)
-// - Crimson-gold half-circle welcome rug directly inside the main entrance
-// - Center lobby: Woven turquoise-teal carpet + facing sapphire sofas & wooden lounge table
-// - North gallery: Tall arched windows, "なかよくしろ" green plaque, twin turquoise-carpeted grand stair wings
-//   flanking the central alcove & dedicated Floor 2 descending stairwell
-// - West wing: Twin mahogany bookcase, round white cafe table + yellow bench, and raised Japanese tatami
-//   seating platform with Kotatsu / Shogi low table & cushions
-// - East wing: Mint-framed Holomem sticky-note blackboard, round teal mat with widescreen Holo-TV +
-//   Sakura-pink mini-fridge & microwave + facing sapphire TV sofa, brass umbrella stand & globe floor lamps
+// - Calm 32x32 + merged 64x32 large-slab warm cream-ivory veined marble lobby floor (16-variant + Wear110 scuffs)
+// - 8-direction bitmask ivory manor walls, Hololive DREAMS carpets/tatami zones, and radial warm lamp glows in Canvas
+// - All 18 architecture/furniture/wall fixtures rendered as 1x Astra + agent-sprite-forge PNGs (?art=code fallback preserved)
+
+const HH_ASSET_BASE = (() => {
+  const s = document.currentScript && document.currentScript.src;
+  return s ? s.replace(/[^/]*$/, '') + 'assets/forge/' : 'assets/forge/';
+})();
+const HH_FORGE_ENABLED = new URLSearchParams(location.search).get('art') !== 'code';
+const HH_FORGE_NAMES = [
+  'portico', 'nakayoku_plaque', 'grand_stair_left', 'downstair',
+  'bookcase', 'blackboard', 'tv_corner', 'sofa_south',
+  'sofa_north', 'tv_sofa', 'coffee_table', 'cafe_table',
+  'kotatsu', 'planter', 'umbrella_stand', 'floor_lamp',
+  'wall_window', 'wall_sconce',
+];
+const HH_FORGE_SPRITES = {};
+const HH_ASSET_LISTENERS = [];
+
+function isHoloHomeForgeReady(name) {
+  if (!HH_FORGE_ENABLED) return false;
+  const img = HH_FORGE_SPRITES[name];
+  return Boolean(img && img.complete && img.naturalWidth > 0);
+}
+function allHoloHomeSpritesComplete() {
+  if (!HH_FORGE_ENABLED) return true;
+  for (const n of HH_FORGE_NAMES) {
+    if (!HH_FORGE_SPRITES[n] || !HH_FORGE_SPRITES[n].complete) return false;
+  }
+  return true;
+}
+function checkHoloHomeAssets() {
+  if (allHoloHomeSpritesComplete()) {
+    for (const fn of HH_ASSET_LISTENERS.splice(0)) fn();
+  }
+}
+if (HH_FORGE_ENABLED) {
+  for (const n of HH_FORGE_NAMES) {
+    const img = new Image();
+    img.onload = img.onerror = checkHoloHomeAssets;
+    img.src = `${HH_ASSET_BASE}${n}.png?v=4`;
+    HH_FORGE_SPRITES[n] = img;
+  }
+}
+function whenHoloHomeAssetsReady(fn) {
+  if (allHoloHomeSpritesComplete()) fn();
+  else HH_ASSET_LISTENERS.push(fn);
+}
+window._HH_DEBUG = {
+  get forgeEnabled() { return HH_FORGE_ENABLED; },
+  get totalCount() { return HH_FORGE_NAMES.length; },
+  get loadedCount() {
+    return HH_FORGE_NAMES.filter(n => isHoloHomeForgeReady(n)).length;
+  },
+  get allReady() {
+    return HH_FORGE_NAMES.every(n => isHoloHomeForgeReady(n));
+  },
+  sprites: HH_FORGE_SPRITES,
+};
 
 function hhHash(x, y, salt = 0) {
   let h = (Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263) ^ Math.imul(salt | 0, 2246822519)) >>> 0;
@@ -56,80 +104,52 @@ function drawHoloHomeCrack(p, rand, startX, startY, len, clipX, clipY, clipW, cl
   }
 }
 
-// 16-variant non-repeating warm cream-ivory veined marble lobby floor (4 base stone slabs x 4 rotations)
-// Calm warm-grey-ivory value so furniture, rugs, monsters, and items pop cleanly!
-const HOLOHOME_FLOOR_CACHE = [];
-function getHoloHomeMarbleVariant(variantIdx) {
-  if (HOLOHOME_FLOOR_CACHE[variantIdx]) return HOLOHOME_FLOOR_CACHE[variantIdx];
+// Calm Large-Slab 32x32 + Merged 64x32 Warm Antique Cream-Travertine Marble Lobby Floor
+// Harmonized directly to portico.png & grand_stair_left.png weathered limestone palette (#b8ad96 / #9c917b / #cfc5ae)
+// 4 subtle mineral tonal washes x 4 rotations = 16 variants; unified top-left bevel applied AFTER rotation
+const HOLOHOME_FLOOR_CACHE = new Map();
+function getHoloHomeMarbleSlab(variantIdx, openLeft, openRight) {
+  const key = `${variantIdx}:${openLeft ? 1 : 0}:${openRight ? 1 : 0}`;
+  if (HOLOHOME_FLOOR_CACHE.has(key)) return HOLOHOME_FLOOR_CACHE.get(key);
   const baseIdx = variantIdx & 3;
   const rot = (variantIdx >> 2) & 3;
+
   const baseCanvas = document.createElement('canvas');
   baseCanvas.width = 32;
   baseCanvas.height = 32;
-  const ctx = baseCanvas.getContext('2d');
-  ctx.imageSmoothingEnabled = false;
-  const p = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
+  const bctx = baseCanvas.getContext('2d');
+  bctx.imageSmoothingEnabled = false;
+  const bp = (c, x, y, w, h) => { bctx.fillStyle = c; bctx.fillRect(x, y, w, h); };
 
-  // Soft muted warm-ivory limestone / marble lobby palette (DCSS readable mid-tone, not blinding white)
-  const slabs = ['#beb8aa', '#b8b2a4', '#c4beb0', '#b3ada0'];
-  p('#948e81', 0, 0, 32, 32);
+  const baseTone = baseIdx === 0 ? '#b7ac95' : baseIdx === 1 ? '#b2a790' : baseIdx === 2 ? '#bcb19a' : '#aea38c';
+  bp(baseTone, 0, 0, 32, 32);
 
+  // Broad warm travertine stone washes + subtle antique marble veining (zero noisy bright speckling)
   if (baseIdx === 0) {
-    // 2x2 warm marble tiles with subtle veining
-    const q = [
-      [0, 0, 15, 15, slabs[0]],
-      [16, 0, 15, 15, slabs[2]],
-      [0, 16, 15, 15, slabs[1]],
-      [16, 16, 15, 15, slabs[3]],
-    ];
-    for (const [x, y, w, h, col] of q) {
-      p(col, x, y, w, h);
-      p('#cfc9bb', x, y, w, 1);
-      p('#cfc9bb', x, y, 1, h);
-    }
-    // Delicate low-contrast marble vein wisps
-    p('#a8a294', 4, 5, 5, 1);
-    p('#a8a294', 8, 6, 4, 1);
-    p('#a8a294', 20, 22, 6, 1);
-    p('#a8a294', 25, 23, 3, 1);
+    bp('#aba089', 2, 4, 16, 12);
+    bp('#c1b69f', 14, 15, 15, 13);
+    bp('#9c917b', 5, 9, 8, 1);
+    bp('#9c917b', 12, 10, 6, 1);
+    bp('#a19680', 17, 23, 7, 1);
+    bp('#c6bba4', 6, 10, 5, 1);
   } else if (baseIdx === 1) {
-    // Large offset lobby slab + small border stone
-    p(slabs[2], 0, 0, 21, 19);
-    p('#d1cbbd', 0, 0, 21, 1);
-    p(slabs[1], 22, 0, 9, 19);
-    p('#ccc6b8', 22, 0, 9, 1);
-    p(slabs[0], 0, 20, 11, 11);
-    p('#ccc6b8', 0, 20, 11, 1);
-    p(slabs[3], 12, 20, 19, 11);
-    p('#c7c1b3', 12, 20, 19, 1);
-    p('#a6a092', 6, 9, 7, 1);
-    p('#a6a092', 12, 10, 5, 1);
-    p('#a6a092', 17, 25, 6, 1);
+    bp('#bfb49d', 3, 3, 19, 10);
+    bp('#a99e87', 11, 14, 17, 14);
+    bp('#9a8f79', 7, 18, 9, 1);
+    bp('#9a8f79', 15, 19, 5, 1);
+    bp('#c4b9a2', 8, 17, 6, 1);
   } else if (baseIdx === 2) {
-    // Staggered horizontal marble blocks
-    p(slabs[1], 0, 0, 13, 15);
-    p(slabs[0], 14, 0, 17, 15);
-    p(slabs[2], 0, 16, 22, 15);
-    p(slabs[3], 23, 16, 8, 15);
-    p('#cfc9bb', 0, 0, 13, 1);
-    p('#cfc9bb', 14, 0, 17, 1);
-    p('#d1cbbd', 0, 16, 22, 1);
-    p('#c7c1b3', 23, 16, 8, 1);
-    p('#a8a294', 18, 7, 6, 1);
-    p('#a8a294', 5, 22, 8, 1);
-    p('#a8a294', 12, 23, 4, 1);
+    bp('#ada28b', 12, 4, 16, 13);
+    bp('#c2b7a0', 3, 13, 15, 14);
+    bp('#9c917b', 4, 21, 8, 1);
+    bp('#9c917b', 11, 22, 6, 1);
+    bp('#a19680', 18, 8, 6, 1);
   } else {
-    // Wide foyer marble slab with subtle diagonal mineral vein
-    p(slabs[0], 0, 0, 31, 15);
-    p('#d1cbbd', 0, 0, 31, 1);
-    p(slabs[2], 0, 16, 15, 15);
-    p('#d1cbbd', 0, 16, 15, 1);
-    p(slabs[1], 16, 16, 15, 15);
-    p('#ccc6b8', 16, 16, 15, 1);
-    p('#a6a092', 9, 6, 5, 1);
-    p('#a6a092', 13, 7, 6, 1);
-    p('#a6a092', 18, 8, 4, 1);
-    p('#a6a092', 4, 24, 5, 1);
+    bp('#a89d86', 13, 3, 15, 14);
+    bp('#bfb49d', 4, 12, 16, 15);
+    bp('#998e78', 8, 7, 6, 1);
+    bp('#998e78', 13, 8, 7, 1);
+    bp('#9c917b', 15, 24, 8, 1);
   }
 
   const out = document.createElement('canvas');
@@ -142,121 +162,232 @@ function getHoloHomeMarbleVariant(variantIdx) {
   octx.rotate((rot * Math.PI) / 2);
   octx.drawImage(baseCanvas, -16, -16);
   octx.restore();
-  HOLOHOME_FLOOR_CACHE[variantIdx] = out;
+
+  // Apply unified warm top-left bevel and calm weathered stone grout AFTER rotation
+  const op = (c, x, y, w, h) => { octx.fillStyle = c; octx.fillRect(x, y, w, h); };
+  op('#ccc1aa', 0, 0, openRight ? 32 : 31, 1);
+  if (!openLeft) op('#c7bca5', 0, 0, 1, 31);
+  op('#8a7f6b', 0, 31, 32, 1);
+  if (!openRight) op('#8a7f6b', 31, 0, 1, 32);
+
+  HOLOHOME_FLOOR_CACHE.set(key, out);
   return out;
 }
 
 function drawHoloHomeInteriorFloor(ctx, gx, gy, lx, ly, home) {
   const left = gx * 32;
   const top = gy * 32;
+  const isInterior = (x, y) => {
+    if (!home || !home.shape) return true;
+    if (x < 0 || y < 0 || x >= home.w || y >= home.h) return false;
+    return home.shape[y][x] === 'I';
+  };
+  // ~48% probability horizontal 64x32 large marble slab merge across adjacent interior pairs
+  const pairStartX = gx - ((gx + (gy & 1)) & 1);
+  const mergedPair = (hhHash(pairStartX, gy, 173) % 100) < 48;
+  const isLeftHalf = gx === pairStartX;
+  const openRight = mergedPair && isLeftHalf && isInterior(lx + 1, ly);
+  const openLeft = mergedPair && !isLeftHalf && isInterior(lx - 1, ly);
+
   const v = hhHash(gx, gy, 41) & 15;
-  ctx.drawImage(getHoloHomeMarbleVariant(v), left, top);
+  ctx.drawImage(getHoloHomeMarbleSlab(v, openLeft, openRight), left, top);
 
   // Subtle Wear110 hairline marble fracture / scuff
   const r = hhRng(hhHash(gx, gy, 97));
   const p = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(left + x, top + y, w, h); };
   if (r() < 0.22) {
-    drawHoloHomeCrack(p, r, 4 + Math.floor(r() * 24), 4 + Math.floor(r() * 24), 5 + Math.floor(r() * 6), 1, 1, 30, 30, '#78726688', '#e0dbd066');
+    drawHoloHomeCrack(p, r, 4 + Math.floor(r() * 24), 4 + Math.floor(r() * 24), 4 + Math.floor(r() * 5), 1, 1, 30, 30, '#6e64526e', '#d6cbb455');
   }
-  // Dynamic wall-neighbor ambient drop shadows (works on ANY non-rectangular room silhouette!)
+  // Dynamic wall-neighbor ambient drop shadows (grounds limestone walls solidly onto travertine lobby floor)
   const isW = (x, y) => {
     if (!home || !home.shape) return y === 0 || x === 0 || x === 14;
     if (x < 0 || y < 0 || x >= home.w || y >= home.h) return false;
     return home.shape[y][x] === 'W';
   };
   if (isW(lx, ly - 1)) {
-    p('#0c111744', 0, 0, 32, 4);
-    p('#0c11171e', 0, 4, 32, 3);
+    p('#14121055', 0, 0, 32, 4);
+    p('#14121026', 0, 4, 32, 3);
   }
-  if (isW(lx - 1, ly)) p('#0c111724', 0, 0, 3, 32);
-  if (isW(lx + 1, ly)) p('#0c111724', 29, 0, 3, 32);
+  if (isW(lx - 1, ly)) p('#1412102c', 0, 0, 3, 32);
+  if (isW(lx + 1, ly)) p('#1412102c', 29, 0, 3, 32);
 }
 
-// Real Hololive DREAMS Floor Zones:
-// 1. Center Turquoise-Teal Lounge Carpet (lx=5..9, ly=4..8)
-// 2. Crimson-Red & Gold Semicircular Entrance Welcome Rug (lx=6..8, ly=10)
-// 3. West Raised Japanese Tatami Seating Platform (lx=1..3, ly=6..8, walkable!)
-// 4. East Round Turquoise TV Lounge Rug (lx=11..13, ly=4..7)
-// 5. North Alcove Teal Stair Landing Mat (lx=6..8, ly=1..2)
+// Cached 8x8 16-bit DCSS woven pixel textile patterns (fast, crisp 1px weave matching 1-14F Astra props!)
+const HH_PATTERN_CACHE = new Map();
+function getHoloHomeWeavePattern(ctx, kind) {
+  if (HH_PATTERN_CACHE.has(kind)) return HH_PATTERN_CACHE.get(kind);
+  const c = document.createElement('canvas');
+  c.width = 8;
+  c.height = 8;
+  const g = c.getContext('2d');
+  g.imageSmoothingEnabled = false;
+  const f = (col, x, y, w = 1, h = 1) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
+  if (kind === 'teal-carpet') {
+    f('#386668', 0, 0, 8, 8);
+    // Subtle 16-bit woven cross-hatch & velvet depth (harmonized to grand_stair_left teal runner!)
+    for (let y = 0; y < 8; y++) {
+      for (let x = 0; x < 8; x++) {
+        if ((x + y) % 4 === 0) f('#427476', x, y);
+        else if ((x + y) % 4 === 2) f('#30595b', x, y);
+      }
+    }
+    f('#2b5052', 0, 3, 8, 1);
+    f('#477c7e', 2, 1, 2, 1);
+    f('#477c7e', 6, 5, 2, 1);
+  } else if (kind === 'crimson-rug') {
+    f('#7a202c', 0, 0, 8, 8);
+    for (let y = 0; y < 8; y++) {
+      for (let x = 0; x < 8; x++) {
+        if ((x + y) % 4 === 0) f('#8c2836', x, y);
+        else if ((x + y) % 4 === 2) f('#681924', x, y);
+      }
+    }
+    f('#5e1620', 0, 4, 8, 1);
+  } else if (kind === 'tatami-h') {
+    f('#5e734c', 0, 0, 8, 8);
+    for (let y = 0; y < 8; y += 2) {
+      f('#687f54', 0, y, 8, 1);
+      f('#526641', (y * 2) % 8, y + 1, 3, 1);
+      f('#6e8659', ((y * 2) + 4) % 8, y, 2, 1);
+    }
+  } else if (kind === 'tatami-v') {
+    f('#5b7049', 0, 0, 8, 8);
+    for (let x = 0; x < 8; x += 2) {
+      f('#657b51', x, 0, 1, 8);
+      f('#4f633e', x + 1, (x * 2) % 8, 1, 3);
+      f('#6c8457', x, ((x * 2) + 4) % 8, 1, 2);
+    }
+  }
+  const pat = ctx.createPattern(c, 'repeat');
+  HH_PATTERN_CACHE.set(kind, pat);
+  return pat;
+}
+
+// Real Hololive DREAMS Floor Zones — Richly Woven 16-Bit DCSS Carpets & Rush Tatami
 function drawHoloHomeZones(ctx, hx, hy) {
   const p = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
+  const tealPat = getHoloHomeWeavePattern(ctx, 'teal-carpet');
+  const crimPat = getHoloHomeWeavePattern(ctx, 'crimson-rug');
+  const tatH = getHoloHomeWeavePattern(ctx, 'tatami-h');
+  const tatV = getHoloHomeWeavePattern(ctx, 'tatami-v');
 
-  // 1. North Central Alcove Teal Mat under "なかよくしろ" & Dedicated 2F Stairwell (lx=6..8, ly=1..2)
+  // 1. North Central Alcove Woven Antique-Teal Landing Mat under "なかよくしろ" & Dedicated 2F Stairwell (lx=6..8, ly=1..2)
   const ax = (hx + 6) * 32 + 2;
   const ay = (hy + 1) * 32 + 2;
   const aw = 3 * 32 - 4;
   const ah = 2 * 32 - 4;
-  p('#325457', ax, ay, aw, ah);
-  p('#528587', ax + 1, ay + 1, aw - 2, ah - 2);
-  p('#d6c696', ax + 3, ay + 3, aw - 6, 1);
-  p('#d6c696', ax + 3, ay + ah - 4, aw - 6, 1);
-  p('#d6c696', ax + 3, ay + 3, 1, ah - 6);
-  p('#d6c696', ax + aw - 4, ay + 3, 1, ah - 6);
+  p('#14121044', ax + 1, ay + 1, aw, ah);
+  p('#1e383a', ax, ay, aw, ah);
+  p('#2b4f52', ax + 1, ay + 1, aw - 2, ah - 2);
+  ctx.fillStyle = tealPat;
+  ctx.fillRect(ax + 2, ay + 2, aw - 4, ah - 4);
+  // Weathered antique-gold ornamental inner border + corner ticks
+  p('#b8a16b', ax + 4, ay + 4, aw - 8, 1);
+  p('#b8a16b', ax + 4, ay + ah - 5, aw - 8, 1);
+  p('#b8a16b', ax + 4, ay + 4, 1, ah - 8);
+  p('#b8a16b', ax + aw - 5, ay + 4, 1, ah - 8);
+  p('#7a6a44', ax + 5, ay + 5, aw - 10, 1);
+  p('#7a6a44', ax + 5, ay + ah - 6, aw - 10, 1);
+  for (const [cx0, cy0] of [[ax + 3, ay + 3], [ax + aw - 6, ay + 3], [ax + 3, ay + ah - 6], [ax + aw - 6, ay + ah - 6]]) {
+    p('#dec89d', cx0, cy0, 3, 3);
+    p('#2b4f52', cx0 + 1, cy0 + 1, 1, 1);
+  }
 
-  // 2. Center Lobby Woven Turquoise-Teal Lounge Carpet (lx=5..9, ly=4..8 -> centered right in the middle of the hall!)
+  // 2. Center Lobby Woven Antique-Teal Lounge Carpet (lx=5..9, ly=4..8)
   const rx = (hx + 5) * 32 + 6;
   const ry = (hy + 4) * 32 - 2;
   const rw = 5 * 32 - 12;
   const rh = 5 * 32 + 4;
-  p('#0c111738', rx + 1, ry + 2, rw, rh);
-  p('#2b5254', rx, ry, rw, rh);
-  p('#4c8788', rx + 1, ry + 1, rw - 2, rh - 2);
-  // Cream-gold ornamental border frame (matching lobby.jpg turquoise rug!)
-  p('#e6d9b3', rx + 4, ry + 4, rw - 8, 2);
-  p('#e6d9b3', rx + 4, ry + rh - 6, rw - 8, 2);
-  p('#e6d9b3', rx + 4, ry + 4, 2, rh - 8);
-  p('#e6d9b3', rx + rw - 6, ry + 4, 2, rh - 8);
-  p('#3a6e70', rx + 6, ry + 6, rw - 12, rh - 12);
-  p('#5ba0a1', rx + 7, ry + 7, rw - 14, rh - 14);
-  // Subtle woven diamond center medallion & textile lines
-  for (let y = ry + 10; y < ry + rh - 10; y += 5) {
-    p('#4c878877', rx + 10, y, rw - 20, 1);
+  p('#14121048', rx + 1, ry + 2, rw, rh);
+  p('#1b3336', rx, ry, rw, rh);
+  p('#2c5254', rx + 1, ry + 1, rw - 2, rh - 2);
+  ctx.fillStyle = tealPat;
+  ctx.fillRect(rx + 2, ry + 2, rw - 4, rh - 4);
+  // Double antique-gold & deep-teal woven ornamental border frame
+  p('#bda66e', rx + 4, ry + 4, rw - 8, 2);
+  p('#bda66e', rx + 4, ry + rh - 6, rw - 8, 2);
+  p('#bda66e', rx + 4, ry + 4, 2, rh - 8);
+  p('#bda66e', rx + rw - 6, ry + 4, 2, rh - 8);
+  p('#dec89d', rx + 4, ry + 4, rw - 8, 1);
+  p('#dec89d', rx + 4, ry + 4, 1, rh - 8);
+  p('#7d6d46', rx + 5, ry + rh - 5, rw - 9, 1);
+  p('#7d6d46', rx + rw - 5, ry + 5, 1, rh - 9);
+  p('#234244', rx + 6, ry + 6, rw - 12, 1);
+  p('#234244', rx + 6, ry + rh - 7, rw - 12, 1);
+  p('#234244', rx + 6, ry + 6, 1, rh - 12);
+  p('#234244', rx + rw - 7, ry + 6, 1, rh - 12);
+  // Repeating tiny woven gold diamond fretwork inside border
+  for (let fx = rx + 10; fx < rx + rw - 10; fx += 8) {
+    p('#9e8c6888', fx, ry + 8, 2, 1);
+    p('#9e8c6888', fx, ry + rh - 9, 2, 1);
   }
-  // Delicate fringes on left & right edges
-  for (let fy = ry + 3; fy < ry + rh - 3; fy += 3) {
-    p('#ded3b6', rx - 2, fy, 2, 1);
-    p('#ded3b6', rx + rw, fy, 2, 1);
+  for (let fy = ry + 10; fy < ry + rh - 10; fy += 8) {
+    p('#9e8c6888', rx + 8, fy, 1, 2);
+    p('#9e8c6888', rx + rw - 9, fy, 1, 2);
+  }
+  // Subtle woven center damask frame around coffee table
+  p('#2b505288', rx + 22, ry + 46, rw - 44, rh - 92);
+  p('#487e8066', rx + 24, ry + 48, rw - 48, rh - 96);
+  // Warm antique cream-linen fringes on left & right edges
+  for (let fy = ry + 2; fy < ry + rh - 2; fy += 3) {
+    p('#cdb489', rx - 2, fy, 2, 1);
+    p('#867b5c', rx - 2, fy + 1, 2, 1);
+    p('#cdb489', rx + rw, fy, 2, 1);
+    p('#867b5c', rx + rw, fy + 1, 2, 1);
   }
 
-  // 3. West Raised Japanese Tatami Seating Platform (lx=1..3, ly=6..8 -> 96x96px walkable raised deck!)
+  // 3. West Raised Japanese Tatami Seating Platform (lx=1..3, ly=6..8 -> walkable raised dark-walnut & woven rush deck!)
   const tx = (hx + 1) * 32 + 1;
   const ty = (hy + 6) * 32 + 1;
   const tw = 3 * 32 - 2;
   const th = 3 * 32 - 2;
-  // Wooden step drop shadow & raised cedar curb frame (matching lounge.jpg & opposite.jpg!)
-  p('#0c111755', tx + 2, ty + th, tw, 4);
-  p('#0c111744', tx + tw, ty + 2, 3, th);
-  p('#0c1117', tx, ty, tw, th);
-  // Warm raised cedar wood perimeter step border (3px top/sides, 5px stepped front lip!)
-  p('#b58250', tx + 1, ty + 1, tw - 2, th - 2);
-  p('#d6a46e', tx + 1, ty + 1, tw - 2, 2);
-  p('#7a512c', tx + 1, ty + th - 5, tw - 2, 4);
-  p('#5c3b1e', tx + 1, ty + th - 2, tw - 2, 1);
-  // Woven sage-green tatami mats inside (3 classic tatami panels with dark-green heri cloth borders)
+  p('#14121066', tx + 2, ty + th, tw, 4);
+  p('#14121044', tx + tw, ty + 2, 3, th);
+  p('#141413', tx, ty, tw, th);
+  // Aged dark-walnut timber curb frame harmonized to kotatsu & bookcase wood!
+  p('#7d542d', tx + 1, ty + 1, tw - 2, th - 2);
+  p('#9e6e3e', tx + 1, ty + 1, tw - 2, 2);
+  p('#b5824a', tx + 2, ty + 1, tw - 4, 1);
+  p('#593a1d', tx + 1, ty + th - 5, tw - 2, 4);
+  p('#3d2612', tx + 1, ty + th - 2, tw - 2, 1);
+  // Subtle wood-grain joints along curb
+  for (let gx0 = tx + 14; gx0 < tx + tw - 8; gx0 += 18) {
+    p('#4c3018', gx0, ty + 1, 1, 3);
+    p('#4c3018', gx0 + 5, ty + th - 5, 1, 4);
+  }
+  // Authentic woven rush tatami mats with dark brocade heri borders
   const ix = tx + 4;
   const iy = ty + 4;
   const iw = tw - 8;
   const ih = th - 10;
-  p('#3b543b', ix, iy, iw, ih);
+  p('#263322', ix, iy, iw, ih);
   const mats = [
-    [ix + 1, iy + 1, iw - 2, 26],
-    [ix + 1, iy + 29, 41, ih - 30],
-    [ix + 44, iy + 29, iw - 45, ih - 30],
+    [ix + 1, iy + 1, iw - 2, 26, tatH],
+    [ix + 1, iy + 29, 41, ih - 30, tatV],
+    [ix + 44, iy + 29, iw - 45, ih - 30, tatH],
   ];
-  for (const [mx, my, mw, mh] of mats) {
-    p('#6b8559', mx, my, mw, mh);
-    p('#7c9968', mx, my, mw, 2);
-    for (let ry2 = my + 3; ry2 < my + mh - 1; ry2 += 3) {
-      p('#5e754d88', mx + 1, ry2, mw - 2, 1);
-    }
+  for (const [mx, my, mw, mh, pat] of mats) {
+    ctx.fillStyle = pat;
+    ctx.fillRect(mx, my, mw, mh);
+    // Subtle shaded edge bevel inside heri cloth tape
+    p('#778f6088', mx, my, mw, 1);
+    p('#3f523388', mx, my + mh - 1, mw, 1);
+    p('#3f523366', mx + mw - 1, my, 1, mh);
   }
-  // Cute tiny pair of pink slippers resting by the front wooden step (from lounge.jpg!)
-  p('#0c1117', tx + tw - 18, ty + th + 1, 5, 3);
-  p('#f08cb4', tx + tw - 17, ty + th + 1, 3, 2);
-  p('#0c1117', tx + tw - 11, ty + th + 1, 5, 3);
-  p('#f08cb4', tx + tw - 10, ty + th + 1, 3, 2);
+  // Tiny woven gold brocade stitch ticks along tatami heri borders
+  for (let hx0 = ix + 4; hx0 < ix + iw - 4; hx0 += 6) {
+    p('#8a7d5499', hx0, iy + 27, 2, 1);
+  }
+  for (let hy0 = iy + 32; hy0 < iy + ih - 3; hy0 += 6) {
+    p('#8a7d5499', ix + 42, hy0, 1, 2);
+  }
+  // Cute tiny pair of muted dusty-rose slippers resting by the front wooden step
+  p('#141413', tx + tw - 18, ty + th + 1, 5, 3);
+  p('#c97091', tx + tw - 17, ty + th + 1, 3, 2);
+  p('#141413', tx + tw - 11, ty + th + 1, 5, 3);
+  p('#c97091', tx + tw - 10, ty + th + 1, 3, 2);
 
-  // 4. East Round Turquoise TV Corner Rug centered cleanly under tv-corner & tv-sofa (lx=12..13, ly=4..6)
+  // 4. East Round Woven Antique-Teal TV Corner Rug centered under tv-corner & tv-sofa (lx=12..13, ly=4..6)
   const cx = (hx + 12) * 32 + 25;
   const cy = (hy + 5) * 32 + 22;
   const radX = 39;
@@ -265,19 +396,21 @@ function drawHoloHomeZones(ctx, hx, hy) {
     const t = 1 - (dy * dy) / (radY * radY);
     if (t < 0) continue;
     const dx = Math.floor(Math.sqrt(t) * radX);
-    p('#2b5254', cx - dx, cy + dy, dx * 2 + 1, 1);
+    p('#14121038', cx - dx + 1, cy + dy + 2, dx * 2 + 1, 1);
+    p('#1b3336', cx - dx, cy + dy, dx * 2 + 1, 1);
     if (dx > 2 && Math.abs(dy) < radY - 2) {
-      p('#4c8788', cx - dx + 2, cy + dy, (dx - 2) * 2 + 1, 1);
+      p('#2c5254', cx - dx + 2, cy + dy, (dx - 2) * 2 + 1, 1);
     }
     if (dx > 5 && Math.abs(dy) < radY - 5) {
-      p('#dfd2ab', cx - dx + 4, cy + dy, (dx - 4) * 2 + 1, 1);
+      p('#bda66e', cx - dx + 4, cy + dy, (dx - 4) * 2 + 1, 1);
     }
     if (dx > 7 && Math.abs(dy) < radY - 7) {
-      p('#5da3a4', cx - dx + 6, cy + dy, (dx - 6) * 2 + 1, 1);
+      ctx.fillStyle = tealPat;
+      ctx.fillRect(cx - dx + 6, cy + dy, (dx - 6) * 2 + 1, 1);
     }
   }
 
-  // 5. Iconic Crimson-Red & Gold Semicircular Welcome Rug directly inside South Arch Entrance (lx=6..8, ly=10)!
+  // 5. Iconic Deep-Woven Burgundy Crimson & Antique Gold Semicircular Welcome Rug inside South Portico (lx=6..8, ly=10)
   const wcx = (hx + 7) * 32 + 16;
   const wcy = (hy + 11) * 32 - 2;
   const wrX = 42;
@@ -286,24 +419,27 @@ function drawHoloHomeZones(ctx, hx, hy) {
     const t = 1 - (dy * dy) / (wrY * wrY);
     if (t < 0) continue;
     const dx = Math.floor(Math.sqrt(t) * wrX);
-    p('#4a141c', wcx - dx, wcy + dy, dx * 2 + 1, 1);
+    p('#14121044', wcx - dx + 1, wcy + dy + 1, dx * 2 + 1, 1);
+    p('#330d14', wcx - dx, wcy + dy, dx * 2 + 1, 1);
     if (dx > 2 && dy > -wrY + 2) {
-      p('#d9b65b', wcx - dx + 1, wcy + dy, (dx - 1) * 2 + 1, 1);
+      p('#bfa054', wcx - dx + 1, wcy + dy, (dx - 1) * 2 + 1, 1);
     }
     if (dx > 5 && dy > -wrY + 4) {
-      p('#992434', wcx - dx + 4, wcy + dy, (dx - 4) * 2 + 1, 1);
+      p('#5e1620', wcx - dx + 4, wcy + dy, (dx - 4) * 2 + 1, 1);
     }
     if (dx > 7 && dy > -wrY + 6) {
-      p('#b53143', wcx - dx + 6, wcy + dy, (dx - 6) * 2 + 1, 1);
+      ctx.fillStyle = crimPat;
+      ctx.fillRect(wcx - dx + 6, wcy + dy, (dx - 6) * 2 + 1, 1);
     }
   }
-  // Golden star/triangle emblem peek on red welcome mat (matches lounge.jpg / tv-corner.jpg!)
-  p('#f0cf73', wcx - 5, wcy - 12, 10, 2);
-  p('#f0cf73', wcx - 3, wcy - 14, 6, 6);
-  p('#ffe89c', wcx - 1, wcy - 15, 2, 8);
+  // Subtle antique-gold woven star crest peek on burgundy welcome mat
+  p('#c9a653', wcx - 5, wcy - 12, 10, 2);
+  p('#c9a653', wcx - 3, wcy - 14, 6, 6);
+  p('#eedbb3', wcx - 1, wcy - 15, 2, 8);
 }
 
-// Warm Ivory Limestone / Stucco HoloHome 22px Front Wall (with automatic parapet border edges for stepped corners!)
+// Weathered Classical Ashlar Cream-Gold Limestone 22px Front Wall
+// Sampled DIRECTLY from portico.png's 32-color Astra palette (#eedbb3 / #dec89d / #cdb489 / #b69f78 / #867b5c / #70664e / #4c422c)
 function drawHoloHomeWallFront(ctx, gx, gy, lx, ly, isInterior, edges) {
   const left = gx * 32;
   const top = gy * 32;
@@ -311,106 +447,178 @@ function drawHoloHomeWallFront(ctx, gx, gy, lx, ly, isInterior, edges) {
   const openN = !edges || edges.openN !== false;
   const openW = Boolean(edges && edges.openW);
   const openE = Boolean(edges && edges.openE);
+  const h = hhHash(gx, gy, 577);
+  const v = h & 3;
 
-  // Top 10px: Limestone parapet roof slab (y=0..9)
-  p('#1b2229', 0, 0, 32, 10);
-  p('#232c35', 0, 0, 32, 10);
+  // Top 10px: Warm dark stone-slate roof recess + weathered limestone parapet coping (y=0..9)
+  p('#1e1c18', 0, 0, 32, 10);
+  p('#26231e', 1, 2, 30, 6);
   if (openN) {
-    p('#0c1117', 0, 0, 32, 1);
-    p('#b8c2c7', 0, 1, 32, 2);
-    p('#6f7b82', 0, 3, 32, 1);
+    p('#141413', 0, 0, 32, 1);
+    p('#dec89d', 0, 1, 32, 1);
+    p('#b69f78', 0, 2, 32, 1);
+    p('#70664e', 0, 3, 32, 1);
+    p('#141413', 0, 4, 32, 1);
+    for (let sx = 7; sx < 32; sx += 8) p('#867b5c', sx, 1, 1, 2);
   }
   if (openW) {
-    p('#0c1117', 0, 0, 1, 10);
-    p('#b8c2c7', 1, 0, 2, 10);
-    p('#6f7b82', 3, 0, 1, 10);
+    p('#141413', 0, 0, 1, 10);
+    p('#dec89d', 1, 0, 1, 10);
+    p('#b69f78', 2, 0, 1, 10);
+    p('#70664e', 3, 0, 1, 10);
   }
   if (openE) {
-    p('#6f7b82', 28, 0, 1, 10);
-    p('#b8c2c7', 29, 0, 2, 10);
-    p('#0c1117', 31, 0, 1, 10);
+    p('#70664e', 28, 0, 1, 10);
+    p('#b69f78', 29, 0, 1, 10);
+    p('#dec89d', 30, 0, 1, 10);
+    p('#141413', 31, 0, 1, 10);
   }
 
-  // Classical Ivory Cornice Molding (y=10..13)
-  p('#0c1117', 0, 10, 32, 1);
-  p('#f2efe4', 0, 11, 32, 1);
-  p('#dcd6c5', 0, 12, 32, 1);
-  p('#a8a08e', 0, 13, 32, 1);
-
-  // Main Ivory Stucco Face (y=14..25)
-  p('#e6e0d0', 0, 14, 32, 12);
-  p('#efeae0', 0, 14, 32, 2);
-  p('#cfc8b6', 2, 16, 28, 8);
-  p('#e2dccb', 3, 17, 26, 6);
-  p('#c4bda9', 15, 14, 1, 12);
-
-  // Baseboard / Plinth (y=26..31)
-  if (isInterior) {
-    p('#8f8878', 0, 26, 32, 1);
-    p('#cfc8b6', 0, 27, 32, 3);
-    p('#f2efe4', 0, 27, 32, 1);
-    p('#756e60', 0, 30, 32, 1);
-    p('#0c1117', 0, 31, 32, 1);
-  } else {
-    p('#948d7e', 0, 26, 32, 1);
-    p('#bfb8a8', 0, 27, 32, 3);
-    p('#7d776a', 0, 30, 32, 1);
-    p('#0c1117', 0, 31, 32, 1);
+  // Carved Classical Dentil Cornice Molding matching portico.png (y=8..13)
+  p('#141413', 0, 8, 32, 1);
+  p('#eedbb3', 0, 9, 32, 1);
+  p('#dec89d', 0, 10, 32, 2);
+  for (let dx = 1; dx < 31; dx += 4) {
+    p('#fbf2d4', dx, 10, 2, 1);
+    p('#867b5c', dx + 2, 11, 2, 1);
   }
-  // Crisp outer edge border on exposed stepped corner ends
-  if (openW) p('#0c1117', 0, 10, 1, 22);
-  if (openE) p('#0c1117', 31, 10, 1, 22);
+  p('#70664e', 0, 12, 32, 1);
+  p('#4c422c', 0, 13, 32, 1);
+
+  // 3 Staggered Courses of Weathered Carved Ashlar Limestone Blocks (y=14..26)
+  const stonePalette = ['#dec89d', '#cdb489', '#d6bf93', '#c4ab80'];
+  const hiPalette = ['#eedbb3', '#e6d2a8', '#eedbb3', '#dec89d'];
+  const courses = [
+    { y: 14, h: 4, off: 0 },
+    { y: 18, h: 4, off: 8 },
+    { y: 22, h: 5, off: 0 },
+  ];
+  for (let ci = 0; ci < courses.length; ci++) {
+    const { y: cy, h: ch, off } = courses[ci];
+    // Mortar bed line beneath course
+    p('#867b5c', 0, cy + ch - 1, 32, 1);
+    for (let bi = -1; bi < 3; bi++) {
+      const bx0 = bi * 16 + off;
+      const xStart = Math.max(0, bx0);
+      const xEnd = Math.min(32, bx0 + 16);
+      if (xEnd <= xStart) continue;
+      const bw = xEnd - xStart;
+      const bv = (v + ci * 3 + bi + 4) & 3;
+      p(stonePalette[bv], xStart, cy, bw, ch - 1);
+      // Warm carved stone catch-light on top edge of each block
+      p(hiPalette[bv], xStart, cy, bw, 1);
+      // Lower shadow edge just above mortar seam
+      p('#b69f78', xStart, cy + ch - 2, bw, 1);
+      // Vertical mortar joint between blocks
+      if (bx0 > 0 && bx0 < 32) {
+        p('#70664e', bx0, cy, 1, ch);
+        if (bx0 + 1 < 32) p('#eedbb3', bx0 + 1, cy, 1, ch - 2);
+      }
+      // Subtle 1px weathered limestone grain speckles matching portico.png
+      const bh = hhHash(gx * 3 + bi, gy * 3 + ci, 709);
+      if (bw > 5) {
+        p('#9e8c68', xStart + 2 + (bh % (bw - 4)), cy + 1 + ((bh >> 4) % Math.max(1, ch - 2)), 2, 1);
+        if ((bh & 7) < 4) p('#867b5c', xStart + 1 + ((bh >> 7) % (bw - 2)), cy + Math.max(1, ch - 2), 1, 1);
+      }
+    }
+  }
+  // Subtle recessed architectural panel seam on tile boundary
+  p('#867b5c66', 0, 14, 1, 13);
+  p('#867b5c66', 31, 14, 1, 13);
+
+  // Weathered Carved Limestone Plinth / Baseboard (y=27..31)
+  p('#575442', 0, 27, 32, 1);
+  p(isInterior ? '#dec89d' : '#cdb489', 0, 28, 32, 1);
+  p(isInterior ? '#b69f78' : '#a8926e', 0, 29, 32, 1);
+  for (let px0 = 8; px0 < 32; px0 += 16) p('#70664e', px0, 28, 1, 3);
+  p('#575442', 0, 30, 32, 1);
+  p('#141413', 0, 31, 32, 1);
+
+  // Crisp outer edge outline & carved stone bevel on exposed stepped corner ends
+  if (openW) {
+    p('#141413', 0, 8, 1, 24);
+    p('#eedbb3', 1, 9, 1, 21);
+  }
+  if (openE) {
+    p('#70664e', 30, 9, 1, 21);
+    p('#141413', 31, 8, 1, 24);
+  }
 
   const r = hhRng(hhHash(gx, gy, 311));
-  if (r() < 0.28) {
-    drawHoloHomeCrack(p, r, 4 + Math.floor(r() * 24), 15 + Math.floor(r() * 9), 4 + Math.floor(r() * 5), 1, 13, 30, 13, '#8a827299', '#f5f2e977');
+  if (r() < 0.34) {
+    drawHoloHomeCrack(p, r, 4 + Math.floor(r() * 24), 15 + Math.floor(r() * 9), 4 + Math.floor(r() * 5), 1, 13, 30, 13, '#57544299', '#eedbb377');
   }
 }
 
-// Bitmask-driven Sleek Slate Parapet Roof Cap for ANY non-rectangular stepped manor wall silhouette!
+// Bitmask-driven Warm Stone-Slate Roof & Weathered Carved Limestone Parapet Coping!
 function drawHoloHomeWallRoofBitmask(ctx, gx, gy, edges) {
   const left = gx * 32;
   const top = gy * 32;
   const p = (c, x, y, ww, hh) => { ctx.fillStyle = c; ctx.fillRect(left + x, top + y, ww, hh); };
   const { openN, openS, openW, openE, diagNW, diagNE, diagSW, diagSE } = edges;
+  const rh = hhHash(gx, gy, 613);
 
-  p('#1b2229', 0, 0, 32, 32);
-  p('#232c35', 2, 2, 28, 28);
-  p('#1e262e', 5, 5, 22, 22);
-  // Subtle roof joint seam
-  p('#2c3742', 4, 0, 24, 1);
+  // Warm dark architectural stone-slate roof deck matching 1-14F dark roofs & portico stone warmth
+  p('#1a1815', 0, 0, 32, 32);
+  p('#23201b', 2, 2, 28, 28);
+  p('#1f1c18', 5, 5, 22, 22);
+  // Subtle roof slate course seam & weathered speck
+  p('#2b2721', 4, 15, 24, 1);
+  p('#29251f', 15, 4, 1, 24);
+  if ((rh & 3) === 0) p('#2e2a23', 8 + (rh % 12), 8 + ((rh >> 4) % 12), 4, 2);
 
   if (openN) {
-    p('#0c1117', 0, 0, 32, 1);
-    p('#cfd8dc', 0, 1, 32, 2);
-    p('#6f7b82', 0, 3, 32, 1);
+    p('#141413', 0, 0, 32, 1);
+    p('#eedbb3', 0, 1, 32, 1);
+    p('#cdb489', 0, 2, 32, 1);
+    p('#70664e', 0, 3, 32, 1);
+    p('#141413', 0, 4, 32, 1);
+    for (let sx = 7; sx < 32; sx += 8) p('#867b5c', sx, 1, 1, 2);
   }
   if (openS) {
-    p('#6f7b82', 0, 28, 32, 1);
-    p('#b8c2c7', 0, 29, 32, 2);
-    p('#0c1117', 0, 31, 32, 1);
+    p('#141413', 0, 27, 32, 1);
+    p('#70664e', 0, 28, 32, 1);
+    p('#cdb489', 0, 29, 32, 1);
+    p('#b69f78', 0, 30, 32, 1);
+    p('#141413', 0, 31, 32, 1);
+    for (let sx = 7; sx < 32; sx += 8) p('#70664e', sx, 29, 1, 2);
   }
   if (openW) {
-    p('#0c1117', 0, 0, 1, 32);
-    p('#b8c2c7', 1, 0, 2, 32);
-    p('#6f7b82', 3, 0, 1, 32);
+    p('#141413', 0, 0, 1, 32);
+    p('#eedbb3', 1, 0, 1, 32);
+    p('#cdb489', 2, 0, 1, 32);
+    p('#70664e', 3, 0, 1, 32);
+    p('#141413', 4, openN ? 4 : 0, 1, 32 - (openN ? 4 : 0) - (openS ? 4 : 0));
+    for (let sy = 7; sy < 32; sy += 8) p('#867b5c', 1, sy, 2, 1);
   }
   if (openE) {
-    p('#6f7b82', 28, 0, 1, 32);
-    p('#b8c2c7', 29, 0, 2, 32);
-    p('#0c1117', 31, 0, 1, 32);
+    p('#141413', 27, openN ? 4 : 0, 1, 32 - (openN ? 4 : 0) - (openS ? 4 : 0));
+    p('#70664e', 28, 0, 1, 32);
+    p('#cdb489', 29, 0, 1, 32);
+    p('#b69f78', 30, 0, 1, 32);
+    p('#141413', 31, 0, 1, 32);
+    for (let sy = 7; sy < 32; sy += 8) p('#70664e', 29, sy, 2, 1);
   }
-  // Crisp inner-corner coping dots where stepped L-corners meet open space diagonally!
-  if (!openN && !openW && diagNW) { p('#b8c2c7', 0, 0, 3, 3); p('#0c1117', 0, 0, 1, 1); }
-  if (!openN && !openE && diagNE) { p('#b8c2c7', 29, 0, 3, 3); p('#0c1117', 31, 0, 1, 1); }
-  if (!openS && !openW && diagSW) { p('#b8c2c7', 0, 29, 3, 3); p('#0c1117', 0, 31, 1, 1); }
-  if (!openS && !openE && diagSE) { p('#b8c2c7', 29, 29, 3, 3); p('#0c1117', 31, 31, 1, 1); }
+  // Crisp inner-corner limestone coping bevels where stepped L-corners meet open space diagonally!
+  if (!openN && !openW && diagNW) { p('#70664e', 0, 0, 4, 4); p('#dec89d', 1, 1, 2, 2); p('#141413', 0, 0, 1, 1); }
+  if (!openN && !openE && diagNE) { p('#70664e', 28, 0, 4, 4); p('#cdb489', 29, 1, 2, 2); p('#141413', 31, 0, 1, 1); }
+  if (!openS && !openW && diagSW) { p('#70664e', 0, 28, 4, 4); p('#dec89d', 1, 29, 2, 2); p('#141413', 0, 31, 1, 1); }
+  if (!openS && !openE && diagSE) { p('#70664e', 28, 28, 4, 4); p('#cdb489', 29, 29, 2, 2); p('#141413', 31, 31, 1, 1); }
 }
 
-// Mint-framed sash window (bright arched-top hall windows matching exterior.png & lobby.jpg!)
+// Weathered sage-mint & steel-blue arched window (exact 16-bit DCSS match to portico.png windows!)
 function drawHoloHomeWindow(ctx, gx, gy, arched = false) {
   const left = gx * 32;
   const top = gy * 32;
+  if (isHoloHomeForgeReady('wall_window')) {
+    const img = HH_FORGE_SPRITES.wall_window;
+    const dx = left + Math.round((32 - img.naturalWidth) / 2);
+    const dy = top + Math.max(1, 30 - img.naturalHeight);
+    ctx.fillStyle = 'rgba(20, 18, 16, 0.30)';
+    ctx.fillRect(dx + 1, dy + img.naturalHeight - 1, img.naturalWidth - 2, 2);
+    ctx.drawImage(img, dx, dy);
+    return;
+  }
   const p = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(left + x, top + y, w, h); };
 
   p('#0c111744', 5, 27, 22, 2);
@@ -447,6 +655,21 @@ function drawHoloHomeWindow(ctx, gx, gy, arched = false) {
 function drawHoloHomeWallSconce(ctx, gx, gy) {
   const left = gx * 32;
   const top = gy * 32;
+  if (isHoloHomeForgeReady('wall_sconce')) {
+    const img = HH_FORGE_SPRITES.wall_sconce;
+    const dx = left + Math.round((32 - img.naturalWidth) / 2);
+    const dy = top + Math.max(8, 30 - img.naturalHeight);
+    const cx = dx + img.naturalWidth / 2;
+    const cy = dy + Math.round(img.naturalHeight * 0.36);
+    const g = ctx.createRadialGradient(cx, cy, 2, cx, cy, 16);
+    g.addColorStop(0, 'rgba(255, 224, 138, 0.28)');
+    g.addColorStop(0.55, 'rgba(255, 212, 118, 0.09)');
+    g.addColorStop(1, 'rgba(255, 212, 118, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(cx - 16, cy - 16, 32, 32);
+    ctx.drawImage(img, dx, dy);
+    return;
+  }
   const p = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(left + x, top + y, w, h); };
 
   p('#ffe08a24', 7, 11, 18, 15);
@@ -464,6 +687,15 @@ function drawHoloHomeWallSconce(ctx, gx, gy) {
 function drawHoloHomeNakayokuPlaque(ctx, gx, gy) {
   const left = gx * 32;
   const top = gy * 32;
+  if (isHoloHomeForgeReady('nakayoku_plaque')) {
+    const img = HH_FORGE_SPRITES.nakayoku_plaque;
+    const dx = left + Math.round((96 - img.naturalWidth) / 2);
+    const dy = top + Math.max(10, 29 - img.naturalHeight);
+    ctx.fillStyle = 'rgba(12, 17, 23, 0.30)';
+    ctx.fillRect(dx + 2, dy + img.naturalHeight - 1, img.naturalWidth - 4, 2);
+    ctx.drawImage(img, dx, dy);
+    return;
+  }
   const p = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(left + x, top + y, w, h); };
 
   // Ivory classical balcony rail trim across all 3 tiles
@@ -498,10 +730,52 @@ function drawHoloHomeNakayokuPlaque(ctx, gx, gy) {
   for (const [sx, sy, sw, sh] of strokes) p('#f5eed8', sx, sy, sw, sh);
 }
 
-// SIGNATURE 3-TILE CLASSICAL IVORY ARCH PORTICO ENTRANCE (96x48px, anchored at (hx+6, hy+11))
+// SIGNATURE 3-TILE CLASSICAL IVORY ARCH PORTICO ENTRANCE (anchored at (hx+6, hy+11))
 function drawHoloHomePortico(ctx, gx, gy, doorsOpen) {
   const left = gx * 32;
   const top = gy * 32;
+  if (isHoloHomeForgeReady('portico')) {
+    const img = HH_FORGE_SPRITES.portico;
+    const dx = left + Math.round((96 - img.naturalWidth) / 2);
+    const dy = top + 32 - img.naturalHeight;
+    // Soft exterior threshold shadow
+    ctx.fillStyle = 'rgba(12, 17, 23, 0.36)';
+    ctx.fillRect(dx + 2, top + 31, img.naturalWidth - 4, 3);
+    // Subtle cyan glow behind Hololive play-triangle emblem at top crown
+    const cx = dx + Math.round(img.naturalWidth / 2);
+    const cy = dy + 4;
+    const g = ctx.createRadialGradient(cx, cy, 1, cx, cy, 10);
+    g.addColorStop(0, 'rgba(92, 230, 245, 0.28)');
+    g.addColorStop(1, 'rgba(92, 230, 245, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(cx - 10, cy - 10, 20, 20);
+    ctx.drawImage(img, dx, dy);
+    if (doorsOpen) {
+      // Pixel-exact recessed open doorway aligned to pure 1x portico.png (96x45) door opening x=37..58, y=20..41
+      const ox = dx + 37;
+      const oy = dy + 20;
+      const ow = 22;
+      const oh = 22;
+      const p = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
+      p('#8c2231', ox, oy, ow, oh - 3);
+      p('#a82e3f', ox + 2, oy + 4, ow - 4, oh - 7);
+      p('#cfa953', ox, oy + oh - 3, ow, 2);
+      p('#beb8aa', ox, oy + oh - 1, ow, 2);
+      // D-1 top lintel shadow inside opened vestibule
+      p('rgba(12, 17, 23, 0.85)', ox, oy, ow, 3);
+      p('rgba(12, 17, 23, 0.45)', ox, oy + 3, ow, 2);
+      // Folded aged-oak door leaves tucked inside left/right jambs
+      p('#0c1117', ox, oy, 4, oh);
+      p('#784e2c', ox + 1, oy + 1, 2, oh - 2);
+      p('#9e6c40', ox + 1, oy + 1, 1, oh - 2);
+      p('#e0ba63', ox + 2, oy + 11, 1, 2);
+      p('#0c1117', ox + ow - 4, oy, 4, oh);
+      p('#784e2c', ox + ow - 3, oy + 1, 2, oh - 2);
+      p('#54341d', ox + ow - 2, oy + 1, 1, oh - 2);
+      p('#e0ba63', ox + ow - 3, oy + 11, 1, 2);
+    }
+    return;
+  }
   const p = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(left + x, top + y, w, h); };
 
   p('#0c111766', 1, 31, 94, 3);
@@ -631,6 +905,15 @@ function drawHoloHomePortico(ctx, gx, gy, doorsOpen) {
 function drawHoloHomeDownstair(ctx, gx, gy) {
   const left = gx * 32;
   const top = gy * 32;
+  if (isHoloHomeForgeReady('downstair')) {
+    const img = HH_FORGE_SPRITES.downstair;
+    const dx = left + Math.round((32 - img.naturalWidth) / 2);
+    const dy = top + Math.round((32 - img.naturalHeight) / 2);
+    ctx.fillStyle = 'rgba(12, 17, 23, 0.34)';
+    ctx.fillRect(dx + 1, dy + img.naturalHeight - 1, img.naturalWidth - 2, 2);
+    ctx.drawImage(img, dx, dy);
+    return;
+  }
   const p = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(left + x, top + y, w, h); };
 
   p('#0c111788', 1, 3, 30, 29);
@@ -659,10 +942,65 @@ function drawHoloHomeDownstair(ctx, gx, gy) {
   p('#5ce6f5', 14, 4, 4, 1);
 }
 
-// Unified Hand-Coded DCSS 32x32 Interior Furniture Props (matching real Hololive DREAMS HoloHome!)
+// Unified Astra + agent-sprite-forge DCSS 32x32 Interior Furniture Props (with ?art=code fallback preserved)
+const HH_PROP_FORGE_MAP = {
+  'grand-stair-left': { key: 'grand_stair_left', flipX: false, baseY: 30, shadowH: 4 },
+  'grand-stair-right': { key: 'grand_stair_left', flipX: true, baseY: 30, shadowH: 4 },
+  'bookcase': { key: 'bookcase', flipX: false, baseY: 30, shadowH: 4, offsetX: 1 },
+  'blackboard': { key: 'blackboard', flipX: false, baseY: 30, shadowH: 4 },
+  'cafe-table': { key: 'cafe_table', flipX: false, baseY: 29, shadowH: 4 },
+  'kotatsu': { key: 'kotatsu', flipX: false, baseY: 28, shadowH: 4 },
+  'tv-corner': { key: 'tv_corner', flipX: false, baseY: 30, shadowH: 4, offsetX: -2 },
+  'tv-sofa': { key: 'tv_sofa', flipX: false, baseY: 29, shadowH: 4 },
+  'sofa-south': { key: 'sofa_south', flipX: false, baseY: 30, shadowH: 5 },
+  'sofa-north': { key: 'sofa_north', flipX: false, baseY: 30, shadowH: 5 },
+  'coffee-table': { key: 'coffee_table', flipX: false, baseY: 27, shadowH: 4 },
+  'umbrella-stand': { key: 'umbrella_stand', flipX: false, baseY: 29, shadowH: 3 },
+  'planter': { key: 'planter', flipX: false, baseY: 29, shadowH: 4 },
+  'floor-lamp': { key: 'floor_lamp', flipX: false, baseY: 29, shadowH: 3, lampGlow: true },
+};
+
 function drawHoloHomeProp(ctx, kind, gx, gy, spanW = 1) {
   const left = gx * 32;
   const top = gy * 32;
+  const spec = HH_PROP_FORGE_MAP[kind];
+  if (spec && isHoloHomeForgeReady(spec.key)) {
+    const img = HH_FORGE_SPRITES[spec.key];
+    const footW = spanW * 32;
+    const dx = left + Math.round((footW - img.naturalWidth) / 2) + (spec.offsetX || 0);
+    const dy = top + spec.baseY - img.naturalHeight;
+    // Soft grounded elliptical contact shadow
+    ctx.save();
+    ctx.fillStyle = 'rgba(12, 17, 23, 0.30)';
+    ctx.beginPath();
+    ctx.ellipse(
+      dx + img.naturalWidth / 2,
+      top + spec.baseY - 1,
+      Math.max(5, Math.round(img.naturalWidth * 0.44)),
+      Math.max(2, Math.round(spec.shadowH * 0.7)),
+      0, 0, Math.PI * 2
+    );
+    ctx.fill();
+    if (spec.lampGlow) {
+      const gxGlow = dx + img.naturalWidth / 2;
+      const gyGlow = dy + 7;
+      const g = ctx.createRadialGradient(gxGlow, gyGlow, 2, gxGlow, gyGlow, 18);
+      g.addColorStop(0, 'rgba(255, 235, 168, 0.38)');
+      g.addColorStop(0.55, 'rgba(255, 218, 132, 0.12)');
+      g.addColorStop(1, 'rgba(255, 218, 132, 0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(gxGlow - 18, gyGlow - 18, 36, 36);
+    }
+    if (spec.flipX) {
+      ctx.translate(dx + img.naturalWidth, dy);
+      ctx.scale(-1, 1);
+      ctx.drawImage(img, 0, 0);
+    } else {
+      ctx.drawImage(img, dx, dy);
+    }
+    ctx.restore();
+    return;
+  }
   const p = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(left + x, top + y, w, h); };
 
   if (kind === 'grand-stair-left' || kind === 'grand-stair-right') {
