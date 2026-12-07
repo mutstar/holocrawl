@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>4기생 기적의 바퀴 (Wheel of KISEKI) · 홀로도리 원작 고증 Astra 도트 시트</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #10151b; color: #e8f0f4; font: 14px/1.5 system-ui, sans-serif; padding: 20px; }
+  main { max-width: 1240px; margin: auto; }
+  header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  h1 { margin: 0; font-size: 23px; }
+  h2 { margin: 22px 0 10px; font-size: 16px; color: #6ce8d6; border-bottom: 1px solid #2b5452; padding-bottom: 4px; }
+  a { color: #6ce8d6; text-decoration: none; border: 1px solid #356966; padding: 5px 10px; border-radius: 4px; background: #162b2d; }
+  .grid { display: flex; flex-wrap: wrap; gap: 14px; }
+  .card { background: #182028; border: 1px solid #2f3e4d; border-radius: 6px; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+  canvas { image-rendering: pixelated; border: 1px solid #2a3742; background: #0e1318; }
+  .name { font-weight: 700; color: #f2f6fa; font-size: 13px; }
+  .meta { color: #9db2bf; font-size: 11px; text-align: center; max-width: 280px; }
+</style>
+<main>
+  <header>
+    <h1>4기생 기적의 바퀴 (Wheel of KISEKI) · Astra 순수 1× 도트 시트 (14종)</h1>
+    <a href="index.html">← 던전 배치 지도로 돌아가기</a>
+  </header>
+
+  <section id="sec-landmarks">
+    <h2>1. 원작 대형 랜드마크 · 기적의 바퀴 대관람차 · KISEKI 정문 아치 (닫힘 / 열림) · 민트 줄무늬 매표소</h2>
+    <div class="grid" id="lm-grid"></div>
+  </section>
+
+  <section id="sec-props">
+    <h2>2. 4기생 곤돌라·마스코트 안내판·탑승장 난간·공원 설비 (11종)</h2>
+    <div class="grid" id="pr-grid"></div>
+  </section>
+</main>
+<script src="art.js?v=2"></script>
+<script>
+whenWheelAssetsReady(() => {
+  const lGrid = document.getElementById('lm-grid');
+  const pGrid = document.getElementById('pr-grid');
+
+  function makeCard(parent, title, meta, cw, ch, scale, drawFn) {
+    const card = document.createElement('div');
+    card.className = 'card';
+    const c = document.createElement('canvas');
+    c.width = cw;
+    c.height = ch;
+    c.style.width = (cw * scale) + 'px';
+    c.style.height = (ch * scale) + 'px';
+    const ctx = c.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    drawFn(ctx, cw, ch);
+    const n = document.createElement('div');
+    n.className = 'name';
+    n.textContent = title;
+    const m = document.createElement('div');
+    m.className = 'meta';
+    m.textContent = meta;
+    card.append(c, n, m);
+    parent.append(card);
+  }
+
+  // Hero Giant Ferris Wheel Card
+  makeCard(
+    lGrid,
+    '기적의 바퀴 대관람차 (Wheel of KISEKI)',
+    '121×106 순수 1× · 중앙 4인 마스코트(루나이트·우파오·비비·와타메이트) + 4인 테마 곤돌라 · 핑크 A프레임',
+    152, 128, 2,
+    ctx => {
+      for (let ty = 0; ty < 4; ty++) for (let tx = 0; tx < 5; tx++) drawWheelFloorTile(ctx, tx, ty);
+      drawWheelProp(ctx, 'wheel-monument', 0.88, 2.75, 3);
+    }
+  );
+
+  // KISEKI Arch Gate Closed & Open Cards
+  for (const open of [false, true]) {
+    makeCard(
+      lGrid,
+      open ? 'Wheel of KISEKI 정문 아치 (열림 · 3칸)' : 'Wheel of KISEKI 정문 아치 (닫힘 · 3칸)',
+      '98×81 순수 1× · 에메랄드 철제 스크롤워크 아치 · 데이지 꽃장식 · 흰 대리석 기둥·계단',
+      160, 112, 2,
+      ctx => {
+        for (let ty = 0; ty < 4; ty++) {
+          for (let tx = 0; tx < 5; tx++) {
+            if (ty <= 2) drawWheelFloorTile(ctx, tx, ty);
+            else {
+              ctx.fillStyle = ((tx + ty) & 1) ? '#3a424a' : '#353d45';
+              ctx.fillRect(tx * 32, ty * 32, 32, 32);
+            }
+          }
+        }
+        ctx.save();
+        ctx.translate(0, 38);
+        for (let tx = 0; tx < 5; tx++) {
+          if (tx !== 2) drawWheelWallFront(ctx, tx, 1, tx, 11, { openN: true });
+        }
+        drawWheelGateArch(ctx, 2, 1, open);
+        ctx.restore();
+      }
+    );
+  }
+
+  // Ticket Kiosk Card
+  makeCard(
+    lGrid,
+    '민트 줄무늬 매표소 키오스크 (2칸)',
+    '59×56 순수 1× · 원작 정문 우측 크림 벽체 + 민트-화이트 둥근 어닝',
+    96, 84, 2,
+    ctx => {
+      for (let ty = 0; ty < 3; ty++) for (let tx = 0; tx < 3; tx++) drawWheelFloorTile(ctx, tx, ty);
+      drawWheelProp(ctx, 'ticket-kiosk', 0.45, 1.38, 2);
+    }
+  );
+
+  const items = [
+    { kind: 'luna-gondola-display', title: '루나 · 프린세스 왕관 곤돌라 (2칸)', meta: '53×56 순수 1× · 진홍 금왕관·줄무늬 리본·핑크 캐빈', span: 2, tw: 3, th: 2.6, py: 1.38 },
+    { kind: 'mascot-photo-board', title: '4기생 마스코트 포토 안내판 (2칸)', meta: '65×72 순수 1× · 루나이트·우파오·비비·와타메이트 4인 보드', span: 2, tw: 3, th: 2.9, py: 1.72 },
+    { kind: 'deck-railing-seg', title: '탑승 데크 안전 난간 (2칸)', meta: '77×29 순수 1× · 하늘 기둥·흰 구체·핑크 핸드레일·금 다이아', span: 2, tw: 3, th: 1.8, py: 0.65 },
+    { kind: 'park-lantern-tree', title: '하모니 가든 랜턴 공원 나무 (1칸)', meta: '60×67 순수 1× · 잎 사이 작은 철제 랜턴이 달린 공원 나무', span: 1, tw: 2.5, th: 2.8, py: 1.65 },
+    { kind: 'tulip-flowerbed', title: '하모니 가든 튤립 화단 (2칸)', meta: '73×26 순수 1× · 빨강·노랑·흰 튤립 석재 화단', span: 2, tw: 3, th: 1.8, py: 0.65 },
+    { kind: 'control-console', title: '관람차 운행 조작대 (1칸)', meta: '35×39 순수 1× · 민트-크림 제어반·표시등·황동 레버', span: 1, tw: 2, th: 2, py: 0.85 },
+    { kind: 'boarding-turnstile', title: '탑승구 회전문 게이트 (1칸)', meta: '34×41 순수 1× · 민트 스틸 바디·황동 3발 회전문', span: 1, tw: 2, th: 2, py: 0.88 },
+    { kind: 'plaza-bench', title: '광장 관람 벤치 (2칸)', meta: '59×22 순수 1× · 에메랄드 주철 프레임 & 아담한 원목 벤치', span: 2, tw: 3, th: 1.8, py: 0.65 },
+    { kind: 'plaza-lamp', title: '에메랄드 주철 공원 가로등 (1칸)', meta: '24×56 순수 1× · 스크롤워크 주철등 + 난광 글로우', span: 1, tw: 2, th: 2.5, py: 1.38 },
+    { kind: 'balloon-cart', title: '파스텔 풍선 장식 스탠드 (1칸)', meta: '30×54 순수 1× · 하늘·핑크·노랑·라벤더 별풍선 스탠드', span: 1, tw: 2, th: 2.5, py: 1.32 },
+    { kind: 'gondola-sign-post', title: '탑승 동선 안내 표지판 (1칸)', meta: '31×54 순수 1× · 별 피니얼 & 양방향 목제 이정표', span: 1, tw: 2, th: 2.5, py: 1.32 },
+  ];
+
+  for (const it of items) {
+    makeCard(
+      pGrid, it.title, it.meta, Math.round(it.tw * 32), Math.round(it.th * 32), 2,
+      ctx => {
+        for (let ty = 0; ty < Math.ceil(it.th); ty++) for (let tx = 0; tx < Math.ceil(it.tw); tx++) drawWheelFloorTile(ctx, tx, ty);
+        drawWheelProp(ctx, it.kind, (it.tw - it.span) / 2, it.py, it.span);
+      }
+    );
+  }
+
+  window._WH_SHEET_READY = true;
+});
+</script>
+</html>

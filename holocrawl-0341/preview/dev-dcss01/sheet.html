@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="icon" href="data:,">
+<title>DEV_IS 쵸베리바 (超VeryBad) — 순정 1× 스프라이트 시트 (15종)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0e1218; color: #ebf2f8; font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; padding: 18px 24px 32px; }
+  .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  h1 { margin: 0; font-size: 18px; color: #ff8cd6; }
+  a.btn { text-decoration: none; background: #1d2734; color: #79effa; border: 1px solid #3f586b; border-radius: 6px; padding: 6px 12px; font-size: 13px; }
+  h2 { font-size: 14px; color: #7decf7; margin: 18px 0 10px; border-bottom: 1px solid #2b3c4b; padding-bottom: 6px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 14px; }
+  .card { background: #161d26; border: 1px solid #324658; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; align-items: center; width: 290px; }
+  .card.wide { width: 390px; }
+  .card canvas { image-rendering: pixelated; border-radius: 4px; background: #1e2630; }
+  .title { margin-top: 8px; font-size: 13px; font-weight: 700; color: #f4f8fc; text-align: center; }
+  .sub { margin-top: 3px; font-size: 11px; color: #a7bac9; text-align: center; line-height: 1.4; }
+</style>
+</head>
+<body>
+  <div class="head">
+    <h1>DEV_IS 쵸베리바 (超VeryBad · dev-dcss01) · 홀로도리 원작 정면 고증 순정 1× 시트 (15종)</h1>
+    <a class="btn" href="index.html">← 쵸베리바 전체 미리보기</a>
+  </div>
+
+  <section id="sec-landmarks">
+    <h2>1. 원작 정면 「超VeryBad」 라이브하우스 · 뒷골목 네온 스틸 정문 아치 (닫힘 / 열림)</h2>
+    <div class="grid" id="grid-landmarks"></div>
+  </section>
+
+  <section id="sec-props">
+    <h2>2. 인간 스케일 노상 스트리트 소품 · ReGLOSS 5인 &amp; FLOW GLOW 전용 설비 · 벤치 (13종)</h2>
+    <div class="grid" id="grid-props"></div>
+  </section>
+
+  <script src="layout.js"></script>
+  <script src="art.js"></script>
+  <script>
+    function makeDevCard(parent, title, sub, wTiles, hTiles, zoom, drawFn, extraClass = '', floorMode = 'asphalt') {
+      const card = document.createElement('div');
+      card.className = 'card' + (extraClass ? ' ' + extraClass : '');
+      const cv = document.createElement('canvas');
+      cv.width = wTiles * 32 * zoom;
+      cv.height = hTiles * 32 * zoom;
+      const off = document.createElement('canvas');
+      off.width = wTiles * 32;
+      off.height = hTiles * 32;
+      const octx = off.getContext('2d');
+      octx.imageSmoothingEnabled = false;
+
+      for (let gy = 0; gy < hTiles; gy++) {
+        for (let gx = 0; gx < wTiles; gx++) {
+          if (floorMode === 'studio') drawDevFloorTile(octx, gx, gy, 2, 5);
+          else if (floorMode === 'club') drawDevFloorTile(octx, gx, gy, 17, 5);
+          else drawDevFloorTile(octx, gx, gy, 10, 5);
+        }
+      }
+      drawFn(octx);
+
+      const ctx = cv.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(off, 0, 0, off.width, off.height, 0, 0, cv.width, cv.height);
+      card.appendChild(cv);
+
+      const t = document.createElement('div');
+      t.className = 'title';
+      t.textContent = title;
+      card.appendChild(t);
+
+      const s = document.createElement('div');
+      s.className = 'sub';
+      s.textContent = sub;
+      card.appendChild(s);
+
+      parent.appendChild(card);
+    }
+
+    function drawGateCard(ctx, open) {
+      for (let gx = 0; gx < 5; gx++) {
+        if (gx === 2) continue;
+        drawDevWallFront(ctx, gx, 2, gx, 2, { openN: true, openW: gx === 0, openE: gx === 4 });
+      }
+      drawDevEntranceArch(ctx, 2, 2, open);
+    }
+
+    whenDevAssetsReady().then(() => {
+      const g1 = document.getElementById('grid-landmarks');
+      const g2 = document.getElementById('grid-props');
+
+      makeDevCard(g1, '트윈 라이브하우스 「超VeryBad」 (정면 본관 · 4칸)', '123×108 순정 1× · 기울기 없는 100% 수평·수직 정면 · 핑크 네온 超VeryBad·3단 시안 LED·수평 피아노 발코니', 5, 4, 2, (c) => {
+        drawDevProp(c, 'choberiba-livehouse', 1, 3, 3);
+      }, 'wide', 'asphalt');
+
+      makeDevCard(g1, '뒷골목 네온 스틸 정문 아치 (닫힘 · 그래피티 셔터)', '67×38 순정 1× · 중복 간판 없는 낮고 깔끔한 시부야 뒷골목 게이트', 5, 3, 2, (c) => {
+        drawGateCard(c, false);
+      }, 'wide', 'asphalt');
+
+      makeDevCard(g1, '뒷골목 네온 스틸 정문 아치 (열림 · 통로 개방)', '67×38 순정 1× · 36px 개방 통로·핑크/시안 LED 잼·32px 외벽 밀착', 5, 3, 2, (c) => {
+        drawGateCard(c, true);
+      }, 'wide', 'asphalt');
+
+      makeDevCard(g2, 'FLOW GLOW 선글라스 마스코트 (1칸)', '35×48 순정 1× · 건물 비율에 맞춘 인간 스케일 마스코트·루비 크리스탈', 3, 3, 2, (c) => {
+        drawDevProp(c, 'flowglow-shades-mascot', 1, 2, 1);
+      }, '', 'asphalt');
+
+      makeDevCard(g2, '노상 스모그 맨홀 「もくもくマニア」 (1칸)', '27×30 순정 1× · 컴팩트 인도 스팀 그레이트·흰 안개 연출', 3, 3, 2, (c) => {
+        drawDevProp(c, 'street-steam-vent', 1, 2, 1);
+      }, '', 'asphalt');
+
+      makeDevCard(g2, '라이브하우스 LIVE A자 입간판 (1칸)', '18×23 순정 1× · 무릎 높이 컴팩트 노상 공연 안내 보드', 3, 3, 2, (c) => {
+        drawDevProp(c, 'livehouse-a-frame', 1, 2, 1);
+      }, '', 'asphalt');
+
+      makeDevCard(g2, '노란 PLAY(▶) 횡단보도 신호등 (1칸)', '14×56 순정 1× · 원작 피아노 발코니 앞 시안 재생 화살표 노란 신호등', 3, 3, 2, (c) => {
+        drawDevProp(c, 'street-traffic-signal', 1, 2, 1, -8);
+      }, '', 'asphalt');
+
+      makeDevCard(g2, '그래피티 배전함 & 노란 병아리 (1칸)', '21×36 순정 1× · 허리 높이 붓글씨 배전함·나비·노란 리본 병아리', 3, 3, 2, (c) => {
+        drawDevProp(c, 'graffiti-utility-box', 1, 2, 1, -4);
+      }, '', 'asphalt');
+
+      makeDevCard(g2, '보라 리본 & 마젠타 별 전신주 (1칸)', '37×75 순정 1× · 원작 뒷골목 전선·보라 리본·별 가로등', 3, 3, 2, (c) => {
+        drawDevProp(c, 'urban-cable-pole', 1, 2, 1);
+      }, '', 'asphalt');
+
+      makeDevCard(g2, '아오 · 만화 원고 아틀리에 & 이젤 (2칸)', '64×44 순정 1× · 인간 스케일 로열블루 제도판·원고지·코믹 이젤', 4, 3, 2, (c) => {
+        drawDevProp(c, 'ao-manga-easel', 1, 2, 2);
+      }, '', 'studio');
+
+      makeDevCard(g2, '라덴 · 흑칠 미술관 진열장 & 부채·족자 (2칸)', '61×58 순정 1× · 금박 부채·서예 족자·도쿠리 사케잔', 4, 3, 2, (c) => {
+        drawDevProp(c, 'raden-art-gallery', 1, 2, 2);
+      }, '', 'studio');
+
+      makeDevCard(g2, '카나데 · 옐로 신시사이저 & 앰프 (2칸)', '54×41 순정 1× · 인간 스케일 건반·악보대·앰프·미니 병아리', 4, 3, 2, (c) => {
+        drawDevProp(c, 'kanade-synth-stage', 1, 2, 2);
+      }, '', 'studio');
+
+      makeDevCard(g2, '리리카 · 핫핑크 네온 CEO 데스크 (2칸)', '63×41 순정 1× · 황금 CEO 명패·듀얼 모니터·한계밥 도시락', 4, 3, 2, (c) => {
+        drawDevProp(c, 'ririka-ceo-desk', 1, 2, 2);
+      }, '', 'club');
+
+      makeDevCard(g2, '하지메(반쵸) · 스트리트 붐박스 & 스피커 (2칸)', '52×42 순정 1× · 보라-골드 서브우퍼·크롬 붐박스·반쵸 모자', 4, 3, 2, (c) => {
+        drawDevProp(c, 'hajime-boombox-rig', 1, 2, 2);
+      }, '', 'club');
+
+      makeDevCard(g2, 'FLOW GLOW · 그래피티 DJ 턴테이블 부스 (2칸)', '59×45 순정 1× · 시안·핑크 그래피티·듀얼 턴테이블·스프레이캔', 4, 3, 2, (c) => {
+        drawDevProp(c, 'flowglow-dj-booth', 1, 2, 2);
+      }, '', 'club');
+
+      makeDevCard(g2, '뒷골목 라이브하우스 스티커 벤치 (2칸)', '56×25 순정 1× · 컴팩트 인간 스케일 우드·스틸 스티커 벤치', 4, 3, 2, (c) => {
+        drawDevProp(c, 'dev-street-bench', 1, 2, 2);
+      }, '', 'asphalt');
+
+      window._DV_SHEET_READY = true;
+    });
+  </script>
+</body>
+</html>

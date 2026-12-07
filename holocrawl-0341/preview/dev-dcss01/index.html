@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>DEV_IS 쵸베리바 (超VeryBad) · 홀로도리 원작 고증 Astra 16비트 32×32</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0e1218; color: #ebf2f8; font: 15px/1.5 system-ui, sans-serif; }
+  main { max-width: 1448px; margin: auto; padding: 20px; }
+  h1 { margin: 0 0 12px; font-size: clamp(21px, 4vw, 27px); color: #ff8cd6; }
+  form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+  button, input, a { border: 1px solid #3f586b; border-radius: 4px; padding: 5px 9px; background: #19222d; color: inherit; font: inherit; }
+  a { text-decoration: none; }
+  button { cursor: pointer; }
+  button[aria-pressed="true"] { background: #731d58; border-color: #46e6f5; }
+  input { width: 9rem; }
+  canvas { display: block; width: 1408px; max-width: 100%; height: auto; border: 1px solid #364d5e; image-rendering: pixelated; }
+  #status { margin: 7px 0; color: #b5cad8; }
+  @media (max-width: 600px) { main { padding: 12px; } }
+</style>
+<main>
+  <h1>DEV_IS 쵸베리바 (超VeryBad · ReGLOSS &amp; FLOW GLOW) · 홀로도리 원작 고증 Astra 16비트 32×32</h1>
+  <form>
+    <label>시드 <input id="seed" value="dev-01" maxlength="64"></label>
+    <button>이 시드 생성</button>
+    <button type="button" id="randomSeed">새 시드</button>
+    <button type="button" data-view="dev">전체 쵸베리바 21×15 (2×)</button>
+    <button type="button" data-view="livehouse">超VeryBad 라이브하우스·횡단보도 (3×)</button>
+    <button type="button" data-view="west">서측 ReGLOSS 아틀리에 (3×)</button>
+    <button type="button" data-view="east">동측 CEO·FLOW GLOW 클럽 (3×)</button>
+    <button type="button" data-view="gate">정문 네온 트러스 아치 (3×)</button>
+    <button type="button" data-view="overview">전체 80×70 지도</button>
+    <button type="button" id="toggleDoors" aria-pressed="false">입구 열기</button>
+    <a href="sheet.html">도트 요소 시트</a>
+  </form>
+  <canvas id="map" width="1408" height="992" role="img" aria-label="DEV_IS 쵸베리바 비정형 21x15 대형 라이브하우스 거리 블록 지도"></canvas>
+  <p id="status" role="status">DEV_IS 쵸베리바 지도를 생성하는 중…</p>
+</main>
+<script src="../city-market124/generator.js?v=2"></script>
+<script src="../broadcast-stage01/wall-decoration.js?v=3"></script>
+<script src="../city-street-dcss01/layout.js?v=5"></script>
+<script src="../city-street-dcss01/art.js?v=13"></script>
+<script src="art.js?v=1"></script>
+<script src="layout.js?v=1"></script>
+<script src="preview.js?v=1"></script>
+</html>

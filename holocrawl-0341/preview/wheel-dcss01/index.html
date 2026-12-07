@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>4기생 기적의 바퀴 (Wheel of KISEKI) · 홀로도리 원작 고증 Astra 16비트 32×32</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #11161c; color: #e8f0f4; font: 15px/1.5 system-ui, sans-serif; }
+  main { max-width: 1320px; margin: auto; padding: 20px; }
+  h1 { margin: 0 0 12px; font-size: clamp(21px, 4vw, 27px); }
+  form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+  button, input, a { border: 1px solid #4c5f6e; border-radius: 4px; padding: 5px 9px; background: #1f2933; color: inherit; font: inherit; }
+  a { text-decoration: none; }
+  button { cursor: pointer; }
+  button[aria-pressed="true"] { background: #225457; border-color: #6ce8d6; }
+  input { width: 9rem; }
+  canvas { display: block; width: 1280px; max-width: 100%; height: auto; border: 1px solid #3c4f5c; image-rendering: pixelated; }
+  #status { margin: 7px 0; color: #b5cad4; }
+  @media (max-width: 600px) { main { padding: 12px; } }
+</style>
+<main>
+  <h1>4기생 기적의 바퀴 (Wheel of KISEKI) · 홀로도리 원작 고증 Astra 16비트 32×32</h1>
+  <form>
+    <label>시드 <input id="seed" value="wheel-01" maxlength="64"></label>
+    <button>이 시드 생성</button>
+    <button type="button" id="randomSeed">새 시드</button>
+    <button type="button" data-view="wheel">전체 기적의 바퀴 광장 (2×)</button>
+    <button type="button" data-view="ferris">대관람차·4인 마스코트·탑승장 확대 (3×)</button>
+    <button type="button" data-view="gate">정문 KISEKI 아치·매표소 확대 (3×)</button>
+    <button type="button" data-view="overview">전체 80×70 지도</button>
+    <button type="button" id="toggleDoors" aria-pressed="false">입구 열기</button>
+    <a href="sheet.html">도트 요소 시트</a>
+  </form>
+  <canvas id="map" width="1280" height="992" role="img" aria-label="4기생 기적의 바퀴 Wheel of KISEKI 대형 19x15 관람차 광장 지도"></canvas>
+  <p id="status" role="status">기적의 바퀴 광장 지도를 생성하는 중…</p>
+</main>
+<script src="../city-market124/generator.js?v=2"></script>
+<script src="../broadcast-stage01/wall-decoration.js?v=3"></script>
+<script src="../city-street-dcss01/layout.js?v=5"></script>
+<script src="../city-street-dcss01/art.js?v=13"></script>
+<script src="art.js?v=3"></script>
+<script src="layout.js?v=3"></script>
+<script src="preview.js?v=2"></script>
+</html>

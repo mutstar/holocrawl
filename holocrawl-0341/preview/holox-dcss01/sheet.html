@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="icon" href="data:,">
+<title>6기생 비밀결사 holoX 아지트 — 순정 1× 스프라이트 시트 (15종)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #100f18; color: #ece6f8; font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; padding: 18px 24px 32px; }
+  .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  h1 { margin: 0; font-size: 18px; color: #d8a6ff; }
+  a.btn { text-decoration: none; background: #26203b; color: #e2c0ff; border: 1px solid #59407e; border-radius: 6px; padding: 6px 12px; font-size: 13px; }
+  h2 { font-size: 14px; color: #c79cff; margin: 18px 0 10px; border-bottom: 1px solid #322848; padding-bottom: 6px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 14px; }
+  .card { background: #181624; border: 1px solid #3a2e54; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; align-items: center; width: 290px; }
+  .card.wide { width: 390px; }
+  .card canvas { image-rendering: pixelated; border-radius: 4px; background: #222030; }
+  .title { margin-top: 8px; font-size: 13px; font-weight: 700; color: #f6f0ff; text-align: center; }
+  .sub { margin-top: 3px; font-size: 11px; color: #afa4c9; text-align: center; line-height: 1.4; }
+</style>
+</head>
+<body>
+  <div class="head">
+    <h1>6기생 비밀결사 holoX 아지트 (holox-dcss01) · 홀로도리 원작 고증 순정 1× 시트 (15종)</h1>
+    <a class="btn" href="index.html">← 아지트 전체 미리보기</a>
+  </div>
+
+  <section id="sec-landmarks">
+    <h2>1. 원작 대형 랜드마크 · 벙커 정문 아치 (닫힘 CAUTION / 열림) · 네온 받침대 2종</h2>
+    <div class="grid" id="grid-landmarks"></div>
+  </section>
+
+  <section id="sec-props">
+    <h2>2. 원작 외부 마스코트·기계 설비 · 5인 전용 시설 · 공원 벤치 (11종)</h2>
+    <div class="grid" id="grid-props"></div>
+  </section>
+
+  <script src="layout.js"></script>
+  <script src="art.js"></script>
+  <script>
+    function makeDeckCard(parent, title, sub, wTiles, hTiles, zoom, drawFn, extraClass = '', floorMode = 'deck') {
+      const card = document.createElement('div');
+      card.className = 'card' + (extraClass ? ' ' + extraClass : '');
+      const cv = document.createElement('canvas');
+      cv.width = wTiles * 32 * zoom;
+      cv.height = hTiles * 32 * zoom;
+      const off = document.createElement('canvas');
+      off.width = wTiles * 32;
+      off.height = hTiles * 32;
+      const octx = off.getContext('2d');
+      octx.imageSmoothingEnabled = false;
+
+      for (let gy = 0; gy < hTiles; gy++) {
+        for (let gx = 0; gx < wTiles; gx++) {
+          if (floorMode === 'grass') drawHoloxFloorTile(octx, gx, gy, 6, 10);
+          else if (floorMode === 'wing') drawHoloxFloorTile(octx, gx, gy, 2, 5);
+          else drawHoloxFloorTile(octx, gx, gy, 9, 5);
+        }
+      }
+      drawFn(octx);
+
+      const ctx = cv.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(off, 0, 0, off.width, off.height, 0, 0, cv.width, cv.height);
+      card.appendChild(cv);
+
+      const t = document.createElement('div');
+      t.className = 'title';
+      t.textContent = title;
+      card.appendChild(t);
+
+      const s = document.createElement('div');
+      s.className = 'sub';
+      s.textContent = sub;
+      card.appendChild(s);
+
+      parent.appendChild(card);
+    }
+
+    function drawGateCard(ctx, open) {
+      for (let gx = 0; gx < 5; gx++) {
+        if (gx === 2) continue;
+        drawHoloxWallFront(ctx, gx, 2, gx, 2, { openN: true, openW: gx === 0, openE: gx === 4 });
+      }
+      drawHoloxEntranceArch(ctx, 2, 2, open);
+    }
+
+    whenHoloxAssetsReady().then(() => {
+      const g1 = document.getElementById('grid-landmarks');
+      const g2 = document.getElementById('grid-props');
+
+      makeDeckCard(g1, '거대 holoX 아지트 돔 타워 (3~4칸)', '130×110 순정 1× · 라플라스 뿔·X·카라스 + 코요리 꼬리·클로에 범고래 + 보라 유리 돔·CAUTION 셔터', 5, 4, 2, (c) => {
+        drawHoloxProp(c, 'holox-base-dome', 1, 3, 3);
+      }, 'wide', 'deck');
+
+      makeDeckCard(g1, 'holoX 벙커 정문 아치 (닫힘 · CAUTION 셔터)', '108×72 순정 1× · 5구 마젠타 포트홀·X 문장·네온 기둥 + 노란 CAUTION 셔터', 5, 3, 2, (c) => {
+        drawGateCard(c, false);
+      }, 'wide', 'deck');
+
+      makeDeckCard(g1, 'holoX 벙커 정문 아치 (열림 · 통로 개방)', '108×72 순정 1× · 셔터 개방·라벤더 가이드 잼·32px 외벽 밀착', 5, 3, 2, (c) => {
+        drawGateCard(c, true);
+      }, 'wide', 'deck');
+
+      makeDeckCard(g1, '좌측 네온 받침대 & 핑크 코요테 강아지 (1칸)', '35×70 순정 1× · 원작 돔 좌측 라벤더 네온 기둥 + 코요리 핑크 강아지', 3, 3, 2, (c) => {
+        drawHoloxProp(c, 'koyori-pup-pedestal', 1, 2, 1, -6);
+      }, '', 'deck');
+
+      makeDeckCard(g1, '우측 네온 받침대 & 플러스메이트 (1칸)', '33×69 순정 1× · 원작 돔 우측 대칭 네온 기둥 + 흰 X마스크 플러스메이트', 3, 3, 2, (c) => {
+        drawHoloxProp(c, 'plusmate-pedestal', 1, 2, 1, -4);
+      }, '', 'deck');
+
+      makeDeckCard(g2, '이로하 · 포코베에 마스코트 (1칸)', '33×39 순정 1× · 원작 우측 청록 스카프 뚱뚱 너구리 포코베에', 3, 3, 2, (c) => {
+        drawHoloxProp(c, 'pokobee-statue', 1, 2, 1, 4);
+      }, '', 'deck');
+
+      makeDeckCard(g2, '대형 흑철 로켓 스러스터 포드 (2칸)', '67×65 순정 1× · 원작 좌측 거대 각진 흑철 배기·부스터 설비', 4, 3, 2, (c) => {
+        drawHoloxProp(c, 'steel-thruster-pod', 1, 2, 2);
+      }, '', 'deck');
+
+      makeDeckCard(g2, '확성기 PA 스피커 & 보라 드럼 전신주 (1칸)', '38×72 순정 1× · 원작 우측 3구 메가폰·애자·보라 변압 드럼 마스트', 3, 3, 2, (c) => {
+        drawHoloxProp(c, 'pa-speaker-pole', 1, 2, 1);
+      }, '', 'deck');
+
+      makeDeckCard(g2, '루이 · 붉은 날개 매 holoX 깃발 (1칸)', '47×69 순정 1× · 원작 돔 뒤편 붉은 천·검은 날개 매 문장 군기', 3, 3, 2, (c) => {
+        drawHoloxProp(c, 'crimson-hawk-flag', 1, 2, 1, 2);
+      }, '', 'deck');
+
+      makeDeckCard(g2, '보라 플루티드 볼라드 랜턴 (1칸)', '16×53 순정 1× · 원작 전경 보라 세로홈 볼라드 + 호박색 구슬등', 3, 3, 2, (c) => {
+        drawHoloxProp(c, 'holox-bollard-lamp', 1, 2, 1);
+      }, '', 'grass');
+
+      makeDeckCard(g2, '라플라스 · 사이버 고딕 총수 옥좌 (2칸)', '67×75 순정 1× · 줄무늬 악마뿔·X 문장·보라 벨벳·쇠사슬 지휘 옥좌', 4, 3, 2, (c) => {
+        drawHoloxProp(c, 'laplus-throne', 1, 2, 2);
+      }, '', 'wing');
+
+      makeDeckCard(g2, '루이 · 홀로그램 작전 관제 데스크 (2칸)', '77×55 순정 1× · 3분할 보라 홀로그램 세계정복 지도·붉은 금매 문장', 4, 3, 2, (c) => {
+        drawHoloxProp(c, 'lui-command-desk', 1, 2, 2);
+      }, '', 'wing');
+
+      makeDeckCard(g2, '코요리 · 핑크·시안 시약 실험대 (2칸)', '77×63 순정 1× · 핑크 발바닥 서랍·보라 증류관·시약 플라스크·모니터', 4, 3, 2, (c) => {
+        drawHoloxProp(c, 'koyori-lab-bench', 1, 2, 2);
+      }, '', 'wing');
+
+      makeDeckCard(g2, '클로에 · 범고래 청소부 장비 라커 (2칸)', '60×76 순정 1× · 붉은 벨트 철제 라커·범고래 인형·구명튜브·장비가방', 4, 3, 2, (c) => {
+        drawHoloxProp(c, 'chloe-orca-locker', 1, 2, 2);
+      }, '', 'wing');
+
+      makeDeckCard(g2, '이로하 · 쌍카타나 거치대 & 청록 군기 (2칸)', '80×49 순정 1× · 청록 자루 쌍카타나·사시모노 호위 깃발·목제 등롱', 4, 3, 2, (c) => {
+        drawHoloxProp(c, 'iroha-katana-rack', 1, 2, 2);
+      }, '', 'wing');
+
+      makeDeckCard(g2, 'holoX 비밀기지 스틸 벤치 (2칸)', '60×23 순정 1× · 컴팩트 인간 스케일 다크스틸·보라 트림 휴식 벤치', 4, 3, 2, (c) => {
+        drawHoloxProp(c, 'holox-bench', 1, 2, 2);
+      }, '', 'grass');
+
+      window._HX_SHEET_READY = true;
+    });
+  </script>
+</body>
+</html>

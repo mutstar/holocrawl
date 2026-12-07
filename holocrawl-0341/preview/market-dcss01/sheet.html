@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>5기생 네포라보 마트 (NePoLaBo Mart) · 홀로도리 원작 고증 Astra 도트 시트</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #10151b; color: #e8f0f4; font: 14px/1.5 system-ui, sans-serif; padding: 20px; }
+  main { max-width: 1240px; margin: auto; }
+  header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  h1 { margin: 0; font-size: 23px; }
+  h2 { margin: 22px 0 10px; font-size: 16px; color: #f5b971; border-bottom: 1px solid #5c3a3e; padding-bottom: 4px; }
+  a { color: #f5b971; text-decoration: none; border: 1px solid #6b4044; padding: 5px 10px; border-radius: 4px; background: #2d1b1e; }
+  .grid { display: flex; flex-wrap: wrap; gap: 14px; }
+  .card { background: #182028; border: 1px solid #2f3e4d; border-radius: 6px; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+  canvas { image-rendering: pixelated; border: 1px solid #2a3742; background: #0e1318; }
+  .name { font-weight: 700; color: #f2f6fa; font-size: 13px; }
+  .meta { color: #9db2bf; font-size: 11px; text-align: center; max-width: 280px; }
+</style>
+<main>
+  <header>
+    <h1>5기생 네포라보 마트 (NePoLaBo Mart) · Astra 순수 1× 도트 시트 (15종)</h1>
+    <a href="index.html">← 던전 배치 지도로 돌아가기</a>
+  </header>
+
+  <section id="sec-landmarks">
+    <h2>1. 원작 대형 랜드마크 · 거대 SSRB 돔 매장 · 카니발 정문 아치 (닫힘 / 열림) · 자인 발바닥 동상</h2>
+    <div class="grid" id="lm-grid"></div>
+  </section>
+
+  <section id="sec-props">
+    <h2>2. 5기생 마스코트 · 멤버별 굿즈 진열대 · 바자르 공원 설비 (12종)</h2>
+    <div class="grid" id="pr-grid"></div>
+  </section>
+</main>
+<script src="art.js?v=1"></script>
+<script>
+whenMarketAssetsReady(() => {
+  const lGrid = document.getElementById('lm-grid');
+  const pGrid = document.getElementById('pr-grid');
+
+  function makeCard(parent, title, meta, cw, ch, scale, drawFn) {
+    const card = document.createElement('div');
+    card.className = 'card';
+    const c = document.createElement('canvas');
+    c.width = cw;
+    c.height = ch;
+    c.style.width = (cw * scale) + 'px';
+    c.style.height = (ch * scale) + 'px';
+    const ctx = c.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    drawFn(ctx, cw, ch);
+    const n = document.createElement('div');
+    n.className = 'name';
+    n.textContent = title;
+    const m = document.createElement('div');
+    m.className = 'meta';
+    m.textContent = meta;
+    card.append(c, n, m);
+    parent.append(card);
+  }
+
+  // Giant Sleeping SSRB Dome Shop Card
+  makeCard(
+    lGrid,
+    '거대 잠자는 SSRB 돔 매장 (네포라보 마트)',
+    '116×105 순수 1× · 보탄 SSRB 돔 + 라미 목도리·유키민 + 폴카 서커스 천장 + 내부 펜라이트·풍뎅이 티셔츠',
+    148, 126, 2,
+    ctx => {
+      for (let ty = 0; ty < 4; ty++) for (let tx = 0; tx < 5; tx++) drawMarketGrassTile(ctx, tx, ty);
+      drawMarketProp(ctx, 'ssrb-dome-shop', 0.82, 2.75, 3);
+    }
+  );
+
+  // Carnival Mart Entrance Arch Closed & Open Cards
+  for (const open of [false, true]) {
+    makeCard(
+      lGrid,
+      open ? '네포라보 카니발 정문 아치 (열림 · 3칸)' : '네포라보 카니발 정문 아치 (닫힘 · 3칸)',
+      '102×68 순수 1× · 붉은-크림 서커스 어닝 · 핑크 발바닥 문장 · 4색 페넌트 · 쌍등',
+      160, 100, 2,
+      ctx => {
+        for (let ty = 0; ty < 4; ty++) {
+          for (let tx = 0; tx < 5; tx++) {
+            if (ty <= 1) drawMarketGrassTile(ctx, tx, ty);
+            else {
+              ctx.fillStyle = ((tx + ty) & 1) ? '#3a424a' : '#353d45';
+              ctx.fillRect(tx * 32, ty * 32, 32, 32);
+            }
+          }
+        }
+        ctx.save();
+        ctx.translate(0, 26);
+        for (let tx = 0; tx < 5; tx++) {
+          if (tx !== 2) drawMarketWallFront(ctx, tx, 1, tx, 14, { openN: true });
+        }
+        drawMarketEntranceArch(ctx, 2, 1, open);
+        ctx.restore();
+      }
+    );
+  }
+
+  // Zahouin & Cat-Paw Monument Card
+  makeCard(
+    lGrid,
+    '폴카 · 자인 & 거대 발바닥 동상 (1칸)',
+    '45×76 순수 1× · 원작 돔 좌측 스페이드 실크햇 자인 & 핑크 발바닥 조형물',
+    80, 100, 2,
+    ctx => {
+      for (let ty = 0; ty < 4; ty++) for (let tx = 0; tx < 3; tx++) drawMarketGrassTile(ctx, tx, ty);
+      drawMarketProp(ctx, 'zahouin-paw-statue', 0.78, 1.95, 1);
+    }
+  );
+
+  const items = [
+    { kind: 'nekko-white', title: '네네 · 흰 넥코 동상 (1칸)', meta: '44×48 순수 1× · 하늘색 펜라이트를 흔드는 흰 무 넥코', span: 1, tw: 2.2, th: 2.3, py: 1.15, arcade: false },
+    { kind: 'nekko-orange', title: '네네 · 주황 넥코 동상 (1칸)', meta: '43×47 순수 1× · 노란 펜라이트 양손 주황 넥코', span: 1, tw: 2.2, th: 2.3, py: 1.15, arcade: false },
+    { kind: 'penlight-happi-rack', title: '무지개 펜라이트 & 5기생 머리띠 진열대 (2칸)', meta: '67×65 순수 1× · 원작 내부 2단 발광 펜라이트 & 4인 머리띠', span: 2, tw: 3, th: 2.8, py: 1.65, arcade: true },
+    { kind: 'nene-beetle-shelf', title: '네네 · 풍뎅이 티셔츠 & 버터샌드 선반 (2칸)', meta: '54×59 순수 1× · 원작 풍뎅이 티셔츠·!!! 간판·복숭아 젤리', span: 2, tw: 3, th: 2.6, py: 1.48, arcade: true },
+    { kind: 'lamy-sake-chiller', title: '라미 · 설야월 사케 냉장고 & 유키민 (2칸)', meta: '59×72 순수 1× · 눈꽃 라벨 파란 사케병 + 상단 유키민 인형', span: 2, tw: 3, th: 3.0, py: 1.85, arcade: true },
+    { kind: 'botan-ramen-stand', title: '보탄 · 흰 사자 컵라면 & 바구니대 (2칸)', meta: '65×40 순수 1× · 흰 사자 엠블럼 컵라면 탑·전기포트·장바구니', span: 2, tw: 3, th: 2.2, py: 1.05, arcade: true },
+    { kind: 'polka-popcorn-cart', title: '폴카 · 서커스 팝콘 수레 (2칸)', meta: '61×60 순수 1× · 붉은-크림 서커스 캐노피 & 황금 팝콘 마차', span: 2, tw: 3, th: 2.6, py: 1.50, arcade: false },
+    { kind: 'wooden-sword-barrel', title: '목도(木刀) & 포스터 오크통 (1칸)', meta: '31×48 순수 1× · 원작 입구 좌측 목검·라이브 포스터 통', span: 1, tw: 2, th: 2.3, py: 1.15, arcade: true },
+    { kind: 'mart-checkout-counter', title: '네포라보 계산대 & 메달 교환 카운터 (2칸)', meta: '58×51 순수 1× · 레트로 계산기·선물백·장바구니 카운터', span: 2, tw: 3, th: 2.4, py: 1.25, arcade: true },
+    { kind: 'crown-banner-lamp', title: '왕관 배너 공원 가로등 (1칸)', meta: '24×55 순수 1× · 원작 우측 파란 왕관 깃발 가로등 + 난광', span: 1, tw: 2, th: 2.5, py: 1.38, arcade: false },
+    { kind: 'mart-park-bench', title: '하모니 가든 공원 벤치 (2칸)', meta: '64×23 순수 1× · 컴팩트한 원목·주철 휴식 벤치', span: 2, tw: 3, th: 1.8, py: 0.65, arcade: false },
+    { kind: 'mart-park-tree', title: '하모니 가든 공원 그늘 나무 (1칸)', meta: '65×66 순수 1× · 풍성한 초록 수관 & 꽃 화단 나무', span: 1, tw: 2.6, th: 2.8, py: 1.65, arcade: false },
+  ];
+
+  for (const it of items) {
+    makeCard(
+      pGrid, it.title, it.meta, Math.round(it.tw * 32), Math.round(it.th * 32), 2,
+      ctx => {
+        for (let ty = 0; ty < Math.ceil(it.th); ty++) {
+          for (let tx = 0; tx < Math.ceil(it.tw); tx++) {
+            if (it.arcade) drawMarketArcadeTile(ctx, tx, ty);
+            else drawMarketGrassTile(ctx, tx, ty);
+          }
+        }
+        drawMarketProp(ctx, it.kind, (it.tw - it.span) / 2, it.py, it.span);
+      }
+    );
+  }
+
+  window._MK_SHEET_READY = true;
+});
+</script>
+</html>
