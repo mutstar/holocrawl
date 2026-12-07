@@ -17,7 +17,7 @@ function buildLoadingDock(seed, ending) {
     const vaultMouth = {x: vault.entry.x - 1, y: vault.entry.y + 1, width: 3, depth: 2};
     const reserved = [shutterArea, vault, vaultMouth];
     const random = StreetGen.random(`${map.seed}:dock-sites`);
-    const lift = findDockSite(map, 11, 5, reserved, anchors, random);
+    const lift = findDockSite(map, 11, 5, reserved, anchors, random, [1, 5]);
     if (!lift) continue;
     const warehouse = findDockSite(map, 8, 5, [...reserved, lift], anchors, random);
     if (!warehouse) continue;
@@ -55,7 +55,7 @@ function dockClear({w, h, cells}, {x, y, width, depth}) {
   return true;
 }
 
-function findDockSite(map, width, depth, reserved, anchors, random) {
+function findDockSite(map, width, depth, reserved, anchors, random, roofSpan = null) {
   const {w, h, cells} = map;
   let best;
   for (let y = 3; y < h - depth - 1; y++) for (let x = 2; x < w - width - 1; x++) {
@@ -65,7 +65,12 @@ function findDockSite(map, width, depth, reserved, anchors, random) {
     const north = (y - 1) * w + x;
     if (cells.subarray(north, north + width).some(tile => tile !== StreetGen.WALL)) continue;
     if (!dockClear(map, {x: x - 1, y, width: width + 2, depth: depth + 1})) continue;
-    const rank = random();
+    let roofPenalty = 0;
+    if (roofSpan) {
+      const roofRow = (y - 2) * w + x + roofSpan[0];
+      if (cells.subarray(roofRow, roofRow + roofSpan[1]).some(tile => tile !== StreetGen.WALL)) roofPenalty = 10;
+    }
+    const rank = roofPenalty + random();
     if (!best || rank < best.rank) best = {x, y, width, depth, rank};
   }
   return best;
@@ -73,12 +78,15 @@ function findDockSite(map, width, depth, reserved, anchors, random) {
 
 function drawLoadingDock(layer, art, {map, lift, warehouse, shutter, vault}, deepWater, gardenSprites, archiveConcrete) {
   const draw = (sprite, zone, dx, dy) => layer.drawImage(art[sprite], zone.x * 32 + dx, zone.y * 32 + dy);
-  draw('railsTowardLift', lift, 80, 24);
-  draw('freightLift', lift, 32, -32);
+  const forkliftOffsetY = art.forklift.height > 32 ? 64 - (art.forklift.height - 32) + 8 : 64;
+  const useWallTop = typeof STAGE_FORGE_ENABLED === 'undefined' || STAGE_FORGE_ENABLED;
+
+  draw('railsTowardLift', lift, 80, useWallTop ? 0 : 24);
+  draw('freightLift', lift, 32, useWallTop ? -art.freightLift.height : -32);
   draw('hoistControls', lift, 192, -32);
   draw('forkliftCharger', lift, 288, -32);
   draw('stagingMark', lift, 240, 56);
-  draw('forklift', lift, 256, 64);
+  draw('forklift', lift, 256, forkliftOffsetY);
 
   draw('warehouseOpening', warehouse, 96, 128);
   draw('sceneryPallet', warehouse, 32, 0);
@@ -86,7 +94,7 @@ function drawLoadingDock(layer, art, {map, lift, warehouse, shutter, vault}, dee
   draw('cargoCrate', warehouse, 32, 96);
 
   draw('stagingMark', shutter, 96, 28);
-  draw('warehouseShutter', shutter, 32, -32);
+  draw('warehouseShutter', shutter, 32, useWallTop ? -art.warehouseShutter.height : -32);
   draw('inspectionWindow', shutter, 192, -32);
   draw('palletScale', shutter, 224, 22);
   draw('cargoCrate', shutter, 128, 32);

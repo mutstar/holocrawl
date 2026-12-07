@@ -2,6 +2,18 @@
 
 “네온 하던 거 이어서”라고 하면 `git rev-parse --git-path neon-session.txt`가 가리키는 로컬 메모에서 마지막 Astra 세션 ID를 확인한다. 그 세션의 마지막 요청과 완료 내역을 로컬 변경 및 GitHub 커밋과 대조하고, 남은 작업부터 이어간다. 네온이 세션을 옮겼다면 같은 프로젝트의 최신 작업 기록을 찾아 로컬 메모를 갱신한다.
 
+## 2026-12-07 홀로돌죽 진행 위치
+
+- **B그룹 JP 메인 던전 고정지형 5종(`fantasy`·`wheel`·`market`·`holox`·`dev`) 커밋·푸시 완료 (`d35e0f9d` on `origin/main`)** — 메인 던전 1–14층 거리 4종 + JP 고정지형 10/10 전량 Full Astra 순정 1× 16비트 표준 완주!
+- **방송 지하무대 1–5층 (`broadcast-stage01`) 코어 구역 Full Astra 순정 1× (46종) + 16비트 벽·바닥·문 전면 업그레이드 완료·승인**:
+  - 기존 구 코드 사각형 시안을 전면 교체하여 **46종 순정 1× 16비트 DCSS 스프라이트**(`assets/forge/*.png`, `astra_batch.mjs` 8병렬, `pixel_look.py cast --colors 32`, 정면 직교 투영·빈 가구 원칙·무보정 1×) 및 **정수 2× 확대 프리뷰**(`preview.js`)·**전용 시트**([sheet.html](holocrawl-0341/preview/broadcast-stage01/sheet.html))·**소품 시트**([props.html](holocrawl-0341/preview/broadcast-stage01/props.html)) 구축:
+    1. **1–2층 리허설 스튜디오 (22종)**: 16비트 플루티드 흡음 패널 벽 + 따뜻한 단풍목 리허설 무대 판자(브라스 에이프런·조명 워시) + 차분한 대형 콘크리트 슬래브 바닥 + 벽 매립 5종(`studio_wall_window`·`rack`·`shutter`·`patch_panel`·`charging_shelf`) + 유리 방송실(`studio_monitor_trio`·`studio_mixing_console`·`studio_boom_mic_monitor` + 시안 반사 유리·아쿠스틱 러그) + 카메라 리허설 세트(`studio_countdown_panel` `00:52`·퀴즈 연단 3색·이동 레일 방송 카메라) + 소품 보관실 7종(`studio_backdrop_rack`·`flight_case`·`cloth_stack`·`portable_lamp`·`wood_crate`·`color_bins`·`cable_reel`) + `studio_script_stand`·`studio_vocal_partition`.
+    2. **3–4층 무대 설비층 (13종)**: 16비트 리벳 철제 격벽 + 차분한 산업 콘크리트 대형 판석 + 16비트 리벳 철제 설비문 + 조명 제어실(`equip_lighting_rack` 5연 모니터·`equip_lighting_desk` DMX 콘솔·바닥 케이블 그레이트) + 고압 분전함·동관 배관·노출 케이블 매립 덕트 + 벽면 밀착 무대 승강기(`equip_stage_lift` `90×23` 바닥 돌출 0px) & 트러스 카트(`equip_truss_cart`) + 벽 장식 3종(`equip_wall_fan`·`curtain_roll`·`power_lever`) + 조명 정비 구역(`equip_wall_ladder`·`equip_spotlight_workbench`) + 6×4 보조 작업장 소품 3종(`work_flight_case_pair`·`work_cable_spool`·`work_stage_lamp`).
+    3. **5층 지하 세트 하역장 (11종)**: 16비트 강화 하역 콘크리트 벽·스틸 범퍼 레일·슬레이트 하단 웨인스콧 + 차분한 하역 콘크리트 판석 + 16비트 안전띠 철제 방화문 + **벽 윗면 일체형 대형 지하 화물 리프트(`dock_freight_lift` `90×54`, 바닥 돌출 0px · 상부 권상 윈치 기계실 + `y-2` 벽체 우선 배치)**·호이스트 제어함(`dock_hoist_controls`)·지게차 충전기(`dock_forklift_charger`)·전동 지게차(`dock_forklift`) + 세트 보관창고(`dock_scenery_pallet`·`dock_cargo_crate`) + **벽 윗면 일체형 금지된 굿즈 창고 격리 셔터(`dock_goods_shutter` `84×44`, 바닥 돌출 0px · 상부 롤러 드럼 하우징·붉은 제한등)**·검수 창구(`dock_inspection_window`)·파렛트 저울(`dock_pallet_scale`) + 벽 장식 2종(`dock_wall_bumpers`·`dock_strap_rack`).
+    4. **5층 대형 보상 고정지형 14종 & 공용 모듈 호환성 100% 보존**: `dockArt.endingBaseWallTile` 분리 제공으로 14종 보상 고정지형(`ending-walls.js`) 음영 캘리브레이션 완전 유지, `wall-decoration.js` API 무변경(`city-street-dcss01` 교차 로드 무오류).
+  - **Playwright 검증 완료**: 46/46 순정 1× 로드, **5개 층 × 40시드 = 200/200 맵**(`validation.ok`, `doors > 0`, `path > 0`, `failures: []`), `?art=code` 폴백(`forgeCount: 0`), `sheet.html`·`props.html`·`city-street-dcss01` 교차 로드 전원 `errors: []`, `badResp: []`.
+- **다음 작업 후보**: 잔여 구 코드 시안 Full Astra 순정 1× 업그레이드 순차 진행 (**코요리의 비밀 연구소 1–3층 `forbidden-goods01`** → **커튼콜 1–5층 `curtain-call01`** → **끝나지 않는 앙코르 1–3층 `encore01`**, 또는 필요 시 5층 보상 고정지형 14종 2차 업그레이드).
+
 ## 2026-12-06 홀로돌죽 진행 위치
 
 - **집 PC `codex-astra` MCP + 6–8병렬 배치 러너 (`astra_batch.mjs`) 구축 완료**: Antigravity 단일 MCP 서버 호출 직렬화 병목(장당 33초 직렬)을 우회하기 위해 [astra_batch.mjs](holocrawl-0341/scripts/sprite-forge/astra_batch.mjs) (`--concurrency 6~8`, `--ignore-user-config`, `-c service_tier="priority"`) 및 `codex-astra` 플러그인 `codex_exec_batch` 툴 구축 → **실측 13종 72.7초 / 7종 36.2초(장당 실효 5.2–5.6초 · 6배 가속)** 달성.

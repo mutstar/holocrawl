@@ -1,9 +1,15 @@
-function createStudioProps() {
-  function prop(name, width, height, draw) {
+function createStudioProps(forgeMap = {}) {
+  function prop(name, width, height, draw, forgeKey, offsetY = 0) {
     const tile = document.createElement('canvas');
     tile.width = width * 32;
     tile.height = height * 32;
     const ctx = tile.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    const img = forgeKey && forgeMap[forgeKey];
+    if (img) {
+      drawStageForgeCentered(ctx, img, 0, 0, tile.width, tile.height, offsetY);
+      return {name, width, height, tile};
+    }
     const paint = (color, x, y, w, h) => {
       ctx.fillStyle = color;
       ctx.fillRect(x, y, w, h);
@@ -51,7 +57,8 @@ function createStudioProps() {
       p('#a5a496', 60, 23, 8, 2);
       p('#263036', 8, 26, 112, 2);
       p('#667376', 10, 26, 108, 1);
-    }),
+    }, 'studio_mixing_console', 1),
+
     prop('패치 패널과 연결선', 3, 1, p => {
       recess(p, 96);
       p('#4d5b61', 8, 8, 80, 14);
@@ -80,7 +87,8 @@ function createStudioProps() {
         p(color, left + 1, bottom - 1, 2, 2);
         p(color, right - 1, bottom - 1, 2, 2);
       }
-    }),
+    }, 'studio_patch_panel', 2),
+
     prop('인이어·무선 마이크 충전 선반', 3, 1, p => {
       recess(p, 96);
       p('#28353d', 8, 8, 80, 19);
@@ -107,7 +115,8 @@ function createStudioProps() {
         p('#303f45', x + 3, 17, 4, 1);
         p(lamp, x + 4, 23, 2, 1);
       }
-    }),
+    }, 'studio_charging_shelf', 2),
+
     prop('리허설 카운트다운 패널', 2, 1, p => {
       recess(p, 64);
       p('#362829', 9, 9, 46, 15);
@@ -120,7 +129,7 @@ function createStudioProps() {
         }
       }
       for (const y of [14, 18]) p('#d37e69', 31, y, 1, 1);
-    }),
+    }, 'studio_countdown_panel', 1),
   ];
 
   const ground = [
@@ -136,7 +145,8 @@ function createStudioProps() {
       p('#505f67', 42, 17, 13, 3);
       p('#405059', 40, 20, 17, 4);
       p('#1c262d', 42, 21, 13, 2);
-    }),
+    }, 'studio_boom_mic_monitor', 1),
+
     prop('대본 보면대', 1, 1, p => {
       p('#22282c', 6, 28, 20, 2);
       p('#303941', 8, 26, 16, 2);
@@ -149,7 +159,8 @@ function createStudioProps() {
         p('#79796c', 18, y, 5, 1);
       }
       p('#77838a', 7, 15, 19, 1);
-    }),
+    }, 'studio_script_stand', 1),
+
     prop('보컬 흡음 파티션', 2, 1, p => {
       p('#25292e', 4, 26, 56, 3);
       for (const [x, y] of [[5, 6], [23, 3], [41, 6]]) {
@@ -159,14 +170,20 @@ function createStudioProps() {
         for (let row = y + 5; row < y + 17; row += 3) p('#5c5970', x + 3, row, 11, 1);
         p('#777a80', x + 3, y + 18, 11, 1);
       }
-    }),
+    }, 'studio_vocal_partition', 1),
+
     prop('출연자 위치 테이프', 1, 1, p => {
-      p('#c7a46f', 8, 9, 7, 2);
-      p('#c7a46f', 8, 9, 2, 7);
-      p('#95b3a5', 19, 22, 7, 2);
-      p('#95b3a5', 24, 17, 2, 7);
-      p('#e5c99e', 8, 9, 5, 1);
-      p('#bed0bd', 22, 22, 4, 1);
+      // Crisp 16-bit woven stage gaffer L-marks (amber + mint)
+      p('#231d17', 7, 8, 9, 4);
+      p('#231d17', 7, 8, 4, 9);
+      p('#c8a264', 8, 9, 7, 2);
+      p('#c8a264', 8, 9, 2, 7);
+      p('#ebd29f', 8, 9, 6, 1);
+      p('#1b2624', 18, 21, 9, 4);
+      p('#1b2624', 23, 16, 4, 9);
+      p('#86b5a5', 19, 22, 7, 2);
+      p('#86b5a5', 24, 17, 2, 7);
+      p('#c6e3d7', 20, 22, 5, 1);
     }),
   ];
   return {wall, ground};

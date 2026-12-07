@@ -59,7 +59,8 @@ function drawStageWorkAreas(layer, areas, templates) {
   }
 }
 
-function createStageWorkAreaArt(art, equipment, dock) {
+function createStageWorkAreaArt(art, equipment, dock, forgeMap = {}) {
+  const useForge = Boolean(forgeMap.work_flight_case_pair && forgeMap.work_cable_spool && forgeMap.work_stage_lamp);
   const sprite = (width, height, draw) => art.sprite(width, height, ctx => draw((color, x, y, w, h) => {
     ctx.fillStyle = color;
     ctx.fillRect(x, y, w, h);
@@ -68,52 +69,80 @@ function createStageWorkAreaArt(art, equipment, dock) {
     p(base, 4, 5, 184, 118);
     p(edge, 4, 122, 184, 2);
     p(edge, 4, 5, 184, 2);
+    p(edge, 4, 5, 2, 119);
+    p(edge, 186, 5, 2, 119);
     for (const x of [4, 167]) for (const y of [5, 121]) {
       p(mark, x, y, 21, 2);
       p(mark, x === 4 ? x : x + 19, y === 5 ? y : y - 13, 2, 15);
     }
+    for (const x of [34, 66, 98, 130]) {
+      p(edge, x, 6, 14, 1);
+      p(edge, x, 121, 14, 1);
+    }
     for (const x of [8, 55, 110, 158]) {
-      p('#332e2a70', x + 7, 6, 4, 2);
-      p('#332e2a70', x, 121, 6, 2);
+      p('#221f1c66', x + 7, 6, 4, 2);
+      p('#221f1c66', x, 121, 6, 2);
     }
   });
-  const blue = mat('#53626a68', '#737e8290', '#9a9f92');
-  const green = mat('#61684f70', '#80816b90', '#a29d75');
-  const amber = mat('#7b644357', '#89755690', '#ad925b');
+  const blue = mat('rgba(64, 82, 92, 0.34)', 'rgba(115, 132, 140, 0.52)', '#b0bbb0');
+  const green = mat('rgba(82, 92, 66, 0.34)', 'rgba(128, 134, 108, 0.52)', '#b9b484');
+  const amber = mat('rgba(116, 90, 56, 0.30)', 'rgba(146, 122, 84, 0.52)', '#cfb06e');
 
-  const casePair = sprite(64, 32, p => {
-    for (const [x, y, w] of [[4, 10, 29], [33, 5, 27]]) {
-      p('#302c29', x - 1, y + 15, w + 3, 5);
-      p('#242a2c', x, y, w, 18);
-      p('#4c5659', x + 2, y, w - 4, 6);
-      p('#7c8684', x, y + 6, w, 2);
-      p('#3e494c', x + 1, y + 12, w - 2, 4);
-      p('#a19e88', x + 5, y + 7, 3, 5);
-      p('#a19e88', x + w - 8, y + 7, 3, 5);
-      p('#272e30', x + 11, y + 9, 7, 3);
-    }
-  });
-  const spool = sprite(32, 32, p => {
-    p('#302b27', 4, 25, 24, 4);
-    p('#514536', 6, 8, 20, 18);
-    p('#937f60', 7, 7, 18, 6);
-    p('#af9970', 10, 6, 12, 2);
-    p('#29343a', 9, 13, 14, 11);
-    for (const x of [10, 14, 18, 22]) p('#526267', x, 13, 1, 9);
-    p('#866b4d', 7, 24, 18, 3);
-    p('#b08d55', 20, 22, 6, 2);
-    p('#b08d55', 25, 22, 2, 5);
-  });
-  const lamp = sprite(32, 32, p => {
-    p('#302c29', 4, 26, 24, 3);
-    p('#282f33', 7, 18, 21, 8);
-    p('#666d69', 11, 15, 11, 9);
-    p('#272e33', 5, 7, 22, 12);
-    p('#687277', 6, 7, 20, 5);
-    p('#a9aa85', 7, 9, 6, 8);
-    p('#d1be8d', 7, 10, 2, 6);
-    p('#3f494e', 16, 12, 9, 5);
-  });
+  const casePair = useForge
+    ? art.sprite(64, 32, ctx => {
+        ctx.fillStyle = 'rgba(18, 20, 18, 0.45)';
+        ctx.fillRect(4, 25, 56, 5);
+        drawStageForgeGrounded(ctx, forgeMap.work_flight_case_pair, 32, 29);
+      })
+    : sprite(64, 32, p => {
+        for (const [x, y, w] of [[4, 10, 29], [33, 5, 27]]) {
+          p('#302c29', x - 1, y + 15, w + 3, 5);
+          p('#242a2c', x, y, w, 18);
+          p('#4c5659', x + 2, y, w - 4, 6);
+          p('#7c8684', x, y + 6, w, 2);
+          p('#3e494c', x + 1, y + 12, w - 2, 4);
+          p('#a19e88', x + 5, y + 7, 3, 5);
+          p('#a19e88', x + w - 8, y + 7, 3, 5);
+          p('#272e30', x + 11, y + 9, 7, 3);
+        }
+      });
+
+  const spool = useForge
+    ? art.sprite(32, 32, ctx => {
+        ctx.fillStyle = 'rgba(18, 20, 18, 0.45)';
+        ctx.fillRect(3, 26, 26, 4);
+        drawStageForgeGrounded(ctx, forgeMap.work_cable_spool, 16, 29);
+      })
+    : sprite(32, 32, p => {
+        p('#302b27', 4, 25, 24, 4);
+        p('#514536', 6, 8, 20, 18);
+        p('#937f60', 7, 7, 18, 6);
+        p('#af9970', 10, 6, 12, 2);
+        p('#29343a', 9, 13, 14, 11);
+        for (const x of [10, 14, 18, 22]) p('#526267', x, 13, 1, 9);
+        p('#866b4d', 7, 24, 18, 3);
+        p('#b08d55', 20, 22, 6, 2);
+        p('#b08d55', 25, 22, 2, 5);
+      });
+
+  const lamp = useForge
+    ? art.sprite(32, 32, ctx => {
+        ctx.fillStyle = 'rgba(18, 20, 18, 0.45)';
+        ctx.fillRect(4, 26, 24, 4);
+        paintStageRadialGlow(ctx, 14, 14, 15, 'rgba(255, 198, 92, 0.24)', 'rgba(220, 152, 62, 0.06)');
+        drawStageForgeGrounded(ctx, forgeMap.work_stage_lamp, 16, 29);
+      })
+    : sprite(32, 32, p => {
+        p('#302c29', 4, 26, 24, 3);
+        p('#282f33', 7, 18, 21, 8);
+        p('#666d69', 11, 15, 11, 9);
+        p('#272e33', 5, 7, 22, 12);
+        p('#687277', 6, 7, 20, 5);
+        p('#a9aa85', 7, 9, 6, 8);
+        p('#d1be8d', 7, 10, 2, 6);
+        p('#3f494e', 16, 12, 9, 5);
+      });
+
   const prop = (sprite, dx, dy, walkable = false) => ({sprite, dx, dy, walkable});
 
   return {

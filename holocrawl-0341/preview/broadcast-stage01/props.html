@@ -2,6 +2,7 @@
 <html lang="ko">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
 <title>방송 지하무대 1~2층 · 소품</title>
 <style>
   * { box-sizing: border-box; }
@@ -18,31 +19,35 @@
   @media (max-width: 760px) { .samples { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
 <main>
-  <h1>방송 지하무대 1~2층 · 소품 시안</h1>
+  <h1>방송 지하무대 1~2층 · 소품 시안 (Full Astra Pure-1×)</h1>
   <h2>벽 매립</h2>
   <div class="samples" id="wall"></div>
   <h2>리허설 무대</h2>
   <div class="samples" id="ground"></div>
 </main>
-<script src="studio-props.js?v=2"></script>
+<script src="stage-forge.js?v=1"></script>
+<script src="studio-props.js?v=3"></script>
 <script>
-  for (const [kind, props] of Object.entries(createStudioProps())) {
-    const section = document.getElementById(kind);
-    for (const {name, width, height, tile} of props) {
-      const figure = document.createElement('figure');
-      const sprite = document.createElement('div');
-      sprite.className = 'sprite';
-      tile.style.width = tile.width * 2 + 'px';
-      tile.setAttribute('aria-hidden', 'true');
-      sprite.append(tile);
-      const caption = document.createElement('figcaption');
-      caption.textContent = name;
-      const dimensions = document.createElement('small');
-      dimensions.textContent = width + '×' + height + '칸';
-      caption.append(dimensions);
-      figure.append(sprite, caption);
-      section.append(figure);
+  (async () => {
+    const forgeMap = await loadStageForgeSprites();
+    for (const [kind, props] of Object.entries(createStudioProps(forgeMap))) {
+      const section = document.getElementById(kind);
+      for (const {name, width, height, tile} of props) {
+        const figure = document.createElement('figure');
+        const sprite = document.createElement('div');
+        sprite.className = 'sprite';
+        tile.style.width = tile.width * 2 + 'px';
+        tile.setAttribute('aria-hidden', 'true');
+        sprite.append(tile);
+        const caption = document.createElement('figcaption');
+        caption.textContent = name;
+        const dimensions = document.createElement('small');
+        dimensions.textContent = width + '×' + height + '칸';
+        caption.append(dimensions);
+        figure.append(sprite, caption);
+        section.append(figure);
+      }
     }
-  }
+  })();
 </script>
 </html>

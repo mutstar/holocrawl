@@ -16,21 +16,22 @@
   };
   const query = new URLSearchParams(location.search);
   const useArchiveConcrete = query.get('material') === 'concrete';
-  const [atlas, rects, planes, up, down, deepWater, gardenSprites, archiveConcrete] = await Promise.all([
+  const [atlas, rects, planes, up, down, deepWater, gardenSprites, archiveConcrete, forgeMap] = await Promise.all([
     load(wallRoot + 'wall22.png'), json(wallRoot + 'rects121.json'), json(wallRoot + 'planes121.json'),
     load(stairsRoot + 'crawl-stairs-up-mirrored32.png'), load(stairsRoot + 'crawl-stairs-down-mirrored32.png'),
     load('../native-water02/assets/water-deep128.png'), load('garden-scenery.png?v=4'),
     useArchiveConcrete ? load('archive-concrete.png') : null,
+    typeof loadStageForgeSprites === 'function' ? loadStageForgeSprites() : Promise.resolve({}),
   ]);
-  const art = createStudioArt(atlas, rects, planes);
+  const art = createStudioArt(atlas, rects, planes, forgeMap);
   const bayArt = ['window', 'rack', 'shutter'].map(art.wallBay);
-  const equipment = createStudioProps();
-  const glassStudio = createGlassStudioArt(art, equipment.wall[0], equipment.ground[0]);
-  const vaultArt = createStudioVaultArt(art, equipment);
-  const equipmentArt = createEquipmentFloorArt(art, atlas, rects, planes);
-  const dockArt = createLoadingDockArt(art, atlas, rects, planes);
+  const equipment = createStudioProps(forgeMap);
+  const glassStudio = createGlassStudioArt(art, equipment.wall[0], equipment.ground[0], forgeMap);
+  const vaultArt = createStudioVaultArt(art, equipment, forgeMap);
+  const equipmentArt = createEquipmentFloorArt(art, atlas, rects, planes, forgeMap);
+  const dockArt = createLoadingDockArt(art, atlas, rects, planes, forgeMap);
   const endingWallTile = createEndingWallArt(art.sprite, planes);
-  const workAreaArt = createStageWorkAreaArt(art, equipmentArt, dockArt);
+  const workAreaArt = createStageWorkAreaArt(art, equipmentArt, dockArt, forgeMap);
   const doors = {studio: art.doors[0], ...createStageDoorArt(art.sprite)};
   const studioWallChoices = [
     {id: 'window', name: '매립형 조정실 창', sprite: bayArt[0], weight: 5},
@@ -169,7 +170,10 @@
             const dx = x - endingVault.x, dy = y - endingVault.y;
             const {ending} = endingVault;
             const doorway = dy === ending.depth-1 && Math.abs(dx-ending.entry.x) <= 1;
-            if (!doorway && endingTile(ending,dx,dy) === '#') tile = endingWallTile(ending.id,tile,mask,dx);
+            if (!doorway && endingTile(ending,dx,dy) === '#') {
+              const baseForEnding = surface.endingBaseWallTile ? surface.endingBaseWallTile(mask, x, y) : tile;
+              tile = endingWallTile(ending.id, baseForEnding, mask, dx);
+            }
           }
         } else {
           const platform = isPlatform(x, y);
@@ -207,9 +211,35 @@
     const isPlatform = (x, y) => stages.some(stage => x >= stage.x && x < stage.x + stage.width
       && y >= stage.y && y < stage.y + 4);
     const source = renderBase(next, art, doors.studio, isPlatform, wallDecorations, reserved, layer => {
-      layer.fillStyle = '#bf9c70';
+      for (const stage of stages) {
+        const sx = stage.x * 32, sy = stage.y * 32, sw = stage.width * 32, sh = 4 * 32;
+        if (typeof STAGE_FORGE_ENABLED === 'undefined' || STAGE_FORGE_ENABLED) {
+          // Crisp brushed dark-oak & brass rehearsal stage apron trim + warm overhead stage wash
+          layer.fillStyle = '#2d2017';
+          layer.fillRect(sx, sy + sh - 3, sw, 3);
+          layer.fillStyle = '#b49265';
+          layer.fillRect(sx + 1, sy + sh - 3, sw - 2, 1);
+          layer.fillStyle = '#2d2017';
+          layer.fillRect(sx, sy, 2, sh);
+          layer.fillRect(sx + sw - 2, sy, 2, sh);
+          paintStageRadialGlow(layer, sx + sw / 2, sy + sh * 0.45, sw * 0.52,
+            'rgba(255, 224, 162, 0.12)', 'rgba(220, 182, 118, 0.04)');
+        }
+      }
       for (const {x, y} of stageMarks) {
-        for (const dx of [6, 82]) layer.fillRect(x * 32 + dx, y * 32 + 103, 6, 2);
+        if (typeof STAGE_FORGE_ENABLED === 'undefined' || STAGE_FORGE_ENABLED) {
+          for (const dx of [6, 80]) {
+            layer.fillStyle = '#2a2018';
+            layer.fillRect(x * 32 + dx - 1, y * 32 + 101, 10, 4);
+            layer.fillStyle = '#d4ae6d';
+            layer.fillRect(x * 32 + dx, y * 32 + 102, 8, 2);
+            layer.fillStyle = '#f2da9f';
+            layer.fillRect(x * 32 + dx, y * 32 + 102, 6, 1);
+          }
+        } else {
+          layer.fillStyle = '#bf9c70';
+          for (const dx of [6, 82]) layer.fillRect(x * 32 + dx, y * 32 + 103, 6, 2);
+        }
       }
       if (booth) layer.drawImage(glassStudio, booth.x * 32, booth.y * 32);
       for (const [kind, site] of Object.entries(vaults)) {
@@ -322,7 +352,7 @@
     const point = points[focus] || map.start;
     const endingScale = points.ending && Math.min(1, field.width / ((points.ending.width + 4) * 32),
       field.height / ((points.ending.depth + 4) * 32));
-    const scale = overview ? .25 : focus === 'ending' ? endingScale : focus === 'ward-doors' ? 2 : 1.5;
+    const scale = overview ? .25 : focus === 'ending' ? endingScale : 2;
     const width = map.w * 32 * scale;
     const height = map.h * 32 * scale;
     const offset = (coordinate, screen, extent) => {
@@ -428,6 +458,7 @@
     if (seed !== originalSeed) params.set('pool','14');
     if (reviewPaths.length && routeToggle.checked) params.set('routes', '1');
     if (useArchiveConcrete) params.set('material','concrete');
+    if (typeof STAGE_FORGE_ENABLED !== 'undefined' && !STAGE_FORGE_ENABLED) params.set('art', 'code');
     history.replaceState(null, '', '?' + params);
     const props = isDock ? '화물 리프트, 세트 보관창고, 금지된 굿즈 창고 셔터'
       : isEquipment ? '조명 제어, 매립 덕트, 승강기, 조명 정비 구역' : '목재 리허설 바닥과 흡음 패널 벽';
@@ -485,7 +516,12 @@
     history.replaceState(null, '', '?' + params);
     draw();
   };
+  window.STAGE_PREVIEW_API = {
+    renderFloor,
+    getForgeCount: () => Object.keys(forgeMap || {}).length,
+  };
   refresh();
+  window.STAGE_PREVIEW_READY = true;
 })().catch(error => {
   document.getElementById('status').textContent = '미리보기를 불러오지 못했습니다.';
   console.error(error);

@@ -12,19 +12,27 @@ function createStageDoorArt(sprite) {
         const x = inset + column;
         const top = archTop(column);
         const opening = openingTop(column);
+        const isOuter = column === 0 || column === frame.w - 1;
+        if (!palette.continuousRim && isOuter) {
+          paint('#111417', x, top, 1, frame.h - top);
+          continue;
+        }
         paint(palette.jamb, x, top, 1, frame.h - top);
-        paint(palette.trim, x, top + 1, 1, opening - top - 1);
+        paint(palette.trim, x, top + 1, 1, Math.max(0, opening - top - 1));
         let rimHeight = 1;
         if (palette.continuousRim) {
           const outer = column < frame.w/2 ? column-1 : column+1;
           rimHeight = outer<0 || outer>=frame.w ? frame.h-top : Math.max(1,archTop(outer)-top+1);
         }
         paint(palette.edge, x, top, 1, rimHeight);
+        if (!palette.continuousRim && column < frame.w / 2 && top + 1 < opening) {
+          paint(palette.hi || palette.edge, x, top + 1, 1, 1);
+        }
       }
       for (const x of [inset + 1, inset + frame.w - 2]) {
         paint(palette.trim, x, 12, 1, 19);
         if (!palette.continuousRim) {
-          for (const y of [15, 26]) paint(palette.edge, x + (x < frame.canvasW / 2 ? 1 : -1), y, 1, 1);
+          for (const y of [15, 25]) paint(palette.edge, x + (x < frame.canvasW / 2 ? 1 : -1), y, 1, 1);
         }
       }
 
@@ -46,45 +54,56 @@ function createStageDoorArt(sprite) {
     });
   }
 
-  const equipment = door({edge: '#8e8678', trim: '#696357', jamb: '#4d4a43', plate: '#555149', seam: '#302c26'}, p => {
-    for (const x of [7, 18]) {
-      p('#3a3833', x, 8, 7, 20);
-      p('#6a6458', x, 8, 7, 1);
-      p('#5b574e', x + 1, 10, 5, 16);
-      for (const y of [11, 14, 17]) {
-        p('#3b3831', x + 1, y, 5, 1);
-        p('#777063', x + 1, y + 1, 5, 1);
+  // 3-4F Industrial Steel Equipment Door — 16-bit riveted double panels, louvered vents & warm brass pull bars
+  const equipment = door(
+    {edge: '#a89f8e', hi: '#c5bca8', trim: '#726b5e', jamb: '#45423b', plate: '#534f47', seam: '#1e1c19'},
+    p => {
+      for (const x of [7, 18]) {
+        p('#252320', x, 7, 7, 21);
+        p('#7c7566', x, 7, 7, 1);
+        p('#5c574d', x + 1, 9, 5, 18);
+        p('#6b655a', x + 1, 9, 1, 16);
+        for (const y of [10, 13, 16]) {
+          p('#282622', x + 1, y, 5, 1);
+          p('#8d8676', x + 1, y + 1, 5, 1);
+        }
+        p('#9e9582', x + 1, 25, 1, 1);
+        p('#9e9582', x + 5, 25, 1, 1);
       }
-      p('#7e7668', x + 1, 25, 1, 1);
-      p('#7e7668', x + 5, 25, 1, 1);
+      p('#23211e', 11, 19, 4, 5);
+      p('#b89a64', 12, 20, 3, 2);
+      p('#e2c891', 12, 20, 2, 1);
+      p('#23211e', 17, 19, 4, 5);
+      p('#b89a64', 17, 20, 3, 2);
+      p('#e2c891', 18, 20, 2, 1);
     }
-    p('#35322d', 11, 20, 4, 4);
-    p('#9d8860', 12, 21, 3, 1);
-    p('#35322d', 17, 20, 4, 4);
-    p('#9d8860', 17, 21, 3, 1);
-  });
+  );
 
-  const dock = door({edge: '#aba99a', trim: '#77766a', jamb: '#494942', plate: '#57574f', seam: '#292d2b'}, p => {
-    for (const y of [8, 13, 24, 28]) {
-      p('#42453f', 6, y, 20, 1);
-      p('#67675a', 6, y + 1, 20, 1);
-    }
-    p('#2e322e', 6, 16, 20, 7);
-    for (const x of [6, 17]) {
-      p('#a18a56', x, 17, 9, 5);
-      for (const offset of [2, 7]) for (let row = 0; row < 5; row++) {
-        const left = x + offset - row;
-        p('#494739', Math.max(x, left), 17 + row, left < x ? 1 : 2, 1);
+  // 5F Heavy Underground Freight Blast Door — 16-bit riveted armor ribs + crisp yellow-black hazard stripe band
+  const dock = door(
+    {edge: '#bab6a4', hi: '#d6d2be', trim: '#7c7b6e', jamb: '#43443d', plate: '#54554d', seam: '#1a1d1c'},
+    p => {
+      for (const y of [7, 12, 24, 28]) {
+        p('#2c2f2b', 6, y, 20, 1);
+        p('#77786a', 6, y + 1, 20, 1);
       }
-      p('#beaa77', x + 4, 17, 3, 1);
-      p('#aaa595', x + 2, 26, 1, 1);
-      p('#aaa595', x + 6, 26, 1, 1);
+      p('#232624', 6, 15, 20, 8);
+      for (const x of [6, 17]) {
+        p('#c4a454', x, 16, 9, 6);
+        p('#e6c978', x, 16, 9, 1);
+        for (const offset of [2, 7]) for (let row = 0; row < 6; row++) {
+          const left = x + offset - row;
+          p('#2e2d24', Math.max(x, left), 16 + row, left < x ? 1 : 2, 1);
+        }
+        p('#c7c3b2', x + 2, 26, 1, 1);
+        p('#c7c3b2', x + 6, 26, 1, 1);
+      }
+      p('#262825', 12, 22, 3, 4);
+      p('#a8a694', 13, 22, 1, 3);
+      p('#262825', 17, 22, 3, 4);
+      p('#a8a694', 18, 22, 1, 3);
     }
-    p('#343630', 12, 22, 3, 3);
-    p('#858476', 13, 22, 1, 2);
-    p('#343630', 17, 22, 3, 3);
-    p('#858476', 18, 22, 1, 2);
-  });
+  );
 
   const enamel = {edge:'#a4b5a9', trim:'#889d90', jamb:'#536b66', plate:'#97aaa0', seam:'#4b6663', continuousRim:true};
   const ward = door(enamel, p => {

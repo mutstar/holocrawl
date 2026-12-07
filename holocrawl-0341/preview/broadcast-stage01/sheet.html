@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>방송 지하무대 1~5층 · 순정 1× 스프라이트 시트</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #14181e; color: #e4eaee; font: 14px/1.45 system-ui, sans-serif; }
+  main { max-width: 1240px; padding: 20px; margin: auto; }
+  header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  h1 { margin: 0; font-size: 22px; }
+  a { color: #9ec8dc; text-decoration: none; border: 1px solid #3c5160; padding: 4px 10px; border-radius: 4px; background: #1e2730; }
+  h2 { margin: 22px 0 10px; font-size: 16px; color: #b9ceda; border-bottom: 1px solid #2b3540; padding-bottom: 5px; }
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  figure { margin: 0; background: #1d232a; border: 1px solid #35414c; border-radius: 4px; overflow: hidden; }
+  .stage { display: grid; place-items: center; min-height: 112px; padding: 8px; background: #2c333b; }
+  img { display: block; image-rendering: pixelated; }
+  figcaption { padding: 7px 10px; font-size: 13px; }
+  code { color: #b2d2e2; font-size: 12px; }
+  small { display: block; color: #96a8b4; margin-top: 2px; }
+  #summary { color: #a7bac5; margin: 4px 0 14px; }
+  @media (max-width: 820px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+<main>
+  <header>
+    <h1>방송 지하무대 1~5층 · Full Astra 순정 1× 스프라이트 시트</h1>
+    <a href="index.html">← 지도로 돌아가기</a>
+  </header>
+  <p id="summary">불러오는 중…</p>
+  <div id="sections"></div>
+</main>
+<script src="stage-forge.js?v=4"></script>
+<script>
+  const LABELS = {
+    studio_wall_window: '매립형 조정실 창',
+    studio_wall_rack: '매립형 장비 랙',
+    studio_wall_shutter: '매립형 셔터',
+    studio_patch_panel: '패치 패널과 연결선',
+    studio_charging_shelf: '인이어·무선 마이크 충전 선반',
+    studio_mixing_console: '매립형 믹싱 콘솔',
+    studio_monitor_trio: '조정실 3연 프리뷰 모니터',
+    studio_countdown_panel: '리허설 카운트다운 패널 (00:52)',
+    studio_boom_mic_monitor: '붐 마이크와 바닥 모니터',
+    studio_script_stand: '대본 보면대',
+    studio_vocal_partition: '보컬 흡음 파티션',
+    studio_quiz_podium_teal: '퀴즈 출연자 연단 (청록)',
+    studio_quiz_podium_violet: '퀴즈 출연자 연단 (보라)',
+    studio_quiz_podium_amber: '퀴즈 출연자 연단 (호박)',
+    studio_dolly_camera: '이동 레일 방송 카메라',
+    studio_backdrop_rack: '세트 배경 패널 거치대',
+    studio_flight_case: '투어링 플라이트 케이스',
+    studio_cloth_stack: '접힌 무대 배경막 천',
+    studio_portable_lamp: '이동식 프레넬 삼각대 조명',
+    studio_wood_crate: '소품용 목재 상자',
+    studio_color_bins: '적재형 소품 보관함',
+    studio_cable_reel: '방송 케이블 드럼 릴',
+    equip_lighting_rack: '조명 제어실 5연 모니터 랙',
+    equip_lighting_desk: 'DMX 조명 디머 제어 콘솔',
+    equip_cable_junction: '고압 케이블 분전함',
+    equip_stage_lift: '무대 설비 승강기 셔터 베이',
+    equip_truss_cart: '조명 트러스 적재 카트',
+    equip_wall_fan: '매립 환기팬',
+    equip_curtain_roll: '무대막 보관 롤',
+    equip_power_lever: '전원 차단 레버',
+    equip_wall_ladder: '벽걸이 접이식 정비 사다리',
+    equip_spotlight_workbench: '조명 분해 정비 작업대',
+    work_flight_case_pair: '장비 플라이트 케이스 한 쌍',
+    work_cable_spool: '무대 전력 케이블 드럼',
+    work_stage_lamp: '바닥 거치형 PAR 무대 조명',
+    dock_freight_lift: '대형 지하 화물 리프트',
+    dock_goods_shutter: '금지된 굿즈 창고 격리 셔터',
+    dock_hoist_controls: '호이스트 제어 패널',
+    dock_forklift_charger: '지게차 충전 스테이션',
+    dock_inspection_window: '하역 검수 창구·송장 카운터',
+    dock_wall_bumpers: '벽면 충격 방지대',
+    dock_strap_rack: '화물 고정 스트랩 걸이',
+    dock_forklift: '창고 전동 지게차',
+    dock_scenery_pallet: '무대 세트 적재 파렛트',
+    dock_cargo_crate: '강화 목재 화물 상자',
+    dock_pallet_scale: '바닥 파렛트 저울',
+  };
+
+  const SECTION_META = [
+    ['studioWall', '1~2층 리허설 스튜디오 · 벽 매립 및 조정실 장비 (8종)'],
+    ['studioStage', '1~2층 리허설 스튜디오 · 무대·리허설 세트·소품 보관실 (14종)'],
+    ['equipment', '3~4층 무대 설비층 · 조명·전력·승강기·정비 구역·작업장 (13종)'],
+    ['dock', '5층 지하 세트 하역장 · 화물 리프트·금지된 굿즈 셔터·하역 설비 (11종)'],
+  ];
+
+  (async () => {
+    const map = await loadStageForgeSprites();
+    const loaded = Object.keys(map).length;
+    document.getElementById('summary').textContent =
+      `총 ${loaded} / ${STAGE_FORGE_NAMES.length}종 순정 1× (32색 pixel_look.py cast · 무보간 2× 정수 확대 표기)`;
+    const host = document.getElementById('sections');
+    for (const [key, title] of SECTION_META) {
+      const h2 = document.createElement('h2');
+      h2.textContent = title;
+      const grid = document.createElement('div');
+      grid.className = 'grid';
+      for (const name of STAGE_FORGE_GROUPS[key]) {
+        const fig = document.createElement('figure');
+        const box = document.createElement('div');
+        box.className = 'stage';
+        const img = map[name];
+        const cap = document.createElement('figcaption');
+        if (img) {
+          const el = img.cloneNode();
+          const zoom = img.naturalWidth > 130 ? 1 : 2;
+          el.style.width = img.naturalWidth * zoom + 'px';
+          el.style.height = img.naturalHeight * zoom + 'px';
+          box.append(el);
+          cap.innerHTML = `${LABELS[name] || name}<br><code>${name}.png</code><small>${img.naturalWidth}×${img.naturalHeight}px (표시 ${zoom}×)</small>`;
+        } else {
+          box.textContent = 'MISSING';
+          cap.innerHTML = `<code>${name}.png</code>`;
+        }
+        fig.append(box, cap);
+        grid.append(fig);
+      }
+      host.append(h2, grid);
+    }
+    window.STAGE_SHEET_READY = true;
+  })();
+</script>
+</html>
