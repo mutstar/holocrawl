@@ -16,12 +16,13 @@
   };
   const query = new URLSearchParams(location.search);
   const useArchiveConcrete = query.get('material') === 'concrete';
-  const [atlas, rects, planes, up, down, deepWater, gardenSprites, archiveConcrete, forgeMap] = await Promise.all([
+  const [atlas, rects, planes, up, down, deepWater, gardenSprites, archiveConcrete, forgeMap, endingForgeMap] = await Promise.all([
     load(wallRoot + 'wall22.png'), json(wallRoot + 'rects121.json'), json(wallRoot + 'planes121.json'),
     load(stairsRoot + 'crawl-stairs-up-mirrored32.png'), load(stairsRoot + 'crawl-stairs-down-mirrored32.png'),
     load('../native-water02/assets/water-deep128.png'), load('garden-scenery.png?v=4'),
     useArchiveConcrete ? load('archive-concrete.png') : null,
     typeof loadStageForgeSprites === 'function' ? loadStageForgeSprites() : Promise.resolve({}),
+    typeof loadEndingForgeSprites === 'function' ? loadEndingForgeSprites() : Promise.resolve({}),
   ]);
   const art = createStudioArt(atlas, rects, planes, forgeMap);
   const bayArt = ['window', 'rack', 'shutter'].map(art.wallBay);
@@ -169,8 +170,23 @@
           if (endingVault) {
             const dx = x - endingVault.x, dy = y - endingVault.y;
             const {ending} = endingVault;
-            const doorway = dy === ending.depth-1 && Math.abs(dx-ending.entry.x) <= 1;
-            if (!doorway && endingTile(ending,dx,dy) === '#') {
+            const forgeWalls = typeof STAGE_FORGE_ENABLED === 'undefined' || STAGE_FORGE_ENABLED;
+            const hasGate = typeof hasEndingEntranceGate === 'function' && hasEndingEntranceGate(ending.id);
+            const entries = ending.entries ?? [ending.entry];
+            const doorway = !hasGate && entries.some(e => dy === e.y && Math.abs(dx - e.x) <= 1);
+            const isVaultWall = endingTile(ending, dx, dy) === '#';
+            let useThemed = !doorway && isVaultWall;
+            if (useThemed && forgeWalls && endingTile(ending, dx, dy + 1) === ' ') {
+              // Keep door-bearing exterior facades themed to match their doors; blend doorless exterior scraps into 5F walls.
+              let l = dx;
+              while ((endingTile(ending, l - 1, dy) === '#' || endingTile(ending, l - 1, dy) === 'e')
+                  && endingTile(ending, l - 1, dy + 1) === ' ') l--;
+              let r = dx;
+              while ((endingTile(ending, r + 1, dy) === '#' || endingTile(ending, r + 1, dy) === 'e')
+                  && endingTile(ending, r + 1, dy + 1) === ' ') r++;
+              useThemed = entries.some(e => e.y === dy && e.x >= l && e.x <= r);
+            }
+            if (useThemed) {
               const baseForEnding = surface.endingBaseWallTile ? surface.endingBaseWallTile(mask, x, y) : tile;
               tile = endingWallTile(ending.id, baseForEnding, mask, dx);
             }
@@ -184,6 +200,32 @@
           continue;
         }
         layer.drawImage(tile, x * 32, y * 32);
+      }
+      if (endingVault && typeof drawEndingWallPilaster === 'function'
+          && (typeof STAGE_FORGE_ENABLED === 'undefined' || STAGE_FORGE_ENABLED)) {
+        const {ending} = endingVault;
+        const entries = ending.entries ?? [ending.entry];
+        const isThemedExt = (gx, gy) => {
+          if (!wall(gx, gy) || wall(gx, gy + 1)) return false;
+          const dx = gx - endingVault.x, dy = gy - endingVault.y;
+          if (endingTile(ending, dx, dy) !== '#' || endingTile(ending, dx, dy + 1) !== ' ') return false;
+          let l = dx;
+          while ((endingTile(ending, l - 1, dy) === '#' || endingTile(ending, l - 1, dy) === 'e')
+              && endingTile(ending, l - 1, dy + 1) === ' ') l--;
+          let r = dx;
+          while ((endingTile(ending, r + 1, dy) === '#' || endingTile(ending, r + 1, dy) === 'e')
+              && endingTile(ending, r + 1, dy + 1) === ' ') r++;
+          return entries.some(e => e.y === dy && e.x >= l && e.x <= r);
+        };
+        for (let gy = 0; gy < h; gy++) for (let gx = 0; gx < w; gx++) {
+          if (!isThemedExt(gx, gy)) continue;
+          if (wall(gx - 1, gy) && !wall(gx - 1, gy + 1) && !isThemedExt(gx - 1, gy)) {
+            drawEndingWallPilaster(layer, ending.id, gx * 32 - 4, gy * 32, 8);
+          }
+          if (wall(gx + 1, gy) && !wall(gx + 1, gy + 1) && !isThemedExt(gx + 1, gy)) {
+            drawEndingWallPilaster(layer, ending.id, (gx + 1) * 32 - 4, gy * 32, 8);
+          }
+        }
       }
       for (const door of map.doors) {
         DoorFit159.drawFitted(layer,map,door,doorSprite,layer.canvas,(DoorFit159.frame.canvasW-DoorFit159.frame.w)/2);
@@ -519,6 +561,7 @@
   window.STAGE_PREVIEW_API = {
     renderFloor,
     getForgeCount: () => Object.keys(forgeMap || {}).length,
+    getEndingForgeCount: () => Object.keys(endingForgeMap || {}).length,
   };
   refresh();
   window.STAGE_PREVIEW_READY = true;

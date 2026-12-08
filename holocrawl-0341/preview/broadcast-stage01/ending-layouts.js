@@ -38,17 +38,21 @@ function buildEndingLayout({width, depth, entrance, design, ...info}) {
       return near && near !== ' ' && near !== '#';
     })) ? '#' : ' ';
   }).join(''));
-  const entry = {x: entrance, y: depth - 1};
-  layout[entry.y] = layout[entry.y].slice(0, entrance) + 'e' + layout[entry.y].slice(entrance + 1);
-  return {...info, layout, width, depth, entry, pathUnderMarks, wallFixtures: endingWallFixtures(layout)};
+  const entry = {x: entrance, y: depth - 1, dir: 's'};
+  const entries = [entry, ...(info.extraEntrances ?? []).map(p => ({dir: 's', ...p}))];
+  for (const e of entries) {
+    layout[e.y] = layout[e.y].slice(0, e.x) + 'e' + layout[e.y].slice(e.x + 1);
+  }
+  return {...info, layout, width, depth, entry, entries, pathUnderMarks, wallFixtures: endingWallFixtures(layout, entries)};
 }
 
-function endingWallFixtures(layout) {
+function endingWallFixtures(layout, entries = []) {
   const stations = [];
   const positions = [];
   for (const [y, row] of layout.entries()) for (let x = 0; x < row.length - 1; x++) {
     if (row[x] === 'p') stations.push({x, y});
     if (y < layout.length - 4 && row.slice(x, x + 2) === '##'
+        && !entries.some(e => e.y === y && x <= e.x + 1 && x + 1 >= e.x - 1)
         && !/[^.=]/.test(layout[y + 1].slice(x, x + 2))) positions.push({x, y});
   }
   const distance = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
@@ -69,9 +73,9 @@ function endingWallFixtures(layout) {
 }
 
 const liveShowGateBanks = [
-  {x: 5, y: 28, width: 3, depth: 1, turnstiles: [1]},
-  {x: 11, y: 28, width: 4, depth: 1, turnstiles: [1, 3]},
-  {x: 18, y: 28, width: 3, depth: 1, turnstiles: [0, 2]},
+  {x: 5, y: 28, width: 3, depth: 1, turnstiles: [1], scanners: [0]},
+  {x: 11, y: 28, width: 4, depth: 1, turnstiles: [1], scanners: [0, 3]},
+  {x: 18, y: 28, width: 3, depth: 1, turnstiles: [0], scanners: [2]},
 ];
 const liveSeatRows = [12, 14, 17, 19];
 const liveHouseEntry = {x:12, y:20, width:2, depth:4};
@@ -88,7 +92,8 @@ const streetBacklot = [
 const stageEndings = [
   {
     id: 'flood', name: '침수된 송출 설비실', width: 36, depth: 26, entrance: 18,
-    feature: '배수 밸브 옆 한 칸 점검교 또는 동쪽 케이블 정비로를 거쳐 송출 제어실로',
+    extraEntrances: [{x: 4, y: 20}, {x: 30, y: 20}],
+    feature: '중앙 정문·서/동 캣워크 방수문 3곳에서 진입해 송출 제어실로',
     palette: ['#314655', '#547280', '#253946', '#50a4a9'],
     floodedEquipment: [
       {kind: 'pump', x: 7, y: 7},
@@ -130,7 +135,8 @@ const stageEndings = [
   },
   {
     id: 'street', name: '철거 중인 거리 세트', width: 42, depth: 24, entrance: 21,
-    feature: '카페 앞 큰길 또는 빵집 뒤 작업 골목을 지나 간판 창고로',
+    extraEntrances: [{x: 10, y: 21}, {x: 33, y: 21}],
+    feature: '남쪽 정문·좌우 반입문 3곳에서 카페 큰길 또는 빵집 뒤 골목으로 진입',
     palette: ['#5d4c3f', '#866e57', '#42352d', '#c38b59'],
     road: {x: 2, y: 10, width: 38, depth: 3, backlot:streetBacklot},
     scenery: [
@@ -168,7 +174,8 @@ const stageEndings = [
   },
   {
     id: 'live', name: '폐쇄된 공개방송 스튜디오', width: 25, depth: 45, entrance: 13,
-    feature: '개찰구에서 무대로 이어지는 중앙 객석 통로와 왼쪽 측면 통로',
+    extraEntrances: [{x: 7, y: 33}, {x: 19, y: 44}],
+    feature: '로비 정문 2곳·서측 매표소 홀 입구에서 개찰구·객석 통로를 거쳐 무대로',
     palette: ['#484456', '#686273', '#352f3c', '#8ca9a5'],
     liveShow: {
       stage: {x: 6, y: 2, width: 14, depth: 4},
@@ -187,9 +194,14 @@ const stageEndings = [
       {kind: 'floor-light', x: 6, y: 9, width: 1, depth: 1},
       {kind: 'floor-light', x: 19, y: 9, width: 1, depth: 1},
       ...liveSeatRows.flatMap(y => [3, 14].map(x => ({kind: 'seats', x, y, width: 7, depth: 1}))),
-      ...liveShowGateBanks.flatMap(({x, y, turnstiles}) => turnstiles.map(offset => (
-        {kind: 'turnstile', x: x + offset, y, width: 1, depth: 1}
-      ))),
+      ...liveShowGateBanks.flatMap(({x, y, turnstiles, scanners = []}) => [
+        ...turnstiles.map(offset => ({kind: 'turnstile', x: x + offset, y, width: 1, depth: 1})),
+        ...scanners.map(offset => ({kind: 'gate-scanner', x: x + offset, y, width: 1, depth: 1})),
+      ]),
+      {kind: 'bag-check', x: 8, y: 28, width: 2, depth: 1},
+      {kind: 'metal-detector', x: 16, y: 28, width: 1, depth: 1},
+      {kind: 'poster-easel', x: 10, y: 25, width: 1, depth: 1},
+      {kind: 'poster-easel', x: 20, y: 37, width: 1, depth: 1},
       {kind: 'ticket-booth', x: 4, y: 26, width: 2, depth: 2},
       {kind: 'ticket-booth', x: 21, y: 27, width: 2, depth: 2},
       {kind: 'bench', x: 7, y: 37, width: 2, depth: 1},
@@ -255,6 +267,7 @@ const stageEndings = [
   },
   {
     id: 'tower', name: '송신 안테나 정비실', width: 21, depth: 45, entrance: 14,
+    extraEntrances: [{x: 8, y: 27}],
     grates: [
       {x:towerCrossing.bridgeX, y:towerCrossing.y, width:towerCrossing.bridgeWidth, depth:towerCrossing.depth},
       {x:5, y:20, width:4, depth:2},
@@ -286,9 +299,9 @@ const stageEndings = [
       {kind: 'feeder-trench', x:1, y:20, width:1, depth:2, wallEnd:'left'},
       {kind: 'feeder-trench', x:17, y:20, width:2, depth:2, wallEnd:'right'},
       {kind: 'feeder-trench', x: towerCrossing.x, y: towerCrossing.y,
-        width: towerCrossing.bridgeX - towerCrossing.x, depth: towerCrossing.depth},
+        width: towerCrossing.bridgeX - towerCrossing.x, depth: towerCrossing.depth, wallEnd: 'left'},
       {kind: 'feeder-trench', x: towerCrossing.bridgeX + towerCrossing.bridgeWidth, y: towerCrossing.y,
-        width: towerCrossing.x + towerCrossing.width - towerCrossing.bridgeX - towerCrossing.bridgeWidth, depth: towerCrossing.depth},
+        width: towerCrossing.x + towerCrossing.width - towerCrossing.bridgeX - towerCrossing.bridgeWidth, depth: towerCrossing.depth, wallEnd: 'right'},
     ],
     design(rect, mark) {
       rect(4, 1, 15, 7);

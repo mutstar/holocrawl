@@ -82,6 +82,65 @@ function drawStreetSetGround(paint, ending, x, y) {
 
 function drawStreetSetScenery(paint, {kind, width}) {
   const span = width * 32;
+  if (paint.ctx && typeof getEndingForge === 'function' && typeof drawEndingForgeGrounded === 'function') {
+    const ctx = paint.ctx;
+    const drawMirroredWing = (key, cx, bottomY) => {
+      const img = getEndingForge(key);
+      if (!img) return;
+      ctx.save();
+      ctx.imageSmoothingEnabled = false;
+      ctx.translate(Math.round(cx), Math.round(bottomY - img.naturalHeight));
+      ctx.scale(-1, 1);
+      ctx.drawImage(img, -Math.round(img.naturalWidth / 2), 0);
+      ctx.restore();
+    };
+    if (kind === 'bakery') {
+      const center = getEndingForge('street_bakery_center');
+      const win = getEndingForge('street_bakery_window');
+      if (center && win) {
+        const mid = Math.round(span / 2);
+        const offset = Math.round((center.naturalWidth + win.naturalWidth) / 2) - 3;
+        drawEndingShadow(ctx, mid, 59, Math.round(span * 0.47), 5, 0.30);
+        drawEndingForgeGrounded(ctx, 'street_bakery_window', mid - offset, 60, 0, 0);
+        drawMirroredWing('street_bakery_window', mid + offset, 60);
+        drawEndingForgeGrounded(ctx, 'street_bakery_center', mid, 60, 0, 0);
+        return;
+      }
+    } else if (kind === 'cafe') {
+      const center = getEndingForge('street_cafe_center');
+      const win = getEndingForge('street_cafe_window');
+      if (center && win) {
+        const mid = Math.round(span / 2);
+        const offset = Math.round((center.naturalWidth + win.naturalWidth) / 2) - 2;
+        drawEndingShadow(ctx, mid, 59, Math.round(span * 0.46), 5, 0.30);
+        drawEndingForgeGrounded(ctx, 'street_cafe_window', mid - offset, 60, 0, 0);
+        drawMirroredWing('street_cafe_window', mid + offset, 60);
+        drawEndingForgeGrounded(ctx, 'street_cafe_center', mid, 60, 0, 0);
+        return;
+      }
+    } else if (kind === 'stripped') {
+      const wood = getEndingForge('street_stripped_wood');
+      const frame = getEndingForge('street_stripped_frame');
+      if (wood && frame) {
+        const mid = Math.round(span / 2);
+        drawEndingShadow(ctx, mid, 57, Math.round(span * 0.46), 5, 0.30);
+        drawEndingForgeGrounded(ctx, 'street_stripped_wood', mid - Math.round(wood.naturalWidth / 2) + 1, 59, 0, 0);
+        drawEndingForgeGrounded(ctx, 'street_stripped_frame', mid + Math.round(frame.naturalWidth / 2) - 1, 59, 0, 0);
+        return;
+      }
+    } else {
+      const single = {
+        signs: ['street_sign_rack', Math.round(span / 2), 59, 52, 5],
+        lumber: ['street_lumber_stack', Math.round(span / 2), 57, 40, 5],
+        lift: ['street_scissor_lift', Math.round(span / 2), 84, 24, 5],
+        cases: ['street_flight_cases', Math.round(span / 2), 57, 40, 5],
+        'broken-camera': ['street_broken_camera', Math.round(span / 2), 30, 24, 4],
+        'fallen-light': ['street_fallen_light', Math.round(span / 2), 29, 24, 4],
+        'cable-reel': ['street_cable_reel', 16, 29, 11, 3],
+      }[kind];
+      if (single && drawEndingForgeGrounded(ctx, single[0], single[1], single[2], single[3], single[4])) return;
+    }
+  }
   if (kind === 'bakery' || kind === 'cafe') {
     drawStreetSetFacade(paint, kind, span);
   } else if (kind === 'stripped') {

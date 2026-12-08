@@ -2,6 +2,25 @@
 
 “네온 하던 거 이어서”라고 하면 `git rev-parse --git-path neon-session.txt`가 가리키는 로컬 메모에서 마지막 Astra 세션 ID를 확인한다. 그 세션의 마지막 요청과 완료 내역을 로컬 변경 및 GitHub 커밋과 대조하고, 남은 작업부터 이어간다. 네온이 세션을 옮겼다면 같은 프로젝트의 최신 작업 기록을 찾아 로컬 메모를 갱신한다.
 
+## 2026-12-08 홀로돌죽 진행 위치
+
+- **전역 공용 16비트 심리스 수면 모듈 (`HoloWater`) 구축·승인**:
+  - [water-16bit.js](holocrawl-0341/preview/water-16bit.js) + [water-16bit-preview.html](holocrawl-0341/preview/water-16bit-preview.html): 게임 전반(침수 설비실, 홀로섭 석호, 향후 쇼얼즈/늪 등)에서 공용으로 사용할 16비트 무이음매 물결·기슭 폼·벽 그림자·얕은물/깊은물 자동 전환 수면 렌더러 구현 및 승인.
+- **방송 지하무대 5층(`Lair:5`) 보상 고정지형 14종 중 Batch 1 (1–4번) Full Astra 순정 1× (59종) + 복수 입구 + 16비트 벽·경계 마감 업그레이드 완료·승인**:
+  - 공용 로더 [ending-forge.js](holocrawl-0341/preview/broadcast-stage01/ending-forge.js) 및 전용 시트 [endings-sheet.html](holocrawl-0341/preview/broadcast-stage01/endings-sheet.html) 구축(`59/59` 순정 1× 스프라이트: 공용 보상 상자 `ending_reward_chest` + 1–4번 전용 소품 및 벽면 핏 1타일 테마 출입문 `30–37×26–30px`).
+  - **복수 입구 및 외부 우회 도달 보장 엔진** ([ending-layouts.js](holocrawl-0341/preview/broadcast-stage01/ending-layouts.js), [ending-vaults.js](holocrawl-0341/preview/broadcast-stage01/ending-vaults.js), [loading-dock-layout.js](holocrawl-0341/preview/broadcast-stage01/loading-dock-layout.js)): `extraEntrances` 지원 + 볼트 내부를 통과하지 않고 5층 메인 복도에서 모든 입구로 외부 도달 가능함을 검증하는 `allVaultEntriesExteriorReachable` 가드 추가(1–4번 `100/100` 시드 통과).
+  - **전 14종 공통 외벽 경계 기둥 규칙 확정** ([preview.js](holocrawl-0341/preview/broadcast-stage01/preview.js), [ending-walls.js](holocrawl-0341/preview/broadcast-stage01/ending-walls.js)): 출입문이 있는 정면 외벽은 지형 전용 테마를 유지하고, 5층 일반 복도 벽과 맞닿는 경계에는 벽 높이에 정확히 맞춘(`y = 6..31`, 상단 돌출 0px) 지형별 8px 구조 기둥(`drawEndingWallPilaster`, 14종 팔레트 완비)을 자동 삽입하며, 출입문이 없는 측면·계단식 외벽 조각은 5층 벽으로 정리.
+  - **Batch 1 완료 지형 4종 (승인 완료)**:
+    1. **1번 · 침수된 송출 설비실 (`flood`, `dock-review-5`)**: 11종 순정 1×(잠수함 격벽 핸들문 `flood_entrance_gate` `34×28` + 장비·침수 구조물 10종) + 16비트 선박 격벽·차분한 볼트 캣워크·`HoloWater` + 3입구 `(18, 25)`·`(4, 20)`·`(30, 20)`.
+    2. **2번 · 철거 중인 거리 세트 (`street`, `dock-review-18`)**: 18종 순정 1×(산업용 스틸 사운드스테이지 양개문 `street_entrance_gate` `34×29` + 상점 파사드·철거 장비 17종) + 16비트 스튜디오 벽돌 외벽 + 3입구 `(21, 23)`·`(10, 21)`·`(33, 21)`.
+    3. **3번 · 폐쇄된 공개방송 스튜디오 (`live`, `dock-review-10`)**: 16종 순정 1×(마호가니·황동 극장문 `live_entrance_gate` `36×28` + 슬림 2타일 벨트 차단봉 `live_stanchion_post` `64×16` + 검표 구역 신규 4종 `live_gate_scanner`·`live_bag_check`·`live_metal_detector`·`live_poster_easel` + 무대·객석·로비 10종) + 16비트 플루티드 버건디 음향벽(`y = 10..11` 황동 크라운 몰딩 및 카펫 구분 파라펫 테두리 보강) + 3입구 `(13, 44)`·`(19, 44)`·`(7, 33)`.
+    4. **4번 · 송신 안테나 정비실 (`tower`, `dock-review-8`)**: 13종 순정 1×(고압 보안 방폭문 `tower_entrance_gate` `30×26` + 매립형 가로 배관 바닥 점검구 `tower_inspection_hatch` `77×60` + 파라볼라 안테나·오실로스코프·변압기·작업대 등 11종) + 16비트 리벳 트러스 벽·원통형 3선 RF 배관 트렌치·톱니형 개방 철발판 그레이팅·매립 점검구 강판 서비스 데크 + 2입구 `(14, 44)`·`(8, 27)`.
+- **다음 작업 (이어서 진행할 항목)**:
+  - 방송 지하무대 5층 보상 고정지형 잔여 10종을 **1종씩 개별 프리뷰 승인 방식**으로 순차 업그레이드:
+    - **Batch 2 (4종)**: **5번 홀로그라 사무실 (`office`, `dock-review-6`, `yagoo-statue-reference.png` 첨부 필수)** → 6번 식생 촬영실 (`garden`) → 7번 필름 보존고 (`archive`) → 8번 거울 분장실 (`mirror`).
+    - **Batch 3 (2종)**: 9번 홀로섭 공동 건설 현장 (`rail`, `HoloWater` 석호 적용) → 10번 팬레터 집하장 (`fan-mail`).
+    - **Batch 4 (4종 · HoloGTA)**: 11번 패밀리 베이커리 (`family-bakery`) → 12번 후부키 응급실 (`fubuki-er`) → 13번 오카유 정비소 (`okayu-garage`) → 14번 오오조라 경찰서 (`oozora-police`).
+
 ## 2026-12-07 홀로돌죽 진행 위치
 
 - **B그룹 JP 메인 던전 고정지형 5종(`fantasy`·`wheel`·`market`·`holox`·`dev`) 커밋·푸시 완료 (`d35e0f9d` on `origin/main`)** — 메인 던전 1–14층 거리 4종 + JP 고정지형 10/10 전량 Full Astra 순정 1× 16비트 표준 완주!

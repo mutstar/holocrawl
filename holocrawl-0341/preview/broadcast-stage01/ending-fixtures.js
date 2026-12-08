@@ -1,5 +1,29 @@
 function drawEndingFixture(paint, id, placement, accent, wide = false) {
   if (id === 'okayu-garage' || id === 'family-bakery' || id === 'oozora-police' || id === 'fubuki-er') return; // These rooms supply their own fittings.
+  if (paint.ctx && typeof drawEndingForgeCentered === 'function' && typeof drawEndingForgeGrounded === 'function') {
+    const wallMap = {
+      flood: 'flood_wall_pipe',
+      street: 'street_wall_signboard',
+      live: 'live_wall_monitor',
+      tower: 'tower_wall_meter',
+    };
+    const floorMap = {
+      flood: 'flood_floor_pump_p',
+      street: 'street_floor_sawhorse',
+      live: 'live_floor_console',
+      tower: 'tower_floor_tester',
+    };
+    if (placement === 'wall' && wallMap[id]) {
+      const img = typeof getEndingForge === 'function' ? getEndingForge(wallMap[id]) : null;
+      if (img) {
+        if (img.naturalHeight > 22) drawEndingForgeGrounded(paint.ctx, wallMap[id], 32, 29, 0, 0);
+        else drawEndingForgeCentered(paint.ctx, wallMap[id], 0, 8, 64, 22, 0);
+        return;
+      }
+    } else if (placement === 'floor' && floorMap[id]) {
+      if (drawEndingForgeGrounded(paint.ctx, floorMap[id], 32, 30, 24, 4)) return;
+    }
+  }
   if (id === 'fan-mail') {
     drawMailFixture(paint, placement);
     return;

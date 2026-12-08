@@ -5,16 +5,24 @@ function drawLiveShowGround(paint, {stage, steps, frontAisle, audience, lobby, a
     const col = x - stage.x;
     const left = stageFront && col === 0 ? 10 : 0;
     const right = stageFront && col === stage.width - 1 ? 22 : 32;
+    const forge = typeof STAGE_FORGE_ENABLED === 'undefined' || STAGE_FORGE_ENABLED;
     paint(['#5d5459', '#60565b', '#5a5157'][(x * 7 + y) % 3], left, 0, right - left, 32);
-    for (const seam of [7, 15, 23]) paint('#4b444d', left, seam, right - left, 1);
+    for (const [idx, seam] of [7, 15, 23, 31].entries()) {
+      paint('#474049', left, seam, right - left, 1);
+      if (forge && seam < 24) {
+        paint('#6b6067', left + 2, seam + 1, right - left - 4, 1);
+        const jx = ((x * 13 + y * 7 + idx * 11) % 24) + 4;
+        if (jx > left + 2 && jx < right - 2) paint('#423b44', jx, seam - 7, 1, 7);
+      }
+    }
     paint('#6c6166', left + 4, 10, 9, 1);
     paint('#534b50', right - 12, 19, 6, 1);
     if (stageFront) {
       const hasSteps = x >= steps.x && x < steps.x + steps.width;
-      paint('#302e38', left, 23, right - left, 9);
-      paint('#676678', left, 24, right - left, 2);
-      if (!hasSteps) paint(col % 3 === 1 ? '#859d98' : '#565a67', left + 3, 25, right - left - 6, 1);
-      if (col % 2 === 0 && !hasSteps) paint('#242833', left + 5, 28, 8, 2);
+      paint('#2b2934', left, 23, right - left, 9);
+      paint('#6d6a7c', left, 24, right - left, 2);
+      if (!hasSteps) paint(col % 3 === 1 ? '#8cb0aa' : '#565a67', left + 3, 25, right - left - 6, 1);
+      if (col % 2 === 0 && !hasSteps) paint('#212530', left + 5, 28, 8, 2);
     }
     return;
   }
@@ -70,6 +78,14 @@ function drawLiveShowGround(paint, {stage, steps, frontAisle, audience, lobby, a
     paint('#7e7b67', 16, 25, 5, 1);
     if (x === bank.x) paint('#383944', 0, 8, 2, 18);
     if (x === bank.x + bank.width - 1) paint('#383944', 30, 8, 2, 18);
+    const localCol = x - bank.x;
+    const occupied = (bank.turnstiles || []).includes(localCol) || (bank.scanners || []).includes(localCol);
+    if (!occupied) {
+      // Subtle muted floor entry chevron marking the walkable ticket-check pass lane
+      paint('#5d6e73', 14, 14, 4, 2);
+      paint('#5d6e73', 12, 16, 8, 2);
+      paint('#48535c', 14, 18, 4, 3);
+    }
   }
   if (covers(lobby) && x > lobby.x && x < lobby.x + lobby.width - 1) {
     paint((x + y) % 3 ? '#544550' : '#584951', 0, 0, 32, 32);
@@ -83,6 +99,112 @@ function drawLiveShowGround(paint, {stage, steps, frontAisle, audience, lobby, a
 }
 
 function drawLiveShowScenery(paint, {kind, width, y}) {
+  if (paint.ctx && typeof getEndingForge === 'function' && typeof drawEndingForgeGrounded === 'function') {
+    const ctx = paint.ctx;
+    if (kind === 'screen') {
+      const main = getEndingForge('live_screen_main');
+      const side = getEndingForge('live_screen_side');
+      if (main && side) {
+        const span = width * 32;
+        const mid = Math.round(span / 2);
+        // Full-span 16-bit overhead concert box truss bar + side light towers
+        paint('#1e1d26', 4, 4, span - 8, 9);
+        paint('#676374', 5, 4, span - 10, 1);
+        paint('#444151', 5, 11, span - 10, 1);
+        for (let x = 8; x < span - 11; x += 10) {
+          paint('#535060', x, 6, 2, 5);
+          paint('#757184', x + 2, 7, 2, 2);
+        }
+        for (const tx of [5, span - 11]) {
+          paint('#23212c', tx, 12, 6, 44);
+          paint('#6f6c7b', tx + 1, 13, 1, 40);
+          paint('#87a6a0', tx + 3, 18, 2, 6);
+          paint('#7f728f', tx + 3, 29, 2, 5);
+        }
+        drawEndingShadow(ctx, mid, 59, Math.round(span * 0.45), 5, 0.30);
+        drawEndingForgeGrounded(ctx, 'live_screen_side', 58, 59, 0, 0);
+        drawEndingForgeGrounded(ctx, 'live_screen_side', span - 58, 59, 0, 0);
+        drawEndingForgeGrounded(ctx, 'live_screen_main', mid, 60, 0, 0);
+        if (typeof paintStageRadialGlow === 'function') {
+          paintStageRadialGlow(ctx, mid, 44, 72, 'rgba(130, 168, 172, 0.08)', 'rgba(92, 108, 134, 0.03)');
+        }
+        return;
+      }
+    } else if (kind === 'speakers') {
+      if (drawEndingForgeGrounded(ctx, 'live_speaker_stack', 32, 30, 26, 4)) return;
+    } else if (kind === 'seats') {
+      if (getEndingForge('live_seat_single')) {
+        for (let col = 0; col < width; col++) {
+          drawEndingForgeGrounded(ctx, 'live_seat_single', col * 32 + 16, 28, 12, 3);
+        }
+        return;
+      }
+    } else if (kind === 'floor-light') {
+      if (drawEndingForgeGrounded(ctx, 'live_floor_light', 16, 29, 10, 3)) return;
+    } else if (kind === 'turnstile') {
+      if (drawEndingForgeGrounded(ctx, 'live_turnstile', 16, 29, 11, 3)) return;
+    } else if (kind === 'gate-scanner') {
+      if (drawEndingForgeGrounded(ctx, 'live_gate_scanner', 16, 29, 12, 3)) return;
+    } else if (kind === 'bag-check') {
+      if (drawEndingForgeGrounded(ctx, 'live_bag_check', 32, 29, 26, 4)) return;
+    } else if (kind === 'metal-detector') {
+      if (drawEndingForgeGrounded(ctx, 'live_metal_detector', 16, 30, 14, 3)) return;
+    } else if (kind === 'poster-easel') {
+      if (drawEndingForgeGrounded(ctx, 'live_poster_easel', 16, 29, 11, 3)) return;
+    } else if (kind === 'ticket-booth') {
+      if (drawEndingForgeGrounded(ctx, 'live_ticket_booth', 32, 58, 26, 5)) return;
+    } else if (kind === 'bench') {
+      if (drawEndingForgeGrounded(ctx, 'live_lobby_bench', 32, 29, 24, 4)) return;
+    } else if (kind === 'belt') {
+      const bar = getEndingForge('live_stanchion_post');
+      if (bar) {
+        const span = width * 32;
+        const bw = bar.naturalWidth;
+        const bh = bar.naturalHeight;
+        const bottomY = 26;
+        const dy = bottomY - bh;
+        ctx.imageSmoothingEnabled = false;
+        // Pure-1x slice helper: draws a slim waist-high belt barrier from x0 to x1 using exact 1x slices of bar (64x16)
+        const drawSpan = (x0, x1) => {
+          const runW = Math.round(x1 - x0);
+          const postW = 8;
+          const midSrcX = 16;
+          const midSrcW = Math.max(8, bw - 32);
+          drawEndingShadow(ctx, x0 + 4, bottomY, 4, 1.5, 0.30);
+          drawEndingShadow(ctx, x1 - 4, bottomY, 4, 1.5, 0.30);
+          // Repeat pure-1x middle belt strip across the span
+          for (let bx = x0 + postW; bx < x1 - postW; bx += midSrcW) {
+            const cw = Math.min(midSrcW, (x1 - postW) - bx);
+            ctx.drawImage(bar, midSrcX, 0, cw, bh, bx, dy, cw, bh);
+          }
+          // Left and right slim gunmetal posts
+          ctx.drawImage(bar, 0, 0, postW, bh, x0, dy, postW, bh);
+          ctx.drawImage(bar, bw - postW, 0, postW, bh, x1 - postW, dy, postW, bh);
+        };
+        if (width >= 6 && y === 38) {
+          // Torn queue barrier on row 38: left 2-tile unit + broken belt gap + right 2-tile unit
+          drawSpan(6, 70);
+          drawSpan(122, 186);
+          // Subtle snapped burgundy belt stubs dangling from the two middle posts
+          paint('#261820', 69, dy + 3, 5, 3);
+          paint('#874254', 69, dy + 4, 4, 1);
+          paint('#6a3242', 72, dy + 6, 3, 3);
+          paint('#261820', 118, dy + 3, 5, 3);
+          paint('#874254', 119, dy + 4, 4, 1);
+          paint('#6a3242', 117, dy + 6, 3, 3);
+        } else if (width <= 3) {
+          // 2-tile or 3-tile single airy 2-post span
+          drawSpan(4, span - 4);
+        } else {
+          // 4-tile or 5-tile clean 2-span (3 slim posts total)
+          const mid = Math.round(span / 2);
+          drawSpan(4, mid + 4);
+          drawSpan(mid - 4, span - 4);
+        }
+        return;
+      }
+    }
+  }
   if (kind === 'screen') {
     drawLiveShowScreens(paint, width * 32);
   } else if (kind === 'speakers') {
@@ -107,8 +229,19 @@ function drawLiveShowScenery(paint, {kind, width, y}) {
     paint('#393c4d', 11, 10, 11, 8);
     paint('#768b89', 11, 10, 6, 2);
     paint('#565670', 16, 12, 5, 4);
-  } else if (kind === 'turnstile') {
+  } else if (kind === 'turnstile' || kind === 'gate-scanner') {
     drawLiveShowTurnstile(paint);
+  } else if (kind === 'bag-check') {
+    paint('#282530', 4, 11, 56, 17);
+    paint('#5c4857', 5, 10, 54, 12);
+    paint('#877080', 6, 10, 52, 2);
+  } else if (kind === 'metal-detector') {
+    paint('#2c2d36', 4, 2, 24, 27);
+    paint('#595c68', 5, 3, 22, 4);
+    paint('#1e1f26', 8, 7, 16, 22);
+  } else if (kind === 'poster-easel') {
+    paint('#2a2a33', 7, 4, 18, 24);
+    paint('#5a5d70', 9, 6, 14, 16);
   } else if (kind === 'ticket-booth') {
     drawLiveShowTicketBooth(paint);
   } else if (kind === 'belt') {

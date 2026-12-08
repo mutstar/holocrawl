@@ -1,5 +1,5 @@
 // The exposed feeders continue below the walkable mesh at the same height.
-function drawFeederTrench(p, width, wallEnd) {
+function drawFeederTrenchLegacy(p, width, wallEnd) {
   p('#292f32',0,0,width,64);
   p('#5f655f',0,0,width,2);
   p('#1e2528',0,4,width,7);
@@ -24,6 +24,195 @@ function drawFeederTrench(p, width, wallEnd) {
   p('#474c48',0,62,width,2);
 }
 
+const TOWER_TRENCH_PIPES = [
+  // Top: oxidized copper HV busbar conduit
+  {
+    y: 14,
+    outline: '#181414',
+    spec: '#d49d72',
+    glint: '#e8bc94',
+    lit: '#b27a54',
+    mid: '#8b5c3e',
+    low: '#6e4732',
+    shade: '#4f3325',
+    deep: '#332018',
+    patina: '#5c6c60',
+  },
+  // Middle: slate-teal armored coaxial trunk
+  {
+    y: 28,
+    outline: '#13191d',
+    spec: '#8db8b2',
+    glint: '#b0d2cb',
+    lit: '#65908b',
+    mid: '#496e6f',
+    low: '#3a5a5d',
+    shade: '#2b4347',
+    deep: '#1d2f34',
+    ribLit: '#5b8380',
+    ribDark: '#2c464a',
+  },
+  // Bottom: brushed gunmetal-brass waveguide conduit
+  {
+    y: 42,
+    outline: '#15181b',
+    spec: '#b8b296',
+    glint: '#d2ccb2',
+    lit: '#908a74',
+    mid: '#6c685a',
+    low: '#565348',
+    shade: '#3f3e37',
+    deep: '#292a26',
+  },
+];
+
+function drawFeederTrench(p, width, wallEnd, baseTileX = 0) {
+  if (typeof STAGE_FORGE_ENABLED !== 'undefined' && !STAGE_FORGE_ENABLED) {
+    drawFeederTrenchLegacy(p, width, wallEnd);
+    return;
+  }
+  // 16-bit recessed industrial concrete/steel cable channel with depth walls & drainage bed
+  p('#1b2227', 0, 0, width, 64);
+  // Top concrete/steel coping curb
+  p('#161b20', 0, 0, width, 1);
+  p('#788388', 0, 1, width, 1);
+  p('#4b555b', 0, 2, width, 1);
+  // Deep recessed upper trench vertical wall
+  p('#0f1418', 0, 3, width, 1);
+  p('#222a30', 0, 4, width, 5);
+  p('#192026', 0, 9, width, 2);
+  p('#12171c', 0, 11, width, 2);
+  // Subtle recessed drainage bed & concrete panel joints per 32px segment
+  for (let ox = 0; ox < width; ox += 32) {
+    const seg = Math.floor(ox / 32);
+    const tx = baseTileX + seg;
+    // Curb specular ticks & anchor bolts
+    p('#95a0a4', ox + 3, 1, 9, 1);
+    p('#95a0a4', ox + 19, 1, 8, 1);
+    p('#2b3339', ox + 15, 1, 2, 1);
+    p('#2b3339', ox + 30, 1, 2, 1);
+    // Back trench wall joints & damp streaks
+    p('#171e23', ox, 4, 1, 6);
+    p('#2b343b', ox + 1, 4, 1, 5);
+    p('#181f25', ox + 16, 4, 1, 6);
+    if ((tx & 1) === 0) {
+      p('#171e24', ox + 8, 5, 3, 4);
+      p('#13191e', ox + 9, 7, 2, 3);
+    }
+    // Recessed channel floor rib plates & dark drain slots between pipes
+    p('#20282e', ox + 2, 13, 28, 41);
+    p('#171e23', ox + 15, 13, 2, 41);
+    for (const dy of [24, 38]) {
+      p('#12171c', ox + 3, dy, 10, 2);
+      p('#283138', ox + 3, dy + 2, 10, 1);
+      p('#12171c', ox + 19, dy, 10, 2);
+      p('#283138', ox + 19, dy + 2, 10, 1);
+    }
+  }
+
+  // Three cylindrical 16-bit shaded RF feeder pipes
+  for (let pi = 0; pi < TOWER_TRENCH_PIPES.length; pi++) {
+    const pipe = TOWER_TRENCH_PIPES[pi];
+    const y = pipe.y;
+    // Drop shadow cast onto recessed trench bed
+    p('#0d1216', 0, y + 8, width, 2);
+    // 8px cylindrical shading stack with crisp 1px dark outlines
+    p(pipe.outline, 0, y, width, 1);
+    p(pipe.spec, 0, y + 1, width, 1);
+    p(pipe.lit, 0, y + 2, width, 1);
+    p(pipe.mid, 0, y + 3, width, 1);
+    p(pipe.low, 0, y + 4, width, 1);
+    p(pipe.shade, 0, y + 5, width, 1);
+    p(pipe.deep, 0, y + 6, width, 1);
+    p(pipe.outline, 0, y + 7, width, 1);
+
+    // Pipe surface texture, specular glints, staggered flange rings & bolted saddle clamps
+    for (let ox = 0; ox < width; ox += 32) {
+      const seg = Math.floor(ox / 32);
+      const tx = baseTileX + seg;
+      // Broken specular glints for metallic cylinder realism
+      p(pipe.glint, ox + 2, y + 1, 6, 1);
+      p(pipe.glint, ox + 21, y + 1, 7, 1);
+      if (pipe.ribLit) {
+        // Armored coaxial corrugated rib ticks
+        for (let rx = 2; rx < 30; rx += 4) {
+          p(pipe.ribLit, ox + rx, y + 2, 1, 1);
+          p(pipe.ribDark, ox + rx + 1, y + 4, 1, 2);
+        }
+      } else if (pipe.patina && ((tx + pi) % 2 === 0)) {
+        // Subtle oxidized copper patina speckling
+        p(pipe.patina, ox + 5, y + 4, 3, 1);
+        p(pipe.patina, ox + 24, y + 3, 2, 1);
+      }
+      // Staggered bolted pipe coupling flange
+      const fx = ox + ((pi === 1 ? 25 : pi === 0 ? 4 : 23));
+      if ((tx + pi) % 2 === 0 && fx >= 2 && fx + 4 <= width - 2) {
+        p('#14191e', fx, y - 1, 4, 10);
+        p('#8a9496', fx + 1, y, 2, 2);
+        p('#586369', fx + 1, y + 2, 2, 4);
+        p('#313a40', fx + 1, y + 6, 2, 2);
+        p('#c4cac4', fx + 1, y + 1, 1, 1);
+        p('#101519', fx + 4, y, 1, 9);
+      }
+      // Heavy iron saddle clamp bracket with top/bottom hex bolts
+      const cx = ox + 12;
+      if (cx + 6 <= width) {
+        p('#101519', cx + 6, y - 1, 1, 12);
+        p('#14191e', cx, y - 2, 6, 12);
+        p('#475258', cx + 1, y - 1, 4, 10);
+        p('#8f999b', cx + 1, y, 4, 1);
+        p('#a9b3b1', cx + 2, y + 1, 2, 1);
+        p('#6d797f', cx + 2, y + 2, 2, 3);
+        p('#364046', cx + 1, y + 5, 4, 3);
+        p('#252d33', cx + 1, y + 8, 4, 1);
+        // Hex bolt heads anchoring bracket to trench channel
+        p('#b8c0bc', cx + 2, y - 1, 2, 1);
+        p('#899496', cx + 2, y + 8, 2, 1);
+      }
+    }
+  }
+
+  // Lower recessed shadow step & chamfered steel curb coping
+  p('#141a1f', 0, 54, width, 2);
+  p('#232b32', 0, 56, width, 3);
+  p('#353f46', 0, 59, width, 1);
+  p('#7f8a8f', 0, 60, width, 1);
+  p('#576268', 0, 61, width, 1);
+  p('#3a4349', 0, 62, width, 1);
+  p('#171d22', 0, 63, width, 1);
+  for (let ox = 0; ox < width; ox += 32) {
+    p('#9ba6aa', ox + 4, 60, 8, 1);
+    p('#9ba6aa', ox + 18, 60, 9, 1);
+    p('#2c343a', ox + 14, 60, 2, 2);
+    p('#b1bab7', ox + 14, 60, 1, 1);
+  }
+
+  // Heavy recessed steel bulkhead flange sockets where pipes enter walls
+  if (wallEnd) {
+    const left = wallEnd === 'left';
+    const sx = left ? 0 : width - 7;
+    p('#13181d', sx, 10, 7, 45);
+    p('#424d54', sx + (left ? 0 : 1), 11, 6, 43);
+    p('#6f7b80', left ? 5 : width - 6, 11, 1, 43);
+    p('#252e34', left ? 6 : width - 7, 11, 1, 43);
+    // Flange corner bolts
+    for (const by of [11, 24, 38, 51]) {
+      p('#98a2a3', sx + 2, by, 2, 1);
+      p('#242c32', sx + 2, by + 1, 2, 1);
+    }
+    for (const pipe of TOWER_TRENCH_PIPES) {
+      const y = pipe.y;
+      p('#101519', sx + (left ? 0 : 1), y - 2, 6, 12);
+      p('#546067', sx + (left ? 1 : 2), y - 1, 4, 10);
+      p('#8f9a9c', left ? 4 : width - 5, y - 1, 2, 10);
+      p(pipe.mid, sx + (left ? 0 : 3), y + 1, 4, 6);
+      p(pipe.spec, sx + (left ? 0 : 3), y + 1, 4, 1);
+      p(pipe.shade, sx + (left ? 0 : 3), y + 5, 4, 2);
+      p('#13181d', left ? 6 : width - 7, y - 1, 1, 10);
+    }
+  }
+}
+
 function drawTowerGrate(paint, grate, x, y) {
   const {across} = grate;
   const p = across ? (color,u,v,w,h) => paint(color,v,u,h,w) : paint;
@@ -33,25 +222,171 @@ function drawTowerGrate(paint, grate, x, y) {
   const depth = across ? grate.width : grate.depth;
   // The short access cover shows the middle of the same two-tile cable bed.
   const offset = depth===1 ? 16 : row*32;
+  const baseTileX = across ? y : x;
   drawFeederTrench((color,left,top,w,h)=>{
     const start=Math.max(0,top-offset), end=Math.min(32,top+h-offset);
     if (end>start) p(color,left,start,w,end-start);
-  },32);
-  for(let u=2;u<32;u+=8) {
-    p('#424d50',u,0,3,32);
-    p('#7e8986',u,0,1,32);
+  }, 32, null, baseTileX);
+
+  if (typeof STAGE_FORGE_ENABLED !== 'undefined' && !STAGE_FORGE_ENABLED) {
+    for(let u=2;u<32;u+=8) {
+      p('#424d50',u,0,3,32);
+      p('#7e8986',u,0,1,32);
+    }
+    for(let v=4;v<32;v+=10) p('#626d6a',0,v,32,2);
+    for(const end of [0,29]) {
+      if (row !== (end===0 ? 0 : depth-1)) continue;
+      p('#697370',0,end,32,3);
+      p('#8b9388',0,end,32,1);
+    }
+    if (col===0 || col===width-1) {
+      const edge=col===0?1:27;
+      p('#3c4242',edge,0,4,32);
+      p('#a39469',edge+1,0,2,32);
+      for (const v of [2,23]) p('#575e5c',edge,v,4,5);
+    }
+    return;
   }
-  for(let v=4;v<32;v+=10) p('#626d6a',0,v,32,2);
-  for(const end of [0,29]) {
-    if (row !== (end===0 ? 0 : depth-1)) continue;
-    p('#697370',0,end,32,3);
-    p('#8b9388',0,end,32,1);
+
+  // 16-bit open-mesh industrial riveted steel catwalk grating over recessed trench
+  const hash = ((x * 73856093) ^ (y * 19349663)) >>> 0;
+  // Soft depth tint + crisp drop shadows cast onto the trench & pipes below
+  p('rgba(10, 14, 18, 0.28)', 0, 0, 32, 32);
+  for (let v = 5; v < 32; v += 8) p('rgba(8, 12, 16, 0.62)', 0, v + 2, 32, 2);
+  for (let u = 1; u < 32; u += 8) p('rgba(8, 12, 16, 0.62)', u + 3, 0, 2, 32);
+
+  // Horizontal welded cross-tie rods (under primary serrated bearing bars)
+  for (let v = 5; v < 32; v += 8) {
+    p('#171d22', 0, v - 1, 32, 1);
+    p('#6f7b80', 0, v, 32, 1);
+    p('#384349', 0, v + 1, 32, 1);
   }
-  if (col===0 || col===width-1) {
-    const edge=col===0?1:27;
-    p('#3c4242',edge,0,4,32);
-    p('#a39469',edge+1,0,2,32);
-    for (const v of [2,23]) p('#575e5c',edge,v,4,5);
+
+  // Primary serrated load-bearing steel bars
+  for (let u = 1; u < 32; u += 8) {
+    p('#171e23', u, 0, 1, 32);
+    p('#4b565d', u + 2, 0, 1, 32);
+    p('#151b20', u + 3, 0, 1, 32);
+    for (let v = 0; v < 32; v += 2) {
+      const tooth = ((v >> 1) + (u >> 3)) & 1;
+      p(tooth ? '#929da1' : '#737f84', u + 1, v, 1, 2);
+    }
+    // Bright welded cross-junction highlights where rods meet bearing bars
+    for (let v = 5; v < 32; v += 8) {
+      p('#aab4b6', u + 1, v, 1, 1);
+      p('#5e6b71', u + 2, v, 1, 1);
+    }
+  }
+
+  // Subtle industrial rust/wear flecks on steel mesh
+  if ((hash & 3) === 0) {
+    const ru = 1 + ((hash >> 2) % 4) * 8;
+    const rv = 4 + ((hash >> 5) % 18);
+    p('#6b5649', ru + 1, rv, 2, 3);
+    p('#856856', ru + 1, rv, 1, 1);
+  }
+
+  // Heavy bolted angle-iron landing beams at top & bottom ends of the grate bridge
+  for (const end of [0, 28]) {
+    if (row !== (end === 0 ? 0 : depth - 1)) continue;
+    p('#161c21', 0, end, 32, 4);
+    p('#8d989c', 0, end + 1, 32, 1);
+    p('#546067', 0, end + 2, 32, 1);
+    p('#2c353b', 0, end + 3, 32, 1);
+    for (let u = 4; u < 32; u += 8) {
+      p('#1d2429', u, end + 1, 2, 2);
+      p('#bac2be', u, end + 1, 1, 1);
+    }
+  }
+
+  // Heavy riveted I-beam side curbs with weathered hazard-brass safety striping
+  if (col === 0 || col === width - 1) {
+    const edge = col === 0 ? 0 : 27;
+    p('#141a1f', edge, 0, 5, 32);
+    p('#4e5a61', edge + 1, 0, 3, 32);
+    // Weathered industrial ochre-brass safety trim with worn charcoal diagonal notches
+    p('#9c8656', edge + 1, 1, 3, 30);
+    p('#baa36e', edge + 1, 1, 1, 30);
+    p('#6f5e3e', edge + 3, 1, 1, 30);
+    for (let v = 3; v < 29; v += 6) {
+      p('#283035', edge + 1, v, 3, 2);
+      p('#3b454b', edge + 1, v, 1, 1);
+    }
+    // Heavy bolted steel end clamp brackets
+    for (const v of [1, 25]) {
+      p('#151b20', edge, v, 5, 6);
+      p('#5e6a70', edge + 1, v + 1, 3, 4);
+      p('#9aa5a8', edge + 1, v + 1, 3, 1);
+      p('#262f35', edge + 2, v + 2, 1, 2);
+      p('#c0c7c3', edge + 2, v + 2, 1, 1);
+    }
+  }
+}
+
+function drawTowerInspectionDeck(paint, widthPx) {
+  // Edge-to-edge solid 16-bit bolted steel trench-cover service platform (96x64px)
+  // Bridges seamlessly over the 3 pipes so the inspection hatch sits flush in a real steel deck.
+  paint('#181e23', 0, 0, widthPx, 64);
+  // Continuous top & bottom trench coping curb
+  paint('#788388', 0, 1, widthPx, 1);
+  paint('#4b555b', 0, 2, widthPx, 1);
+  paint('#7f8a8f', 0, 60, widthPx, 1);
+  paint('#576268', 0, 61, widthPx, 1);
+  paint('#3a4349', 0, 62, widthPx, 1);
+  paint('#171d22', 0, 63, widthPx, 1);
+
+  // Main bolted gunmetal steel cover plate
+  paint('#3b4349', 4, 3, widthPx - 8, 57);
+  paint('#485158', 5, 4, widthPx - 10, 55);
+  paint('#667177', 5, 4, widthPx - 10, 1);
+  paint('#59646b', 5, 5, widthPx - 10, 1);
+  paint('#2f373d', 5, 57, widthPx - 10, 2);
+
+  // Subtle welded cover-deck panel seams & non-slip diamond-plate texture
+  for (const sx of [32, 64]) {
+    paint('#2a3238', sx, 4, 1, 55);
+    paint('#5a646b', sx + 1, 4, 1, 55);
+  }
+  for (let y = 8; y < 56; y += 8) {
+    const shift = (y % 16 === 0) ? 9 : 13;
+    for (let x = shift; x < widthPx - 8; x += 12) {
+      paint('#5b656c', x, y, 2, 1);
+      paint('#363e44', x + 1, y + 1, 2, 1);
+    }
+  }
+
+  // Perimeter hex-bolts anchoring the trench-cover deck
+  for (let x = 10; x < widthPx - 8; x += 15) {
+    for (const y of [6, 54]) {
+      paint('#232b31', x, y, 2, 2);
+      paint('#9aa4a7', x, y, 1, 1);
+    }
+  }
+
+  // Left & right riveted steel bulkhead edge-flanges with sealed pipe collar sleeves
+  for (const left of [true, false]) {
+    const fx = left ? 0 : widthPx - 6;
+    paint('#151b20', fx, 3, 6, 57);
+    paint('#4f5a61', fx + 1, 4, 4, 55);
+    paint('#879296', left ? 4 : widthPx - 5, 4, 1, 55);
+    paint('#2a3339', left ? 5 : widthPx - 6, 4, 1, 55);
+    // Corner flange rivets
+    for (const by of [6, 23, 37, 54]) {
+      paint('#222a30', fx + 2, by, 2, 2);
+      paint('#b2bab7', fx + 2, by, 1, 1);
+    }
+    // 3 sealed pipe-entry collar grommets aligned precisely to TOWER_TRENCH_PIPES
+    for (const pipe of TOWER_TRENCH_PIPES) {
+      const py = pipe.y;
+      paint('#12171c', fx, py - 1, 6, 10);
+      paint('#68747a', fx + (left ? 2 : 1), py, 3, 8);
+      paint('#98a3a6', left ? 4 : widthPx - 5, py, 1, 8);
+      // Exposed pipe stub entering the sealed grommet collar
+      const stubX = left ? 0 : widthPx - 2;
+      paint(pipe.mid, stubX, py + 1, 2, 6);
+      paint(pipe.spec, stubX, py + 1, 2, 1);
+      paint(pipe.shade, stubX, py + 5, 2, 2);
+    }
   }
 }
 
@@ -61,9 +396,51 @@ function drawTowerWalkway(p, ending, x, y) {
     drawTowerGrate(p,grate,x,y);
     return;
   }
+  const forge = typeof STAGE_FORGE_ENABLED === 'undefined' || STAGE_FORGE_ENABLED;
   // Broad steel sheets span several cells. Alternate the treads in map coordinates.
   const band = Math.floor(y / 2);
   const plate = Math.floor((x + band) / 3);
+  if (forge) {
+    p((band + plate) % 3 === 0 ? '#4d5459' : (band + plate) % 3 === 1 ? '#495055' : '#464d52', 0, 0, 32, 32);
+    const wear = StreetGen.random(`tower-treads:${x},${y}`);
+    for (let row = 0; row < 4; row++) {
+      const offset = row % 2 === 0 ? 3 : 11;
+      for (const u of [offset, offset + 16]) {
+        if (wear() < .22) continue;
+        const v = row * 8 + 3;
+        const tip = row % 2 === 0 ? u + 2 : u;
+        const foot = row % 2 === 0 ? u : u + 2;
+        p('#626b70', tip, v, 2, 1);
+        p('#586065', u + 1, v + 1, 2, 1);
+        p('#394045', foot, v + 2, 2, 1);
+      }
+    }
+    if (y % 2 === 0) {
+      p('#2c3338', 0, 0, 32, 1);
+      p('#60686d', 1, 1, 30, 1);
+    }
+    if ((x + band) % 3 === 0) {
+      p('#2c3338', 0, 0, 1, 32);
+      p('#5b6368', 1, 2, 1, 28);
+      if (y % 2 === 0) {
+        p('#252c31', 3, 3, 2, 2);
+        p('#8b9394', 3, 3, 1, 1);
+        p('#252c31', 27, 27, 2, 2);
+        p('#848c8e', 27, 27, 1, 1);
+      }
+    }
+    if (wear() < .18) {
+      const u = 4 + Math.floor(wear() * 17), v = 4 + Math.floor(wear() * 20);
+      p('#584f48', u, v, 6, 2);
+      p('#716155', u + 1, v, 3, 1);
+    }
+    // Crisp dark-outlined chamfered steel curb edging along walls
+    if (endingTile(ending, x - 1, y) === '#') { p('#262d32', 0, 0, 1, 32); p('#6e777b', 1, 0, 2, 32); }
+    if (endingTile(ending, x + 1, y) === '#') { p('#262d32', 31, 0, 1, 32); p('#5e676c', 29, 0, 2, 32); }
+    if (endingTile(ending, x, y - 1) === '#') { p('#262d32', 0, 0, 32, 1); p('#727b7f', 0, 1, 32, 2); }
+    if (endingTile(ending, x, y + 1) === '#') { p('#262d32', 0, 31, 32, 1); p('#5a6368', 0, 29, 32, 2); }
+    return;
+  }
   p((band + plate) % 3 === 0 ? '#505557' : '#4e5355', 0, 0, 32, 32);
   const wear = StreetGen.random(`tower-treads:${x},${y}`);
   for (let row = 0; row < 4; row++) {
@@ -145,7 +522,45 @@ function drawTowerFloorCrack(p, {kind, flip}) {
 }
 
 // Equipment is drafted on a two-pixel grid so silhouettes stay legible in the tall vault overview.
-function drawTowerScenery(paint, {kind, width, wallEnd}) {
+function drawTowerScenery(paint, {kind, width, wallEnd, x = 0}) {
+  if (paint.ctx && typeof drawEndingForgeGrounded === 'function') {
+    const ctx = paint.ctx;
+    if (kind === 'inspection-hatch') {
+      if (typeof getEndingForge === 'function' && getEndingForge('tower_inspection_hatch')) {
+        drawTowerInspectionDeck(paint, width * 32);
+        drawEndingForgeGrounded(ctx, 'tower_inspection_hatch', Math.round((width * 32) / 2), 60, 0, 0);
+        return;
+      }
+    } else if (kind === 'dish') {
+      if (typeof getEndingForge === 'function' && getEndingForge('tower_satellite_dish')) {
+        const cx = Math.round((width * 32) / 2);
+        // Subtle bolted concrete antenna pad under the heroic dish
+        paint('#2d3439', cx - 56, 74, 112, 18);
+        paint('#4b545a', cx - 54, 75, 108, 15);
+        paint('#6d787d', cx - 54, 75, 108, 2);
+        for (const bx of [cx - 48, cx + 44]) paint('#8a9696', bx, 78, 4, 2);
+        drawEndingForgeGrounded(ctx, 'tower_satellite_dish', cx, 92, 46, 6);
+        return;
+      }
+    } else {
+      const towerMap = {
+        bench: ['tower_workbench', Math.round((width * 32) / 2), 61, 42, 5],
+        reel: ['tower_cable_reel', Math.round((width * 32) / 2), 30, 24, 4],
+        'tool-cart': ['tower_tool_cart', 16, 30, 11, 3],
+        transformer: ['tower_transformer', Math.round((width * 32) / 2), 62, 42, 5],
+        breakers: ['tower_breakers', 16, 61, 13, 4],
+        scope: ['tower_oscilloscope', Math.round((width * 32) / 2), 62, 42, 5],
+        'relay-racks': ['tower_relay_racks', Math.round((width * 32) / 2), 30, 42, 4],
+        feeder: ['tower_feeder_array', Math.round((width * 32) / 2), 59, 24, 5],
+      }[kind];
+      if (towerMap && drawEndingForgeGrounded(ctx, towerMap[0], towerMap[1], towerMap[2], towerMap[3], towerMap[4])) {
+        if (kind === 'scope' && typeof paintStageRadialGlow === 'function') {
+          paintStageRadialGlow(ctx, Math.round((width * 32) / 2) - 16, 30, 26, 'rgba(130, 214, 184, 0.14)', 'rgba(84, 158, 138, 0.04)');
+        }
+        return;
+      }
+    }
+  }
   const p = (color,x,y,w,h) => paint(color,2*x,2*y,2*w,2*h);
   const line = (color,x,y,endX,endY,weight=1) => {
     const steps = Math.max(Math.abs(endX-x), Math.abs(endY-y));
@@ -158,7 +573,7 @@ function drawTowerScenery(paint, {kind, width, wallEnd}) {
   const rust='#805e50', bare='#9e9481', stain='#495353';
   switch (kind) {
     case 'feeder-trench':
-      drawFeederTrench(paint,width*32,wallEnd);
+      drawFeederTrench(paint, width * 32, wallEnd, x);
       break;
     case 'inspection-hatch': {
       drawFeederTrench(paint,width*32);

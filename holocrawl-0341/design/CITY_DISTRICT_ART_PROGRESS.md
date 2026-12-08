@@ -1,3 +1,9 @@
+> 2026-12-08 **공용 16비트 심리스 수면 (`water-16bit.js`) + 방송 지하무대 5층(`Lair:5`) 보상 고정지형 Batch 1 (1–4번: `flood`·`street`·`live`·`tower`) Full Astra 순정 1× (59종) + 복수 입구 + 벽 경계 기둥 마감 완료·승인**:
+> - **공용 수면 모듈**: `preview/water-16bit.js` + `water-16bit-preview.html`로 게임 공용 16비트 무이음매 물결·기슭 폼·벽 그림자 렌더러(`HoloWater`) 구축.
+> - **5층 보상 고정지형 인프라**: `ending-forge.js` + `endings-sheet.html`(`59/59` 순정 1×), `extraEntrances` 복수 입구 + `allVaultEntriesExteriorReachable` 외부 우회 도달 검증(`100/100` 시드 통과), 전 14종 공통 **외벽 경계 기둥 규칙**(`preview.js` + `ending-walls.js`: 문 있는 정면 외벽 테마 유지 + `y = 6..31` 돌출 0px 8px 테마별 구조 기둥 + 문 없는 외벽 조각 5층 벽 정리).
+> - **완료 4종**: ① 침수된 송출 설비실(`flood`, 11종 + `HoloWater` + 3입구), ② 철거 중인 거리 세트(`street`, 18종 + 스튜디오 벽돌벽 + 3입구), ③ 폐쇄된 공개방송 스튜디오(`live`, 16종 + 검표소 4종·슬림 차단봉·황동 크라운 몰딩 보강 + 3입구), ④ 송신 안테나 정비실(`tower`, 13종 + 매립형 가로 배관 점검구 `77×60`·16비트 3선 RF 배관 트렌치·톱니형 개방 철발판 그레이팅 + 2입구).
+> - **Playwright 검증 통과**: 1–4번 실렌더 + `endings-sheet.html`(`59/59`) + `sheet.html`(`46/46`) + `water-16bit-preview.html` + `?art=code` 폴백 + 100시드 외부 도달 검증 전원 `errors: []`, `badResp: []`. 다음 작업은 Batch 2 (`5. office` → `6. garden` → `7. archive` → `8. mirror`) 1종씩 순차 진행.
+
 > 2026-12-07 **방송 지하무대 1–5층 (`preview/broadcast-stage01/`) 코어 구역 Full Astra 순정 1× (46종) + 16비트 벽·바닥·문 전면 업그레이드 완료·승인**:
 > - 기존 구 코드 사각형 시안을 전면 교체하여 `astra_batch.mjs` 8병렬 + `pixel_look.py cast --colors 32`로 **전용 순정 1× 16비트 DCSS 스프라이트 46종**(`assets/forge/*.png`, 무보정 1×, 정면 직교 투영, 빈 가구 원칙) 구축 + `stage-forge.js` 로더 및 정수 2× 프리뷰·`sheet.html`·`props.html` 추가.
 > - **1–2층 리허설 스튜디오 (22종)**: 16비트 플루티드 흡음 패널 벽·단풍목 리허설 무대 바닥·차분한 대형 콘크리트 판석 + 벽 매립 5종 + 유리 방송실(3연 프리뷰 모니터·믹싱 콘솔·붐마이크/모니터) + 카메라 리허설 세트(`00:52` 카운트다운·3색 퀴즈 연단·레일 카메라) + 소품 보관실 7종.

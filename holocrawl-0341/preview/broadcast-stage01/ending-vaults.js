@@ -44,17 +44,116 @@ function placeStageEnding(map, ending, sites) {
     }
     const openFront = Number(cells[entryY * w + entryX - 1] === StreetGen.FLOOR)
       + Number(cells[entryY * w + entryX + 1] === StreetGen.FLOOR);
-    candidates.push({x, y, rank: replaced - openFront * 3 + random() * 16});
+    const extraOpen = (ending.entries ?? [ending.entry]).slice(1).reduce((sum, e) => {
+      const ox = e.dir === 'e' ? 1 : e.dir === 'w' ? -1 : 0;
+      const oy = e.dir === 'n' ? -1 : e.dir === 's' || !e.dir ? 1 : 0;
+      return sum + Number(cells[(y + e.y + oy) * w + (x + e.x + ox)] === StreetGen.FLOOR);
+    }, 0);
+    candidates.push({x, y, rank: replaced - openFront * 3 - extraOpen * 6 + random() * 16});
   }
 
   for (const {x, y} of candidates.sort((a, b) => a.rank - b.rank).slice(0, 64)) {
     map.cells = cells.slice();
     const vault = stampStageEnding(map, ending, footprint, x, y);
+    if (!connectExtraEntrances(map, vault, footprint, sites)) continue;
     if (StreetGen.validate(map).ok) return vault;
     if (sealCutOffStageFloor(map, vault)) return vault;
   }
   map.cells = cells;
   return null;
+}
+
+function connectExtraEntrances(map, vault, footprint, sites) {
+  const extras = (vault.entries ?? [vault.entry]).slice(1);
+  if (!extras.length) return true;
+  const {w, h, cells, start} = map;
+  const inVault = new Set(footprint.map(({x: dx, y: dy}) => (vault.y + dy) * w + (vault.x + dx)));
+  const blockedSite = (cx, cy) => sites.some(p =>
+    cx >= p.x - 1 && cx < p.x + p.width + 1 && cy >= p.y - 1 && cy < p.y + p.depth + 1);
+  // Compute TRUE exterior 5F floor cells reachable from map.start WITHOUT passing through the vault.
+  const exterior = new Uint8Array(w * h);
+  const sIdx = start.y * w + start.x;
+  if (cells[sIdx] === StreetGen.FLOOR && !inVault.has(sIdx)) {
+    exterior[sIdx] = 1;
+    const eq = [start.x, start.y];
+    for (let qi = 0; qi < eq.length; qi += 2) {
+      const cx = eq[qi], cy = eq[qi + 1];
+      for (const [dx, dy] of [[0, 1], [1, 0], [-1, 0], [0, -1]]) {
+        const nx = cx + dx, ny = cy + dy;
+        if (nx < 1 || ny < 1 || nx >= w - 1 || ny >= h - 1) continue;
+        const ni = ny * w + nx;
+        if (exterior[ni] || inVault.has(ni) || cells[ni] !== StreetGen.FLOOR) continue;
+        exterior[ni] = 1;
+        eq.push(nx, ny);
+      }
+    }
+  }
+  for (const ent of extras) {
+    const ox = ent.dir === 'e' ? 1 : ent.dir === 'w' ? -1 : 0;
+    const oy = ent.dir === 'n' ? -1 : ent.dir === 's' || !ent.dir ? 1 : 0;
+    const sx = ent.x + ox, sy = ent.y + oy;
+    if (sx < 2 || sy < 2 || sx >= w - 2 || sy >= h - 2) return false;
+    if (inVault.has(sy * w + sx) || blockedSite(sx, sy)) return false;
+    if (exterior[sy * w + sx]) continue;
+    // Bounded BFS from (sx, sy) through exterior cells to reach a TRUE exterior 5F hallway cell.
+    const startIdx = sy * w + sx;
+    const prev = new Map([[startIdx, -1]]);
+    const queue = [[sx, sy, 0]];
+    let hit = -1;
+    while (queue.length) {
+      const [cx, cy, dist] = queue.shift();
+      if (dist > 10) continue;
+      for (const [dx, dy] of [[0, 1], [1, 0], [-1, 0], [0, -1]]) {
+        const nx = cx + dx, ny = cy + dy;
+        if (nx < 2 || ny < 2 || nx >= w - 2 || ny >= h - 2) continue;
+        const nIdx = ny * w + nx;
+        if (inVault.has(nIdx) || prev.has(nIdx) || blockedSite(nx, ny)) continue;
+        if (exterior[nIdx]) {
+          hit = cy * w + cx;
+          break;
+        }
+        if ((cells[nIdx] === StreetGen.WALL || cells[nIdx] === StreetGen.FLOOR) && dist < 10) {
+          prev.set(nIdx, cy * w + cx);
+          queue.push([nx, ny, dist + 1]);
+        }
+      }
+      if (hit >= 0) break;
+    }
+    if (hit < 0) return false;
+    for (let cur = hit; cur >= 0; cur = prev.get(cur)) {
+      cells[cur] = StreetGen.FLOOR;
+      exterior[cur] = 1;
+    }
+  }
+  return true;
+}
+
+function allVaultEntriesExteriorReachable(map, vault) {
+  const entries = vault.entries ?? [vault.entry];
+  if (entries.length <= 1) return true;
+  const {w, h, cells, start} = map;
+  const inVault = new Set(endingFootprint(vault.ending).map(({x: dx, y: dy}) => (vault.y + dy) * w + (vault.x + dx)));
+  const vis = new Uint8Array(w * h);
+  const sIdx = start.y * w + start.x;
+  if (cells[sIdx] !== StreetGen.FLOOR || inVault.has(sIdx)) return false;
+  vis[sIdx] = 1;
+  const q = [start.x, start.y];
+  for (let i = 0; i < q.length; i += 2) {
+    const cx = q[i], cy = q[i + 1];
+    for (const [dx, dy] of [[0, 1], [1, 0], [-1, 0], [0, -1]]) {
+      const nx = cx + dx, ny = cy + dy;
+      if (nx < 1 || ny < 1 || nx >= w - 1 || ny >= h - 1) continue;
+      const ni = ny * w + nx;
+      if (vis[ni] || inVault.has(ni) || cells[ni] !== StreetGen.FLOOR) continue;
+      vis[ni] = 1;
+      q.push(nx, ny);
+    }
+  }
+  return entries.every(e => {
+    const ox = e.dir === 'e' ? 1 : e.dir === 'w' ? -1 : 0;
+    const oy = e.dir === 'n' ? -1 : e.dir === 's' || !e.dir ? 1 : 0;
+    return vis[(e.y + oy) * w + (e.x + ox)] === 1;
+  });
 }
 
 function sealCutOffStageFloor(map, vault) {
@@ -73,6 +172,7 @@ function sealCutOffStageFloor(map, vault) {
 function stampStageEnding(map, ending, footprint, x, y) {
   const {w, cells} = map;
   const entry = {x: x + ending.entry.x, y: y + ending.entry.y};
+  const entries = (ending.entries ?? [ending.entry]).map(e => ({x: x + e.x, y: y + e.y, dir: e.dir || 's'}));
   let reward;
   let guard;
   let exitDoor;
@@ -86,7 +186,7 @@ function stampStageEnding(map, ending, footprint, x, y) {
     if (tile === 'd') exitDoor = point;
     if (tile === 'h') wardDoors.push(point);
   }
-  return {ending, x, y, entry, reward, guard, exitDoor, wardDoors, width: ending.width, depth: ending.depth};
+  return {ending, x, y, entry, entries, reward, guard, exitDoor, wardDoors, width: ending.width, depth: ending.depth};
 }
 
 function endingFloorMaterial(ending, tile, path, x, y) {
@@ -111,19 +211,37 @@ function drawStageEnding(layer, ending, originX, originY, deepWater, seed = endi
     layer.fillStyle = color;
     layer.fillRect(x, y, w, h);
   };
+  paint.ctx = layer;
+  const hasGate = typeof hasEndingEntranceGate === 'function' && hasEndingEntranceGate(id);
+  const allEntries = ending.entries ?? [ending.entry];
   for (let y = 0; y < depth; y++) for (let x = 0; x < width; x++) {
     const tile = endingTile(ending, x, y);
     if (tile === ' ') continue;
-    const atEntrance = y >= depth - 3 && Math.abs(x - ending.entry.x) <= 2;
+    const atEntrance = allEntries.some(e => y >= e.y - 2 && y <= e.y && Math.abs(x - e.x) <= 2);
     layer.save();
     layer.translate((originX + x) * 32, (originY + y) * 32);
     if (tile !== '#') {
       if (tile === '~') {
-        const patch = Math.floor(StreetGen.random(`flood-water:${x}:${y}`)() * 16);
-        layer.drawImage(deepWater, (patch % 4) * 32, Math.floor(patch / 4) * 32, 32, 32, 0, 0, 32, 32);
+        const useNewWater = (typeof STAGE_FORGE_ENABLED === 'undefined' || STAGE_FORGE_ENABLED) && typeof HoloWater !== 'undefined';
+        if (useNewWater) {
+          const wKind = (tx, ty) => {
+            const c = endingTile(ending, tx, ty);
+            if (c === '~') return 'deep';
+            if (c === '#' || c === ' ') return 'wall';
+            return 'land';
+          };
+          const nb = {
+            n: wKind(x, y - 1), s: wKind(x, y + 1), e: wKind(x + 1, y), w: wKind(x - 1, y),
+            nw: wKind(x - 1, y - 1), ne: wKind(x + 1, y - 1), sw: wKind(x - 1, y + 1), se: wKind(x + 1, y + 1),
+          };
+          HoloWater.drawTile(layer, 'deep', originX + x, originY + y, nb, 0, 0, { theme: 'dungeon' });
+        } else {
+          const patch = Math.floor(StreetGen.random(`flood-water:${x}:${y}`)() * 16);
+          layer.drawImage(deepWater, (patch % 4) * 32, Math.floor(patch / 4) * 32, 32, 32, 0, 0, 32, 32);
+        }
       } else if (id === 'rail') {
         drawServerGround(layer, ending, x, y);
-      } else if (!atEntrance) {
+      } else if (!atEntrance || (hasGate && tile !== 'e')) {
         paint(`${floor}${y < depth - 4 ? '5c' : '29'}`, 0, 0, 32, 32);
         if (id === 'archive' && archiveConcrete) {
           layer.imageSmoothingEnabled = false;
@@ -141,7 +259,7 @@ function drawStageEnding(layer, ending, originX, originY, deepWater, seed = endi
       }
       if (atEntrance && id === 'okayu-garage' && y < ending.entry.y) drawGarageTreads(paint,x,y);
       const path = tile === '=' || (['flood','tower','rail'].includes(id) && ending.pathUnderMarks.has(y * width + x));
-      if (path && (!atEntrance || id === 'tower')) drawEndingPath(paint, ending, trim, accent, x, y);
+      if (path && (!atEntrance || id === 'tower' || hasGate)) drawEndingPath(paint, ending, trim, accent, x, y);
       if (ending.dollyTrack) drawGardenTrack(paint, ending.dollyTrack, x, y);
       const crack = tile === '.' && plantedCracks.get(y * width + x);
       if (crack) drawTowerFloorCrack(paint, crack);
@@ -152,9 +270,11 @@ function drawStageEnding(layer, ending, originX, originY, deepWater, seed = endi
       if (tile === 'o') drawEndingProp(paint, id, trim, accent, id === 'mirror' ? x % 3 : (x + y) % 2);
       if (id === 'flood' && 'vkb'.includes(tile)) drawFloodPlatformProp(paint, tile);
       if (tile === 'e') {
-        paint('#2e302e', 0, 28, 32, 2);
-        paint('#777266', 0, 28, 32, 1);
-        for (const x of [2, 25]) paint('#a18a53', x, 25, 5, 1);
+        if (!hasGate) {
+          paint('#2e302e', 0, 28, 32, 2);
+          paint('#777266', 0, 28, 32, 1);
+          for (const x of [2, 25]) paint('#a18a53', x, 25, 5, 1);
+        }
       }
       if (tile === 'e' && id === 'okayu-garage') drawGarageShutter(paint);
       if (tile === 'r') drawEndingReward(paint);
@@ -202,9 +322,16 @@ function drawStageEnding(layer, ending, originX, originY, deepWater, seed = endi
     drawEndingFixture(paint, id, 'floor', accent, x % 2 === 1);
     layer.restore();
   }
+  if (typeof drawEndingEntranceGate === 'function') {
+    drawEndingEntranceGate(layer, ending, originX, originY);
+  }
 }
 
 function drawFloodPlatformProp(paint, tile) {
+  if (paint.ctx && typeof drawEndingForgeGrounded === 'function') {
+    const key = tile === 'v' ? 'flood_valve_v' : tile === 'k' ? 'flood_cable_k' : 'flood_breaker_b';
+    if (drawEndingForgeGrounded(paint.ctx, key, 16, 29, 11, 3)) return;
+  }
   paint('#20252ac0', 4, 22, 24, 6);
   if (tile === 'v') {
     paint('#343938', 6, 19, 21, 8);
@@ -243,6 +370,30 @@ function drawFloodPlatformProp(paint, tile) {
 }
 
 function drawFloodedEquipment(paint, kind) {
+  if (paint.ctx && typeof drawEndingForgeGrounded === 'function') {
+    const spec = {
+      rack: ['flood_submerged_rack', 64, 48, 128],
+      pump: ['flood_submerged_pump', 32, 48, 64],
+      footing: ['flood_submerged_footing', 32, 26, 64],
+      pipe: ['flood_submerged_pipe', 64, 48, 128],
+    }[kind];
+    if (spec) {
+      const [key, cx, bottomY, span] = spec;
+      const img = typeof getEndingForge === 'function' ? getEndingForge(key) : null;
+      if (img) {
+        // Dark submerged reflection shadow & waterline ripples beneath the pure-1x sprite
+        const w = Math.min(span - 8, img.naturalWidth + 6);
+        paint('#041c27a8', Math.round(cx - w / 2), bottomY - 6, w, 11);
+        drawEndingForgeGrounded(paint.ctx, key, cx, bottomY, 0, 0);
+        // Crisp 1px surface water ripples lapping over bottom waterline
+        paint('#0d3845b8', Math.round(cx - img.naturalWidth / 2) + 2, bottomY - 3, img.naturalWidth - 4, 3);
+        paint('#5e8f9290', Math.round(cx - img.naturalWidth / 2) - 2, bottomY - 1, Math.round(img.naturalWidth * 0.34), 1);
+        paint('#6ca0a180', Math.round(cx + img.naturalWidth * 0.08), bottomY + 1, Math.round(img.naturalWidth * 0.36), 1);
+        paint('#3d6f7980', Math.round(cx - img.naturalWidth * 0.22), bottomY + 3, Math.round(img.naturalWidth * 0.44), 1);
+        return;
+      }
+    }
+  }
   if (kind === 'rack') {
     paint('#041d27c0', 7, 25, 112, 27);
     paint('#203a40', 11, 15, 106, 27);
@@ -327,12 +478,35 @@ function drawEndingPath(paint, ending, trim, accent, x, y) {
       }
       return;
     }
-    paint((x * 5 + y * 3) % 4 === 0 ? '#77736a' : '#706d64', 0, 0, 32, 32);
-    paint('#504e47', 0, 0, 32, 1);
-    paint('#504e47', 0, 0, 1, 32);
-    for (const row of [6, 13, 20, 27]) {
-      paint('#58564e', 3, row, 26, 2);
-      paint('#878278', 3, row + 2, 26, 1);
+    const forge = typeof STAGE_FORGE_ENABLED === 'undefined' || STAGE_FORGE_ENABLED;
+    if (forge) {
+      const h = ((x * 73856093) ^ (y * 19349663)) >>> 0;
+      const baseTone = ['#6d6c65', '#737168', '#686862', '#706e66'][h & 3];
+      paint(baseTone, 0, 0, 32, 32);
+      // Merge alternating horizontal catwalk plates into calmer 64x32 bolted steel decks
+      const leftSame = endingTile(ending, x - 1, y) === '=' && ((x + y) % 2 === 1);
+      paint('#4c4b45', 0, 0, 32, 1);
+      paint('#838076', 1, 1, 30, 1);
+      if (!leftSame) {
+        paint('#4c4b45', 0, 0, 1, 32);
+        paint('#7f7c73', 1, 2, 1, 28);
+      }
+      // Subtle low-contrast non-slip deck ribs & corner bolts
+      for (const row of [9, 19]) {
+        paint('#616059', 4, row, 24, 1);
+        paint('#7a786f', 4, row + 1, 24, 1);
+      }
+      paint('#4b4a44', 3, 3, 2, 2); paint('#949085', 3, 3, 1, 1);
+      paint('#4b4a44', 27, 26, 2, 2); paint('#949085', 27, 26, 1, 1);
+      if ((h & 7) === 0) paint('#5d584f', 7 + (h % 12), 12 + ((h >> 4) % 9), 7, 2);
+    } else {
+      paint((x * 5 + y * 3) % 4 === 0 ? '#77736a' : '#706d64', 0, 0, 32, 32);
+      paint('#504e47', 0, 0, 32, 1);
+      paint('#504e47', 0, 0, 1, 32);
+      for (const row of [6, 13, 20, 27]) {
+        paint('#58564e', 3, row, 26, 2);
+        paint('#878278', 3, row + 2, 26, 1);
+      }
     }
     if (endingTile(ending, x, y - 1) === '~') paint('#aaa18d', 1, 0, 31, 2);
     if (endingTile(ending, x - 1, y) === '~') paint('#a49b89', 0, 1, 2, 30);
@@ -407,6 +581,13 @@ function drawModelTrackBend(paint, east, north) {
 }
 
 function drawEndingProp(p, id, trim, accent, alternate) {
+  if (p.ctx && typeof drawEndingForgeGrounded === 'function') {
+    if (id === 'flood' && drawEndingForgeGrounded(p.ctx, 'flood_console_o', 16, 29, 11, 3)) return;
+    if (id === 'street') {
+      const key = alternate ? 'street_prop_barrier' : 'street_prop_crate_flat';
+      if (drawEndingForgeGrounded(p.ctx, key, 16, 29, 11, 3)) return;
+    }
+  }
   if (id !== 'mirror') p('#10131aa0', 3, 23, 27, 6);
   if (id === 'flood') {
     p('#202f3a', 4, 5, 24, 20);
@@ -485,6 +666,14 @@ function drawEndingProp(p, id, trim, accent, alternate) {
 }
 
 function drawEndingReward(paint) {
+  if (paint.ctx && typeof drawEndingForgeGrounded === 'function') {
+    if (drawEndingForgeGrounded(paint.ctx, 'ending_reward_chest', 16, 29, 12, 3)) {
+      if (typeof paintStageRadialGlow === 'function') {
+        paintStageRadialGlow(paint.ctx, 16, 17, 16, 'rgba(255, 214, 128, 0.20)', 'rgba(220, 170, 82, 0.06)');
+      }
+      return;
+    }
+  }
   paint('#252b30', 3, 9, 26, 19);
   paint('#77755e', 4, 10, 24, 16);
   paint('#c5af73', 5, 10, 22, 2);

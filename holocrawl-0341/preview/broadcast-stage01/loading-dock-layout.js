@@ -14,8 +14,8 @@ function buildLoadingDock(seed, ending) {
 
     const {cells} = map;
     const anchors = [start, upstairs, map.exit];
-    const vaultMouth = {x: vault.entry.x - 1, y: vault.entry.y + 1, width: 3, depth: 2};
-    const reserved = [shutterArea, vault, vaultMouth];
+    const vaultMouths = (vault.entries ?? [vault.entry]).map(e => ({x: e.x - 1, y: e.y + 1, width: 3, depth: 2}));
+    const reserved = [shutterArea, vault, ...vaultMouths];
     const random = StreetGen.random(`${map.seed}:dock-sites`);
     const lift = findDockSite(map, 11, 5, reserved, anchors, random, [1, 5]);
     if (!lift) continue;
@@ -39,7 +39,8 @@ function buildLoadingDock(seed, ending) {
       for (const [dx, dy, span] of occupied) blockRow(zone, dx, dy, span, StreetGen.BARRIER);
     }
     const validation = StreetGen.validate(map);
-    if (!validation.ok || !StreetGen.route(map, start, vault.reward).length) continue;
+    if (!validation.ok || !StreetGen.route(map, start, vault.reward).length
+        || (typeof allVaultEntriesExteriorReachable === 'function' && !allVaultEntriesExteriorReachable(map, vault))) continue;
     map.validation = validation;
     map.path = StreetGen.route(map, start, map.exit);
     return {map, lift, warehouse, shutter, vault};
