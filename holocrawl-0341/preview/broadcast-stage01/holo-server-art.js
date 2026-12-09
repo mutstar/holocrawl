@@ -3,45 +3,115 @@ const serverSoilTiles = new Map();
 
 function isServerTrail(x, y) {
   return (x >= 20 && x <= 22 && y >= 14) ||
-    (x >= 5 && x <= 38 && y >= 14 && y <= 15) ||
-    (x >= 31 && x <= 32 && y >= 15 && y <= 25) ||
-    (x >= 16 && x <= 32 && y >= 24 && y <= 25) ||
-    (x >= 5 && x <= 7 && y >= 5 && y <= 18) ||
-    (y >= 4 && y <= 5 && x >= 5 && x <= 38);
+    (x >= 20 && x <= 22 && y >= 4 && y <= 8) ||
+    (x >= 6 && x <= 37 && y >= 14 && y <= 15) ||
+    (x >= 32 && x <= 33 && y >= 15 && y <= 25) ||
+    (x >= 16 && x <= 33 && y >= 24 && y <= 25) ||
+    (x >= 6 && x <= 7 && y >= 5 && y <= 17) ||
+    (y === 5 && x >= 6 && x <= 37);
 }
 
 function drawServerGround(layer, ending, x, y) {
   const dirt = isServerTrail(x,y);
+  const forge = typeof STAGE_FORGE_ENABLED === 'undefined' || STAGE_FORGE_ENABLED;
   const variant = ((x*17 ^ y*29 ^ x*y*3) >>> 0) % 12;
-  const key = variant + (dirt ? 12 : 0);
+  const key = (forge ? 100 : 0) + variant + (dirt ? 12 : 0);
   if (!serverSoilTiles.has(key)) {
     const tile = document.createElement('canvas');
     tile.width = tile.height = 32;
     const g = tile.getContext('2d');
     const rand = StreetGen.random('server-soil-' + key);
-    const tones = dirt ? ['#806448','#876a4e','#735a42','#96795b','#6b5b4c'] :
-      ['#66784c','#708152','#576c45','#788a58','#63754c'];
-    g.fillStyle = dirt ? '#80654b' : '#64794e';
-    g.fillRect(0,0,32,32);
-    for (let i=0; i<45; i++) {
-      const col = 2*Math.floor(rand()*16), row = 2*Math.floor(rand()*16);
-      g.fillStyle = tones[Math.floor(rand()*tones.length)];
-      const w = 2+2*Math.floor(rand()*3);
-      g.fillRect(col,row,w,2);
-      if (i%3 === 0) g.fillRect(col+2,row+2,w-2,2);
+    if (forge) {
+      if (dirt) {
+        // 16-bit packed warm server trail earth with fine pebbles & subtle worn ruts
+        const tones = ['#7d6247', '#86694d', '#735940', '#927456', '#69533d'];
+        g.fillStyle = '#7e6348';
+        g.fillRect(0, 0, 32, 32);
+        for (let i = 0; i < 65; i++) {
+          const cx = Math.floor(rand() * 30), cy = Math.floor(rand() * 30);
+          g.fillStyle = tones[Math.floor(rand() * tones.length)];
+          g.fillRect(cx, cy, 2 + Math.floor(rand() * 3), 1 + Math.floor(rand() * 2));
+        }
+        // Subtle 1px stone pebbles
+        for (let i = 0; i < 5; i++) {
+          const px = 2 + Math.floor(rand() * 27), py = 2 + Math.floor(rand() * 27);
+          g.fillStyle = '#574636'; g.fillRect(px, py + 1, 2, 1);
+          g.fillStyle = '#a48c6e'; g.fillRect(px, py, 2, 1);
+        }
+      } else {
+        // 16-bit lush Hololive Server meadow turf with fine 1px grass blades & occasional clover specks
+        const tones = ['#5a7643', '#628048', '#526d3d', '#6b894f', '#4d673a'];
+        g.fillStyle = '#5d7945';
+        g.fillRect(0, 0, 32, 32);
+        for (let i = 0; i < 70; i++) {
+          const cx = Math.floor(rand() * 30), cy = Math.floor(rand() * 30);
+          g.fillStyle = tones[Math.floor(rand() * tones.length)];
+          g.fillRect(cx, cy, 2 + Math.floor(rand() * 3), 1);
+        }
+        // Crisp tiny 1px grass blade pairs
+        for (let i = 0; i < 9; i++) {
+          const bx = 2 + Math.floor(rand() * 28), by = 3 + Math.floor(rand() * 27);
+          g.fillStyle = '#445d32'; g.fillRect(bx, by, 1, 2);
+          g.fillStyle = '#7ea159'; g.fillRect(bx + 1, by - 1, 1, 2);
+        }
+        // Occasional delicate white/buttercup wildflower dot
+        if (variant % 5 === 0) {
+          const fx = 6 + Math.floor(rand() * 20), fy = 6 + Math.floor(rand() * 20);
+          g.fillStyle = '#466133'; g.fillRect(fx, fy + 1, 2, 1);
+          g.fillStyle = variant === 0 ? '#e6d88a' : '#e4e8d8'; g.fillRect(fx, fy, 1, 1);
+        }
+      }
+    } else {
+      const tones = dirt ? ['#806448','#876a4e','#735a42','#96795b','#6b5b4c'] :
+        ['#66784c','#708152','#576c45','#788a58','#63754c'];
+      g.fillStyle = dirt ? '#80654b' : '#64794e';
+      g.fillRect(0,0,32,32);
+      for (let i=0; i<45; i++) {
+        const col = 2*Math.floor(rand()*16), row = 2*Math.floor(rand()*16);
+        g.fillStyle = tones[Math.floor(rand()*tones.length)];
+        const w = 2+2*Math.floor(rand()*3);
+        g.fillRect(col,row,w,2);
+        if (i%3 === 0) g.fillRect(col+2,row+2,w-2,2);
+      }
     }
     serverSoilTiles.set(key,tile);
   }
   layer.drawImage(serverSoilTiles.get(key),0,0);
-  const south = endingTile(ending,x,y+1);
-  if (dirt || !isServerTrail(x,y+1) || south === '#' || south === ' ') return;
-  layer.fillStyle='#71573f';
-  layer.fillRect(0,26,32,6);
-  for (let col=0; col<32; col+=4) {
-    const drop=(variant+col/4*3)%4;
-    layer.fillStyle='#536940'; layer.fillRect(col,25,4,1+drop);
-    layer.fillStyle=drop%2 ? '#876d4e' : '#614f3d';
-    layer.fillRect(col+1,29+drop%2,3,2);
+  if (dirt) return;
+  const okFloor = (tx, ty) => {
+    const c = endingTile(ending, tx, ty);
+    return c !== '#' && c !== ' ' && isServerTrail(tx, ty);
+  };
+  if (okFloor(x, y + 1)) {
+    layer.fillStyle = forge ? '#6d543c' : '#71573f';
+    layer.fillRect(0, 27, 32, 5);
+    for (let col = 0; col < 32; col += 4) {
+      const drop = (variant + (col / 4) * 3) % 4;
+      layer.fillStyle = '#3f562e'; layer.fillRect(col, 26 + drop, 4, 1);
+      layer.fillStyle = '#53703c'; layer.fillRect(col, 25, 4, 1 + drop);
+      if (forge) { layer.fillStyle = '#739452'; layer.fillRect(col + 1, 25, 2, 1); }
+    }
+  }
+  if (forge) {
+    if (okFloor(x, y - 1)) {
+      for (let col = 0; col < 32; col += 4) {
+        const lift = (variant + (col / 4) * 5) % 3;
+        layer.fillStyle = '#486234'; layer.fillRect(col, 0, 4, 1 + lift);
+        layer.fillStyle = '#759654'; layer.fillRect(col + 1, 1 + lift, 2, 1);
+      }
+    }
+    if (okFloor(x - 1, y)) {
+      for (let row = 0; row < 32; row += 4) {
+        const lip = (variant + (row / 4) * 3) % 3;
+        layer.fillStyle = '#4a6436'; layer.fillRect(0, row, 1 + lip, 4);
+      }
+    }
+    if (okFloor(x + 1, y)) {
+      for (let row = 0; row < 32; row += 4) {
+        const lip = (variant + (row / 4) * 5) % 3;
+        layer.fillStyle = '#4a6436'; layer.fillRect(31 - lip, row, 1 + lip, 4);
+      }
+    }
   }
 }
 
@@ -64,6 +134,7 @@ const serverCastProfiles = {
 };
 
 function drawServerShadows(layer, scenery) {
+  if (typeof STAGE_FORGE_ENABLED === 'undefined' || STAGE_FORGE_ENABLED) return;
   for (const item of scenery) {
     for (const [left,base,width,length] of serverCastProfiles[item.kind] ?? []) {
       const x = item.x*32+left, y = item.y*32+base;
@@ -98,6 +169,86 @@ function serverSign(p, x, y, letters, color, scale = 1) {
     serverPixels(p,x,y,scale,{'1':color},glyph);
     x += (glyph[0].length+1)*scale;
   }
+}
+
+function drawAquamarineLagoonForge(p) {
+  const layer = p.ctx;
+  if (!layer || typeof drawEndingForgeGrounded !== 'function' || !getEndingForge('rail_aquamarine')) return false;
+  // 16-bit cobblestone quay harbor basin filled with live HoloWater (lagoon theme)
+  const bx = 4, by = 52, bw = 216, bh = 42;
+  // Outer carved stone quay rim & drop shadow
+  p('#262d2a', bx - 3, by - 3, bw + 6, bh + 6);
+  p('#7c7666', bx - 2, by - 2, bw + 4, bh + 4);
+  p('#a39b86', bx - 2, by - 2, bw + 4, 2);
+  p('#545147', bx - 2, by + bh, bw + 4, 2);
+  // Subtle stone quay block joints along rim
+  for (let qx = bx + 12; qx < bx + bw; qx += 16) {
+    p('#47453e', qx, by - 2, 1, 2);
+    p('#3d3b35', qx, by + bh, 1, 2);
+  }
+  if (typeof HoloWater !== 'undefined') {
+    layer.save();
+    layer.beginPath();
+    layer.rect(bx, by, bw, bh);
+    layer.clip();
+    for (let row = 0; row < 2; row++) {
+      for (let col = 0; col < 7; col++) {
+        const nb = {
+          n: row === 0 ? 'wall' : 'deep',
+          s: row === 1 ? 'land' : 'deep',
+          w: col === 0 ? 'land' : 'deep',
+          e: col === 6 ? 'land' : 'deep',
+          nw: (row === 0 || col === 0) ? 'land' : 'deep',
+          ne: (row === 0 || col === 6) ? 'land' : 'deep',
+          sw: (row === 1 || col === 0) ? 'land' : 'deep',
+          se: (row === 1 || col === 6) ? 'land' : 'deep',
+        };
+        HoloWater.drawTile(layer, row === 0 ? 'deep' : 'shallow', 7 + col, 2 + row, nb, bx + col * 32 - 4, by + row * 22 - 4, { theme: 'lagoon' });
+      }
+    }
+    layer.restore();
+  } else {
+    p('#174868', bx, by, bw, bh);
+  }
+  // Dark waterline hull reflection shadow in the lagoon
+  p('rgba(4, 18, 32, 0.56)', 38, 76, 148, 9);
+  // Pure-1x Astra 3-masted Aquamarine pirate galleon floating gracefully in the harbor
+  drawEndingForgeGrounded(layer, 'rail_aquamarine', 112, 86, 0, 0);
+  // Crisp 1px foam & sparkle ripples lapping softly along the ship's keel
+  p('rgba(168, 235, 240, 0.55)', 46, 85, 34, 1);
+  p('rgba(168, 235, 240, 0.48)', 96, 87, 48, 1);
+  p('rgba(168, 235, 240, 0.52)', 152, 84, 24, 1);
+  // Small timber mooring bollards on the south quay corners
+  for (const mx of [16, 204]) {
+    p('#2a221a', mx, by + bh - 4, 6, 7);
+    p('#8f7050', mx + 1, by + bh - 3, 4, 5);
+    p('#ba9b72', mx + 1, by + bh - 3, 4, 1);
+  }
+  return true;
+}
+
+function drawServerLandmarkForge(p, kind) {
+  if (!p.ctx || (typeof STAGE_FORGE_ENABLED !== 'undefined' && !STAGE_FORGE_ENABLED)
+      || typeof drawEndingForgeGrounded !== 'function') return false;
+  if (kind === 'aquamarine') return drawAquamarineLagoonForge(p);
+  const spec = {
+    'sora-station':   ['rail_sora_station',   68, 60, 62, 5],
+    'pekodam':        ['rail_pekodam',        48, 124, 44, 6],
+    'sakura-tree':    ['rail_sakura_tree',    80, 92, 54, 7],
+    'menya-botan':    ['rail_menya_botan',    48, 60, 36, 4],
+    'subaru-duck':    ['rail_subaru_duck',    56, 98, 40, 6],
+    'pekoland':       ['rail_pekoland',       80, 90, 64, 5],
+    'creeper':        ['rail_creeper',        16, 30, 9, 3],
+    'diamond-rack':   ['rail_diamond_rack',   48, 58, 34, 4],
+    'rabbit-office':  ['rail_rabbit_office',  62, 68, 48, 5],
+    'moon-workbench': ['rail_moon_workbench', 32, 58, 28, 4],
+    'carrot-beds':    ['rail_carrot_beds',    48, 60, 38, 4],
+    'minecart':       ['rail_minecart',       16, 29, 11, 3],
+    'ore-cart':       ['rail_ore_cart',       16, 29, 11, 3],
+    'supply-chests':  ['rail_supply_chests',  32, 30, 26, 4],
+  }[kind];
+  if (!spec) return false;
+  return drawEndingForgeGrounded(p.ctx, spec[0], spec[1], spec[2], spec[3], spec[4]);
 }
 
 const serverLandmarks = {
@@ -220,6 +371,14 @@ const serverLandmarks = {
     for(const x of [50,68]){p('#bcb8aa',x,15,8,24);p('#c4989b',x+2,19,3,15);}
     p('#c8c4b7',48,32,31,9);
     p('#9b836f',34,78,59,4);p('#c1a49a',34,81,59,3);
+  },
+  'subaru-duck'(p) {
+    p('#454746', 24, 90, 48, 8);
+    p('#d6b042', 34, 80, 7, 12); p('#d6b042', 52, 80, 7, 12);
+    p('#d8dcd6', 24, 24, 48, 56); p('#aeb6b4', 64, 34, 10, 38);
+    p('#24272b', 32, 34, 6, 10); p('#24272b', 48, 34, 6, 10);
+    p('#e6be45', 22, 46, 26, 9);
+    p('#b63c3a', 24, 14, 48, 10); p('#eef0ea', 36, 14, 20, 8); p('#58b4c8', 22, 22, 50, 4);
   },
   creeper(p) {
     serverPixels(p,5,0,2,{g:'#718a53',l:'#97a96c',s:'#526f46',d:'#334335',k:'#202726'},[

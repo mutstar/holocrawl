@@ -73,6 +73,139 @@ const ENDING_FORGE_GROUPS = {
     'tower_floor_tester',
     'tower_wall_meter',
   ],
+  office: [
+    'office_entrance_gate',
+    'office_latch_door_closed',
+    'office_latch_door_open',
+    'office_window_left',
+    'office_window_right',
+    'office_yagoo_display',
+    'office_workstation_snapped',
+    'office_workstation_tilted',
+    'office_sofa_left',
+    'office_sofa_right',
+    'office_tea_table',
+    'office_fallen_chair',
+    'office_conference_table',
+    'office_whiteboard',
+    'office_filing_cabinets',
+    'office_potted_plant',
+    'office_wall_blinds',
+  ],
+  garden: [
+    'garden_entrance_gate',
+    'garden_glasshouse',
+    'garden_water_tank',
+    'garden_dolly_camera',
+    'garden_potting_bench',
+    'garden_plant_cart',
+    'garden_wheelbarrow_spade',
+    'garden_seed_drawers',
+    'garden_seed_cabinet',
+    'garden_floor_planter_p',
+    'garden_wall_growlight',
+    'garden_crop_leafy',
+    'garden_crop_herbs',
+    'garden_crop_blooms',
+  ],
+  archive: [
+    'archive_entrance_gate',
+    'archive_film_rack_a',
+    'archive_film_rack_b',
+    'archive_inspection_bench',
+    'archive_packing_table',
+    'archive_reel_bin_a',
+    'archive_reel_bin_b',
+    'archive_cabinet_tall',
+    'archive_cabinet_short',
+    'archive_film_cart',
+    'archive_wall_hygrometer',
+  ],
+  mirror: [
+    'mirror_entrance_gate',
+    'mirror_bulb_vanity',
+    'mirror_standing_mirror',
+    'mirror_costume_holo_a',
+    'mirror_costume_holo_b',
+    'mirror_vanity_wide',
+    'mirror_vanity_small',
+    'mirror_mannequin_standing',
+    'mirror_mannequin_reaching',
+    'mirror_mannequin_seated',
+    'mirror_mannequin_fallen',
+    'mirror_prop_oval',
+    'mirror_prop_tall',
+    'mirror_prop_wide',
+  ],
+  rail: [
+    'rail_entrance_gate',
+    'rail_pekodam',
+    'rail_aquamarine',
+    'rail_sakura_tree',
+    'rail_menya_botan',
+    'rail_subaru_duck',
+    'rail_pekoland',
+    'rail_rabbit_office',
+    'rail_moon_workbench',
+    'rail_carrot_beds',
+    'rail_sora_station',
+    'rail_diamond_rack',
+    'rail_supply_chests',
+    'rail_minecart',
+    'rail_ore_cart',
+    'rail_creeper',
+    'rail_prop_chest_o',
+    'rail_floor_bench_p',
+    'rail_wall_blueprint',
+  ],
+  'fan-mail': [
+    'fan_mail_entrance_gate',
+    'fan_mail_postbox',
+    'fan_mail_sorting_desk',
+    'fan_mail_pigeonholes',
+    'fan_mail_dispatch_cart',
+    'fan_mail_sacks_a',
+    'fan_mail_sacks_b',
+    'fan_mail_gift_parcels',
+    'fan_mail_bundles',
+    'fan_mail_floor_tray_p',
+    'fan_mail_wall_slots',
+  ],
+  'family-bakery': [
+    'family_bakery_entrance_gate',
+    'family_bakery_window_bay',
+    'family_bakery_bread_sign',
+    'family_bakery_counter',
+    'family_bakery_bread_oven',
+    'family_bakery_bread_van',
+    'family_bakery_altar',
+    'family_bakery_baskets',
+    'family_bakery_cooling_rack',
+    'family_bakery_kneading_table',
+    'family_bakery_aprons',
+    'family_bakery_pew',
+    'family_bakery_flowers',
+    'family_bakery_cafe_table',
+  ],
+  'fubuki-er': [
+    'fubuki_er_entrance_gate',
+    'fubuki_er_fox_sign',
+    'fubuki_er_ambulance',
+    'fubuki_er_nurses',
+    'fubuki_er_admissions',
+    'fubuki_er_director_portrait',
+    'fubuki_er_director_desk',
+    'fubuki_er_operating',
+    'fubuki_er_supply',
+    'fubuki_er_monitor',
+    'fubuki_er_bed',
+    'fubuki_er_curtain',
+    'fubuki_er_waiting',
+    'fubuki_er_gurney',
+    'fubuki_er_ward_door_closed',
+    'fubuki_er_ward_door_open',
+    'fubuki_er_director_shelf',
+  ],
 };
 
 const ENDING_FORGE_NAMES = Object.values(ENDING_FORGE_GROUPS).flat();
@@ -90,7 +223,7 @@ async function loadEndingForgeSprites() {
     const img = new Image();
     img.onload = () => resolve([name, img.complete && img.naturalWidth > 0 ? img : null]);
     img.onerror = () => resolve([name, null]);
-    img.src = `${ENDING_ASSET_BASE}${name}.png?v=7`;
+    img.src = `${ENDING_ASSET_BASE}${name}.png?v=31`;
   })));
   const map = {};
   for (const [k, v] of entries) if (v) map[k] = v;
@@ -157,8 +290,14 @@ function drawEndingEntranceGate(layer, ending, originX, originY) {
     layer.save();
     layer.imageSmoothingEnabled = false;
     // Bridge the south wall's continuous top coping & side returns seamlessly behind the door
-    // (sampling pure horizontal wall interior from the flanking south wall tile, avoiding its corner bevel).
-    const srcX = ex - 20;
+    // (sampling pure horizontal wall interior from whichever flanking south wall tile is not a vertical corner).
+    const isPureHorizSouthWall = (tx, ty) => {
+      if (typeof endingTile !== 'function') return true;
+      return endingTile(ending, tx, ty) === '#' && endingTile(ending, tx, ty + 1) !== '#';
+    };
+    const leftClean = isPureHorizSouthWall(ent.x - 1, ent.y);
+    const rightClean = isPureHorizSouthWall(ent.x + 1, ent.y);
+    const srcX = (!leftClean && rightClean) ? ex + 44 : ex - 20;
     const bridgeLeft = Math.min(ex - 4, dx);
     const bridgeRight = Math.max(ex + 36, dx + img.naturalWidth);
     for (let bx = bridgeLeft; bx < bridgeRight; bx += 8) {

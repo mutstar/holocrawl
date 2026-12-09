@@ -3,6 +3,119 @@ function drawOfficeFloor(p, x, y) {
   const random = StreetGen.random(`office-wear:${x},${y}`);
   const meeting = x < 8 && y <= 9;
   const carpet = !meeting && x >= 10 && x <= 17 && y >= 7 && y <= 10;
+  const forge = typeof STAGE_FORGE_ENABLED === 'undefined' || STAGE_FORGE_ENABLED;
+  if (forge) {
+    if (carpet) {
+      // Calm 16-bit woven slate-teal corporate lounge rug with double-stitched pale-sage border
+      p('#4e6566', 0, 0, 32, 32);
+      const h = ((x * 73856093) ^ (y * 19349663)) >>> 0;
+      for (let v = 2; v < 30; v += 4) {
+        const shift = (v >> 2) & 1 ? 2 : 0;
+        for (let u = shift; u < 32; u += 8) {
+          p(((u + v + h) & 3) === 0 ? '#556d6d' : '#495f61', u, v, 3, 1);
+        }
+      }
+      // Crisp outer hem & inner double-border frame
+      if (x === 10) { p('#37494b', 0, 0, 2, 32); p('#859791', 2, 0, 2, 32); p('#3d5153', 4, 0, 1, 32); }
+      if (x === 17) { p('#37494b', 30, 0, 2, 32); p('#859791', 28, 0, 2, 32); p('#3d5153', 27, 0, 1, 32); }
+      if (y === 7)  { p('#37494b', 0, 0, 32, 2); p('#859791', 0, 2, 32, 2); p('#3d5153', 0, 4, 32, 1); }
+      if (y === 10) { p('#37494b', 0, 30, 32, 2); p('#859791', 0, 28, 32, 2); p('#3d5153', 0, 27, 32, 1); }
+      if (random() < .28) {
+        const u = 6 + Math.floor(random() * 14), v = 6 + Math.floor(random() * 18);
+        p('#59706e', u, v, 6, 2);
+        p('#627975', u + 2, v - 1, 4, 1);
+      }
+      if (y === 10 && x === 13) {
+        // Subtle entry wear right behind the shattered window
+        p('#616d65', 10, 27, 14, 2);
+        p('#455857', 15, 27, 6, 3);
+      }
+    } else if (meeting) {
+      // 16-bit modular cool-grey corporate conference-room carpet tiles
+      const alt = (x + y) & 1;
+      p(alt ? '#686e6f' : '#63696a', 0, 0, 32, 32);
+      p('#4e5556', 0, 31, 32, 1);
+      p('#4e5556', 31, 0, 1, 31);
+      p('#757c7c', 0, 0, 31, 1);
+      p('#717878', 0, 1, 1, 30);
+      for (let v = 4; v < 28; v += 6) {
+        const u0 = alt ? 4 : 8;
+        p('#5c6364', u0, v, 5, 1);
+        p('#727979', u0 + 13, v + 2, 5, 1);
+      }
+      if (random() < .14) {
+        const u = 6 + Math.floor(random() * 16);
+        p('#535b59', u, 28, 5, 2);
+        p('#5c6360', u + 4, 26, 3, 2);
+      }
+    } else {
+      // 16-bit warm honey-oak staggered corporate hardwood planks (4 planks per 32px tile)
+      const tones = ['#947a5b', '#8d7355', '#9b8161', '#886e51'];
+      for (let pi = 0; pi < 4; pi++) {
+        const v = pi * 8;
+        const tIdx = (x * 3 + y * 5 + pi) & 3;
+        p(tones[tIdx], 0, v, 32, 8);
+        // Subtle wood top catch-light & bottom plank groove
+        p('#a58c6b', 0, v, 32, 1);
+        p('#605040', 0, v + 7, 32, 1);
+        // Staggered vertical plank butt-joint
+        if ((x + y + pi) % 2 === 0) {
+          const jx = [6, 20, 12, 26][pi];
+          p('#5a4b3c', jx, v, 1, 7);
+          p('#a9906e', jx + 1, v + 1, 1, 5);
+        }
+        // Subtle organic wood grain streaks
+        const gx = ((x * 11 + y * 7 + pi * 13) % 18) + 2;
+        p('#7b644b', gx, v + 3, 7, 1);
+        p('#a48b69', (gx + 11) % 22 + 2, v + 5, 5, 1);
+      }
+      // Foot-traffic wear near the iconic YAGOO display
+      const byDisplay = (x === 14 || x === 15) && (y === 2 || y === 3);
+      if (random() < (byDisplay ? .85 : .22)) {
+        const u = 3 + Math.floor(random() * 14), row = 2 + Math.floor(random() * 24);
+        const span = (byDisplay ? 10 : 5) + Math.floor(random() * 6);
+        p('#aa967788', u, row, span, 2);
+        p('#72614d70', u + 2, row + 1, Math.floor(span / 2), 1);
+      }
+    }
+    // 16-bit brushed-aluminum transition strips at the two meeting-room openings
+    if (x === 7 && (y === 5 || y === 6)) {
+      p('#2c3234', 28, 0, 4, 32);
+      p('#7f847c', 29, 0, 2, 32);
+      p('#aeb4a8', 30, 1, 1, 30);
+    }
+    if (y === 10 && (x === 4 || x === 5)) {
+      p('#2c3234', 0, 0, 32, 4);
+      p('#7f847c', 0, 1, 32, 2);
+      p('#aeb4a8', 1, 1, 30, 1);
+    }
+    // Crisp 16-bit fallen shattered glass shards & broken cyan Hololive triangle tip at the jambs
+    if ((x === 13 || x === 14) && (y === 11 || y === 12)) {
+      const u = x === 13 ? 1 : 24;
+      p('#28373b', u, 19, 6, 3);
+      p('#6da3a6', u + 1, 19, 4, 2);
+      p('#c8e8e0', u + 2, 18, 3, 2);
+      p('#2c3e42', u + 1, 6, 4, 4);
+      p('#8ec0be', u + 2, 6, 2, 3);
+      p('#dcf4ee', u + 2, 6, 1, 1);
+      if (x === 13 && y === 12) {
+        for (let row = 0; row < 10; row++) {
+          const edge = 1 + Math.floor(row / 3);
+          const span = Math.max(2, 15 - row);
+          p('#22343a', edge, 21 + row, span + 1, 2);
+          p('#8ad0cc', edge, 21 + row, span, 1);
+          p('#3dc4ca', edge + 1, 21 + row, Math.max(1, span - 3), 1);
+          if (row < 3) p('#d4f6f0', edge + 1, 21 + row, Math.max(1, span - 6), 1);
+        }
+      }
+      if (x === 14 && y === 12) {
+        p('#22343a', 21, 24, 9, 4);
+        p('#7eb9ba', 22, 24, 7, 3);
+        p('#d4f2ec', 23, 24, 4, 1);
+      }
+    }
+    return;
+  }
   if (carpet) {
     p('#556b6a', 0, 0, 32, 32);
     if (x === 10 || x === 17) p('#81918a', x === 10 ? 3 : 27, 0, 2, 32);
@@ -77,6 +190,36 @@ function drawOfficeFloor(p, x, y) {
 
 function drawOfficeScenery(p, {kind, width, depth, snappedDesk}) {
   const w = width * 32, h = depth * 32;
+  if (p.ctx && typeof drawEndingForgeGrounded === 'function') {
+    const ctx = p.ctx;
+    if (kind === 'window-left' || kind === 'window-right') {
+      const key = kind === 'window-left' ? 'office_window_left' : 'office_window_right';
+      const img = typeof getEndingForge === 'function' ? getEndingForge(key) : null;
+      if (img) {
+        ctx.imageSmoothingEnabled = false;
+        // Flush outer jamb against the flanking office wall; jagged shattered glass reaches into the broken gap.
+        const dx = kind === 'window-left' ? 0 : w - img.naturalWidth;
+        const dy = 32 - img.naturalHeight;
+        ctx.drawImage(img, dx, dy);
+        return;
+      }
+    }
+    const keyMap = {
+      'sofa-left':    ['office_sofa_left',    16, 62, 13, 5],
+      'sofa-right':   ['office_sofa_right',   16, 62, 13, 5],
+      'tea-table':    ['office_tea_table',    16, 30, 12, 4],
+      'fallen-chair': ['office_fallen_chair', 16, 30, 13, 4],
+      'conference':   ['office_conference_table', 32, 94, 28, 6],
+      'whiteboard':   ['office_whiteboard',   64, 31, 52, 4],
+      'workstations': [snappedDesk ? 'office_workstation_snapped' : 'office_workstation_tilted', 64, 62, 56, 6],
+      'yagoo-display':['office_yagoo_display', 32, 30, 27, 4],
+      'files':        ['office_filing_cabinets', 16, 62, 13, 5],
+      'plant':        ['office_potted_plant', 16, 31, 11, 4],
+    }[kind];
+    if (keyMap && drawEndingForgeGrounded(ctx, keyMap[0], keyMap[1], keyMap[2], keyMap[3], keyMap[4])) {
+      return;
+    }
+  }
   const dark = '#343b3c', wood = '#9c785a', oak = '#b69973';
   if (kind.startsWith('window-')) {
     const left = kind === 'window-left';
@@ -265,6 +408,28 @@ function officeExitControl(source, map, {x,y}) {
   function setOpen(open) {
     map.cells[y*map.w+x] = open ? StreetGen.FLOOR : StreetGen.BARRIER;
     ctx.putImageData(threshold,px,py);
+    const key = open ? 'office_latch_door_open' : 'office_latch_door_closed';
+    const img = typeof getEndingForge === 'function' ? getEndingForge(key) : null;
+    if (typeof drawEndingForgeGrounded === 'function' && img) {
+      // Bridge flanking office partition wall cleanly behind the 25-27px interior doorway frame
+      const srcX = px - 20;
+      const dx = Math.round(px + 16 - img.naturalWidth / 2);
+      ctx.save();
+      ctx.imageSmoothingEnabled = false;
+      for (let bx = px; bx < px + 32; bx += 8) {
+        ctx.drawImage(source, srcX, py, Math.min(8, px + 32 - bx), 9, bx, py, Math.min(8, px + 32 - bx), 9);
+      }
+      if (dx > px) {
+        ctx.drawImage(source, srcX, py + 8, dx - px, 24, px, py + 8, dx - px, 24);
+      }
+      if (dx + img.naturalWidth < px + 32) {
+        const rs = dx + img.naturalWidth;
+        ctx.drawImage(source, srcX, py + 8, (px + 32) - rs, 24, rs, py + 8, (px + 32) - rs, 24);
+      }
+      ctx.restore();
+      drawEndingForgeGrounded(ctx, key, px + 16, py + 32, 0, 0);
+      return;
+    }
     const p = (color,u,v,w,h) => { ctx.fillStyle=color; ctx.fillRect(px+u,py+v,w,h); };
     p('#414a49',0,1,32,3);
     for (const u of [0,29]) p('#879087',u,2,3,29);

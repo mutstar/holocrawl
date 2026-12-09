@@ -228,6 +228,7 @@ const stageEndings = [
   },
   {
     id: 'office', name: '홀로그라 사무실', width: 24, depth: 18, entrance: 13,
+    extraEntrances: [{x: 6, y: 13}, {x: 19, y: 15}],
     feature: '깨진 로고 창문에서 응접실로 직행하거나 회의실 옆 복도를 돌아 업무석으로',
     palette: ['#73695b', '#8d8977', '#484d49', '#73b8b7'],
     scenery: [
@@ -332,6 +333,7 @@ const stageEndings = [
   },
   {
     id: 'garden', name: '식생 촬영실', width: 38, depth: 28, entrance: 19,
+    extraEntrances: [{x: 10, y: 25}, {x: 27, y: 25}],
     feature: '온실 관수로와 이랑 사이 수레길을 잇는 횡단로 → 종자 보관실',
     palette: ['#3b4d3d', '#61836e', '#263e35', '#9aaa64'],
     dollyTrack: {x:18, y:11, width:2, depth:8, crossingY:13},
@@ -382,6 +384,7 @@ const stageEndings = [
   },
   {
     id: 'archive', name: '필름 보존고', width: 18, depth: 36, entrance: 9,
+    extraEntrances: [{x: 2, y: 28}, {x: 15, y: 28}],
     feature: '쌍릴 검수대에서 선반 사이 점검 통로나 동쪽 필름 반입구를 거쳐 보존실로',
     palette: ['#584a43', '#857059', '#3f3934', '#d29a61'],
     scenery: [
@@ -391,6 +394,7 @@ const stageEndings = [
       {kind:'film-cabinets', x:2, y:15, width:7, depth:2},
       {kind:'film-rack', x:1, y:20, width:4, depth:2},
       {kind:'packing-table', x:5, y:21, width:4, depth:2},
+      {kind:'film-rack', x:11, y:19, width:4, depth:2},
       {kind:'reel-bin', x:4, y:25, width:4, depth:2, bank:0},
       {kind:'reel-bin', x:11, y:25, width:4, depth:2, bank:1},
       {kind:'inspection-bench', x:6, y:29, width:4, depth:2},
@@ -404,66 +408,96 @@ const stageEndings = [
       rect(13, 4, 4, 2);
       rect(15, 6, 2, 3);
       rect(1, 8, 16, 20);
+      // Interior zoning partitions:
+      // 1) East freight chute divider extending down from the north vault wall (x=14, y=8..11)
+      rect(14, 8, 1, 4, '#');
+      // 2) Horizontal zone wall separating Cold-Storage Stacks (y=8..17) from Packing & Dispatch (y=19..23)
+      //    with a 3-tile central archway (x=6..8) and a 2-tile east trolley archway (x=15..16)
+      rect(1, 18, 5, 1, '#');
+      rect(9, 18, 6, 1, '#');
+      // 3) Vertical workshop divider splitting West Packing Room (x=1..9) from East Dispatch Bay (x=11..16)
+      rect(10, 19, 1, 4, '#');
       rect(5, 27, 9, 8);
-      rect(7, 31, 4, 4, '=');
       mark('s', [[13,13]]);
       mark('r', [[9,2]]);
     },
   },
   {
     id: 'mirror', name: '거울 분장실', width: 26, depth: 25, entrance: 18,
-    feature: '대기실 → 전구 거울 앞길 또는 의상 행거 통로 → 안쪽 의상실',
+    extraEntrances: [{x: 7, y: 21}, {x: 23, y: 15}],
+    feature: '거울 회랑 · 서측 마네킹 보관실 · 동측 전구 화장대 → 북측 홀로멤 의상실',
     palette: ['#534961', '#806982', '#3c344d', '#bc9bba'],
     scenery: [
-      {kind:'costume-rail', x:2, y:9, width:3, depth:1},
-      {kind:'broken-mannequin', x:6, y:10, width:1, depth:1},
-      {kind:'broken-mannequin', pose:'reaching', x:22, y:13, width:1, depth:1},
-      {kind:'broken-mannequin', pose:'seated', x:6, y:15, width:1, depth:1},
-      {kind:'broken-mannequin', pose:'fallen', x:13, y:3, width:2, depth:1},
+      // North VIP Holomem Stage Wardrobe (2 bespoke Holomem outfit racks flanking reward chest)
+      {kind:'costume-rail', variant:'holo-a', x:4, y:2, width:3, depth:1},
+      {kind:'costume-rail', variant:'holo-b', x:11, y:2, width:3, depth:1},
+      // South-East Entrance Lobby Holomem rack
+      {kind:'costume-rail', variant:'holo-a', x:15, y:22, width:3, depth:1},
+      // West Dedicated Mannequin Fitting & Storage Zone (6 mannequins clustered on both sides of aisle x=4..5)
+      {kind:'broken-mannequin', pose:'standing', x:2, y:9, width:1, depth:1},
+      {kind:'broken-mannequin', pose:'seated', x:1, y:11, width:1, depth:1},
+      {kind:'broken-mannequin', pose:'reaching', x:3, y:12, width:1, depth:1},
+      {kind:'broken-mannequin', pose:'fallen', x:6, y:9, width:2, depth:1},
+      {kind:'broken-mannequin', pose:'reaching', x:6, y:11, width:1, depth:1},
+      {kind:'broken-mannequin', pose:'standing', x:8, y:12, width:1, depth:1},
+      // East Main Hollywood Bulb-Vanity Suite
       {kind:'bulb-vanity', x:17, y:11, width:5, depth:2},
-      {kind:'standing-mirror', x:2, y:15, width:2, depth:2},
+      // South-West Hall of Mirrors (twin full-length cheval mirrors anchoring the west end)
+      {kind:'standing-mirror', x:1, y:15, width:2, depth:2},
+      {kind:'standing-mirror', x:1, y:19, width:2, depth:2},
     ],
     design(rect, mark) {
       rect(3, 1, 13, 6);
-      rect(10, 6, 6, 4, '=');
       rect(13, 8, 12, 7);
-      rect(11, 11, 4, 6, '=');
       rect(1, 15, 15, 6);
-      rect(12, 19, 9, 2, '=');
       rect(15, 21, 9, 3);
       rect(18, 14, 2, 6);
       rect(4, 6, 2, 10);
-      rect(2, 9, 6, 4);
+      // Expanded West Mannequin Fitting Room (x=1..8, y=8..12)
+      rect(1, 8, 8, 5);
+      // Clean unbroken backstage runner carpets laid after room floors
+      rect(10, 6, 6, 4, '=');
+      rect(11, 11, 4, 5, '=');
+      rect(12, 19, 9, 2, '=');
       rect(17, 10, 5, 1, '#');
       rect(5, 17, 6, 1, '#');
-      mark('o', [[4,2],[14,2],[6,4],[2,19],[23,9],[23,13],[16,22],[22,22]]);
-      mark('p', [[7,3],[12,4],[20,9],[4,19],[7,16],[20,22]]);
+      // Hall of Mirrors: two continuous gleaming mirror rows (upper y=15 & lower y=18) + lobby accent mirror
+      mark('o', [
+        [6,15],[7,15],[8,15],[9,15],[10,15],
+        [5,18],[6,18],[7,18],[8,18],[9,18],[10,18],
+        [23,22],
+      ]);
+      // Makeup vanity stations grouped cleanly in North Wardrobe, East Vanity Suite & SE Lobby
+      mark('p', [[5,4],[12,4],[16,9],[20,9],[22,13],[20,22]]);
       mark('s', [[14,13]]);
       mark('r', [[9,2]]);
     },
   },
   {
     id: 'rail', name: '홀로섭 공동 건설 현장', width: 44, depth: 30, entrance: 22,
+    extraEntrances: [{x: 11, y: 27}, {x: 32, y: 27}],
     feature: '소라 트레인 순환선 · 홀로섭 랜드마크 여덟 곳과 다이아 장비고',
     palette: ['#504e39', '#776e55', '#35362d', '#b4875b'],
     scenery: [
-      {kind:'minecart', x:18, y:12, width:1, depth:1},
-      {kind:'ore-cart', x:22, y:12, width:1, depth:1},
+      {kind:'minecart', x:16, y:13, width:1, depth:1},
+      {kind:'ore-cart', x:23, y:13, width:1, depth:1},
       {kind:'rabbit-office', x:17, y:9, width:4, depth:2},
-      {kind:'moon-workbench', x:24, y:9, width:3, depth:2},
-      {kind:'carrot-beds', x:13, y:9, width:3, depth:2},
+      {kind:'moon-workbench', x:25, y:10, width:2, depth:2},
+      {kind:'carrot-beds', x:13, y:10, width:3, depth:2},
       {kind:'supply-chests', x:34, y:15, width:2, depth:1},
-      {kind:'sora-station', x:16, y:23, width:4, depth:2},
-      {kind:'diamond-rack', x:23, y:23, width:4, depth:2},
-      {kind:'pekodam', x:28, y:10, width:3, depth:4},
+      {kind:'subaru-duck', x:7, y:9, width:3, depth:3},
+      {kind:'sora-station', x:15, y:23, width:4, depth:2},
+      {kind:'diamond-rack', x:25, y:23, width:3, depth:2},
+      {kind:'pekodam', x:29, y:9, width:3, depth:4},
       {kind:'aquamarine', x:7, y:1, width:7, depth:3},
+      {kind:'pekoland', x:18, y:1, width:5, depth:3},
       {kind:'sakura-tree', x:29, y:1, width:5, depth:3},
-      {kind:'menya-botan', x:11, y:16, width:3, depth:2},
-      {kind:'babel', x:6, y:12, width:3, depth:4},
-      {kind:'pekoland', x:6, y:6, width:4, depth:3},
-      {kind:'creeper', x:15, y:11, width:1, depth:1},
-      {kind:'creeper', x:34, y:5, width:1, depth:1},
-      {kind:'creeper', x:9, y:18, width:1, depth:1},
+      {kind:'menya-botan', x:14, y:16, width:3, depth:2},
+      {kind:'creeper', x:14, y:12, width:1, depth:1},
+      {kind:'creeper', x:35, y:6, width:1, depth:1},
+      {kind:'creeper', x:9, y:17, width:1, depth:1},
+      {kind:'creeper', x:3, y:13, width:1, depth:1},
+      {kind:'creeper', x:40, y:15, width:1, depth:1},
     ],
     design(rect, mark) {
       rect(6, 1, 32, 4);
@@ -476,40 +510,44 @@ const stageEndings = [
       rect(5, 5, 1, 17, '=');
       rect(38, 5, 1, 17, '=');
       rect(5, 22, 34, 1, '=');
-      rect(10, 8, 24, 1, '#');
-      rect(10, 9, 1, 11, '#');
-      rect(33, 9, 1, 11, '#');
-      rect(10, 19, 24, 1, '#');
-      rect(20, 8, 4, 1);
-      rect(20, 19, 3, 1);
-      rect(33, 14, 1, 2);
-      rect(10, 13, 1, 2);
-      rect(14, 12, 14, 1, '=');
+      // Asymmetric terraced garden retaining walls (West Duck Plaza + Usaken HQ + Pekodam Plaza)
+      rect(12, 8, 10, 1, '#');
+      rect(12, 9, 1, 3, '#');
+      rect(25, 8, 9, 1, '#');
+      rect(33, 9, 1, 4, '#');
+      rect(12, 19, 8, 1, '#');
+      rect(12, 16, 1, 3, '#');
+      rect(24, 19, 8, 1, '#');
+      rect(31, 16, 1, 3, '#');
+      rect(14, 13, 13, 1, '=');
       rect(10, 23, 1, 3, '=');
       rect(11, 25, 6, 1, '=');
-      mark('o', [[8,10],[35,10],[8,17],[35,17],[13,11],[30,17],[13,24],[15,24],[26,26]]);
-      mark('p', [[34,7],[14,16],[26,17],[18,25],[35,20]]);
+      mark('o', [[8,7],[35,10],[8,16],[35,18],[13,12],[29,17],[13,24],[26,26],[3,18],[40,10]]);
+      mark('p', [[35,7],[18,17],[25,17],[18,25],[34,20]]);
       mark('s', [[23,15]]);
-      mark('r', [[18,15]]);
+      mark('r', [[21,16]]);
     },
   },
   {
     id: 'fan-mail', name: '팬레터 집하장', width: 29, depth: 19, entrance: 14,
+    extraEntrances: [{x: 6, y: 13}, {x: 24, y: 13}],
     // Waypoints on opposite sides of the sorting desk, in local tile coordinates.
     reviewRoutes: [
       [[14,12], [9,12], [9,7], [11,7], [11,4]],
       [[14,12], [18,12], [18,4]],
     ],
-    feature: '빨간 우체통 → 편지 분류대 양옆 통로 → 발송함과 보상',
+    feature: '빨간 우체통 로비·서/동 집하구 3입구 → 편지 분류대 → 멤버별 발송함과 보상',
     palette: ['#61534a', '#836b59', '#463e3b', '#b98c78'],
     scenery: [
       {kind:'postbox', x:11, y:14, width:2, depth:2},
+      {kind:'gift-parcels', x:16, y:15, width:2, depth:2},
       {kind:'sorting-desk', x:11, y:8, width:6, depth:2},
-      {kind:'sacks', x:4, y:7, width:3, depth:2},
-      {kind:'bundles', x:6, y:11, width:3, depth:1},
+      {kind:'sacks', variant:'a', x:4, y:7, width:3, depth:2},
+      {kind:'bundles', x:3, y:11, width:3, depth:1},
       {kind:'bundles', x:20, y:2, width:3, depth:1},
-      {kind:'sacks', x:23, y:10, width:3, depth:2},
-      {kind:'dispatch-cart', x:16, y:2, width:3, depth:2},
+      {kind:'gift-parcels', x:25, y:8, width:2, depth:2},
+      {kind:'sacks', variant:'b', x:25, y:10, width:3, depth:2},
+      {kind:'dispatch-cart', x:17, y:2, width:3, depth:2},
       {kind:'pigeonholes', x:9, y:1, width:5, depth:2},
     ],
     design(rect, mark) {
@@ -521,14 +559,25 @@ const stageEndings = [
       rect(21, 8, 7, 5);
       rect(9, 12, 12, 3);
       rect(11, 15, 7, 3);
+      // 5-zone interior architectural partition walls:
+      // 1) North VIP Library / Dispatch Bay divider (x=15, y=1..2)
+      rect(15, 1, 1, 2, '#');
+      // 2) West Mail-Sack Receiving Room partition (x=8, y=7..9; wide doorway y=10..12)
+      rect(8, 7, 1, 3, '#');
+      // 3) East Gift-Parcel Inspection Room partition (x=21, y=8..10; doorway y=11..12)
+      rect(21, 8, 1, 3, '#');
+      // 4) South Postbox Reception Lobby wing walls (y=13, x=9..11 & x=17..20; 5-tile archway x=12..16)
+      rect(9, 13, 3, 1, '#');
+      rect(17, 13, 4, 1, '#');
       mark('p', [[4,10],[22,8]]);
       mark('s', [[16,7]]);
-      mark('r', [[16,4]]);
+      mark('r', [[17,4]]);
     },
   },
   {
     id:'family-bakery', name:'홀로GTA 빵집 패밀리', width:48, depth:28, entrance:10,
-    feature:'식빵 간판 아래 매장 또는 배송 골목 → 예식장 버진로드',
+    extraEntrances:[{x:24,y:23},{x:33,y:17}],
+    feature:'빵집 정문·배송 골목·예식장 3입구 → 식빵 간판 매장·화덕 주방 → 예식장 버진로드',
     palette:['#706253','#93775f','#584941','#b39172'],
     reviewRoutes:[
       [[10,21],[10,17],[8,14],[8,10],[18,10],[18,14],[25,14],[32,14],[38,14]],
@@ -539,6 +588,8 @@ const stageEndings = [
       {kind:'bakery-window',x:12,y:18,width:7,depth:2},
       {kind:'bakery-counter',x:10,y:12,width:6,depth:2},
       {kind:'bread-baskets',x:3,y:11,width:4,depth:2},
+      {kind:'cafe-table',x:2,y:15,width:2,depth:2},
+      {kind:'cafe-table',x:18,y:8,width:2,depth:2},
       {kind:'cooling-rack',x:3,y:7,width:3,depth:2},
       {kind:'bread-oven',x:3,y:2,width:5,depth:3},
       {kind:'kneading-table',x:11,y:5,width:4,depth:2},
@@ -561,14 +612,15 @@ const stageEndings = [
   },
   {
     id:'fubuki-er', name:'후부키 원장의 응급병원', width:29, depth:46, entrance:14,
-    feature:'여우 왕진가방 정문과 후와모코 구급차 하차장 → 병실 또는 처치실 → 원장실 갈림길과 북쪽 수술실',
+    extraEntrances:[{x:5,y:36},{x:26,y:36}],
+    feature:'정문·대기실·구급차 하차장 3입구 → 여우 왕진가방 로비·후와모코 구급차 → 병실·간호스테이션·처치실 → 원장실과 북쪽 수술실',
     palette:['#64716b','#8a968a','#42534f','#a8b39c'],
     reviewRoutes:[
       [[14,39],[10,38],[10,32],[8,28],[9,23],[10,17],[11,12],[12,8]],
       [[14,39],[22,39],[22,34],[22,27],[21,20],[20,14],[18,11],[17,8]],
     ],
     scenery:[
-      {kind:'fox-sign',x:7,y:37,width:3,depth:2},
+      {kind:'fox-sign',x:15,y:41,width:2,depth:2},
       {kind:'waiting',x:5,y:32,width:3,depth:1},
       {kind:'admissions',x:11,y:31,width:4,depth:2},
       {kind:'ambulance',x:23,y:32,width:4,depth:3},
@@ -581,7 +633,7 @@ const stageEndings = [
       {kind:'gurney',x:24,y:24,width:2,depth:1},
       {kind:'monitor',x:24,y:17,width:2,depth:2},
       {kind:'gurney',x:22,y:18,width:2,depth:1},
-      {kind:'director-portrait',x:2,y:4,width:4,depth:2},
+      {kind:'director-portrait',x:2,y:4,width:4,depth:1},
       {kind:'director-desk',x:2,y:7,width:4,depth:2},
       {kind:'supply',x:11,y:2,width:3,depth:2},
       {kind:'operating',x:14,y:5,width:3,depth:3},

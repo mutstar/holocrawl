@@ -251,14 +251,19 @@ function drawStageEnding(layer, ending, originX, originY, deepWater, seed = endi
           if (x%2 === 0) paint('#29272040',0,0,1,32);
           if (y%2 === 0) paint('#29272040',0,0,32,1);
         }
-        if (id === 'fan-mail') drawScatteredMail(paint, x, y);
+        if (id === 'fan-mail') {
+          if (typeof drawFanMailFloor === 'function') drawFanMailFloor(paint, ending, x, y);
+          drawScatteredMail(paint, x, y);
+        }
         drawLargeEndingGround(paint, ending, x, y);
         if (id === 'office') drawOfficeFloor(paint, x, y);
+        if (id === 'archive' && !archiveConcrete && typeof drawArchiveFloor === 'function') drawArchiveFloor(paint, ending, x, y);
+        if (id === 'mirror' && typeof drawMirrorFloor === 'function') drawMirrorFloor(paint, ending, x, y);
         if (ending.road) drawStreetSetGround(paint, ending, x, y);
         if (ending.liveShow) drawLiveShowGround(paint, ending.liveShow, x, y);
       }
       if (atEntrance && id === 'okayu-garage' && y < ending.entry.y) drawGarageTreads(paint,x,y);
-      const path = tile === '=' || (['flood','tower','rail'].includes(id) && ending.pathUnderMarks.has(y * width + x));
+      const path = tile === '=' || (['flood','tower','rail','mirror'].includes(id) && ending.pathUnderMarks.has(y * width + x));
       if (path && (!atEntrance || id === 'tower' || hasGate)) drawEndingPath(paint, ending, trim, accent, x, y);
       if (ending.dollyTrack) drawGardenTrack(paint, ending.dollyTrack, x, y);
       const crack = tile === '.' && plantedCracks.get(y * width + x);
@@ -527,12 +532,88 @@ function drawEndingPath(paint, ending, trim, accent, x, y) {
     const east = trackAt(x + 1, y);
     const north = trackAt(x, y - 1);
     const south = trackAt(x, y + 1);
+    const forge = typeof STAGE_FORGE_ENABLED === 'undefined' || STAGE_FORGE_ENABLED;
     if (west !== east && north !== south) {
       drawModelTrackBend(paint, east, north);
       return;
     }
     const horizontal = west || east;
     const vertical = north || south;
+    const hLeft = horizontal && vertical && !west ? 8 : 0;
+    const hRight = horizontal && vertical && !east ? 24 : 32;
+    const vTop = horizontal && vertical && !north ? 8 : 0;
+    const vBot = horizontal && vertical && !south ? 24 : 32;
+    if (forge) {
+      // 16-bit ballasted gravel bed, beveled oak sleepers, brushed-steel twin rails & brass tie plates
+      if (horizontal) {
+        paint('#25221d', hLeft, 4, hRight - hLeft, 24);
+        paint('#443c34', hLeft, 5, hRight - hLeft, 22);
+        for (const slot of [2, 10, 18, 26]) {
+          if (slot < hLeft || slot + 3 > hRight) continue;
+          paint('#2b2119', slot - 1, 5, 4, 22);
+          paint('#7d6348', slot, 5, 3, 22);
+          paint('#9f8362', slot, 5, 1, 22);
+          paint('#5a4633', slot + 2, 6, 1, 20);
+        }
+      }
+      if (vertical) {
+        paint('#25221d', 4, vTop, 24, vBot - vTop);
+        paint('#443c34', 5, vTop, 22, vBot - vTop);
+        for (const slot of [2, 10, 18, 26]) {
+          if (slot < vTop || slot + 3 > vBot) continue;
+          paint('#2b2119', 5, slot - 1, 22, 4);
+          paint('#7d6348', 5, slot, 22, 3);
+          paint('#9f8362', 5, slot, 22, 1);
+          paint('#5a4633', 6, slot + 2, 20, 1);
+        }
+      }
+      const isCrossing = (y === 22 && ((x >= 20 && x <= 22) || (x >= 32 && x <= 33)))
+        || (y === 4 && x >= 20 && x <= 22);
+      const powered = !isCrossing && !(horizontal && vertical) && (((x + y) % 7) === 0);
+      const railHi = powered ? '#f0cf65' : '#cfd2c4';
+      const railMid = powered ? '#c79238' : '#87908a';
+      const railLo = powered ? '#7a5220' : '#464e4d';
+      for (const rail of [9, 21]) {
+        if (horizontal) {
+          paint('#1c2122', hLeft, rail - 1, hRight - hLeft, 4);
+          paint(railHi, hLeft, rail, hRight - hLeft, 1);
+          paint(railMid, hLeft, rail + 1, hRight - hLeft, 1);
+          paint(railLo, hLeft, rail + 2, hRight - hLeft, 1);
+          for (const slot of [2, 10, 18, 26]) {
+            if (slot >= hLeft && slot + 2 <= hRight) paint('#baa370', slot, rail - 1, 2, 1);
+          }
+        }
+        if (vertical) {
+          paint('#1c2122', rail - 1, vTop, 4, vBot - vTop);
+          paint(railHi, rail, vTop, 1, vBot - vTop);
+          paint(railMid, rail + 1, vTop, 1, vBot - vTop);
+          paint(railLo, rail + 2, vTop, 1, vBot - vTop);
+          for (const slot of [2, 10, 18, 26]) {
+            if (slot >= vTop && slot + 2 <= vBot) paint('#baa370', rail - 1, slot, 1, 2);
+          }
+        }
+      }
+      if (powered) {
+        // Subtle glowing redstone powered-rail strip down the center (Sora Train booster)
+        if (horizontal) {
+          paint('#7d201c', 4, 15, 24, 2);
+          paint('#e04838', 6, 15, 20, 1);
+        } else if (vertical) {
+          paint('#7d201c', 15, 4, 2, 24);
+          paint('#e04838', 15, 6, 1, 20);
+        }
+      }
+      if (isCrossing) {
+        // Planked oak pedestrian level crossing over Sora Train track
+        for (const row of [3, 12, 17, 25]) {
+          paint('#33281e', 0, row - 1, 32, 5);
+          paint('#8e7355', 0, row, 32, 3);
+          paint('#b89b74', 0, row, 32, 1);
+          paint('#6a543d', 0, row + 2, 32, 1);
+        }
+      }
+      return;
+    }
     if (horizontal) {
       paint('#362e27', 0, 5, 32, 22);
       for (const slot of [2, 11, 21, 29]) paint('#74624d', slot, 5, 2, 22);
@@ -559,6 +640,12 @@ function drawEndingPath(paint, ending, trim, accent, x, y) {
     }
   } else if (id === 'tower') {
     drawTowerWalkway(paint, ending, x, y);
+  } else if (id === 'garden' && typeof drawGardenPath === 'function' && (typeof STAGE_FORGE_ENABLED === 'undefined' || STAGE_FORGE_ENABLED)) {
+    drawGardenPath(paint, ending, x, y);
+  } else if (id === 'archive' && typeof drawArchiveIntakePath === 'function' && (typeof STAGE_FORGE_ENABLED === 'undefined' || STAGE_FORGE_ENABLED)) {
+    drawArchiveIntakePath(paint, ending, x, y);
+  } else if (id === 'mirror' && typeof drawMirrorPath === 'function' && (typeof STAGE_FORGE_ENABLED === 'undefined' || STAGE_FORGE_ENABLED)) {
+    drawMirrorPath(paint, ending, x, y);
   } else {
     paint(`${trim}50`, 1, 1, 30, 30);
     if ((x + y) % 3 === 0) paint(`${accent}8c`, 4 + (x * 3 + y * 7) % 9, 5, 8, 1);
@@ -567,15 +654,18 @@ function drawEndingPath(paint, ending, trim, accent, x, y) {
 }
 
 function drawModelTrackBend(paint, east, north) {
+  const forge = typeof STAGE_FORGE_ENABLED === 'undefined' || STAGE_FORGE_ENABLED;
   for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) {
     const dx = east ? 31-x : x;
     const dy = north ? y : 31-y;
     const radius = Math.round(Math.hypot(dx, dy));
-    if (radius < 5 || radius > 26) continue;
-    let color = '#362e27';
-    if (Math.cos(12 * Math.atan2(dy, dx)) > 0.82) color = '#74624d';
-    if ((radius >= 9 && radius < 12) || (radius >= 22 && radius < 25)) color = '#272d2c';
-    if (radius === 9 || radius === 22) color = '#b0a493';
+    if (radius < 4 || radius > 27) continue;
+    let color = forge ? '#443c34' : '#362e27';
+    if (forge && (radius === 4 || radius === 27)) color = '#25221d';
+    else if (Math.cos(12 * Math.atan2(dy, dx)) > 0.80) color = forge ? '#8a6f52' : '#74624d';
+    if ((radius >= 8 && radius < 12) || (radius >= 20 && radius < 24)) color = forge ? '#1c2122' : '#272d2c';
+    if (radius === 9 || radius === 21) color = forge ? '#cfd2c4' : '#b0a493';
+    else if (forge && (radius === 10 || radius === 22)) color = '#87908a';
     paint(color, x, y, 1, 1);
   }
 }
@@ -587,6 +677,11 @@ function drawEndingProp(p, id, trim, accent, alternate) {
       const key = alternate ? 'street_prop_barrier' : 'street_prop_crate_flat';
       if (drawEndingForgeGrounded(p.ctx, key, 16, 29, 11, 3)) return;
     }
+    if (id === 'mirror') {
+      const key = ['mirror_prop_oval', 'mirror_prop_tall', 'mirror_prop_wide'][alternate % 3];
+      if (drawEndingForgeGrounded(p.ctx, key, 16, 30, 10, 3)) return;
+    }
+    if (id === 'rail' && drawEndingForgeGrounded(p.ctx, 'rail_prop_chest_o', 16, 30, 11, 3)) return;
   }
   if (id !== 'mirror') p('#10131aa0', 3, 23, 27, 6);
   if (id === 'flood') {

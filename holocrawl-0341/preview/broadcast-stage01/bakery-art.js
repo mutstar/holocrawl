@@ -1,53 +1,144 @@
 // Local coordinates keep the shop boards, exterior paving and chapel runner continuous.
 function drawBakeryGround(p,ending,x,y) {
+  const forge = typeof STAGE_FORGE_ENABLED === 'undefined' || STAGE_FORGE_ENABLED;
   const grain=StreetGen.random(`bakery-floor:${x},${y}`);
   const chipX=Math.floor(grain()*19)+3, chipY=Math.floor(grain()*16)+7;
   if (x>=31 && y<=16) {
-    p(grain()<.42 ? '#77726bad' : '#80786dab',0,0,32,32);
-    p('#514f4959',0,31,32,1); p('#51494153',31,0,1,31);
-    if (x>=37 && x<=39 && y>=5 && y<=15) {
-      p('#7c5256df',0,0,32,32);
-      if(x!==38) {
-        const edge=x===37?2:28;
-        p('#a59173',edge,0,2,32);
-        if(y%3===1) {
-          p('#67575a',edge,10,2,7);p('#756461',edge-1,16,4,3);
+    if (forge) {
+      // 16-bit warm ivory-travertine chapel stone sanctuary floor
+      const alt = (x + y) % 2 === 0;
+      p(alt ? '#8c8377' : '#827a6f', 0, 0, 32, 32);
+      p('#544e47', 0, 0, 32, 1); p('#544e47', 0, 0, 1, 32);
+      p(alt ? '#a1988a' : '#968e82', 1, 1, 30, 1);
+      p(alt ? '#9b9284' : '#90887c', 1, 2, 1, 29);
+      if ((x * 7 + y * 13) % 5 === 0) {
+        p('#716a60', 8 + (chipX % 12), 10 + (chipY % 12), 6, 1);
+        p('#a69e90', 9 + (chipX % 12), 11 + (chipY % 12), 5, 1);
+      }
+      if (x>=37 && x<=39 && y>=5 && y<=15) {
+        // Rich burgundy-velvet Virgin Road runner trimmed in woven champagne-gold brocade
+        p('#7c3a44', 0, 0, 32, 32);
+        p('#8b4550', 0, 0, 32, 2);
+        for (let r = 4; r < 32; r += 8) p('#6e323c', 0, r, 32, 1);
+        if (x === 37) {
+          p('#3c2026', 0, 0, 2, 32);
+          p('#cdb27d', 2, 0, 3, 32);
+          p('#e6d09c', 3, 0, 1, 32);
+          p('#572830', 5, 0, 1, 32);
+        } else if (x === 39) {
+          p('#3c2026', 30, 0, 2, 32);
+          p('#cdb27d', 27, 0, 3, 32);
+          p('#e6d09c', 28, 0, 1, 32);
+          p('#572830', 26, 0, 1, 32);
+        }
+        if (y === 15) {
+          p('#cdb27d', 0, 27, 32, 3); p('#e6d09c', 0, 28, 32, 1);
+          p('#3c2026', 0, 30, 32, 2);
+          for (let i = 2; i < 30; i += 4) p('#e0c896', i, 30, 2, 2);
+        }
+        // Subtle scattered ivory & blush wedding rose petals along the Virgin Road
+        if ((x + y) % 2 === 0 && y <= 13) {
+          p('#dfcbc4', 6 + (chipX % 16), 8 + (chipY % 14), 2, 2);
+          p('#c99496', 14 + (chipX % 10), 18 + (chipY % 8), 2, 1);
         }
       }
-      // Across the walking lane the nap has worn away in short, irregular streaks.
-      if (x===38 || grain()<.32) {
-        p('#93716d7a',chipX,chipY,5,2);p('#ac8c7d59',chipX+4,chipY+1,5,1);
+    } else {
+      p(grain()<.42 ? '#77726bad' : '#80786dab',0,0,32,32);
+      p('#514f4959',0,31,32,1); p('#51494153',31,0,1,31);
+      if (x>=37 && x<=39 && y>=5 && y<=15) {
+        p('#7c5256df',0,0,32,32);
+        if(x!==38) {
+          const edge=x===37?2:28;
+          p('#a59173',edge,0,2,32);
+          if(y%3===1) {
+            p('#67575a',edge,10,2,7);p('#756461',edge-1,16,4,3);
+          }
+        }
+        if (x===38 || grain()<.32) {
+          p('#93716d7a',chipX,chipY,5,2);p('#ac8c7d59',chipX+4,chipY+1,5,1);
+        }
+        if(y===15) {p('#99876e',0,28,32,2);for(let i=2;i<32;i+=5)p('#ad98796b',i,30,2,2);}
+      } else if(grain()<.12) {
+        for(let i=0;i<4;i++) p('#514c478c',chipX+i*2,chipY+i,3,1);
+        p('#92897c85',chipX+6,chipY+4,3,1);
       }
-      if(y===15) {p('#99876e',0,28,32,2);for(let i=2;i<32;i+=5)p('#ad98796b',i,30,2,2);}
-    } else if(grain()<.12) {
-      for(let i=0;i<4;i++) p('#514c478c',chipX+i*2,chipY+i,3,1);
-      p('#92897c85',chipX+6,chipY+4,3,1);
     }
   } else if (x<=20 && y<=19) {
     if(y<8) {
-      p((x+y)%2?'#847e69a8':'#68675ba8',0,0,32,32);
-      p('#55544b88',0,31,32,1);p('#5c594f80',31,0,1,32);
+      if (forge) {
+        // 16-bit sage & warm-cream bakery kitchen checkerboard ceramic tile
+        const alt = (x + y) % 2 === 0;
+        p(alt ? '#8d8672' : '#656c60', 0, 0, 32, 32);
+        p('#41453e', 0, 0, 32, 1); p('#41453e', 0, 0, 1, 32);
+        p(alt ? '#a49d88' : '#798174', 1, 1, 30, 1);
+        p(alt ? '#9b9480' : '#727a6d', 1, 2, 1, 29);
+        if (y === 7) { p('#3d342b', 0, 29, 32, 3); p('#b49b71', 0, 30, 32, 1); }
+      } else {
+        p((x+y)%2?'#847e69a8':'#68675ba8',0,0,32,32);
+        p('#55544b88',0,31,32,1);p('#5c594f80',31,0,1,32);
+      }
       if(y>=3 && y<=6 && x<9) p('#49403430',0,0,32,32);
     } else {
       for(let n=0;n<4;n++) {
         const row=y*4+n, joint=(row*19)%75;
         const board=Math.floor((x*32+joint)/75);
-        p(['#72604cbd','#79664fbc','#695a49b8','#756453bd'][(row+board)%4],0,n*8,32,8);
-        p('#493f357a',0,n*8+7,32,1);
+        p((forge ? ['#7c644c','#836a50','#725c46','#7f6850'] : ['#72604cbd','#79664fbc','#695a49b8','#756453bd'])[(row+board)%4],0,n*8,32,8);
+        p(forge ? '#4b3c30' : '#493f357a',0,n*8+7,32,1);
+        if (forge) p('#947a5e44', 0, n*8, 32, 1);
         const seam=(75-(x*32+joint)%75)%75;
-        if(seam<32) {p('#52463a',seam,n*8,1,7);if(seam<29)p('#94826a',seam+2,n*8+2,1,1);}
-        if(grain()<.46) p('#b2966e48',chipX,n*8+3,4+Math.floor(grain()*8),1);
+        if(seam<32) {p('#52463a',seam,n*8,1,7);if(seam<29)p('#a38c6e',seam+2,n*8+2,1,1);}
+        if(grain()<.46) p('#c4a47848',chipX,n*8+3,4+Math.floor(grain()*8),1);
+      }
+      // Oak & brass back-alley delivery threshold along x=20, y=12..15
+      if (forge && x === 20 && y >= 12 && y <= 15) {
+        p('#382b22', 27, 0, 5, 32);
+        p('#9e815c', 28, 0, 3, 32);
+        p('#c4a87a', 29, 0, 1, 32);
+      }
+      // Warm terracotta-cream welcome mat centered cleanly in the front bakery doorway gap
+      if (forge && y === 19 && x >= 9 && x <= 11) {
+        const x0 = x === 9 ? 20 : 0;
+        const x1 = x === 11 ? 32 : 32;
+        if (x1 > x0) {
+          p('#3c2b23', x0, 6, x1 - x0, 20);
+          p('#8a4b40', x0, 8, x1 - x0, 16);
+          p('#c9b086', x0, 10, x1 - x0, 1); p('#c9b086', x0, 21, x1 - x0, 1);
+          if (x === 9) { p('#3c2b23', x0, 6, 4, 20); p('#c9b086', x0 + 4, 10, 1, 12); }
+          if (x === 11) { p('#3c2b23', 28, 6, 4, 20); p('#c9b086', 27, 10, 1, 12); }
+        }
       }
     }
   } else {
-    for(let n=0;n<2;n++) {
-      const off=(n*13+y*7)%32;
-      p('#625e56a0',0,n*16+1,32,14);p('#79726685',off,n*16+2,Math.min(9,32-off),1);
-      p('#514f4b',off,n*16+1,1,15);
+    if (forge) {
+      // 16-bit interlocking warm-stone European bakery street & delivery alley cobblestones
+      p('#484540', 0, 0, 32, 32);
+      for (let r = 0; r < 2; r++) {
+        const off = ((r * 11 + y * 7) % 16);
+        for (let bx = -16 + off; bx < 32; bx += 16) {
+          const x0 = Math.max(0, bx), x1 = Math.min(32, bx + 15);
+          if (x1 <= x0) continue;
+          const tone = ['#6c665d', '#736c62', '#666159', '#706a60'][Math.abs(x * 3 + y * 5 + bx + r) % 4];
+          p(tone, x0, r * 16 + 1, x1 - x0, 14);
+          p('#898276', x0, r * 16 + 1, x1 - x0, 1);
+          p('#57524b', x0, r * 16 + 14, x1 - x0, 1);
+        }
+      }
+    } else {
+      for(let n=0;n<2;n++) {
+        const off=(n*13+y*7)%32;
+        p('#625e56a0',0,n*16+1,32,14);p('#79726685',off,n*16+2,Math.min(9,32-off),1);
+        p('#514f4b',off,n*16+1,1,15);
+      }
     }
     if(x===26 && y>=16 && y<=21) {
       p('#565753',24,0,8,32);
       if(y===20) for(let n=3;n<31;n+=4) p('#353d3d',24,n,7,2);
+    }
+    // Brushed-brass chapel entry threshold along x=30..31, y=12..15
+    if (forge && x === 30 && y >= 12 && y <= 15) {
+      p('#3b332b', 27, 0, 5, 32);
+      p('#bfa474', 28, 0, 3, 32);
+      p('#dec798', 29, 0, 1, 32);
     }
   }
   // A few mineral grains, not an opaque replacement for the dock's mottled concrete.
@@ -70,6 +161,65 @@ function drawBakeryGround(p,ending,x,y) {
 
 function drawBakeryScenery(p,{kind,width,depth,x:tileX}) {
   const w=width*32, h=depth*32;
+  if (p.ctx && (typeof STAGE_FORGE_ENABLED === 'undefined' || STAGE_FORGE_ENABLED)
+      && typeof drawEndingForgeGrounded === 'function') {
+    if (kind === 'bakery-window' && getEndingForge('family_bakery_window_bay')) {
+      const img = getEndingForge('family_bakery_window_bay');
+      const bw = img.naturalWidth;
+      // Seamless dual-bay pure-1x glass bakery storefront hugging the street corner & pillar cleanly
+      const totalSpan = bw * 2 - 2;
+      const startX = tileX === 12 ? Math.max(4, w - totalSpan - 12) : 0;
+      p('rgba(20, 16, 15, 0.34)', startX + 3, 55, totalSpan - 6, 7);
+      drawEndingForgeGrounded(p.ctx, 'family_bakery_window_bay', startX + bw / 2, 58, 0, 0);
+      drawEndingForgeGrounded(p.ctx, 'family_bakery_window_bay', startX + bw * 1.5 - 2, 58, 0, 0);
+      if (tileX === 3 && getEndingForge('family_bakery_bread_sign')) {
+        // Iconic wooden toast bread-slice signboard cantilevered cleanly over the front doorway edge
+        drawEndingForgeGrounded(p.ctx, 'family_bakery_bread_sign', startX + totalSpan + 10, 46, 0, 0);
+      }
+      return;
+    }
+    if (kind === 'pew' && getEndingForge('family_bakery_pew')) {
+      // Mirror right-side chapel pews so ivory wedding ribbon bows face the center Virgin Road symmetrically
+      if (tileX >= 40) {
+        p.ctx.save();
+        p.ctx.translate(w, 0);
+        p.ctx.scale(-1, 1);
+        drawEndingForgeGrounded(p.ctx, 'family_bakery_pew', w / 2, 28, 50, 4);
+        p.ctx.restore();
+      } else {
+        drawEndingForgeGrounded(p.ctx, 'family_bakery_pew', w / 2, 28, 50, 4);
+      }
+      return;
+    }
+    if (kind === 'altar' && getEndingForge('family_bakery_altar')) {
+      // Grand cream-marble ceremony dais flanked by twin wedding floral urns + pure-1x floral arch altar
+      p('rgba(20, 16, 18, 0.32)', 8, 86, w - 16, 7);
+      p('#47423c', 6, 74, w - 12, 16);
+      p('#a89e90', 7, 75, w - 14, 14);
+      p('#d6ccbc', 7, 75, w - 14, 4);
+      p('#ebe3d5', 9, 76, w - 18, 2);
+      p('#7f776c', 7, 86, w - 14, 3);
+      drawEndingForgeGrounded(p.ctx, 'family_bakery_altar', w / 2, 86, 0, 0);
+      if (getEndingForge('family_bakery_flowers')) {
+        drawEndingForgeGrounded(p.ctx, 'family_bakery_flowers', 24, 83, 12, 3);
+        drawEndingForgeGrounded(p.ctx, 'family_bakery_flowers', w - 24, 83, 12, 3);
+      }
+      return;
+    }
+    const spec = {
+      'bread-baskets':  ['family_bakery_baskets',        w / 2, 58, 48, 5],
+      'cooling-rack':   ['family_bakery_cooling_rack',   w / 2, 58, 36, 4],
+      'bakery-counter': ['family_bakery_counter',        w / 2, 58, 68, 5],
+      'kneading-table': ['family_bakery_kneading_table', w / 2, 58, 46, 5],
+      'bread-oven':     ['family_bakery_bread_oven',     w / 2, 88, 64, 6],
+      'family-aprons':  ['family_bakery_aprons',         w / 2, 48, 0,  0],
+      'bread-van':      ['family_bakery_bread_van',      w / 2, 84, 66, 6],
+      'pew':            ['family_bakery_pew',            w / 2, 28, 50, 4],
+      'chapel-flowers': ['family_bakery_flowers',        w / 2, 58, 14, 3],
+      'cafe-table':     ['family_bakery_cafe_table',     w / 2, 54, 24, 4],
+    }[kind];
+    if (spec && drawEndingForgeGrounded(p.ctx, spec[0], spec[1], spec[2], spec[3], spec[4])) return;
+  }
   function box(x,y,span,height,d,top,face,side) {
     for(let n=d;n>0;n--) {
       p(top,x+n,y-n,span,1);p(side,x+span+n-1,y-n+1,1,height);
@@ -106,6 +256,12 @@ function drawBakeryScenery(p,{kind,width,depth,x:tileX}) {
   }
   function shadow(x,y,span,length) {
     for(let dy=0;dy<length;dy++) p(dy<3?'#29242577':'#29242544',x+dy,y+dy,span,1);
+  }
+  if(kind==='cafe-table') {
+    shadow(12,48,40,5);
+    oval(32,36,16,10,'#9c7b58'); oval(32,34,14,8,'#d8cab2');
+    p('#7b5e43',29,42,6,10);
+    return;
   }
   if(kind==='bakery-window') {
     shadow(5,56,w-12,6);

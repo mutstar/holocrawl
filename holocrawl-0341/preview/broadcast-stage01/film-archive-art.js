@@ -27,8 +27,185 @@ function drawArchiveCan(p, x, bottom, count, label) {
   }
 }
 
+function drawArchiveFloor(p, ending, x, y) {
+  if (typeof STAGE_FORGE_ENABLED !== 'undefined' && !STAGE_FORGE_ENABLED) return;
+  // 5-Zone 16-bit film archive floor architecture:
+  // 1) North Master Cold Vault (y<=6, x<=14): cool sage-slate climate-controlled epoxy slabs
+  // 2) East Freight/Cart Receiving Lane (x>=15, y=4..27): heavy-duty trolley concrete with safety stripe
+  // 3) West Packing & Cataloging Workshop (x<=9, y=19..23): warm anti-static cork/walnut tiles
+  // 4) Central Cold-Storage Stacks (x<=14, y=8..17): cool charcoal-taupe archival concrete
+  // 5) South Reel Return & Inspection Hall / Foyer (y>=24): warm archival stone-taupe concrete
+  const h = ((x * 73856093) ^ (y * 19349663)) >>> 0;
+  const inVault = y <= 6 && x <= 14;
+  const inEastLane = x >= 15 && y >= 4 && y <= 27;
+  const inPacking = x >= 1 && x <= 9 && y >= 19 && y <= 23;
+  const inStacks = y >= 8 && y <= 17 && !inEastLane;
+
+  let tones, seamDark, seamLight, subSeam, fleckHi, fleckLo;
+  if (inVault) {
+    tones = ['#46504b', '#424c47', '#49534e', '#3f4844'];
+    seamDark = '#2f3734'; seamLight = '#57625c'; subSeam = '#3a433f';
+    fleckHi = '#55605a'; fleckLo = '#343d39';
+  } else if (inPacking) {
+    tones = ['#5f5041', '#5a4c3e', '#635344', '#56483b'];
+    seamDark = '#3f352b'; seamLight = '#71604e'; subSeam = '#4e4135';
+    fleckHi = '#6d5c4b'; fleckLo = '#4a3d31';
+  } else if (inEastLane) {
+    tones = ['#55524b', '#514e48', '#58554e', '#4e4b45'];
+    seamDark = '#393732'; seamLight = '#67645c'; subSeam = '#46443e';
+    fleckHi = '#636058'; fleckLo = '#42403a';
+  } else if (inStacks) {
+    tones = ['#4b4743', '#474340', '#4e4a45', '#44403d'];
+    seamDark = '#34312e'; seamLight = '#5c5752'; subSeam = '#403c39';
+    fleckHi = '#59544f'; fleckLo = '#3b3835';
+  } else {
+    tones = ['#524a42', '#4e463f', '#554d45', '#4b433c'];
+    seamDark = '#3b3530'; seamLight = '#645b51'; subSeam = '#474039';
+    fleckHi = '#61584e'; fleckLo = '#423c36';
+  }
+
+  p(tones[h & 3], 0, 0, 32, 32);
+  // Crisp 64x64 slab rhythm (or 32x32 anti-static parquet tile grid in the Packing Workshop)
+  if (inPacking) {
+    p(seamDark, 0, 0, 32, 1);
+    p(seamDark, 0, 0, 1, 32);
+    p(seamLight, 1, 1, 30, 1);
+    p(seamLight, 1, 2, 1, 29);
+    // Subtle anti-static inlaid floor planks
+    p(subSeam, 16, 2, 1, 28);
+  } else {
+    if (x % 2 === 0) {
+      p(seamDark, 0, 0, 1, 32);
+      p(seamLight, 1, 1, 1, 30);
+    }
+    if (y % 2 === 0) {
+      p(seamDark, 0, 0, 32, 1);
+      p(seamLight, 1, 1, 30, 1);
+    }
+    if (x % 2 === 1) p(subSeam, 0, 1, 1, 30);
+    if (y % 2 === 1) p(subSeam, 1, 0, 30, 1);
+  }
+  if ((h & 3) === 0) p(fleckHi, 5 + ((h >> 3) % 18), 7 + ((h >> 7) % 16), 4, 1);
+  if ((h & 7) === 3) p(fleckLo, 8 + ((h >> 4) % 14), 12 + ((h >> 8) % 14), 3, 2);
+
+  // Subtle muted amber-ochre trolley lane safety stripe along the west edge of the East Receiving Corridor
+  if (x === 15 && y >= 8 && y <= 27 && y !== 18) {
+    p('#38332b', 0, 0, 1, 32);
+    p('#9c8559', 1, 0, 2, 32);
+    p('#bca574', 1, 2, 1, 12);
+    p('#bca574', 1, 18, 1, 12);
+    p('#38332b', 3, 0, 1, 32);
+  }
+
+  // Brushed-brass floor divider trim along the south open boundary of the Packing Workshop (y=23)
+  if (inPacking && y === 23) {
+    p('#362f28', 0, 28, 32, 1);
+    p('#9c8861', 0, 29, 32, 2);
+    p('#bfa97c', 1, 29, 30, 1);
+    p('#362f28', 0, 31, 32, 1);
+  }
+  if (inPacking && x === 9 && y === 23) {
+    // Clean brass corner cap where Packing Workshop divider meets open south hall
+    p('#362f28', 29, 0, 1, 32);
+    p('#9c8861', 30, 0, 2, 32);
+  }
+
+  // Brushed-brass architectural doorway threshold plates across interior zone portals
+  const isOpen = endingTile(ending, x, y) !== '#';
+  if (isOpen && (y === 7 || y === 18)) {
+    p('#342f29', 0, 12, 32, 1);
+    p('#a8946b', 0, 13, 32, 3);
+    p('#cfc095', 1, 13, 30, 1);
+    p('#7b6c4e', 1, 15, 30, 1);
+    p('#342f29', 0, 16, 32, 1);
+  } else if (isOpen && y === 28 && x >= 5 && x <= 13) {
+    // Subtle steel-and-brass foyer transition strip between Reel Return Hall & South Intake Foyer
+    p('#34302a', 0, 0, 32, 1);
+    p('#8f8266', 0, 1, 32, 2);
+    p('#b3a482', 1, 1, 30, 1);
+    p('#34302a', 0, 3, 32, 1);
+  }
+}
+
+function drawArchiveIntakePath(p, ending, x, y) {
+  // 16-bit inlaid anti-static warm terrazzo/rubber archival intake apron with brass edge trim
+  const h = ((x * 2654435761) ^ (y * 2246822519)) >>> 0;
+  p((x + y) % 2 === 0 ? '#6e6050' : '#685b4c', 0, 0, 32, 32);
+  // Subtle micro-beveled tile grid & quiet speckle
+  p('#52483d', 0, 0, 32, 1);
+  p('#52483d', 0, 0, 1, 32);
+  p('#80705d', 1, 1, 30, 1);
+  p('#786957', 1, 2, 1, 29);
+  if ((h & 3) === 0) p('#7b6c5a', 6 + (h % 14), 8 + ((h >> 4) % 14), 4, 1);
+  if ((h & 5) === 1) p('#5b4f43', 10 + ((h >> 3) % 12), 12 + ((h >> 7) % 12), 3, 2);
+  // Brushed brass perimeter expansion trim where the intake apron meets regular archive concrete
+  const isEq = (tx, ty) => endingTile(ending, tx, ty) === '=';
+  if (!isEq(x, y - 1)) { p('#363029', 0, 0, 32, 1); p('#ad966a', 0, 1, 32, 2); p('#d1bc8c', 1, 1, 30, 1); }
+  if (!isEq(x, y + 1)) { p('#363029', 0, 31, 32, 1); p('#9c865e', 0, 29, 32, 2); p('#c4af82', 1, 29, 30, 1); }
+  if (!isEq(x - 1, y)) { p('#363029', 0, 0, 1, 32); p('#ad966a', 1, 0, 2, 32); p('#d1bc8c', 1, 1, 1, 30); }
+  if (!isEq(x + 1, y)) { p('#363029', 31, 0, 1, 32); p('#9c865e', 29, 0, 2, 32); p('#c4af82', 29, 1, 1, 30); }
+}
+
 function drawFilmArchiveScenery(p, {kind,width,y,bank}) {
   const span=width*32;
+  if (p.ctx && (typeof STAGE_FORGE_ENABLED === 'undefined' || STAGE_FORGE_ENABLED)
+      && typeof drawEndingForgeGrounded === 'function' && typeof getEndingForge === 'function') {
+    if (kind === 'film-cart' && getEndingForge('archive_film_cart')) {
+      for (const cx of [10, 48]) {
+        p('#29272048', cx + 3, 29, 2, 9);
+        p('#99866a2c', cx + 5, 33, 1, 5);
+        p('#29272034', cx + 2, 40, 2, 5);
+      }
+      drawEndingForgeGrounded(p.ctx, 'archive_film_cart', 32, 30, 24, 4);
+      return;
+    }
+    if (kind === 'film-cabinets' && getEndingForge('archive_cabinet_tall') && getEndingForge('archive_cabinet_short')) {
+      // 16-bit recessed steel sliding floor tracks (tucked cleanly beneath cabinet tops with forward floor bumpers)
+      for (const tx of [12, span - 16]) {
+        p('#22201d', tx - 1, 18, 7, 49);
+        p('#403d37', tx, 19, 5, 47);
+        p('#9c9686', tx + 1, 19, 2, 46);
+        p('#6d695e', tx + 3, 19, 1, 46);
+        p('#262420', tx - 3, 64, 11, 4);
+        p('#7a7467', tx - 2, 65, 9, 2);
+        p('#b6ae99', tx, 65, 5, 1);
+      }
+      drawEndingForgeGrounded(p.ctx, 'archive_cabinet_tall', 38, 61, 32, 4);
+      drawEndingForgeGrounded(p.ctx, 'archive_cabinet_tall', 112, 61, 32, 4);
+      drawEndingForgeGrounded(p.ctx, 'archive_cabinet_short', 186, 61, 32, 4);
+      return;
+    }
+    if (kind === 'packing-table' && getEndingForge('archive_packing_table')) {
+      drawEndingForgeGrounded(p.ctx, 'archive_packing_table', 64, 61, 56, 5);
+      return;
+    }
+    if (kind === 'reel-bin') {
+      const key = bank === 1 ? 'archive_reel_bin_b' : 'archive_reel_bin_a';
+      if (getEndingForge(key)) {
+        drawEndingForgeGrounded(p.ctx, key, Math.round(span / 2), 61, 54, 5);
+        return;
+      }
+    }
+    if (kind === 'inspection-bench' && getEndingForge('archive_inspection_bench')) {
+      drawEndingForgeGrounded(p.ctx, 'archive_inspection_bench', 64, 61, 56, 5);
+      return;
+    }
+    if (kind === 'film-rack' && getEndingForge('archive_film_rack_a') && getEndingForge('archive_film_rack_b')) {
+      // Subtle grounded steel base rail unifying the archival shelving footprint
+      p('rgba(20, 17, 14, 0.36)', 4, 58, span - 8, 5);
+      if (width >= 8) {
+        const imgA = getEndingForge('archive_film_rack_a');
+        const imgB = getEndingForge('archive_film_rack_b');
+        const mid = Math.round(span / 2);
+        drawEndingForgeGrounded(p.ctx, 'archive_film_rack_a', mid - Math.round(imgA.naturalWidth / 2) + 1, 61, 0, 0);
+        drawEndingForgeGrounded(p.ctx, 'archive_film_rack_b', mid + Math.round(imgB.naturalWidth / 2) - 1, 61, 0, 0);
+      } else {
+        const key = (y === 20) ? 'archive_film_rack_b' : 'archive_film_rack_a';
+        drawEndingForgeGrounded(p.ctx, key, Math.round(span / 2), 61, 0, 0);
+      }
+      return;
+    }
+  }
   // The upper-left light leaves a soft tile-coloured shadow and a tight contact edge.
   const contact=(x,base,w) => {
     p('#231f1a32',x+2,base-1,w+2,4);

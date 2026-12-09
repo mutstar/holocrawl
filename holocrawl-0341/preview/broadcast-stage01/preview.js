@@ -367,12 +367,37 @@
       const layer = source.getContext('2d'), px = door.x * 32, py = door.y * 32;
       const {frame} = DoorFit159;
       const spriteInset = (frame.canvasW-frame.w)/2;
-      DoorFit159.prepareDoorway(layer,map,door,source);
+      const useForgeWard = (typeof STAGE_FORGE_ENABLED === 'undefined' || STAGE_FORGE_ENABLED)
+        && typeof getEndingForge === 'function'
+        && getEndingForge('fubuki_er_ward_door_closed') && getEndingForge('fubuki_er_ward_door_open');
+      if (!useForgeWard) DoorFit159.prepareDoorway(layer,map,door,source);
       const threshold = layer.getImageData(px,py,frame.canvasW,frame.h);
       const control = {open:false, setOpen(open) {
         this.open = open;
         map.cells[door.y*map.w+door.x] = open ? StreetGen.FLOOR : StreetGen.BARRIER;
         layer.putImageData(threshold,px,py);
+        if (useForgeWard) {
+          const img = getEndingForge(open ? 'fubuki_er_ward_door_open' : 'fubuki_er_ward_door_closed');
+          const dx = Math.round(px + 16 - img.naturalWidth / 2);
+          const dy = Math.round(py + 32 - img.naturalHeight);
+          layer.save();
+          layer.imageSmoothingEnabled = false;
+          // Straight rectangular vertical wall returns from the wall directly above (py - 1)
+          if (dy > py) {
+            for (let col = 0; col < 32; col++) {
+              layer.drawImage(source, px + col, py - 1, 1, 1, px + col, py, 1, dy - py);
+            }
+          }
+          for (let col = 0; col < 32; col++) {
+            const xPos = px + col;
+            if (xPos < dx || xPos >= dx + img.naturalWidth) {
+              layer.drawImage(source, xPos, py - 1, 1, 1, xPos, py, 1, 32);
+            }
+          }
+          layer.drawImage(img, dx, dy);
+          layer.restore();
+          return;
+        }
         DoorFit159.drawLeaf(layer,map,door,open ? doors.wardOpen : doors.ward,spriteInset);
       }};
       control.setOpen(false);

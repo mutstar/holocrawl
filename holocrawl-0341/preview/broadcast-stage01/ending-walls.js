@@ -1,15 +1,77 @@
 // Each strip covers four cells. The wall atlas supplies the silhouette, coping and light.
 const endingWallMaterials = {
-  'family-bakery': ['#988574',p=>{
-    p('#716256',0,22,128,10); p('#aa947b',0,21,128,2);
-    for(const x of [5,39,69,102]) {p('#574d47',x,24,2,8);p('#8a7765',x+2,24,14,1);}
-    p('#6c5750',0,28,128,1);
+  'family-bakery': ['#988574', (p) => {
+    if (typeof STAGE_FORGE_ENABLED !== 'undefined' && !STAGE_FORGE_ENABLED) {
+      p('#716256',0,22,128,10); p('#aa947b',0,21,128,2);
+      for(const x of [5,39,69,102]) {p('#574d47',x,24,2,8);p('#8a7765',x+2,24,14,1);}
+      p('#6c5750',0,28,128,1);
+      return;
+    }
+    // 16-bit warm European bakery cream-stucco plaster + terracotta trim + carved walnut wainscot
+    p('#b9a48d', 0, 10, 128, 1);
+    p('#6b5a4c', 0, 11, 128, 1);
+    for (let x = 0; x < 128; x += 32) {
+      p(x % 64 === 0 ? '#a6917d' : '#9f8b78', x, 12, 32, 9);
+      p('#cbb8a0', x + 3, 10, 10, 1);
+      // Warm brass wall sconce bracket every 64px
+      if (x % 64 === 0) {
+        p('#524034', x + 14, 14, 4, 4);
+        p('#d8b97e', x + 15, 13, 2, 3);
+        p('#f0e0ad', x + 15, 13, 2, 1);
+      }
+    }
+    // Terracotta-brick & brass chair-rail trim
+    p('#563e35', 0, 20, 128, 1);
+    p('#a86552', 0, 21, 128, 2);
+    p('#d0b38a', 0, 23, 128, 1);
+    p('#41342b', 0, 24, 128, 1);
+    // Warm walnut paneled lower wainscot
+    p('#6c5748', 0, 25, 128, 6);
+    for (let x = 0; x < 128; x += 16) {
+      p('#473930', x, 25, 1, 6);
+      p('#866e5b', x + 2, 26, 12, 1);
+      p('#5c493d', x + 2, 29, 12, 1);
+    }
+    p('#362c25', 0, 31, 128, 1);
   }],
-  'fubuki-er': ['#9baba0',p=>{
-    p('#657e78',0,19,128,13); p('#b6b9a4',0,18,128,2);
-    p('#475d59',0,23,128,4); p('#8c9a88',0,23,128,1);
-    for(const x of [22,67,103]) p('#83958c',x,9,1,9);
-    p('#605f54',74,23,8,2); p('#586e68',15,28,24,1);
+  'fubuki-er': ['#9baba0', (p) => {
+    if (typeof STAGE_FORGE_ENABLED !== 'undefined' && !STAGE_FORGE_ENABLED) {
+      p('#657e78',0,19,128,13); p('#b6b9a4',0,18,128,2);
+      p('#475d59',0,23,128,4); p('#8c9a88',0,23,128,1);
+      for(const x of [22,67,103]) p('#83958c',x,9,1,9);
+      p('#605f54',74,23,8,2); p('#586e68',15,28,24,1);
+      return;
+    }
+    // 16-bit clinical hospital pale-mint enamel upper wall + brushed-steel bumper handrail + sage-teal wainscot
+    p('#bcc9be', 0, 10, 128, 1);
+    p('#566c67', 0, 11, 128, 1);
+    for (let x = 0; x < 128; x += 32) {
+      p(x % 64 === 0 ? '#a8b7ac' : '#a1b0a5', x, 12, 32, 7);
+      p('#7b8f86', x, 12, 1, 7);
+      p('#ced9ce', x + 4, 10, 12, 1);
+      // Subtle recessed clinical indicator / call light every 64px
+      if (x % 64 === 32) {
+        p('#3e5451', x + 12, 14, 8, 3);
+        p('#7fd4cc', x + 14, 15, 4, 1);
+      }
+    }
+    // Brushed-steel corridor bumper & crash handrail
+    p('#384d4a', 0, 19, 128, 1);
+    p('#cfd4c3', 0, 20, 128, 1);
+    p('#95a69b', 0, 21, 128, 2);
+    p('#445b57', 0, 23, 128, 1);
+    for (let x = 14; x < 128; x += 32) {
+      p('#546864', x, 20, 3, 4);
+      p('#dce0cf', x + 1, 20, 1, 1);
+    }
+    // Clean seafoam-teal clinical lower wainscot panels
+    p('#5e7a74', 0, 24, 128, 7);
+    for (let x = 0; x < 128; x += 16) {
+      p('#425955', x, 24, 1, 7);
+      p('#74928a', x + 2, 25, 12, 1);
+      p('#516b66', x + 2, 29, 12, 1);
+    }
+    p('#2f4240', 0, 31, 128, 1);
   }],
   'okayu-garage': ['#737175',p=>{
     p('#514956',0,20,128,12); p('#93849a',0,20,128,2);
@@ -133,11 +195,42 @@ const endingWallMaterials = {
     }
   }],
   office: ['#959786', (p) => {
-    p('#68756c',0,21,128,2); p('#606a63',0,23,128,9);
-    for (const x of [18,78]) {
-      p('#777e73',x,9,1,12); p('#adb09c',x+1,9,1,12);
+    if (typeof STAGE_FORGE_ENABLED !== 'undefined' && !STAGE_FORGE_ENABLED) {
+      p('#68756c',0,21,128,2); p('#606a63',0,23,128,9);
+      for (const x of [18,78]) {
+        p('#777e73',x,9,1,12); p('#adb09c',x+1,9,1,12);
+      }
+      p('#535b56',0,29,128,3); p('#7c7769',48,23,9,2);
+      return;
     }
-    p('#535b56',0,29,128,3); p('#7c7769',48,23,9,2);
+    // 16-bit modern Tokyo corporate office drywall panels + brushed-aluminum trim + slate-teal wainscot
+    p('#989b8a', 0, 12, 128, 10);
+    for (let x = 0; x < 128; x += 32) {
+      p(x % 64 === 0 ? '#9a9d8c' : '#949786', x, 12, 32, 10);
+      // Subtle vertical brushed-aluminum office partition seams
+      p('#6f7770', x + 16, 12, 1, 10);
+      p('#b4b8a6', x + 17, 12, 1, 10);
+    }
+    // Crisp ceiling crown cornice molding (y=10..11, cleanly separates wall from wood & carpet floors)
+    p('#c3c6b6', 0, 10, 128, 1);
+    p('#606861', 0, 11, 128, 1);
+    for (let x = 3; x < 128; x += 16) p('#d4d7c8', x, 10, 7, 1);
+    // Chair-rail trim & dark slate-teal corporate lower wainscot
+    p('#8b9790', 0, 22, 128, 1);
+    p('#44504d', 0, 23, 128, 1);
+    p('#56635e', 0, 24, 128, 5);
+    for (let x = 0; x < 128; x += 32) {
+      p('#485350', x + 16, 24, 1, 5);
+      p('#66746f', x + 17, 24, 1, 5);
+    }
+    // Subtle recessed wall electrical outlet plate
+    p('#384240', 48, 25, 8, 3);
+    p('#8f9589', 49, 25, 6, 2);
+    p('#384240', 50, 26, 1, 1);
+    p('#384240', 53, 26, 1, 1);
+    // Dark baseboard kick-strip
+    p('#3b4442', 0, 29, 128, 2);
+    p('#242b2a', 0, 31, 128, 1);
   }],
   tower: ['#516173', (p) => {
     if (typeof STAGE_FORGE_ENABLED !== 'undefined' && !STAGE_FORGE_ENABLED) {
@@ -185,47 +278,217 @@ const endingWallMaterials = {
     }
   }],
   garden: ['#547568', (p) => {
-    for(let x=0; x<128; x+=32) {
-      p('#76948b',x+2,10,28,2); p('#66867e',x+4,12,24,9);
-      for(let n=0;n<5;n++) p('#8da99c',x+16-2*n,12+n,5,1);
-      p('#3f554b',x,8,3,22); p('#919a80',x+1,8,1,20);
+    if (typeof STAGE_FORGE_ENABLED !== 'undefined' && !STAGE_FORGE_ENABLED) {
+      for(let x=0; x<128; x+=32) {
+        p('#76948b',x+2,10,28,2); p('#66867e',x+4,12,24,9);
+        for(let n=0;n<5;n++) p('#8da99c',x+16-2*n,12+n,5,1);
+        p('#3f554b',x,8,3,22); p('#919a80',x+1,8,1,20);
+      }
+      p('#3f5146',0,24,128,8); p('#8b9479',0,24,128,2);
+      return;
     }
-    p('#3f5146',0,24,128,8); p('#8b9479',0,24,128,2);
+    // 16-bit wrought-iron & misty conservatory glass studio wall + stone/brick dwarf plinth
+    p('#a1b9ab', 0, 10, 128, 1);
+    p('#2c4037', 0, 11, 128, 1);
+    for (let x = 0; x < 128; x += 32) {
+      // Misty conservatory glass pane with subtle diagonal daylight reflection & soft leaf shadows
+      p('#54756e', x + 3, 12, 27, 11);
+      p('#62857d', x + 4, 13, 25, 8);
+      p('#47655e', x + 4, 21, 25, 2);
+      // Soft vine/leaf silhouettes behind frosted glass
+      p('#44645a', x + 6, 17, 5, 4);
+      p('#486a5e', x + 19, 16, 6, 5);
+      // Diagonal sunlit glass glints
+      for (let n = 0; n < 7; n++) {
+        p('#8fb2a4', x + 15 - n, 13 + n, 3, 1);
+        if (n < 4) p('#a9c7b8', x + 23 - n, 14 + n, 2, 1);
+      }
+      // Subtle center slim glazing bar & main riveted dark-iron mullion post
+      p('#3a524a', x + 16, 12, 1, 11);
+      p('#273932', x, 10, 3, 15);
+      p('#819788', x + 1, 11, 1, 13);
+      p('#4b6258', x + 2, 11, 1, 13);
+      p('#273932', x + 30, 10, 2, 15);
+    }
+    // Concrete/stone windowsill ledge & weathered botanical dwarf wall plinth
+    p('#95a088', 0, 23, 128, 1);
+    p('#6b7766', 0, 24, 128, 1);
+    p('#2b3932', 0, 25, 128, 1);
+    p('#425349', 0, 26, 128, 5);
+    for (let x = 0; x < 128; x += 16) {
+      p('#34433b', x, 26, 1, 5);
+      p('#52655a', x + 1, 26, 14, 1);
+    }
+    p('#24302a', 0, 31, 128, 1);
   }],
   archive: ['#75716a', (p) => {
-    for(const x of [6,70]) {
-      p('#494a48',x,9,2,22); p('#989385',x+2,9,1,21);
-      p('#484b49',x+9,13,23,9);
-      for(const y of [14,17,20]) p('#8a897b',x+11,y,19,1);
-      p('#b2a688',x+40,15,10,4); p('#786e5e',x+41,17,6,1);
+    if (typeof STAGE_FORGE_ENABLED !== 'undefined' && !STAGE_FORGE_ENABLED) {
+      for(const x of [6,70]) {
+        p('#494a48',x,9,2,22); p('#989385',x+2,9,1,21);
+        p('#484b49',x+9,13,23,9);
+        for(const y of [14,17,20]) p('#8a897b',x+11,y,19,1);
+        p('#b2a688',x+40,15,10,4); p('#786e5e',x+41,17,6,1);
+      }
+      p('#555551',0,27,128,5);
+      return;
     }
-    p('#555551',0,27,128,5);
+    // 16-bit fireproof climate-controlled archival concrete vault wall + louvered vents + brass plaques
+    for (let x = 0; x < 128; x += 32) {
+      p(x % 64 === 0 ? '#78736b' : '#716c64', x, 12, 32, 15);
+      p('#625e57', x, 19, 32, 1);
+      p('#868076', x + 1, 20, 30, 1);
+    }
+    // Crisp stone cornice rim (y=10..11) for clear separation against warm archival concrete floor
+    p('#a79f8e', 0, 10, 128, 1);
+    p('#4e4c46', 0, 11, 128, 1);
+    for (let x = 4; x < 128; x += 16) p('#b9b19f', x, 10, 6, 1);
+    for (const x of [6, 70]) {
+      // Recessed steel thermal expansion seam & specular edge bead
+      p('#343635', x, 11, 2, 17);
+      p('#a19a8a', x + 2, 12, 1, 15);
+      p('#54534d', x - 1, 12, 1, 15);
+      // Recessed climate-control return louver vent
+      p('#2c2f2e', x + 9, 13, 23, 10);
+      p('#525653', x + 10, 14, 21, 8);
+      for (const vy of [15, 17, 19, 21]) {
+        p('#353937', x + 11, vy, 19, 1);
+        p('#979484', x + 11, vy - 1, 19, 1);
+      }
+      // Riveted brass archival bay index plaque
+      p('#38342d', x + 40, 14, 13, 7);
+      p('#b8a57d', x + 41, 15, 11, 5);
+      p('#d6c69e', x + 41, 15, 11, 1);
+      p('#6c604e', x + 43, 17, 7, 1);
+      p('#7b6e59', x + 43, 19, 5, 1);
+    }
+    // Heavy bolted dark-bronze/charcoal steel baseboard kick-strip
+    p('#8f8878', 0, 26, 128, 1);
+    p('#4c4b47', 0, 27, 128, 4);
+    p('#2e2e2b', 0, 31, 128, 1);
+    for (let x = 8; x < 128; x += 24) {
+      p('#2c2c29', x, 28, 2, 2);
+      p('#9b9484', x, 28, 1, 1);
+    }
   }],
   mirror: ['#786776', (p) => {
-    for(let x=0;x<128;x+=32) {
-      p('#493e4c',x,10,2,20); p('#a08b93',x+2,11,1,17);
-      p('#615260',x+5,14,23,12); p('#897482',x+6,15,21,10);
+    if (typeof STAGE_FORGE_ENABLED !== 'undefined' && !STAGE_FORGE_ENABLED) {
+      for(let x=0;x<128;x+=32) {
+        p('#493e4c',x,10,2,20); p('#a08b93',x+2,11,1,17);
+        p('#615260',x+5,14,23,12); p('#897482',x+6,15,21,10);
+      }
+      p('#50434e',0,27,128,5); p('#aa9179',0,27,128,1);
+      return;
     }
-    p('#50434e',0,27,128,5); p('#aa9179',0,27,128,1);
+    // 16-bit backstage theatrical dressing room wainscoted mauve-plum wall + champagne-gold cornice
+    for (let x = 0; x < 128; x += 32) {
+      p('#796576', x, 12, 32, 14);
+      // Recessed decorative beveled wall molding panel
+      p('#4e3f4e', x + 5, 13, 23, 11);
+      p('#9b8594', x + 6, 14, 21, 9);
+      p('#695768', x + 7, 15, 19, 7);
+      p('#867181', x + 7, 15, 19, 1);
+      p('#594959', x + 7, 21, 19, 1);
+      // Slender vertical brass-edged pilaster molding every 32px
+      p('#3b303c', x, 11, 2, 16);
+      p('#b8a088', x + 2, 12, 1, 14);
+      p('#584857', x + 3, 12, 1, 14);
+    }
+    // Crisp brushed champagne-gold crown molding (y=10..11) for clear edge separation
+    p('#d5c09e', 0, 10, 128, 1);
+    p('#564754', 0, 11, 128, 1);
+    for (let x = 4; x < 128; x += 16) p('#e6d4b3', x, 10, 6, 1);
+    // Antique brass chair-rail trim & deep velvet-plum paneled wainscot base
+    p('#bfa585', 0, 25, 128, 1);
+    p('#423542', 0, 26, 128, 1);
+    p('#524252', 0, 27, 128, 4);
+    for (let x = 0; x < 128; x += 16) {
+      p('#3f3240', x, 27, 1, 4);
+      p('#675466', x + 1, 27, 14, 1);
+    }
+    p('#2c232d', 0, 31, 128, 1);
   }],
   rail: ['#726348', (p) => {
-    p('#5c7649',0,8,128,8);
-    for (let x=0;x<128;x+=8) {
-      const drop=[2,5,0,3,6,1,4,2][(x/8)%8];
-      p('#698253',x,13,8,drop+2); p('#846d4e',x+2,22+drop%3,4,3);
-      p('#5c5140',x+4,27-drop,3,3);
+    if (typeof STAGE_FORGE_ENABLED !== 'undefined' && !STAGE_FORGE_ENABLED) {
+      p('#5c7649',0,8,128,8);
+      for (let x=0;x<128;x+=8) {
+        const drop=[2,5,0,3,6,1,4,2][(x/8)%8];
+        p('#698253',x,13,8,drop+2); p('#846d4e',x+2,22+drop%3,4,3);
+        p('#5c5140',x+4,27-drop,3,3);
+      }
+      for (let x=0;x<128;x+=32) p('#5d5640',x,16,1,15);
+      return;
     }
-    for (let x=0;x<128;x+=32) p('#5d5640',x,16,1,15);
+    // 16-bit voxel-craft lush grass-turf overhanging earth & mossy cobblestone cliff wall
+    // Stratified brown earth & embedded cobblestone cliff body (y=14..31)
+    p('#6c5740', 0, 14, 128, 13);
+    p('#584735', 0, 27, 128, 4);
+    p('#382e23', 0, 31, 128, 1);
+    for (let x = 0; x < 128; x += 8) {
+      const drop = [2, 5, 1, 4, 6, 2, 4, 1][(x / 8) % 8];
+      // Layered soil strata flecks & beveled mossy cobblestones
+      p('#7f684d', x + 1, 20 + (drop % 3), 5, 2);
+      p('#524231', x + 3, 25 - (drop % 2), 4, 2);
+      if ((x / 8) % 3 === 1) {
+        p('#403d37', x + 1, 22, 6, 5);
+        p('#7e7d71', x + 2, 22, 4, 3);
+        p('#9e9c8c', x + 2, 22, 3, 1);
+      }
+      // Lush overhanging grass turf lip with sunlit crown & crisp cast shadow underneath
+      p('#344225', x, 14 + drop, 8, 2);
+      p('#4e6e38', x, 12, 8, 2 + drop);
+      p('#6b8f4c', x, 11, 8, 1 + Math.max(1, drop - 1));
+      p('#89ab5f', x + 1, 10, 6, 1);
+      if (drop >= 4) p('#7da054', x + 2, 12 + drop - 2, 3, 1);
+    }
+    // Sunlit top grass coping edge (y=10) & timber retaining posts every 32px
+    p('#85a65b', 0, 10, 128, 1);
+    for (let x = 0; x < 128; x += 32) {
+      p('#3a2e22', x, 14, 3, 17);
+      p('#6e553d', x + 1, 15, 2, 15);
+      p('#947757', x + 1, 15, 1, 14);
+    }
   }],
   'fan-mail': ['#94775e', (p) => {
-    p('#6a5144',0,19,128,13);
-    for (let x=0; x<128; x+=12) {
-      p('#4e3f39',x,22,1,9); p('#80634e',x+1,22,1,8);
+    if (typeof STAGE_FORGE_ENABLED !== 'undefined' && !STAGE_FORGE_ENABLED) {
+      p('#6a5144',0,19,128,13);
+      for (let x=0; x<128; x+=12) {
+        p('#4e3f39',x,22,1,9); p('#80634e',x+1,22,1,8);
+      }
+      p('#674940',0,16,128,5); p('#a26354',0,16,128,3);
+      for (const x of [11,83]) {
+        p('#69584c',x,9,15,5); p('#c1ae8d',x+1,9,13,4);
+        p('#897863',x+3,11,7,1);
+      }
+      return;
     }
-    p('#674940',0,16,128,5); p('#a26354',0,16,128,3);
-    for (const x of [11,83]) {
-      p('#69584c',x,9,15,5); p('#c1ae8d',x+1,9,13,4);
-      p('#897863',x+3,11,7,1);
+    // 16-bit retro Japanese post-office plaster wall + vermilion postal stripe + cedar beadboard wainscot
+    p('#a88d73', 0, 10, 128, 1);
+    p('#564538', 0, 11, 128, 1);
+    for (let x = 0; x < 128; x += 32) {
+      p(x % 64 === 0 ? '#9c8067' : '#957a62', x, 12, 32, 6);
+      p('#b4997e', x + 2, 10, 10, 1);
+    }
+    // Iconic vermilion-red retro postal band with dark shadow & brass trim bead
+    p('#4c2e28', 0, 17, 128, 1);
+    p('#a84d40', 0, 18, 128, 3);
+    p('#c76a56', 0, 18, 128, 1);
+    p('#c5aa7d', 0, 21, 128, 1);
+    p('#3f2d24', 0, 22, 128, 1);
+    // Warm cedar-oak vertical beadboard lower wainscot paneling
+    p('#664c3d', 0, 23, 128, 8);
+    for (let x = 0; x < 128; x += 8) {
+      p('#45332a', x, 23, 1, 8);
+      p('#7f604d', x + 1, 23, 2, 7);
+      p('#5b4336', x + 6, 23, 2, 7);
+    }
+    p('#352620', 0, 30, 128, 2);
+    // Riveted brass postal district bay plaques along upper wall
+    for (const x of [11, 75]) {
+      p('#46382e', x, 11, 16, 6);
+      p('#ccb790', x + 1, 12, 14, 4);
+      p('#e2d2b0', x + 1, 12, 14, 1);
+      p('#8f453b', x + 3, 13, 3, 2);
+      p('#7a6855', x + 8, 14, 5, 1);
     }
   }],
 };
@@ -265,8 +528,8 @@ function createEndingWallArt(sprite, planes) {
           pixels[at]   = 64 + relief * 1.48;
           pixels[at+1] = 84 + relief * 1.35;
           pixels[at+2] = 80 + relief * 1.28;
-        } else if (id === 'live' && (typeof STAGE_FORGE_ENABLED === 'undefined' || STAGE_FORGE_ENABLED)) {
-          // Give the concert hall's parapet rim crisp light warm-stone contrast against the plum carpet.
+        } else if ((id === 'live' || id === 'mirror') && (typeof STAGE_FORGE_ENABLED === 'undefined' || STAGE_FORGE_ENABLED)) {
+          // Give the concert hall & dressing room parapet rims crisp light warm-stone contrast against dark plum floors.
           if (pixels[at + 1] > 45) {
             const lift = pixels[at + 1] > 72 ? 22 : 12;
             pixels[at] = Math.min(255, pixels[at] + lift + 10);

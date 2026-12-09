@@ -6,12 +6,20 @@ function drawEndingFixture(paint, id, placement, accent, wide = false) {
       street: 'street_wall_signboard',
       live: 'live_wall_monitor',
       tower: 'tower_wall_meter',
+      office: 'office_wall_blinds',
+      garden: 'garden_wall_growlight',
+      archive: 'archive_wall_hygrometer',
+      rail: 'rail_wall_blueprint',
+      'fan-mail': 'fan_mail_wall_slots',
     };
     const floorMap = {
       flood: 'flood_floor_pump_p',
       street: 'street_floor_sawhorse',
       live: 'live_floor_console',
       tower: 'tower_floor_tester',
+      garden: 'garden_floor_planter_p',
+      rail: 'rail_floor_bench_p',
+      'fan-mail': 'fan_mail_floor_tray_p',
     };
     if (placement === 'wall' && wallMap[id]) {
       const img = typeof getEndingForge === 'function' ? getEndingForge(wallMap[id]) : null;
@@ -30,6 +38,11 @@ function drawEndingFixture(paint, id, placement, accent, wide = false) {
   }
   if (id === 'mirror') {
     if (placement === 'wall') return;
+    if (paint.ctx && (typeof STAGE_FORGE_ENABLED === 'undefined' || STAGE_FORGE_ENABLED)
+        && typeof drawEndingForgeGrounded === 'function') {
+      const key = wide ? 'mirror_vanity_wide' : 'mirror_vanity_small';
+      if (drawEndingForgeGrounded(paint.ctx, key, 32, 30, 24, 4)) return;
+    }
     paint('#24232b70', 8, 26, 46, 3);
     for (const x of [12, 48]) paint('#554b50', x, 22, 3, 6);
     paint('#735e66', 9, 19, 45, 5);
@@ -227,6 +240,7 @@ function drawSmallDressingMirror(p, x, y, width, height) {
 }
 
 function drawModelRailScenery(p, {kind}) {
+  if (typeof drawServerLandmarkForge === 'function' && drawServerLandmarkForge(p, kind)) return;
   if (serverLandmarks[kind]) {
     serverLandmarks[kind](p);
     return;
@@ -405,7 +419,117 @@ const mannequinFigures = {
 
 const mannequinResin = {L:'#cec9b6', P:'#aaa99a', S:'#80837d', D:'#555b5b', J:'#383d43'};
 
-function drawDressingRoomScenery(p, {kind, pose = 'standing'}) {
+function drawMirrorFloor(p, ending, x, y) {
+  if (typeof STAGE_FORGE_ENABLED !== 'undefined' && !STAGE_FORGE_ENABLED) return;
+  const h = ((x * 73856093) ^ (y * 19349663)) >>> 0;
+  const inVault = y <= 6;
+  const inMannequin = x >= 1 && x <= 8 && y >= 8 && y <= 12;
+  const inGallery = x >= 1 && x <= 11 && y >= 15 && y <= 20;
+  if (inVault) {
+    // North VIP Holomem Wardrobe: quiet alternating dusty-plum & smoked-slate dressed marble tiles
+    const alt = (x + y) % 2 === 0;
+    p(alt ? '#4d4358' : '#443b4e', 0, 0, 32, 32);
+    p('#322b3a', 0, 0, 32, 1);
+    p('#322b3a', 0, 0, 1, 32);
+    p(alt ? '#5e526b' : '#52485e', 1, 1, 30, 1);
+    p(alt ? '#574c63' : '#4d4358', 1, 2, 1, 29);
+    p('#85758a', 1, 1, 2, 2);
+    if ((h & 3) === 0) p('#5b5067', 8 + (h % 14), 10 + ((h >> 4) % 14), 4, 1);
+    return;
+  }
+  if (inMannequin) {
+    // West Mannequin Fitting Studio: cool desaturated slate-charcoal tailoring floor with chalk seam ticks
+    const tones = ['#3e3e49', '#3a3a45', '#42424d', '#383842'];
+    p(tones[h & 3], 0, 0, 32, 32);
+    p('#2c2c35', 0, 0, 32, 1);
+    p('#2c2c35', 0, 0, 1, 32);
+    p('#4d4d5a', 1, 1, 30, 1);
+    // Subtle chalk-white tailoring measurement crosshairs on alternating tiles
+    if ((x + y) % 2 === 0) {
+      p('#6e6e7a', 14, 16, 5, 1);
+      p('#6e6e7a', 16, 14, 1, 5);
+    }
+    return;
+  }
+  if (inGallery) {
+    // South-West Hall of Mirrors: polished dark silver-indigo gallery stone with subtle mirror sheen
+    const tones = ['#3e3e50', '#3a3a4b', '#424255', '#373748'];
+    p(tones[h & 3], 0, 0, 32, 32);
+    p('#2a2a38', 0, 0, 32, 1);
+    p('#2a2a38', 0, 0, 1, 32);
+    p('#525468', 1, 1, 30, 1);
+    p('#4a4c60', 1, 2, 1, 29);
+    // Soft diagonal silvery floor reflection glint along the mirror rows (y=16 & y=19)
+    if (y === 16 || y === 19) {
+      p('#5d6578', 5, 4, 14, 1);
+      p('#545b6e', 8, 6, 10, 1);
+    }
+    if (x === 11) {
+      // Subtle brass transition border separating Hall of Mirrors from the central salon
+      p('#2d2934', 29, 0, 1, 32);
+      p('#a69274', 30, 0, 2, 32);
+    }
+    return;
+  }
+  // Main East Vanity Suite & SE Lobby: warm dark plum-walnut backstage parquet hardwood planks
+  const tones = ['#4a3f4f', '#463b4b', '#4d4253', '#433948'];
+  p(tones[h & 3], 0, 0, 32, 32);
+  for (let py = 0; py < 32; py += 8) {
+    p('#342b38', 0, py, 32, 1);
+    p('#574a5d', 0, py + 1, 32, 1);
+    const stagger = ((y * 3 + (py >> 3) * 13 + x * 5) % 2) * 16;
+    p('#362d3a', stagger, py, 1, 8);
+    p('#54485a', stagger + 1, py + 1, 1, 6);
+  }
+  if ((h & 3) === 0) p('#5a4d60', 6 + (h % 16), 3 + ((h >> 3) % 4) * 8, 6, 1);
+}
+
+function drawMirrorPath(p, ending, x, y) {
+  // 16-bit woven dusky-plum & antique-gold backstage runner carpet
+  const h = ((x * 2654435761) ^ (y * 2246822519)) >>> 0;
+  p((x + y) % 2 === 0 ? '#69516d' : '#634c67', 0, 0, 32, 32);
+  // Subtle woven damask diamond micro-texture (calm, low-contrast)
+  for (let ry = 4; ry < 32; ry += 8) {
+    for (let rx = 4; rx < 32; rx += 8) {
+      p('#755c79', rx, ry, 2, 1);
+      p('#58435c', rx + 2, ry + 2, 2, 1);
+    }
+  }
+  if ((h & 3) === 0) p('#725976', 6 + (h % 14), 8 + ((h >> 4) % 14), 4, 1);
+  // Brushed antique-gold braided carpet runner border along exposed edges
+  const isEq = (tx, ty) => endingTile(ending, tx, ty) === '=' || (ending.pathUnderMarks && ending.pathUnderMarks.has(ty * ending.width + tx));
+  if (!isEq(x, y - 1)) { p('#372a3a', 0, 0, 32, 1); p('#bfa684', 0, 1, 32, 2); p('#d9c4a0', 1, 1, 30, 1); p('#4a384e', 0, 3, 32, 1); }
+  if (!isEq(x, y + 1)) { p('#372a3a', 0, 31, 32, 1); p('#ad9474', 0, 29, 32, 2); p('#cbb592', 1, 29, 30, 1); p('#4a384e', 0, 28, 32, 1); }
+  if (!isEq(x - 1, y)) { p('#372a3a', 0, 0, 1, 32); p('#bfa684', 1, 0, 2, 32); p('#d9c4a0', 1, 1, 1, 30); p('#4a384e', 3, 0, 1, 32); }
+  if (!isEq(x + 1, y)) { p('#372a3a', 31, 0, 1, 32); p('#ad9474', 29, 0, 2, 32); p('#cbb592', 29, 1, 1, 30); p('#4a384e', 28, 0, 1, 32); }
+}
+
+function drawDressingRoomScenery(p, {kind, pose = 'standing', variant}) {
+  if (p.ctx && (typeof STAGE_FORGE_ENABLED === 'undefined' || STAGE_FORGE_ENABLED)
+      && typeof drawEndingForgeGrounded === 'function') {
+    if (kind === 'broken-mannequin') {
+      const key = `mirror_mannequin_${pose}`;
+      const cx = pose === 'fallen' ? 32 : 16;
+      const bottomY = pose === 'fallen' ? 27 : 30;
+      const rx = pose === 'fallen' ? 21 : 11;
+      if (drawEndingForgeGrounded(p.ctx, key, cx, bottomY, rx, 3)) return;
+    } else if (kind === 'costume-rail') {
+      const key = variant === 'holo-b' ? 'mirror_costume_holo_b' : 'mirror_costume_holo_a';
+      if (drawEndingForgeGrounded(p.ctx, key, 48, 30, 42, 3)) return;
+    } else if (kind === 'standing-mirror') {
+      if (drawEndingForgeGrounded(p.ctx, 'mirror_standing_mirror', 32, 61, 22, 4)) return;
+    } else if (kind === 'bulb-vanity') {
+      if (drawEndingForgeGrounded(p.ctx, 'mirror_bulb_vanity', 80, 61, 72, 5)) {
+        // Warm soft tungsten backstage vanity bulb glow
+        if (typeof paintStageRadialGlow === 'function') {
+          paintStageRadialGlow(p.ctx, 80, 30, 56, 'rgba(255, 228, 168, 0.14)', 'rgba(220, 180, 120, 0.04)');
+          paintStageRadialGlow(p.ctx, 18, 28, 24, 'rgba(255, 224, 155, 0.16)', 'rgba(220, 180, 120, 0.03)');
+          paintStageRadialGlow(p.ctx, 142, 28, 24, 'rgba(255, 224, 155, 0.16)', 'rgba(220, 180, 120, 0.03)');
+        }
+        return;
+      }
+    }
+  }
   if (kind === 'broken-mannequin') {
     const figure = mannequinFigures[pose];
     const left = pose === 'standing' ? 4 : pose === 'fallen' ? 8 : 0;

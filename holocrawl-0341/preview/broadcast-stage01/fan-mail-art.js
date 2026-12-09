@@ -60,6 +60,13 @@ function drawMailSack(p, x, y, cloth, light) {
 }
 
 function drawMailFixture(p, placement) {
+  if (p.ctx && (typeof STAGE_FORGE_ENABLED === 'undefined' || STAGE_FORGE_ENABLED)) {
+    if (placement === 'wall' && typeof drawEndingForgeCentered === 'function') {
+      if (drawEndingForgeCentered(p.ctx, 'fan_mail_wall_slots', 0, 8, 64, 22, 0)) return;
+    } else if (placement !== 'wall' && typeof drawEndingForgeGrounded === 'function') {
+      if (drawEndingForgeGrounded(p.ctx, 'fan_mail_floor_tray_p', 32, 30, 24, 4)) return;
+    }
+  }
   if (placement === 'wall') {
     p('#4c433e',3,10,58,14); p('#92755b',4,10,55,2);
     for (const x of [7,25,43]) {
@@ -75,7 +82,28 @@ function drawMailFixture(p, placement) {
   drawFanEnvelope(p,38,9,'#b0c3bb','#667f76');
 }
 
-function drawMailScenery(p, {kind, y: row}) {
+function drawMailScenery(p, {kind, y: row, variant}) {
+  if (p.ctx && (typeof STAGE_FORGE_ENABLED === 'undefined' || STAGE_FORGE_ENABLED)
+      && typeof drawEndingForgeGrounded === 'function') {
+    const spec = {
+      postbox:         ['fan_mail_postbox',       32, 60, 20, 4],
+      'sorting-desk':  ['fan_mail_sorting_desk',  96, 60, 74, 5],
+      sacks:           [variant === 'b' ? 'fan_mail_sacks_b' : 'fan_mail_sacks_a', 48, 60, 38, 5],
+      bundles:         ['fan_mail_bundles',       48, 30, 34, 4],
+      pigeonholes:     ['fan_mail_pigeonholes',   80, 60, 70, 5],
+      'dispatch-cart': ['fan_mail_dispatch_cart', 48, 56, 32, 4],
+      'gift-parcels':  ['fan_mail_gift_parcels',  32, 58, 28, 4],
+    }[kind];
+    if (spec && drawEndingForgeGrounded(p.ctx, spec[0], spec[1], spec[2], spec[3], spec[4])) return;
+  }
+  if (kind === 'gift-parcels') {
+    mailCastShadow(p, 10, 50, 44, 6);
+    mailCase(p, 10, 34, 26, 18, 6, '#c4a684', '#987a5b', '#6d5743');
+    p('#b6534b', 21, 34, 4, 18);
+    mailCase(p, 34, 40, 18, 12, 5, '#b8ccd0', '#8fa5aa', '#64797e');
+    p('#d8b26e', 41, 40, 3, 12);
+    return;
+  }
   if (kind === 'postbox') {
     // Japanese pillar box: domed cap, hooded slot and pale postal mark.
     mailCastShadow(p,14,54,33,11);
@@ -148,8 +176,118 @@ function drawMailScenery(p, {kind, y: row}) {
   }
 }
 
+function drawFanMailFloor(p, ending, x, y) {
+  if (typeof STAGE_FORGE_ENABLED !== 'undefined' && !STAGE_FORGE_ENABLED) return;
+  const h = ((x * 374761393) ^ (y * 668265263)) >>> 0;
+  if (y <= 5) {
+    if (x <= 14) {
+      // Zone 5A (NW Member Pigeonhole Library): warm walnut-mahogany parquet floor
+      const base = ['#5e4a3d', '#634f41', '#584539', '#614d40'][h & 3];
+      p(base, 0, 0, 32, 32);
+      for (let row = 0; row < 32; row += 8) {
+        p('#403229', 0, row, 32, 1);
+        p('#745d4d', 0, row + 1, 32, 1);
+        const off = ((row / 8) % 2) * 16;
+        p('#403229', off, row, 1, 8);
+      }
+    } else {
+      // Zone 5B (NE Dispatch & Reward Vault): refined cool charcoal-slate dispatch tiles
+      const base = ['#4b4d50', '#505256', '#46484b', '#4e5054'][h & 3];
+      p(base, 0, 0, 32, 32);
+      p('#343638', 0, 0, 32, 1);
+      p('#343638', 0, 0, 1, 32);
+      p('#5e6165', 1, 1, 30, 1);
+      p('#595c60', 1, 2, 1, 29);
+      if (x === 15) {
+        // Subtle brass zone divider strip along x=15 doorway between Library & Dispatch Bay
+        p('#352d25', 14, 0, 4, 32);
+        p('#b89b6a', 15, 0, 2, 32);
+      }
+    }
+  } else if (y >= 13) {
+    // Zone 1 (South Drop-Off Reception Lobby): classic retro cream & terracotta checkerboard tile
+    const alt = (x + y) % 2 === 0;
+    p(alt ? '#806f5e' : '#665448', 0, 0, 32, 32);
+    p(alt ? '#92806d' : '#746154', 1, 1, 30, 1);
+    p(alt ? '#8c7a68' : '#6f5d50', 1, 2, 1, 29);
+    p('#423732', 0, 0, 32, 1);
+    p('#423732', 0, 0, 1, 32);
+    if ((h & 3) === 0) {
+      p(alt ? '#6c5c4e' : '#58483f', 14, 14, 4, 4);
+      p(alt ? '#9a8874' : '#7f6a5c', 15, 15, 2, 2);
+    }
+    // Brushed-brass reception archway threshold at y=13, x=12..16
+    if (y === 13 && x >= 12 && x <= 16) {
+      p('#382f28', 0, 0, 32, 4);
+      p('#b69a6b', 0, 1, 32, 2);
+      p('#dac292', 2, 1, 28, 1);
+    }
+    // Warm crimson-bordered postal welcome mat right inside the main south entrance
+    if (y === 17 && x >= 13 && x <= 15) {
+      p('#3b2421', 0, 6, 32, 22);
+      p('#7d3e37', 0, 8, 32, 18);
+      p('#a8594e', 0, 9, 32, 2);
+      p('#c7ab82', 0, 11, 32, 1);
+      p('#c7ab82', 0, 22, 32, 1);
+      if (x === 13) { p('#3b2421', 0, 6, 4, 22); p('#c7ab82', 4, 11, 1, 12); }
+      if (x === 15) { p('#3b2421', 28, 6, 4, 22); p('#c7ab82', 27, 11, 1, 12); }
+    }
+  } else if (x <= 7) {
+    // Zone 2 (West Mail-Sack Receiving Room): cool industrial slate-concrete freight bay floor
+    const base = ['#525352', '#575856', '#4d4e4d', '#555654'][h & 3];
+    p(base, 0, 0, 32, 32);
+    p('#3a3b3a', 0, 0, 32, 1);
+    p('#3a3b3a', 0, 0, 1, 32);
+    p('#666765', 1, 1, 30, 1);
+    if ((h & 5) === 0) p('#454645', 6 + (h % 16), 8 + ((h >> 3) % 14), 6, 2);
+  } else if (x >= 22) {
+    // Zone 3 (East Fan-Gift Parcel Room): warm terracotta-cedar plank parcel inspection floor
+    const base = ['#6b5246', '#70574a', '#644d41', '#6e5548'][h & 3];
+    p(base, 0, 0, 32, 32);
+    for (let row = 0; row < 32; row += 8) {
+      p('#48362e', 0, row, 32, 1);
+      p('#826557', 0, row + 1, 32, 1);
+      const off = ((row / 8) % 2) * 16 + 6;
+      p('#48362e', off % 32, row, 1, 8);
+    }
+  } else {
+    // Zone 4 (Central Mail-Sorting Hall, x=8..21): warm honey-oak floorboards + doorway thresholds
+    const tones = ['#705d4c', '#756250', '#6a5848', '#786552'];
+    p(tones[h & 3], 0, 0, 32, 32);
+    for (let row = 0; row < 32; row += 8) {
+      p('#4b3e34', 0, row, 32, 1);
+      p('#86715d', 0, row + 1, 32, 1);
+      const joint = (((x * 7 + (row / 8) * 11) % 3) * 10) + 4;
+      p('#4b3e34', joint, row, 1, 8);
+    }
+    // Amber-framed freight doorway thresholds at West (x=8, y=10..12) & East (x=21, y=11..12) openings
+    if (x === 8 && y >= 10 && y <= 12) {
+      p('#362c24', 0, 0, 5, 32);
+      p('#c0985d', 1, 2, 3, 12);
+      p('#c0985d', 1, 18, 3, 12);
+    }
+    if (x === 21 && y >= 11 && y <= 12) {
+      p('#362c24', 27, 0, 5, 32);
+      p('#c0985d', 28, 2, 3, 12);
+      p('#c0985d', 28, 18, 3, 12);
+    }
+    // Brass doorway thresholds at both north dispatch archways (y=6, x=10..13 & x=17..20)
+    if (y === 6 && ((x >= 10 && x <= 13) || (x >= 17 && x <= 20))) {
+      p('#382f28', 0, 0, 32, 4);
+      p('#b69a6b', 0, 1, 32, 2);
+      p('#dac292', 2, 1, 28, 1);
+    }
+  }
+}
+
 function drawScatteredMail(p, x, y) {
-  if (y===9 && x===7) drawFanEnvelope(p,4,2,'#cebda4','#a86368');
-  if (y===9 && x===8) drawFanEnvelope(p,0,13,'#b7c6bd','#75918a');
-  if (y===12 && x===23) drawFanEnvelope(p,15,0,'#d9c1bd','#9a6973');
+  if (y===9 && x===7) drawFanEnvelope(p,4,2,'#dfd0ba','#c0555c');
+  if (y===9 && x===8) drawFanEnvelope(p,0,13,'#bed6d4','#5b8d9a');
+  if (y===12 && x===23) drawFanEnvelope(p,15,0,'#e3c5c9','#b86375');
+  if (typeof STAGE_FORGE_ENABLED === 'undefined' || STAGE_FORGE_ENABLED) {
+    if (y===11 && x===10) drawFanEnvelope(p,14,16,'#dce4c8','#73965f');
+    if (y===7 && x===18) drawFanEnvelope(p,6,18,'#e5d5b7','#c4884d');
+    if (y===14 && x===14) drawFanEnvelope(p,10,4,'#c7d9e8','#547ca8');
+    if (y===4 && x===14) drawFanEnvelope(p,12,18,'#e6d1d8','#b3667e');
+  }
 }

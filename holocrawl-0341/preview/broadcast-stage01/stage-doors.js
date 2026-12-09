@@ -105,18 +105,28 @@ function createStageDoorArt(sprite) {
     }
   );
 
-  const enamel = {edge:'#a4b5a9', trim:'#889d90', jamb:'#536b66', plate:'#97aaa0', seam:'#4b6663', continuousRim:true};
+  // 16-bit clinical enamel hospital inpatient ward swinging doors (closed & open)
+  const enamel = {edge:'#bfd0c3', trim:'#8ca496', jamb:'#435b57', plate:'#9cb3a7', seam:'#344b48', continuousRim:true};
   const ward = door(enamel, p => {
     for(const x of [7,18]) {
-      p('#526c6b',x,8,7,10);p('#7c9698',x+1,9,5,7);p('#acc1b8',x+1,9,2,5);
-      p('#66847e',x,23,7,4);p('#c3c5af',x,23,7,1);
+      p('#364d4b', x, 8, 7, 10);
+      p('#8ec3cf', x + 1, 9, 5, 8);
+      p('#c7ebf2', x + 1, 9, 3, 2);
+      p('#d9f5fa', x + 1, 11, 2, 3);
+      p('#6c9eab', x + 4, 14, 2, 3);
+      p('#47625e', x, 22, 7, 6);
+      p('#ced4c2', x, 22, 7, 1);
+      p('#7b968e', x + 1, 23, 5, 4);
     }
-    p('#ddd9be',12,19,2,3);p('#ddd9be',18,19,2,3);
+    p('#394c48', 11, 18, 3, 4); p('#e2d9b8', 12, 19, 2, 2);
+    p('#394c48', 18, 18, 3, 4); p('#e2d9b8', 18, 19, 2, 2);
   });
   const wardOpen = door(enamel, p => {
     for(const x of [6,23]) {
-      p(enamel.plate,x,7,3,25);p(enamel.seam,x+1,9,1,10);
-      p('#c3c5af',x,23,3,2);
+      p('#364d4b', x, 7, 3, 25);
+      p(enamel.plate, x + 1, 7, 2, 25);
+      p('#8ec3cf', x + 1, 9, 1, 9);
+      p('#ced4c2', x, 22, 3, 2);
     }
   }, true);
   return {equipment, dock, ward, wardOpen};
