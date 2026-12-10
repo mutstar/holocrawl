@@ -262,7 +262,7 @@ function drawStageEnding(layer, ending, originX, originY, deepWater, seed = endi
         if (ending.road) drawStreetSetGround(paint, ending, x, y);
         if (ending.liveShow) drawLiveShowGround(paint, ending.liveShow, x, y);
       }
-      if (atEntrance && id === 'okayu-garage' && y < ending.entry.y) drawGarageTreads(paint,x,y);
+      if (atEntrance && !hasGate && id === 'okayu-garage' && y < ending.entry.y) drawGarageTreads(paint,x,y);
       const path = tile === '=' || (['flood','tower','rail','mirror'].includes(id) && ending.pathUnderMarks.has(y * width + x));
       if (path && (!atEntrance || id === 'tower' || hasGate)) drawEndingPath(paint, ending, trim, accent, x, y);
       if (ending.dollyTrack) drawGardenTrack(paint, ending.dollyTrack, x, y);
@@ -281,9 +281,9 @@ function drawStageEnding(layer, ending, originX, originY, deepWater, seed = endi
           for (const x of [2, 25]) paint('#a18a53', x, 25, 5, 1);
         }
       }
-      if (tile === 'e' && id === 'okayu-garage') drawGarageShutter(paint);
+      if (tile === 'e' && id === 'okayu-garage' && !hasGate) drawGarageShutter(paint);
       if (tile === 'r') drawEndingReward(paint);
-      if (tile === 'r' && (id === 'okayu-garage' || id === 'oozora-police')) drawGarageRewardLid(paint);
+      if (tile === 'r' && !hasGate && (id === 'okayu-garage' || id === 'oozora-police')) drawGarageRewardLid(paint);
     }
     layer.restore();
   }

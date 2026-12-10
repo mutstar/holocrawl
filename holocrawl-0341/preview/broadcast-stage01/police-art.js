@@ -21,7 +21,217 @@ function policeFloorIsClear(tile,x,y) {
     || (x>=19 && x<=21 && y>=31 && y<=32);
 }
 
-function drawPoliceGround(p,x,y) {
+function drawPoliceGround(p,ending,x,y) {
+  // Support legacy 3-argument call drawPoliceGround(p, x, y) gracefully
+  if (typeof ending === 'number') { y = x; x = ending; ending = null; }
+  const forge = typeof STAGE_FORGE_ENABLED === 'undefined' || STAGE_FORGE_ENABLED;
+  if (forge) {
+    const grain = StreetGen.random(`police-floor:${x},${y}`);
+    const slabEdgeX = x % 2 === 0;
+    const slabEdgeY = y % 2 === 0;
+    const drawSlab = (baseA, baseB, seam, speckL, speckD) => {
+      const slab = ((x >> 1) + (y >> 1)) % 2 === 0;
+      p(slab ? baseA : baseB, 0, 0, 32, 32);
+      // Subtle low-contrast 64x64 matte architectural stone/concrete joints
+      if (slabEdgeY) p(seam, 0, 0, 32, 1);
+      if (slabEdgeX) p(seam, 0, 0, 1, 32);
+      for (let i = 0; i < 5; i++) {
+        const sx = Math.floor(grain() * 28) + 2;
+        const sy = Math.floor(grain() * 28) + 2;
+        p(i % 2 === 0 ? speckD : speckL, sx, sy, 1 + Math.floor(grain() * 3), 1);
+      }
+    };
+    const drawWallAO = () => {
+      if (!ending || typeof endingTile !== 'function') return;
+      if (endingTile(ending, x, y - 1) === '#') {
+        p('rgba(10, 14, 18, 0.36)', 0, 0, 32, 3);
+        p('rgba(10, 14, 18, 0.16)', 0, 3, 32, 4);
+      }
+      if (endingTile(ending, x - 1, y) === '#') {
+        p('rgba(10, 14, 18, 0.24)', 0, 0, 3, 32);
+        p('rgba(10, 14, 18, 0.10)', 3, 0, 3, 32);
+      }
+    };
+
+    // 1) North-East Holding Cellblock (y=1..7, x=25..36) & Booking Room (y=8..12, x=24..36)
+    if (x >= 24 && x <= 36 && y <= 12) {
+      if (x >= 25 && y <= 5) {
+        const doorway = y === 5 && (x - 25) % 4 === 3;
+        if (!doorway) {
+          drawSlab('#4c595d', '#485559', '#394347', '#5e6e7334', '#2a333642');
+          // Subtle floor drain in each holding cell center
+          if (y === 3 && (x === 27 || x === 31 || x === 35)) {
+            p('#2a3236', 11, 11, 10, 10);
+            p('#637074', 12, 12, 8, 1);
+            for (let gx = 13; gx <= 19; gx += 2) p('#3b464a', gx, 13, 1, 7);
+          }
+          // Heavy recessed iron grille floor track along y=5
+          if (y === 5) {
+            p('#273034', 0, 24, 32, 5);
+            p('#7c8784', 0, 24, 32, 1);
+            p('#465256', 0, 26, 32, 2);
+          }
+        } else {
+          drawSlab('#5b5c57', '#575853', '#454642', '#6e706a34', '#33353242');
+          // Cell doorway steel threshold plate
+          p('#364044', 2, 24, 28, 4);
+          p('#7d8784', 2, 24, 28, 1);
+        }
+      } else {
+        // Cellblock transfer corridor & mugshot booking room
+        drawSlab('#5b5c57', '#575853', '#454642', '#6e706a34', '#33353242');
+        // Yellow-black floor standing tape in front of mugshot booking station (x=32..34, y=10)
+        if (y === 10 && x >= 32 && x <= 34) {
+          const lx = x === 32 ? 12 : 0, rx = x === 34 ? 22 : 32;
+          p('#2b2c2a', lx, 22, rx - lx, 4);
+          p('#b8a567', lx + (x===32?1:0), 23, (rx - lx) - (x===32?1:0) - (x===34?1:0), 2);
+        }
+      }
+      drawWallAO();
+      return;
+    }
+
+    // 2) East Patrol Cruiser Garage & Motor Pool (x>=25, y=17..30)
+    if (x >= 25 && y >= 17 && y <= 30) {
+      drawSlab('#434b4f', '#3f474b', '#31383c', '#555f6434', '#252a2d44');
+      // Subtle weathered engine oil-sheen spot inside patrol bay
+      if (x === 32 && y === 22) {
+        p('#292f3366', 4, 12, 24, 12);
+        p('#1f242855', 8, 15, 16, 6);
+      }
+      // Crisp gold-yellow police cruiser parking bay box (x=30..36, y=20..24)
+      if (x >= 30 && x <= 36 && (y === 20 || y === 24)) {
+        const sx = x === 30 ? 3 : 0;
+        p('#23282b', sx, 13, 32 - sx, 5);
+        p('#bfa96c', sx, 14, 32 - sx, 3);
+        p('#d8c488', sx, 14, 32 - sx, 1);
+      }
+      if (x === 30 && y >= 20 && y <= 24) {
+        const sy = y === 20 ? 13 : 0;
+        const eh = (y === 24 ? 18 : 32) - sy;
+        p('#23282b', 1, sy, 5, eh);
+        p('#bfa96c', 2, sy, 3, eh);
+        p('#d8c488', 2, sy, 1, eh);
+      }
+      // Galvanized steel garage floor drainage trench (x=28..31, y=27)
+      if (x >= 28 && x < 32 && y === 27) {
+        p('#242b2d', 0, 9, 32, 10);
+        p('#727d7b', 0, 9, 32, 1);
+        p('#465052', 0, 18, 32, 1);
+        for (let i = 2; i < 32; i += 6) {
+          p('#65706e', i, 11, 3, 6);
+          p('#8c9693', i, 11, 1, 6);
+        }
+      }
+      // Subtle patrol cruiser tire marks entering from south garage approach (x=29..30, y=24..30)
+      if ((x === 29 || x === 30) && y >= 25 && y <= 30 && y !== 27) {
+        const tx = x === 29 ? 16 : 6;
+        for (let ty = 2; ty < 30; ty += 8) p('#282d3050', tx, ty, 5, 4);
+      }
+      drawWallAO();
+      return;
+    }
+
+    // 3) North Precinct Armory & Evidence Vault (x<=23, y<=7)
+    if (x <= 23 && y <= 7) {
+      drawSlab('#4c5053', '#484c4f', '#383c3f', '#60656934', '#2b2e3044');
+      // Dark tactical anti-slip rubber mat strip beneath north armory racks
+      if ((x >= 11 && x <= 15 && y >= 3 && y <= 4) || (x >= 20 && x <= 23 && y >= 1 && y <= 3)) {
+        p('#353b4070', 2, 2, 28, 28);
+        for (let ry = 5; ry < 28; ry += 6) p('#454d5248', 4, ry, 24, 1);
+      }
+      // Grounded contact shadow beneath the armory reward chest at (19, 3)
+      if (x === 19 && y === 3) {
+        p('rgba(8, 10, 14, 0.30)', 5, 25, 24, 6);
+        p('rgba(6, 8, 12, 0.58)', 4, 26, 24, 4);
+      }
+      drawWallAO();
+      return;
+    }
+
+    // 4) Public Reception Lobby (x=5..23, y=20..26)
+    if (y >= 20 && y < 27 && x >= 5 && x <= 23) {
+      const check = (x + y) % 2 === 0;
+      p(check ? '#5b6369' : '#535b61', 0, 0, 32, 32);
+      // Subtle polished granite terrazzo flecks
+      for (let i = 0; i < 4; i++) {
+        p(i % 2 === 0 ? '#6e777e30' : '#39404538', Math.floor(grain() * 28) + 2, Math.floor(grain() * 28) + 2, 2, 1);
+      }
+      // Deep police-navy terrazzo perimeter frame along west & south lobby edges
+      if (x === 5 || y === 26) {
+        p('#3c4d57', 0, 0, 32, 32);
+        if (x === 5) p('#998b6555', 29, 0, 2, 32);
+        if (y === 26) p('#998b6555', 0, 2, 32, 2);
+      }
+      // Formal navy-and-gold precinct runner rug in front of the reception desk (x=13..19, y=22..23)
+      if (x >= 13 && x <= 19 && y >= 22 && y <= 23) {
+        const x0 = x === 13 ? 4 : 0, x1 = x === 19 ? 28 : 32;
+        const y0 = y === 22 ? 4 : 0, y1 = y === 23 ? 26 : 32;
+        p('#222e36', x0, y0, x1 - x0, y1 - y0);
+        const ix0 = x0 + (x === 13 ? 2 : 0), iy0 = y0 + (y === 22 ? 2 : 0);
+        const iw = (x1 - x0) - (x === 13 ? 2 : 0) - (x === 19 ? 2 : 0);
+        const ih = (y1 - y0) - (y === 22 ? 2 : 0) - (y === 23 ? 2 : 0);
+        p('#354b5a', ix0, iy0, iw, ih);
+        for (let r = iy0 + 2; r < iy0 + ih - 1; r += 4) p('#3e5768', ix0, r, iw, 1);
+        if (x === 13) p('#b9a46c', 7, y0 + (y===22?3:0), 2, (y1-y0)-(y===22?3:0)-(y===23?3:0));
+        if (x === 19) p('#b9a46c', 23, y0 + (y===22?3:0), 2, (y1-y0)-(y===22?3:0)-(y===23?3:0));
+        if (y === 22) p('#b9a46c', x0 + (x===13?3:0), 7, (x1-x0)-(x===13?3:0)-(x===19?3:0), 2);
+        if (y === 23) p('#b9a46c', x0 + (x===13?3:0), 21, (x1-x0)-(x===13?3:0)-(x===19?3:0), 2);
+      }
+      // Dark rubber threshold mat inside west side public entrance (x=9, y=26)
+      if (x === 9 && y === 26) {
+        p('#20262b', 3, 10, 26, 18);
+        p('#36434c', 5, 12, 22, 14);
+        p('#b8a46c', 8, 18, 16, 2);
+      }
+      drawWallAO();
+      return;
+    }
+
+    // 5) Interrogation Suite & Dispatch Control (x<=23, y=8..19)
+    if (x <= 23 && y >= 8 && y <= 19) {
+      drawSlab('#52585b', '#4e5457', '#3d4346', '#656d7132', '#30353840');
+      // Subtle recessed observation-room threshold steel strip beneath observation glass (x=12..16, y=12)
+      if (y === 12 && x >= 12 && x <= 16) {
+        p('#313a40', 0, 24, 32, 4);
+        p('#778388', 0, 24, 32, 1);
+      }
+      drawWallAO();
+      return;
+    }
+
+    // 6) South Main Foyer, Emblem Alcoves & Patrol Garage Approach Corridor
+    drawSlab('#555b5f', '#51575b', '#404549', '#676e7334', '#31353842');
+    // Subtle gold directional precinct guide arrow (main foyer -> cruiser garage)
+    if (y === 31 && x >= 19 && x <= 21) {
+      const stripe = '#bda870aa';
+      if (x === 19) p(stripe, 21, 17, 3, 15);
+      p(stripe, x === 19 ? 21 : 0, 16, x === 19 ? 11 : x === 20 ? 32 : 16, 3);
+      if (x === 21) {
+        p(stripe, 12, 13, 4, 9);
+        p(stripe, 16, 15, 3, 5);
+      }
+    } else if (x === 19 && y === 32) {
+      p('#bda870aa', 21, 0, 3, 14);
+    }
+    // Formal navy & gold police station welcome mat just inside main entrance (x=19, y=34)
+    if (x === 19 && y === 34) {
+      p('#1f262c', 1, 7, 30, 20);
+      p('#354b5a', 3, 9, 26, 16);
+      p('#c6b177', 5, 11, 22, 1);
+      p('#c6b177', 5, 22, 22, 1);
+      p('#d6c289', 13, 14, 6, 6);
+      p('#354b5a', 15, 16, 2, 2);
+    }
+    // Heavy black-rubber driveway mat inside east patrol garage bay entry (x=29, y=32)
+    if (x === 29 && y === 32) {
+      p('#22272a', 2, 10, 28, 18);
+      p('#384147', 4, 12, 24, 14);
+      for (let rx = 7; rx < 26; rx += 5) p('#252b2e', rx, 14, 2, 10);
+    }
+    drawWallAO();
+    return;
+  }
   if (x>=25 && x<=36 && y<=7) {
     const doorway=y===5 && (x-25)%4===3;
     p(y<=5 && !doorway?'#5665674a':'#77705e38',0,0,32,32);
@@ -56,6 +266,131 @@ function drawPoliceGround(p,x,y) {
 
 function drawPoliceScenery(p,{kind,width,depth,bedding}) {
   const w=width*32,h=depth*32;
+  if (p.ctx && (typeof STAGE_FORGE_ENABLED === 'undefined' || STAGE_FORGE_ENABLED)
+      && typeof drawEndingForgeGrounded === 'function') {
+    const groundBox = (cx, by, span, bh = 5) => {
+      const lx = Math.round(cx - span / 2);
+      p('rgba(8, 12, 16, 0.28)', lx + 2, by - Math.floor(bh / 2) + 1, span + 2, bh + 2);
+      p('rgba(6, 10, 14, 0.58)', lx, by - 2, span, 4);
+    };
+    const groundPoint = (px, py, fw = 12, fh = 3) => {
+      const lx = Math.round(px - fw / 2);
+      p('rgba(8, 12, 16, 0.30)', lx + 1, py - 1, fw + 2, fh + 2);
+      p('rgba(6, 10, 14, 0.62)', lx, py - 1, fw, fh);
+    };
+
+    if ((kind === 'subaru-crest' || kind === 'baelz-crest')
+        && getEndingForge(kind === 'subaru-crest' ? 'oozora_police_subaru_crest' : 'oozora_police_baelz_crest')) {
+      const key = kind === 'subaru-crest' ? 'oozora_police_subaru_crest' : 'oozora_police_baelz_crest';
+      // Grand sculpted precinct emblem plaque mounted flush inside its recessed foyer alcove (y=27..28)
+      p('rgba(8, 12, 16, 0.36)', Math.round(w / 2 - 57), 50, 118, 7);
+      p('#222e36', Math.round(w / 2 - 58), 49, 116, 4);
+      p('#7b8a91', Math.round(w / 2 - 57), 50, 114, 1);
+      drawEndingForgeGrounded(p.ctx, key, w / 2, 50, 0, 0);
+      return;
+    }
+    if (kind === 'front-desk' && getEndingForge('oozora_police_front_desk')) {
+      // 7x2 reception station: main reception counter (140x63) + paired records filing cabinet (61x68) tucked flush against north lobby wall
+      groundBox(76, 56, 138, 5);
+      drawEndingForgeGrounded(p.ctx, 'oozora_police_front_desk', 76, 56, 0, 0);
+      if (getEndingForge('oozora_police_file_cabinet')) {
+        groundBox(184, 56, 60, 5);
+        drawEndingForgeGrounded(p.ctx, 'oozora_police_file_cabinet', 184, 56, 0, 0);
+      }
+      return;
+    }
+    if (kind === 'waiting-bench' && getEndingForge('oozora_police_waiting_bench')) {
+      // Exact bolted beam-bench leg contact points (-38, +42) + soft seat underside cast shadow
+      p('rgba(8, 12, 16, 0.24)', Math.round(w / 2 - 50), 19, 102, 7);
+      groundPoint(w / 2 - 38, 28, 16, 3);
+      groundPoint(w / 2 + 42, 28, 16, 3);
+      drawEndingForgeGrounded(p.ctx, 'oozora_police_waiting_bench', w / 2, 28, 0, 0);
+      return;
+    }
+    if (kind === 'case-board' && getEndingForge('oozora_police_case_board')) {
+      // Mounted flush on the north interrogation room wall (top=-19, bottom=48) with crisp wall drop shadow
+      p('rgba(8, 12, 16, 0.34)', Math.round(w / 2 - 54), 47, 112, 6);
+      drawEndingForgeGrounded(p.ctx, 'oozora_police_case_board', w / 2, 48, 0, 0);
+      return;
+    }
+    if (kind === 'interview-table' && getEndingForge('oozora_police_interview_table')) {
+      // Measured table legs (-37, +36 @ by-6) + front south chair legs (-12, +12 @ by) + central underside shadow
+      p('rgba(8, 12, 16, 0.28)', Math.round(w / 2 - 42), 68, 86, 15);
+      groundPoint(w / 2 - 37, 84, 15, 3);
+      groundPoint(w / 2 + 36, 84, 15, 3);
+      groundPoint(w / 2 - 12, 90, 12, 3);
+      groundPoint(w / 2 + 12, 90, 12, 3);
+      drawEndingForgeGrounded(p.ctx, 'oozora_police_interview_table', w / 2, 90, 0, 0);
+      return;
+    }
+    if (kind === 'observation-glass' && getEndingForge('oozora_police_observation_glass')) {
+      groundBox(w / 2, 30, 148, 5);
+      drawEndingForgeGrounded(p.ctx, 'oozora_police_observation_glass', w / 2, 30, 0, 0);
+      return;
+    }
+    if (kind === 'radio-desk' && getEndingForge('oozora_police_radio_desk')) {
+      // Measured left & right drawer pedestals (-49, +44) + subtle kneehole underside shadow, tucked against north wall
+      p('rgba(8, 12, 16, 0.24)', Math.round(w / 2 - 26), 50, 54, 6);
+      groundBox(w / 2 - 49, 56, 42, 4);
+      groundBox(w / 2 + 44, 56, 50, 4);
+      drawEndingForgeGrounded(p.ctx, 'oozora_police_radio_desk', w / 2, 56, 0, 0);
+      return;
+    }
+    if (kind === 'cruiser' && getEndingForge('oozora_police_cruiser')) {
+      // Classic Japanese panda patrol sedan: full chassis cast underside shadow + exact front/rear tire anchors (-37, +40)
+      p('rgba(6, 10, 14, 0.38)', Math.round(w / 2 - 62), 69, 126, 9);
+      groundPoint(w / 2 - 37, 78, 24, 4);
+      groundPoint(w / 2 + 40, 78, 24, 4);
+      drawEndingForgeGrounded(p.ctx, 'oozora_police_cruiser', w / 2, 78, 0, 0);
+      return;
+    }
+    if (kind === 'motor-lockers' && getEndingForge('oozora_police_motor_lockers')) {
+      groundBox(w / 2, 54, 112, 5);
+      drawEndingForgeGrounded(p.ctx, 'oozora_police_motor_lockers', w / 2, 54, 0, 0);
+      return;
+    }
+    if (kind === 'booking' && getEndingForge('oozora_police_booking')) {
+      // Measured height-chart backdrop (-16) & tripod mugshot camera (+28) grounded cleanly on booking room concrete
+      groundBox(w / 2 - 16, 54, 54, 4);
+      groundBox(w / 2 + 28, 54, 28, 4);
+      drawEndingForgeGrounded(p.ctx, 'oozora_police_booking', w / 2, 54, 0, 0);
+      return;
+    }
+    if (kind === 'cell-divider' && getEndingForge('oozora_police_cell_divider')) {
+      // Two stacked modular vertical iron partition segments spanning y=0..128 seamlessly to cell-grille
+      const divImg = getEndingForge('oozora_police_cell_divider');
+      p('rgba(8, 12, 16, 0.28)', 14, 0, 6, h);
+      p.ctx.imageSmoothingEnabled = false;
+      p.ctx.drawImage(divImg, 4, 0);
+      p.ctx.drawImage(divImg, 4, 63);
+      return;
+    }
+    if (kind === 'cell-grille' && getEndingForge('oozora_police_cell_grille')) {
+      p('rgba(8, 12, 16, 0.36)', 5, 26, 86, 5);
+      drawEndingForgeGrounded(p.ctx, 'oozora_police_cell_grille', 48, 29, 0, 0);
+      return;
+    }
+    if (kind === 'cell-cot') {
+      const cotKey = ['oozora_police_cell_cot_blue', 'oozora_police_cell_cot_tan', 'oozora_police_cell_cot_olive'][bedding % 3];
+      if (getEndingForge(cotKey)) {
+        p('rgba(8, 12, 16, 0.28)', Math.round(w / 2 - 10), 14, 22, 43);
+        groundPoint(w / 2 - 8, 56, 7, 3);
+        groundPoint(w / 2 + 8, 56, 7, 3);
+        drawEndingForgeGrounded(p.ctx, cotKey, w / 2, 56, 0, 0);
+        return;
+      }
+    }
+    if (kind === 'gun-rack' && getEndingForge('oozora_police_gun_rack')) {
+      groundBox(w / 2, 48, 124, 5);
+      drawEndingForgeGrounded(p.ctx, 'oozora_police_gun_rack', w / 2, 48, 0, 0);
+      return;
+    }
+    if (kind === 'patrol-gear' && getEndingForge('oozora_police_patrol_gear')) {
+      groundBox(w / 2, 64, 112, 5);
+      drawEndingForgeGrounded(p.ctx, 'oozora_police_patrol_gear', w / 2, 64, 0, 0);
+      return;
+    }
+  }
   const ink='#283238',steel='#64757b',edge='#98a39e',blue='#405863',paper='#d4c9ac';
   const poly=(color,points)=>policePolygon(p,color,points);
   const shadow=(x,y,sw,sh)=>p('#151c2199',x,y,sw,sh);

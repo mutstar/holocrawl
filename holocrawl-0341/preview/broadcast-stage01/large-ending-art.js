@@ -69,8 +69,8 @@ function drawLargeEndingGround(p,ending,x,y) {
   } else if(id==='fubuki-er') {
     drawHospitalGround(p,x,y);
   } else if(id==='okayu-garage') {
-    drawGarageGround(p,x,y);
+    drawGarageGround(p,ending,x,y);
   } else if(id==='oozora-police') {
-    drawPoliceGround(p,x,y);
+    drawPoliceGround(p,ending,x,y);
   }
 }

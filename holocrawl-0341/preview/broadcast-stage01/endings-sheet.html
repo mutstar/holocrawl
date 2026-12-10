@@ -35,7 +35,7 @@
   <div id="sections"></div>
 </main>
 <script src="stage-forge.js?v=4"></script>
-<script src="ending-forge.js?v=31"></script>
+<script src="ending-forge.js?v=33"></script>
 <script>
   const LABELS = {
     ending_reward_chest: '5층 보상 고정지형 보물 상자 (전 14종 공용)',
@@ -214,6 +214,45 @@
     fubuki_er_ward_door_closed: '입원 병실 자동 유리 슬라이딩 문 (닫힘)',
     fubuki_er_ward_door_open: '입원 병실 자동 유리 슬라이딩 문 (열림)',
     fubuki_er_director_shelf: '원장실 마호가니 의학 서적 크레덴자',
+    okayu_garage_entrance_gate: '냥냥 카 서비스 라벤더 트림 정비소 롤업 셔터문',
+    okayu_garage_lift: '로보코 2주식 유압 리프트·보라색 튜닝 쿠페',
+    okayu_garage_onigiri_counter: '오카유 주먹밥 쇼케이스 접수 카운터',
+    okayu_garage_parts_rack: '부품창고 대형 스틸 엔진·타이어 보관 랙',
+    okayu_garage_paint_shell: '아오 도색 부스 마스킹 해치백 차체·잭 스탠드',
+    okayu_garage_tools: '정비 공구 벽면 페그보드·바이스 작업대',
+    okayu_garage_charging_station: '로보코 3셀 배터리 충전 독·로봇 정비 암',
+    okayu_garage_engine_hoist: '황색 유압 엔진 호이스트 크레인·V6 엔진',
+    okayu_garage_compressor: '이동식 적색 대형 에어 컴프레서·압력계',
+    okayu_garage_tyres: '적재된 스포츠카 레이싱 타이어 묶음',
+    okayu_garage_paint_door: '아오 블루 부분 도색 자동차 도어·트레슬',
+    okayu_garage_wash_reel: '고압 세차 호스 릴 캐비닛·분사건',
+    okayu_garage_wash_kit: '거품 넘치는 세차 양동이·브러시·타월 건조대',
+    okayu_garage_diagnostics: '이동식 OBD-II 진단 모니터 카트',
+    okayu_garage_roller_chest: '적색 5단 이동식 정비 공구 캐비닛',
+    okayu_garage_sketch_easel: '아오 커스텀 도색 시안 이젤·컬러칩',
+    okayu_garage_paint_cart: '3색 스프레이 페인트 이동식 카트',
+    okayu_garage_bins: '부품창고 테이핑 부품 택배 상자 묶음',
+    okayu_garage_keys: '벽걸이 고객 차량 열쇠 보관 보드 (3색 키링)',
+    oozora_police_entrance_gate: '오오조라 경찰서 금장 배지 보안 유리 출입문',
+    oozora_police_cruiser: '오오조라 경찰서 판다 순찰차 (파토카)',
+    oozora_police_subaru_crest: '스바루 서장 슈바덕 금장 문장 명판',
+    oozora_police_baelz_crest: '벨즈 부서장 쥐귀·주사위 금장 문장 명판',
+    oozora_police_front_desk: '경찰서 로비 접수 카운터·CRT 단말·호출벨',
+    oozora_police_file_cabinet: '접수대 옆 사건 기록 철제 캐비닛·서류철',
+    oozora_police_gun_rack: '무기고 대형 철제 총기·권총 보관 랙',
+    oozora_police_patrol_gear: '일본 경찰 사스마타·톤파·진압 방패 거치대',
+    oozora_police_radio_desk: '경찰 무전·배차 지령 데스크·안테나',
+    oozora_police_observation_glass: '취조실 3연 매직미러 관찰 유리 칸막이',
+    oozora_police_interview_table: '취조실 스틸 테이블·대면 의자·스탠드 조명',
+    oozora_police_case_board: '수사과 코르크 사건 보드·빨간 실 연결망',
+    oozora_police_waiting_bench: '로비 민원인 대기용 3연 스틸 벤치',
+    oozora_police_motor_lockers: '기동대 경관 4연 환기형 장비 사물함',
+    oozora_police_booking: '머그샷 신장 측정 보드·삼각대 촬영 카메라',
+    oozora_police_cell_grille: '유치장 전면 슬라이딩 철창·황동 자물쇠함',
+    oozora_police_cell_divider: '유치장 세로 철제 칸막이 격벽 모듈',
+    oozora_police_cell_cot_blue: '유치장 철제 간이 침대 (네이비 모포)',
+    oozora_police_cell_cot_tan: '유치장 철제 간이 침대 (탄 브라운 모포)',
+    oozora_police_cell_cot_olive: '유치장 철제 간이 침대 (올리브 모포)',
   };
 
   const SECTION_META = [
@@ -230,6 +269,8 @@
     ['fan-mail', '10. 팬레터 집하장 (11종 · 우체국 양개문·빨간 우체통·분류대·멤버 분류함·발송 카트·선물 소포 포함)'],
     ['family-bakery', '11. 홀로GTA 빵집 패밀리 (14종 · 유리 빵 진열장·식빵 간판·화덕·배송 밴·웨딩 채플 제단·벤치 포함)'],
     ['fubuki-er', '12. 후부키 원장의 응급병원 (17종 · 자동 유리문·병실 유리문 2종·여우 간판·후와모코 구급차·간호 스테이션·벽걸이 원장 초상화·수술대 포함)'],
+    ['okayu-garage', '13. 오카유의 냥냥 카 서비스 (19종 · 정비소 셔터문·주먹밥 접수대·로보코 리프트/충전독·아오 도색/이젤/세차·부품창고 포함)'],
+    ['oozora-police', '14. 오오조라 경찰서 (20종 · 보안 유리문·판다 순찰차·스바루/벨즈 문장·접수대·취조실·관찰유리·유치장·무기고 사스마타 포함)'],
   ];
 
   (async () => {

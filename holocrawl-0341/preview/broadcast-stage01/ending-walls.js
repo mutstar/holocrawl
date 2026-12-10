@@ -73,15 +73,75 @@ const endingWallMaterials = {
     }
     p('#2f4240', 0, 31, 128, 1);
   }],
-  'okayu-garage': ['#737175',p=>{
-    p('#514956',0,20,128,12); p('#93849a',0,20,128,2);
-    for(const x of [4,36,68,100]) {p('#464249',x,7,2,24);p('#888686',x+2,7,1,12);}
-    p('#635b59',51,24,9,2); p('#9d8973',56,23,3,1);
+  'okayu-garage': ['#737175', (p) => {
+    if (typeof STAGE_FORGE_ENABLED !== 'undefined' && !STAGE_FORGE_ENABLED) {
+      p('#514956',0,20,128,12); p('#93849a',0,20,128,2);
+      for(const x of [4,36,68,100]) {p('#464249',x,7,2,24);p('#888686',x+2,7,1,12);}
+      p('#635b59',51,24,9,2); p('#9d8973',56,23,3,1);
+      return;
+    }
+    // 16-bit corrugated steel auto-shop upper wall + Okayu lavender-violet racing bumper stripe + dark charcoal plinth
+    p('#8f8d94', 0, 10, 128, 1);
+    p('#44424a', 0, 11, 128, 1);
+    for (let x = 0; x < 128; x += 16) {
+      p(x % 32 === 0 ? '#747279' : '#6e6c73', x, 12, 16, 7);
+      p('#4c4a52', x, 12, 2, 7);
+      p('#89878f', x + 2, 12, 1, 7);
+      // Subtle industrial rivet studs
+      if (x % 32 === 0) {
+        p('#9e9ca4', x + 12, 13, 1, 1);
+        p('#3e3c44', x + 13, 14, 1, 1);
+      }
+    }
+    // Okayu signature lavender-plum racing trim stripe & steel rail (y=19..23)
+    p('#362f3b', 0, 19, 128, 1);
+    p('#b19cbe', 0, 20, 128, 1);
+    p('#846e91', 0, 21, 128, 2);
+    p('#3f3545', 0, 23, 128, 1);
+    // Oil-resistant charcoal workshop concrete lower plinth (y=24..31)
+    p('#4e4854', 0, 24, 128, 7);
+    for (let x = 0; x < 128; x += 32) {
+      p('#36313a', x, 24, 2, 7);
+      p('#665d6e', x + 3, 25, 26, 1);
+      p('#413c47', x + 3, 29, 26, 1);
+    }
+    p('#2b272f', 0, 31, 128, 1);
   }],
-  'oozora-police': ['#7f898a',p=>{
-    p('#384d5a',0,19,128,13); p('#a99c79',0,19,128,2);
-    for(const x of [11,74]) {p('#616e72',x,8,1,11);p('#53616a',x+22,24,2,8);}
-    p('#273b45',0,29,128,3); p('#8d9490',43,11,14,1);
+  'oozora-police': ['#7f898a', (p) => {
+    if (typeof STAGE_FORGE_ENABLED !== 'undefined' && !STAGE_FORGE_ENABLED) {
+      p('#384d5a',0,19,128,13); p('#a99c79',0,19,128,2);
+      for(const x of [11,74]) {p('#616e72',x,8,1,11);p('#53616a',x+22,24,2,8);}
+      p('#273b45',0,29,128,3); p('#8d9490',43,11,14,1);
+      return;
+    }
+    // 16-bit Japanese/HoloGTA Oozora Police Station slate-plaster upper wall + brushed brass badge rail + navy wainscot
+    p('#9ba6a8', 0, 10, 128, 1);
+    p('#47555c', 0, 11, 128, 1);
+    for (let x = 0; x < 128; x += 32) {
+      p(x % 64 === 0 ? '#859092' : '#7f8a8c', x, 12, 32, 7);
+      p('#627074', x, 12, 1, 7);
+      p('#aeb8ba', x + 4, 10, 10, 1);
+      // Subtle recessed precinct intercom / badge sconce every 64px
+      if (x % 64 === 32) {
+        p('#34444d', x + 11, 13, 10, 4);
+        p('#c4b484', x + 12, 14, 8, 2);
+        p('#e0d3a6', x + 13, 14, 6, 1);
+      }
+    }
+    // Oozora Police burnished brass-gold belt trim stripe (y=19..21)
+    p('#2b3840', 0, 18, 128, 1);
+    p('#d4c28e', 0, 19, 128, 1);
+    p('#ab9868', 0, 20, 128, 2);
+    p('#24333d', 0, 22, 128, 1);
+    // Deep police-navy paneled lower wainscot (y=23..30)
+    p('#384d5b', 0, 23, 128, 7);
+    for (let x = 0; x < 128; x += 16) {
+      p('#273842', x, 23, 1, 7);
+      p('#4b6373', x + 2, 24, 12, 1);
+      p('#2f424f', x + 2, 28, 12, 1);
+    }
+    // Granite kick-plinth base
+    p('#223039', 0, 30, 128, 2);
   }],
   flood: ['#536f72', (p) => {
     if (typeof STAGE_FORGE_ENABLED !== 'undefined' && !STAGE_FORGE_ENABLED) {

@@ -206,6 +206,49 @@ const ENDING_FORGE_GROUPS = {
     'fubuki_er_ward_door_open',
     'fubuki_er_director_shelf',
   ],
+  'okayu-garage': [
+    'okayu_garage_entrance_gate',
+    'okayu_garage_lift',
+    'okayu_garage_onigiri_counter',
+    'okayu_garage_parts_rack',
+    'okayu_garage_paint_shell',
+    'okayu_garage_tools',
+    'okayu_garage_charging_station',
+    'okayu_garage_engine_hoist',
+    'okayu_garage_compressor',
+    'okayu_garage_tyres',
+    'okayu_garage_paint_door',
+    'okayu_garage_wash_reel',
+    'okayu_garage_wash_kit',
+    'okayu_garage_diagnostics',
+    'okayu_garage_roller_chest',
+    'okayu_garage_sketch_easel',
+    'okayu_garage_paint_cart',
+    'okayu_garage_bins',
+    'okayu_garage_keys',
+  ],
+  'oozora-police': [
+    'oozora_police_entrance_gate',
+    'oozora_police_cruiser',
+    'oozora_police_subaru_crest',
+    'oozora_police_baelz_crest',
+    'oozora_police_front_desk',
+    'oozora_police_file_cabinet',
+    'oozora_police_gun_rack',
+    'oozora_police_patrol_gear',
+    'oozora_police_radio_desk',
+    'oozora_police_observation_glass',
+    'oozora_police_interview_table',
+    'oozora_police_case_board',
+    'oozora_police_waiting_bench',
+    'oozora_police_motor_lockers',
+    'oozora_police_booking',
+    'oozora_police_cell_grille',
+    'oozora_police_cell_divider',
+    'oozora_police_cell_cot_blue',
+    'oozora_police_cell_cot_tan',
+    'oozora_police_cell_cot_olive',
+  ],
 };
 
 const ENDING_FORGE_NAMES = Object.values(ENDING_FORGE_GROUPS).flat();
@@ -223,7 +266,7 @@ async function loadEndingForgeSprites() {
     const img = new Image();
     img.onload = () => resolve([name, img.complete && img.naturalWidth > 0 ? img : null]);
     img.onerror = () => resolve([name, null]);
-    img.src = `${ENDING_ASSET_BASE}${name}.png?v=31`;
+    img.src = `${ENDING_ASSET_BASE}${name}.png?v=33`;
   })));
   const map = {};
   for (const [k, v] of entries) if (v) map[k] = v;
