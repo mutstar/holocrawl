@@ -3,13 +3,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<title>끝나지 않는 앙코르</title>
+<title>끝나지 않는 앙코르 1–3층 (돌죽 조트 왕국 / Realm of Zot 대응)</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#151421;color:#eae6ee;font:16px system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:18px}h1{font-size:1.5rem;margin:0 0 14px}nav,form{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}button,input{font:inherit;color:inherit;background:#282536;border:1px solid #645b76;padding:6px 10px}button{cursor:pointer}button[aria-pressed=true]{color:#fff;background:#514062;border-color:#e4b6d3}#status{color:#cabbd5}canvas{display:block;max-width:100%;max-height:76vh;width:auto;height:auto;image-rendering:pixelated;cursor:zoom-in}canvas[data-zoom=detail]{cursor:zoom-out}
+  *{box-sizing:border-box}
+  body{margin:0;background:#141322;color:#eae6ee;font:15px/1.5 system-ui,sans-serif}
+  main{max-width:1180px;margin:auto;padding:18px}
+  h1{font-size:1.35rem;margin:0 0 12px}
+  nav,form{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+  button,input,a{font:inherit;color:inherit;background:#262238;border:1px solid #645b76;border-radius:4px;padding:5px 10px;text-decoration:none}
+  button{cursor:pointer}
+  button[aria-pressed=true]{color:#fff;background:#533e68;border-color:#e4b6d3}
+  #status{color:#cabbd5;margin:6px 0 10px}
+  canvas{display:block;max-width:100%;max-height:78vh;width:auto;height:auto;image-rendering:pixelated;cursor:zoom-in;border:1px solid #3f3854}
+  canvas[data-zoom=detail]{cursor:zoom-out}
 </style>
-<main><h1>끝나지 않는 앙코르</h1>
-<nav aria-label="아레나 층 선택"><button data-floor="1">1층</button><button data-floor="2">2층</button><button data-floor="3">3층</button></nav>
-<form><label>시드 <input id="seed" value="encore-01" maxlength="64"></label><button>시드 적용</button><button type="button" id="random">랜덤 시드</button><button type="button" id="overview">전체 보기</button><button type="button" id="stage" hidden>중앙 스테이지</button></form>
-<p id="status" role="status"></p><canvas aria-label="앙코르 아레나 지도"></canvas></main>
-<script src="../city-market124/generator.js"></script><script src="encore.js"></script><script src="arena-art.js"></script>
+<main>
+  <h1>끝나지 않는 앙코르 1–3층 (돌죽 조트 왕국 / Realm of Zot 대응)</h1>
+  <nav aria-label="아레나 층 선택">
+    <button type="button" data-floor="1">1층 아레나 (Zot:1–2)</button>
+    <button type="button" data-floor="2">2층 아레나 파손 (Zot:3–4)</button>
+    <button type="button" data-floor="3">3층 피날레 메인 스테이지 (Zot:5 · 오브)</button>
+  </nav>
+  <form>
+    <label>시드 <input id="seed" value="encore-01" maxlength="64"></label>
+    <button>시드 적용</button>
+    <button type="button" id="random">랜덤 시드</button>
+    <button type="button" id="overview">전체 보기</button>
+    <button type="button" id="stage" hidden>중앙 스테이지 · 피날레 오브</button>
+    <a href="sheet.html">순정 1× 시트</a>
+    <a href="../curtain-call01/?floor=5&amp;view=encore">커튼콜 5층 (뎁스) 대문으로</a>
+  </form>
+  <p id="status" role="status">지도를 불러오는 중…</p>
+  <canvas aria-label="앙코르 아레나 지도"></canvas>
+</main>
+<script src="../city-market124/generator.js?v=2"></script>
+<script src="encore-forge.js?v=1"></script>
+<script src="encore.js?v=3"></script>
+<script src="arena-art.js?v=4"></script>
 </html>

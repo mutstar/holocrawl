@@ -109,7 +109,7 @@ const Encore = (() => {
       let count=0;
       for(const p of pool){
         if(p.nearDeck>3 || placed.some(f=>f.kind==='seats' && separation(f,p)<5))continue;
-        const seatCount=1+(count*3+limit)%5;
+        const seatCount=1+(count*3+limit)%4;
         if(!place(p,'seats',seatCount))continue;
         neighbors(p,pool,'rail',2,q=>q.nearDeck<=p.nearDeck);
         if(++count===limit)break;
@@ -128,11 +128,12 @@ const Encore = (() => {
       if(consoles===2)break;
     }
     audience(south,map.level===3?11:22);
-    // Dress unused room edges with touring equipment, leaving aisles between islands.
-    for(const [i,room] of rooms.entries()){
-      const center={x:room.cx,y:room.cy+(map.level===3?split:0)};
-      neighbors(center,south,['cable-case','truss','speaker'][i%3],4,
-        p=>placed.every(f=>separation(f,p)>=2));
+    // Dress unused room edges with touring equipment & dome stage towers, leaving aisles between islands.
+    const edgeKinds = ['cable-case', 'light-tower', 'truss', 'confetti', 'speaker'];
+    for (const [i, room] of rooms.entries()) {
+      const center = { x: room.cx, y: room.cy + (map.level === 3 ? split : 0) };
+      neighbors(center, south, edgeKinds[i % edgeKinds.length], 4,
+        p => placed.every(f => separation(f, p) >= 2));
     }
   }
   function wallDecorations(map){
@@ -175,9 +176,15 @@ const Encore = (() => {
         else map.cells[k]=FLOOR;
       }
     }
-    if(level===3){
-      for(const p of [{x:35,y:13,kind:'truss'},{x:44,y:18,kind:'truss'}]){
-        map.cells[index(p)]=BARRIER;map.fixtures.push(p);
+    if (level === 3) {
+      for (const p of [
+        { x: 34, y: 17, kind: 'truss' },
+        { x: 44, y: 18, kind: 'truss' },
+        { x: 34, y: 21, kind: 'confetti' },
+        { x: 44, y: 21, kind: 'confetti' },
+      ]) {
+        map.cells[index(p)] = BARRIER;
+        map.fixtures.push(p);
       }
     }
     map.deck=deckFootprint(map);

@@ -4,7 +4,14 @@
 
 ## 2026-12-10 홀로돌죽 진행 위치
 
-- **커튼콜 1–5층 (`curtain-call01`, 돌죽 뎁스 / `Depths` 대응 · 신규 순정 1× 스프라이트 `24/24`) Full Astra 순정 1× + 전역 80×70 밀도·벽 장식·2칸 무대 설비·벽면 밀착 5층 앙코르 대문 전면 업그레이드 (로컬 검증 완료 · 커밋 전 사용자 최종 확인 대기)**:
+- **끝나지 않는 앙코르 1–3층 (`encore01`, 돌죽 조트 왕국 / `Realm of Zot` 대응 · 3층 `Zot:5 hall_of_Zot` 피날레 오브 · 신규 순정 1× 스프라이트 `18/18`) Full Astra 순정 1× 전면 업그레이드 (로컬 검증 완료 · 커밋 전 사용자 최종 확인 대기)**:
+  - 공용 로더 [encore-forge.js](holocrawl-0341/preview/encore01/encore-forge.js) 및 전용 시트 [sheet.html](holocrawl-0341/preview/encore01/sheet.html) **`18/18`** 완비(`astra_batch.mjs --concurrency 2`, 3웨이브 무재시도 `18/18`, 다색 크로마키 `--key green`/`magenta`/`blue`로 전량 `fringe=0`, `pixel_look.py cast --colors 32`, `ruler=0.9624..1.0000`, `warns=[]`, 고아 PNG 0건, 비정수 축소 0%).
+  - **벽 장식 4종**: 깨진 무대 모니터(`encore_wall_monitor`), 찢어진 라이브 배너(`encore_wall_banner`), 라인 어레이 스피커(`encore_wall_array`, 32px 벽면 밀착 `py + 1`), 에메랄드 LED 비상구 유도등(`encore_wall_sign`, `--key magenta`, 은은한 녹색 후광).
+  - **아레나 바닥 가구·투어링 설비 10종**: 1인·2인·3인 접이식 관객석(`encore_seat_single`/`pair`/`trio`, `count=1..4` 행 높이 균일 매핑), 스틸 안전 펜스(`encore_barrier`), 발광 FOH 사운드보드 믹서(`encore_mixer`, `--key blue`), 케이블/플라이트 케이스(`encore_cable_case`), 경사 2단 스피커 스택(`encore_speaker_stack`), 무너진 조명 트러스 잔해(`encore_truss_ruin`), 발광 무빙헤드 라이트 타워(`encore_light_tower`), 콘페티 캐논(`encore_confetti_cannon`) + 무광 저대비 64×64 미드나잇 인디고 아레나 바닥·북/서 6px 벽 AO·노출 베벨 스틸 파라펫 캡·실측 접지 그림자·인공 구역 네모 박스 0건.
+  - **3층 피날레 메인 스테이지 (`Zot:5 hall_of_Zot` 대응 · 4종)**: 좌/우 시안·로즈핑크 팔로우스팟(`encore_followspot_l`/`r`, 렌즈 발광점 일치 및 수직 페이드 볼류메트릭 광선), 깨진 곡면 LED 트러스 아치(`encore_arch_pylon` `81×52`), 황금 하모닉 링·신전 받침대 위 공중 부양 프리즘 **`encore_finale_orb` (`52×64`)** + 4단 원형 돔 스탠드·좌우 폐(Lung) 모양 런웨이·좌/우 트러스(`(34,17)`·`(44,18)`)·콘페티 캐논(`(34,21)`·`(44,21)`) 충돌 없는 대칭 배치 + 정수 `2×` 클로즈업 + `?art=code` 폴백 보존.
+  - **Playwright 검증 통과**: `18/18` 로드, **1–3층 × 40시드 = `120/120` 맵 통과**, `sheet.html`(`18/18`), `?art=code` 폴백(1층·3층), `ERRORS: []`, `BAD_RESP: []`.
+  - **JP 코어 캠페인 전 구간 Full Astra 순정 1× 완주**: 잔향도시 1–14층(돌죽 `Dungeon` 대응) + JP 고정지형 10/10 + 방송 지하무대 1–5층(돌죽 `Lair` 대응) & 5층 보상 고정지형 14/14 + 코요리의 비밀 연구소 1–3층(돌죽 `Slime Pits` 대응) + 커튼콜 1–5층(돌죽 `Depths` 대응) + 끝나지 않는 앙코르 1–3층(돌죽 `Realm of Zot` 대응) 전 구역 업그레이드 완료.
+- **커튼콜 1–5층 (`curtain-call01`, 돌죽 뎁스 / `Depths` 대응 · 신규 순정 1× 스프라이트 `24/24`) Full Astra 순정 1× + 전역 80×70 밀도·벽 장식·2칸 무대 설비·벽면 밀착 5층 앙코르 대문 전면 업그레이드 완료·푸시 (`3367dedd`)**:
   - 공용 로더 [curtain-forge.js](holocrawl-0341/preview/curtain-call01/curtain-forge.js) 및 전용 시트 [sheet.html](holocrawl-0341/preview/curtain-call01/sheet.html) **`24/24`** 완비(`astra_batch.mjs --concurrency 2`, `--key green`, `pixel_look.py cast --colors 32`, `warns=[]`, `greenFringe=0`, 고아 PNG 0건, 비정수 축소 0%).
   - **파트 A · 1–2층 백스테이지 (12종)**: 아치형 황동 대기실 양개문(`curtain_waiting_door`), `STANDBY` 호출등 점등/2층 파손(`curtain_cue_lit`·`curtain_cue_dark`), 벨벳 대기석(`curtain_velvet_chair`), 조명 분장대 거울(`curtain_vanity_mirror`), 무대 의상 행거(`curtain_costume_rack`), 암막 커튼 1층 정상/2층 해짐(`curtain_drape_intact`·`curtain_drape_worn`), 투어 트렁크(`curtain_tour_trunk`), 시든 장미 화환대(`curtain_bouquet_stand`), **벽 장식 2종(황동 쌍벽등 `curtain_wall_sconce` · 금테 라이브 포스터 진열함 `curtain_wall_poster`)** + 전역 최원점 분산 배치(문 14·알코브 20·복도 소품 34·벽 장식 36) + 무광 64×64 버건디 카펫(2층 마모) + 16비트 주름 벨벳 벽 + 북/서 6px 벽 AO + 실측 접지 그림자.
   - **파트 B · 3–5층 막 뒤 무대 & 5층 앙코르 대문 (12종)**: 3구 무대 조명 스탠드(`curtain_light_tree`), 조명 켜진 무대감독 큐 포디엄(`curtain_cue_podium`), 플라이트 케이스(`curtain_flight_case`), 바닥 파캔 조명(`curtain_stage_parcan`), **2칸 대형 무대 설비 2종(은색 조명 트러스 카트 `curtain_truss_rack` `73×40` · 별밤·초승달 배경판 랙 `curtain_prop_flats` `63×49`)**, **벽 장식 2종(조광 배전반 `curtain_wall_switchboard` · 플라이 로프 핀 레일 `curtain_wall_ropepin` + 공용 쌍벽등)**, 4층 기억 파편 3종(`curtain_debris_concrete`·`lantern`·`monitor`), **5층 `끝나지 않는 앙코르 (돌죽 조트 왕국 / Zot 대응)` 벽면 밀착 프로시니엄 대문(`curtain_encore_gate` `94×33`, 32px 커튼벽 상단 일치·돌출 0px·룬 3개 큐등 시안/로즈핑크/골드 + 황금 무대 광원)** + 전역 4사분면 최원점 분산 배치(스포트라이트 9–12·바닥 설비 59–68 [2칸 12 포함]·벽 장식 36) + 무광 64×64 먹보라 무대 데크 + 펜라이트 잔광 + 볼류메트릭 스포트라이트 + 인공 구역 네모 박스 0건 + `?art=code` 폴백 보존.
@@ -31,9 +38,9 @@
   - **Playwright 최종 통합 회귀 검증 통과**: 전 14종 × 25시드 = **`350/350` 외부 도달 검증 전원 통과**, `endings-sheet.html`(`215/215`), `sheet.html`(`46/46`), `?art=code` 폴백, 고아/누락 PNG `0건`, 콘솔/네트워크 에러 `0건`.
 - **영구 접지·바닥 품질 기준 추가 (13–14번 확정)**:
   - 밝은 32×32 모눈 테두리 바닥을 금지하고, **무광 저대비 64×64 석재/콘크리트 슬래브 + `#` 벽면 북/서 6px AO 그림자 + 북쪽 벽선 밀착 가구 배치 + 스프라이트 하단 픽셀 실측 2단 접촉 그림자(바퀴·다리·받침별 정확 접지)**를 표준으로 유지한다.
-- **다음 작업 후보 (`forbidden-goods01` 최종 확인·커밋 이후)**:
-  1. 잔여 구 코드 시안 Full Astra 순정 1× 전환: **커튼콜 1–5층 (`curtain-call01`)** → **끝나지 않는 앙코르 1–3층 (`encore01`)**.
-  2. 또는 **EN/ID 고정지형** 제작 / 글로벌 설치한 `pixelcore` 기반 타이틀 화면·포스터 시안 착수.
+- **다음 작업 후보 (`encore01` 최종 확인·커밋 이후)**:
+  1. **EN / ID 고정지형** 제작 (원작 홀로도리 레퍼런스 확보 후 Full Astra 순정 1×) 또는 **위험 분기(돌죽 `Snake`/`Shoals`/`Swamp`/`Spider`/`Vaults` 등 대응)** 프리뷰 착수.
+  2. 글로벌 설치한 `pixelcore` 기반 **타이틀 화면·포스터 시안** 착수.
 
 ## 2026-12-09 홀로돌죽 진행 위치
 
