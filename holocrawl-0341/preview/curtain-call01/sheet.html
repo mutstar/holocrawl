@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>커튼콜 (돌죽 뎁스 / Depths 대응) · 순정 1× 스프라이트 시트</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #1a151e; color: #e8dcc8; font: 15px/1.5 system-ui, sans-serif; }
+  main { max-width: 1240px; margin: auto; padding: 20px; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
+  h1 { margin: 0; font-size: 22px; }
+  h2 { margin: 22px 0 10px; font-size: 16px; color: #e7bf86; border-bottom: 1px solid #49384a; padding-bottom: 4px; }
+  a { color: #f6d5a4; background: #332736; border: 1px solid #755b6c; border-radius: 4px; padding: 5px 10px; text-decoration: none; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+  .card { background: #261e2a; border: 1px solid #523e53; border-radius: 6px; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .card.wide { grid-column: span 2; }
+  .stage { width: 100%; min-height: 112px; background: #2c2231; border: 1px solid #3f2f43; border-radius: 4px; display: flex; align-items: center; justify-content: center; padding: 8px; }
+  .stage img { image-rendering: pixelated; }
+  .meta { width: 100%; font-size: 13px; color: #ccbda9; display: flex; justify-content: space-between; gap: 8px; }
+  .name { font-weight: 600; color: #f4e6d2; }
+  #summary { color: #c7b4a0; margin: 0 0 12px; }
+</style>
+<main>
+  <header>
+    <h1>커튼콜 1–5층 (돌죽 뎁스 / Depths 대응) · 순정 1× Astra 24종 시트</h1>
+    <a href="index.html">← 커튼콜 미리보기로</a>
+  </header>
+  <p id="summary">순정 1× 스프라이트를 불러오는 중…</p>
+  <h2>파트 A · 1–2층 백스테이지 (대기실 &amp; 암막 복도 · 12종)</h2>
+  <section id="grid-a" class="grid"></section>
+  <h2>파트 B · 3–5층 막 뒤 무대 &amp; 5층 앙코르 대문 (12종)</h2>
+  <section id="grid-b" class="grid"></section>
+</main>
+<script src="curtain-forge.js?v=3"></script>
+<script>
+const ITEMS = [
+  ['a', 'curtain_waiting_door', '대기실 아치 양개문'],
+  ['a', 'curtain_cue_lit', 'STANDBY 호출등 (점등)'],
+  ['a', 'curtain_cue_dark', 'STANDBY 호출등 (2층 파손)'],
+  ['a', 'curtain_velvet_chair', '벨벳 대기석'],
+  ['a', 'curtain_vanity_mirror', '분장대 조명 거울'],
+  ['a', 'curtain_costume_rack', '무대 의상 행거'],
+  ['a', 'curtain_drape_intact', '암막 커튼 (1층 정상)'],
+  ['a', 'curtain_drape_worn', '암막 커튼 (2층 해짐)'],
+  ['a', 'curtain_tour_trunk', '투어 장비 트렁크'],
+  ['a', 'curtain_bouquet_stand', '시든 장미 축하 화환대'],
+  ['a', 'curtain_wall_sconce', '황동 쌍벽등 (1–5층 벽 장식)'],
+  ['a', 'curtain_wall_poster', '금테 라이브 포스터 진열함 (벽 장식)'],
+  ['b', 'curtain_light_tree', '3구 무대 조명 스탠드'],
+  ['b', 'curtain_cue_podium', '무대감독 큐 포디엄 (대본·헤드셋)'],
+  ['b', 'curtain_flight_case', '무대 장비 플라이트 케이스'],
+  ['b', 'curtain_stage_parcan', '무대 바닥 파캔 조명'],
+  ['b', 'curtain_truss_rack', '2칸 무대 조명 트러스 카트', true],
+  ['b', 'curtain_prop_flats', '2칸 별밤·초승달 배경판 랙', true],
+  ['b', 'curtain_wall_switchboard', '무대 조명 조광 배전반 (벽 장식)'],
+  ['b', 'curtain_wall_ropepin', '플라이 로프 핀 레일 (벽 장식)'],
+  ['b', 'curtain_debris_concrete', '4층 파편 · 잔향도시 콘크리트'],
+  ['b', 'curtain_debris_lantern', '4층 파편 · 축제장 초롱'],
+  ['b', 'curtain_debris_monitor', '4층 파편 · 방송국 모니터 스피커'],
+  ['b', 'curtain_encore_gate', '5층 끝나지 않는 앙코르 대문 (룬 3개 큐등)', true],
+];
+
+loadCurtainForgeSprites().then(loaded => {
+  const ga = document.getElementById('grid-a');
+  const gb = document.getElementById('grid-b');
+  let ok = 0;
+  for (const [sec, key, label, wide] of ITEMS) {
+    const img = loaded[key];
+    const card = document.createElement('article');
+    card.className = wide ? 'card wide' : 'card';
+    const stage = document.createElement('div');
+    stage.className = 'stage';
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    const title = document.createElement('span');
+    title.className = 'name';
+    title.textContent = label;
+    const dim = document.createElement('span');
+    if (img) {
+      ok++;
+      const el = document.createElement('img');
+      el.src = img.src;
+      el.alt = label;
+      const scale = wide ? 3 : 3;
+      el.width = img.naturalWidth * scale;
+      el.height = img.naturalHeight * scale;
+      stage.appendChild(el);
+      dim.textContent = `${img.naturalWidth}×${img.naturalHeight} (3×)`;
+    } else {
+      dim.textContent = '미로드';
+    }
+    meta.append(title, dim);
+    card.append(stage, meta);
+    (sec === 'a' ? ga : gb).appendChild(card);
+  }
+  document.getElementById('summary').textContent = `Astra 순정 1× 로드 완료: ${ok}/${ITEMS.length}종 (무보정 정수 3× 확대)`;
+  window.CURTAIN_SHEET_READY = true;
+});
+</script>
+</html>

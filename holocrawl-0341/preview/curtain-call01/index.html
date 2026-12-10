@@ -2,25 +2,49 @@
 <html lang="ko">
 <meta charset="utf-8">
 <link rel="icon" href="data:,">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>커튼콜 · 백스테이지와 막 뒤 무대</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>커튼콜 1–5층 (돌죽 뎁스 / Depths 대응) · 백스테이지와 막 뒤 무대</title>
 <style>
-  * { box-sizing:border-box } body { margin:0; background:#201d24; color:#ded1bd; font:16px system-ui,sans-serif }
-  main { max-width:950px; padding:16px; margin:auto } h1 { font-size:1.25rem }
-  form { display:flex; flex-wrap:wrap; gap:8px; align-items:center }
-  button,input,select { background:#332c35; color:inherit; border:1px solid #746471; padding:6px 10px; font:inherit }
-  button[aria-pressed=true] { background:#794553; border-color:#e7bf86; color:#fff2d9 }
-  nav { display:flex; gap:5px; margin-bottom:10px }
-  canvas { display:block; max-width:100%; max-height:78vh; width:auto; height:auto; image-rendering:pixelated; cursor:zoom-in }
+  * { box-sizing:border-box }
+  body { margin:0; background:#1a151e; color:#e6d9c6; font:15px/1.5 system-ui,sans-serif }
+  main { max-width:1180px; padding:18px; margin:auto }
+  h1 { font-size:1.3rem; margin:0 0 10px }
+  form { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px }
+  button,input,select,a { background:#312635; color:inherit; border:1px solid #755f71; border-radius:4px; padding:5px 10px; font:inherit; text-decoration:none }
+  button { cursor:pointer }
+  button[aria-pressed=true] { background:#793f50; border-color:#e7bf86; color:#fff2d9 }
+  nav { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px }
+  canvas { display:block; max-width:100%; max-height:78vh; width:auto; height:auto; image-rendering:pixelated; cursor:zoom-in; border:1px solid #4a3a4c }
   canvas[data-zoom=detail] { cursor:zoom-out }
+  #status { margin:6px 0 10px; color:#cbbba8 }
 </style>
-<main><h1>커튼콜 · 백스테이지와 막 뒤 무대</h1>
-<nav aria-label="커튼콜 층 선택"><button type="button" data-floor="1" aria-pressed="true">1층</button><button type="button" data-floor="2" aria-pressed="false">2층</button><button type="button" data-floor="3" aria-pressed="false">3층</button><button type="button" data-floor="4" aria-pressed="false">4층</button><button type="button" data-floor="5" aria-pressed="false">5층</button></nav>
-<form><label>시드 <input id="seed" value="curtain-01" maxlength="64"></label><button>이 시드 생성</button><button type="button" id="random">새 랜덤 맵</button><button type="button" id="overview">전체 지도</button><button type="button" id="arrive">진입 계단 확대</button><button type="button" id="encore" hidden>앙코르 대문</button></form>
-<p id="status">지도를 누르면 해당 구역을 확대합니다.</p>
-<canvas aria-label="커튼콜 1층의 절차 생성 지도"></canvas></main>
-<script src="../city-market124/generator.js"></script>
-<script src="../doorfit159/doors159.js"></script>
-<script src="backstage-stage.js"></script>
-<script src="waiting-room.js"></script>
+<main>
+  <h1>커튼콜 1–5층 (돌죽 뎁스 / Depths 대응) · 백스테이지와 막 뒤 무대</h1>
+  <nav aria-label="커튼콜 층 선택">
+    <button type="button" data-floor="1" aria-pressed="true">1층 백스테이지</button>
+    <button type="button" data-floor="2" aria-pressed="false">2층 백스테이지 (노후)</button>
+    <button type="button" data-floor="3" aria-pressed="false">3층 막 뒤 무대</button>
+    <button type="button" data-floor="4" aria-pressed="false">4층 막 뒤 무대 (파편)</button>
+    <button type="button" data-floor="5" aria-pressed="false">5층 앙코르 대문</button>
+  </nav>
+  <form>
+    <label>시드 <input id="seed" value="curtain-01" maxlength="64"></label>
+    <button>이 시드 생성</button>
+    <button type="button" id="random">새 랜덤 맵</button>
+    <button type="button" id="overview">전체 지도</button>
+    <button type="button" id="arrive">진입 계단 확대</button>
+    <button type="button" id="focus-feature">대기실·소품 확대</button>
+    <button type="button" id="encore" hidden>앙코르 대문 확대</button>
+    <a href="sheet.html">순정 1× 시트</a>
+    <a href="../broadcast-street01/?floor=14&amp;view=curtain">14층 방송 거리로</a>
+    <a id="encore-link" href="../encore01/" hidden>앙코르 (조트 왕국) 1층으로</a>
+  </form>
+  <p id="status">지도를 불러오는 중…</p>
+  <canvas aria-label="커튼콜 1층의 절차 생성 지도"></canvas>
+</main>
+<script src="../city-market124/generator.js?v=2"></script>
+<script src="../doorfit159/doors159.js?v=7"></script>
+<script src="curtain-forge.js?v=3"></script>
+<script src="backstage-stage.js?v=5"></script>
+<script src="waiting-room.js?v=4"></script>
 </html>
