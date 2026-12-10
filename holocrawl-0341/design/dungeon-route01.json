@@ -421,20 +421,58 @@
       ]
     },
     "dangerBranches": {
+      "role": "DCSS Lair S-branches equivalent (4 candidates, 2 generated per run: 1 water A/B + 1 land C/D)",
+      "status": "user-approved-concepts-2026-12-10",
       "candidates": 4,
       "generated": 2,
-      "selection": "One fromA/B and one fromC/D per run",
+      "selection": "One from A/B (water axis) and one from C/D (land axis) per run",
       "entries": {
         "fromBranch": "branchHub",
         "floors": [2, 3]
       },
       "floorsEach": 3,
       "runesEach": 1,
-      "provisionalNames": [
-        "백귀야시장",
-        "태엽극장",
-        "수몰신사",
-        "폭죽유원지"
+      "branches": [
+        {
+          "slot": "A",
+          "axis": "water",
+          "dcssEquivalent": "Shoals",
+          "name": "호쇼 난파 해변",
+          "motif": "호쇼 마린 해적단 + 홀로라이브 썸머 해안",
+          "palette": "코발트·청록 바다(HoloWater lagoon), 따뜻한 모래톱, 낡은 목재 부두, 붉은·금빛 해적선",
+          "gimmick": "개방형 섬·산호초·모래톱 지형 + 밀물/썰물 수위 변화(Tide)로 지름길 개폐 + 3층 6개 파손 해적선 선체 구역 중 무작위 1곳에 파도의 룬 배치(Shoals:4 오두막 탐색 구조)",
+          "browserPreview": "preview/hosho-shoals01/index.html"
+        },
+        {
+          "slot": "B",
+          "axis": "water",
+          "dcssEquivalent": "Swamp",
+          "name": "수몰 신사",
+          "motif": "사쿠라 미코 + 탁하고 습한 시든 벚나무 늪지대",
+          "palette": "탁한 이끼 늪물(HoloWater shrine), 습하고 어두운 고목·탁한 벚꽃잎, 이끼 낀 낡은 주홍 도리이",
+          "gimmick": "얕은/깊은 늪물 + 시야를 가리는 탁한 벚나무 고목 숲 + 부패·독안개 + 3층 깊은 늪 중앙 수몰 미코 본전(벚꽃 늪의 룬)",
+          "browserPreview": "planned"
+        },
+        {
+          "slot": "C",
+          "axis": "land",
+          "dcssEquivalent": "Snake Pit",
+          "name": "페코랜드 지하 요새",
+          "motif": "우사다 페코라 / 우사다 건설 지하 미궁",
+          "palette": "사암·황금·비취 석조 회랑, 당근·노우사기 석상, 독·폭약 함정",
+          "gimmick": "구불구불한 2-3칸 S자 석조 회랑 + 코너 포위·원거리/독 함정 + 3층 이중 문 너머 황금 페코상 보물고(당근의 룬)",
+          "browserPreview": "planned"
+        },
+        {
+          "slot": "D",
+          "axis": "land",
+          "dcssEquivalent": "Spider Nest",
+          "name": "태엽 서커스",
+          "motif": "세실리아 이머그린(CC) 태엽 오토마타 + 오마루 폴카 서커스 합작",
+          "palette": "에메랄드·황동 거대 기어(CC) + 크림슨·크림 서커스 천막(폴카) + 은빛 꼭두각시 와이어",
+          "gimmick": "좁고 불규칙한 서커스 백룸·기계실 미로 + 바닥 꼭두각시 실(거미줄 속박 함정) + 3층 중앙 태엽 서커스 링(태엽의 룬)",
+          "browserPreview": "planned"
+        }
       ]
     },
     "goodsWarehouse": {

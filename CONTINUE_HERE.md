@@ -4,7 +4,14 @@
 
 ## 2026-12-10 홀로돌죽 진행 위치
 
-- **끝나지 않는 앙코르 1–3층 (`encore01`, 돌죽 조트 왕국 / `Realm of Zot` 대응 · 3층 `Zot:5 hall_of_Zot` 피날레 오브 · 신규 순정 1× 스프라이트 `18/18`) Full Astra 순정 1× 전면 업그레이드 (로컬 검증 완료 · 커밋 전 사용자 최종 확인 대기)**:
+- **JP 4대 위험 분기 (`dangerBranches`, 돌죽 짐굴 S-분기 4곳 대응 · 매 판 수계 1 + 육지 1 추첨 · 각 3층 1룬) 컨셉 확정 ([dungeon-route01.json](holocrawl-0341/design/dungeon-route01.json)) & 1번 분기 호쇼 난파 해변 (`hosho-shoals01`, 돌죽 여울 / `Shoals` 대응 · 순정 1× `18/18`) 신규 제작 완료 (로컬 검증 완료 · 커밋 전 사용자 최종 확인 대기)**:
+  - **확정 4대 위험 분기**: ① 수계 A **`호쇼 난파 해변`** (호쇼 마린 · 돌죽 `Shoals` 여울 대응), ② 수계 B **`수몰 신사`** (사쿠라 미코 · 탁한 벚나무 늪지대 · 돌죽 `Swamp` 늪지대 대응), ③ 육지 C **`페코랜드 지하 요새`** (우사다 페코라 · 돌죽 `Snake Pit` 뱀굴 대응), ④ 육지 D **`태엽 서커스`** (CC × 폴카 합작 · 꼭두각시 와이어 함정 · 돌죽 `Spider Nest` 거미굴 대응).
+  - **1번 · 호쇼 난파 해변 (`preview/hosho-shoals01/`, 돌죽 여울 / `Shoals` 대응, 1–3층)**:
+    - 공용 로더 [shoals-forge.js](holocrawl-0341/preview/hosho-shoals01/shoals-forge.js) 및 전용 시트 [sheet.html](holocrawl-0341/preview/hosho-shoals01/sheet.html) **`18/18`** 완비(`astra_batch.mjs --concurrency 2`, 3웨이브 무재시도 `18/18`, `--key green`/`magenta`/`blue`, `pixel_look.py cast --colors 32`, `ruler=0.9597..1.0000`, `warns=[]`, `fringe=0`, 고아 PNG 0건, 비정수 축소 0%).
+    - **18종 순정 1× 구성**: 대형 랜드마크 6종(`shoals_pirate_ship_bow` `109×82` · `shoals_pirate_ship_stern` `97×95` · `shoals_lighthouse` `35×78` · `shoals_rune_shrine` `66×77` 파도의 룬 제단 · `shoals_palm_tree` `57×64` · `shoals_pirate_hut` `58×52`), 해적·해변 캠프 6종(`shoals_cannon`·`shoals_treasure_chest`·`shoals_anchor`·`shoals_rum_barrels`·`shoals_parasol`·`shoals_captain_flag`), 산호초·해상·부두 6종(`shoals_coral_pink`·`shoals_coral_teal`·`shoals_rowboat`·`shoals_buoy`·`shoals_driftwood`·`shoals_lantern_post`).
+    - **지형·조수 시스템 ([shoals-gen.js](holocrawl-0341/preview/hosho-shoals01/shoals-gen.js), [shoals-art.js](holocrawl-0341/preview/hosho-shoals01/shoals-art.js))**: 공용 16비트 수면 `HoloWater (lagoon)` + 무이음매 `128×128` 마른/젖은 모래톱 + 목재 부두·갑판 + 다양한 비정형 해안 석회암 암초 + **전용 16비트 호쇼 해적선 파손 선체벽(`HULL`: 붉은 옻칠 띠·황동 현창·파손 단면)** + **썰물(`Low Tide`)↔밀물(`High Tide`) 실시간 토글(밀물 시 대각선 지름길 침수, 주 경로 100% 통행 보장)** + **3층 돌죽 `Shoals:4`식 6개 파손 난파선 구역 (뾰족한 선수·사각 선미·파손 출입구 2–3개 갖춘 6척의 난파선 중 시드별 무작위 1척 내부에 파도의 룬 제단, 나머지 5척은 위장 보물·함포 난파선)** + 인공 구역 네모 박스 0건 + 정수 `2×` 확대 + `?art=code` 폴백 보존.
+    - **Playwright 검증 통과**: `18/18` 로드, **1–3층 × 40시드 = `120/120` 맵 썰물/밀물 양측 BFS 통행 및 3층 6척 전 구역 도달·룬 난파선 무작위 분산(`[0..5]`) 통과**, 조수 토글·`sheet.html`(`18/18`)·`?art=code` 폴백(1층·3층) 통과, `ERRORS: []`, `BAD_RESP: []`.
+- **끝나지 않는 앙코르 1–3층 (`encore01`, 돌죽 조트 왕국 / `Realm of Zot` 대응 · 3층 `Zot:5 hall_of_Zot` 피날레 오브 · 신규 순정 1× 스프라이트 `18/18`) Full Astra 순정 1× 전면 업그레이드 완료·푸시 (`2b7b1386`)**:
   - 공용 로더 [encore-forge.js](holocrawl-0341/preview/encore01/encore-forge.js) 및 전용 시트 [sheet.html](holocrawl-0341/preview/encore01/sheet.html) **`18/18`** 완비(`astra_batch.mjs --concurrency 2`, 3웨이브 무재시도 `18/18`, 다색 크로마키 `--key green`/`magenta`/`blue`로 전량 `fringe=0`, `pixel_look.py cast --colors 32`, `ruler=0.9624..1.0000`, `warns=[]`, 고아 PNG 0건, 비정수 축소 0%).
   - **벽 장식 4종**: 깨진 무대 모니터(`encore_wall_monitor`), 찢어진 라이브 배너(`encore_wall_banner`), 라인 어레이 스피커(`encore_wall_array`, 32px 벽면 밀착 `py + 1`), 에메랄드 LED 비상구 유도등(`encore_wall_sign`, `--key magenta`, 은은한 녹색 후광).
   - **아레나 바닥 가구·투어링 설비 10종**: 1인·2인·3인 접이식 관객석(`encore_seat_single`/`pair`/`trio`, `count=1..4` 행 높이 균일 매핑), 스틸 안전 펜스(`encore_barrier`), 발광 FOH 사운드보드 믹서(`encore_mixer`, `--key blue`), 케이블/플라이트 케이스(`encore_cable_case`), 경사 2단 스피커 스택(`encore_speaker_stack`), 무너진 조명 트러스 잔해(`encore_truss_ruin`), 발광 무빙헤드 라이트 타워(`encore_light_tower`), 콘페티 캐논(`encore_confetti_cannon`) + 무광 저대비 64×64 미드나잇 인디고 아레나 바닥·북/서 6px 벽 AO·노출 베벨 스틸 파라펫 캡·실측 접지 그림자·인공 구역 네모 박스 0건.
@@ -38,9 +45,9 @@
   - **Playwright 최종 통합 회귀 검증 통과**: 전 14종 × 25시드 = **`350/350` 외부 도달 검증 전원 통과**, `endings-sheet.html`(`215/215`), `sheet.html`(`46/46`), `?art=code` 폴백, 고아/누락 PNG `0건`, 콘솔/네트워크 에러 `0건`.
 - **영구 접지·바닥 품질 기준 추가 (13–14번 확정)**:
   - 밝은 32×32 모눈 테두리 바닥을 금지하고, **무광 저대비 64×64 석재/콘크리트 슬래브 + `#` 벽면 북/서 6px AO 그림자 + 북쪽 벽선 밀착 가구 배치 + 스프라이트 하단 픽셀 실측 2단 접촉 그림자(바퀴·다리·받침별 정확 접지)**를 표준으로 유지한다.
-- **다음 작업 후보 (`encore01` 최종 확인·커밋 이후)**:
-  1. **EN / ID 고정지형** 제작 (원작 홀로도리 레퍼런스 확보 후 Full Astra 순정 1×) 또는 **위험 분기(돌죽 `Snake`/`Shoals`/`Swamp`/`Spider`/`Vaults` 등 대응)** 프리뷰 착수.
-  2. 글로벌 설치한 `pixelcore` 기반 **타이틀 화면·포스터 시안** 착수.
+- **다음 작업 후보 (`hosho-shoals01` 최종 확인·커밋 이후)**:
+  1. JP 4대 위험 분기 잔여 3곳 순차 제작: **2번 `수몰 신사` (사쿠라 미코 · 탁한 벚나무 늪지대 · 돌죽 `Swamp` 대응)** → **3번 `페코랜드 지하 요새` (돌죽 `Snake Pit` 대응)** → **4번 `태엽 서커스` (CC × 폴카 · 돌죽 `Spider Nest` 대응)**.
+  2. 이후 `홀로그라 상점가 (Orc+Elf)`, 특수 3대 분기(`Vaults`/`Abyss`/`Tomb`), EN/ID 고정지형 및 확장 분기, `pixelcore` 타이틀 화면.
 
 ## 2026-12-09 홀로돌죽 진행 위치
 

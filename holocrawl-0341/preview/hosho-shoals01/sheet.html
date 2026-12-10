@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>호쇼 난파 해변 (돌죽 여울 / Shoals 대응) · 순정 1× 시트 (18종)</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#0a1c2e;color:#eef2f6;font:14px/1.5 system-ui,sans-serif}
+  main{max-width:1200px;margin:auto;padding:20px}
+  header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+  h1{margin:0;font-size:1.3rem;color:#f7e4b4}
+  a{color:#eef2f6;background:#14324c;border:1px solid #4880a4;border-radius:4px;padding:5px 10px;text-decoration:none}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+  .card{background:#122d46;border:1px solid #35678a;border-radius:6px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px}
+  .stage{width:100%;height:150px;background:#c2aa7e;border:1px solid #6b5b3e;border-radius:4px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .stage.water{background:#237492;border-color:#4fb2cc}
+  .stage img{image-rendering:pixelated}
+  .label{font-weight:600;color:#f5e4bc;text-align:center}
+  .meta{font-size:12px;color:#9fc6de}
+</style>
+<main>
+  <header>
+    <h1>호쇼 난파 해변 (돌죽 여울 / Shoals 대응) · Astra 순정 1× 18종 시트</h1>
+    <a href="index.html">해변 미리보기로 돌아가기</a>
+  </header>
+  <section class="grid" id="grid"></section>
+</main>
+<script>
+const ITEMS = [
+  ['shoals_pirate_ship_bow', '호쇼호 난파 선수 (3칸)', false],
+  ['shoals_pirate_ship_stern', '호쇼호 난파 선미·선실 (3칸)', false],
+  ['shoals_lighthouse', '해안 등대 (2칸)', false],
+  ['shoals_rune_shrine', '파도의 룬 제단 (3층 목표)', false],
+  ['shoals_palm_tree', '열대 야자수 (2칸)', false],
+  ['shoals_pirate_hut', '해적 표류목 오두막 (2칸)', false],
+  ['shoals_cannon', '해적 함포 & 포탄', false],
+  ['shoals_treasure_chest', '열린 보물 상자', false],
+  ['shoals_anchor', '녹슨 대형 닻', false],
+  ['shoals_rum_barrels', '해적 럼주통 & 상자', false],
+  ['shoals_parasol', '썸머 해변 파라솔', false],
+  ['shoals_captain_flag', '호쇼 해적단 깃발', false],
+  ['shoals_coral_pink', '분홍 산호초 암초', true],
+  ['shoals_coral_teal', '청록 산호·불가사리 암초', true],
+  ['shoals_rowboat', '좌초된 노 젓는 보트 (2칸)', false],
+  ['shoals_buoy', '해상 항로 부표', true],
+  ['shoals_driftwood', '표류목 & 선체 파편', false],
+  ['shoals_lantern_post', '부두 선박 랜턴 기둥', false],
+];
+const grid = document.querySelector('#grid');
+let done = 0;
+for (const [name, title, onWater] of ITEMS) {
+  const card = document.createElement('article');
+  card.className = 'card';
+  const stage = document.createElement('div');
+  stage.className = 'stage' + (onWater ? ' water' : '');
+  const img = document.createElement('img');
+  img.alt = title;
+  img.src = `assets/forge/${name}.png?v=1`;
+  const label = document.createElement('div');
+  label.className = 'label';
+  label.textContent = title;
+  const meta = document.createElement('div');
+  meta.className = 'meta';
+  img.onload = () => {
+    const sc = Math.max(img.naturalWidth, img.naturalHeight) > 68 ? 2 : 3;
+    img.style.width = `${img.naturalWidth * sc}px`;
+    img.style.height = `${img.naturalHeight * sc}px`;
+    meta.textContent = `${name}.png · ${img.naturalWidth}×${img.naturalHeight}px (×${sc})`;
+    if (++done === ITEMS.length) window.SHOALS_SHEET_READY = true;
+  };
+  img.onerror = () => {
+    meta.textContent = `${name}.png 로드 실패`;
+    if (++done === ITEMS.length) window.SHOALS_SHEET_READY = true;
+  };
+  stage.appendChild(img);
+  card.append(stage, label, meta);
+  grid.appendChild(card);
+}
+</script>
+</html>
