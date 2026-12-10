@@ -86,7 +86,7 @@ function drawLoadingDock(layer, art, {map, lift, warehouse, shutter, vault}, dee
   draw('freightLift', lift, 32, useWallTop ? -art.freightLift.height : -32);
   draw('hoistControls', lift, 192, -32);
   draw('forkliftCharger', lift, 288, -32);
-  draw('stagingMark', lift, 240, 56);
+  if (!useWallTop) draw('stagingMark', lift, 240, 56);
   draw('forklift', lift, 256, forkliftOffsetY);
 
   draw('warehouseOpening', warehouse, 96, 128);
@@ -94,7 +94,7 @@ function drawLoadingDock(layer, art, {map, lift, warehouse, shutter, vault}, dee
   draw('cargoCrate', warehouse, 160, 32);
   draw('cargoCrate', warehouse, 32, 96);
 
-  draw('stagingMark', shutter, 96, 28);
+  if (!useWallTop) draw('stagingMark', shutter, 96, 28);
   draw('warehouseShutter', shutter, 32, useWallTop ? -art.warehouseShutter.height : -32);
   draw('inspectionWindow', shutter, 192, -32);
   draw('palletScale', shutter, 224, 22);

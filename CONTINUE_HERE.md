@@ -4,7 +4,21 @@
 
 ## 2026-12-10 홀로돌죽 진행 위치
 
-- **방송 지하무대 5층(`Lair:5`) 보상 고정지형 14종 전량(1–14번 · 누적 순정 1× 스프라이트 `215/215`) Full Astra 순정 1× + 복수 입구 + 16비트 전용벽·무광 구역 바닥·벽 AO·실측 접지 그림자 전면 업그레이드 완주·승인**:
+- **코요리의 비밀 연구소 1–3층 (`forbidden-goods01`, 슬라임굴 대응 · 신규 순정 1× 스프라이트 `20/20`) Full Astra 순정 1× + 16비트 랩 격벽·무광 에폭시 바닥·발광 점액·벽 AO·실측 접지 그림자 전면 업그레이드 (로컬 검증 완료 · 커밋 전 사용자 최종 확인 대기)**:
+  - 공용 로더 [lab-forge.js](holocrawl-0341/preview/forbidden-goods01/lab-forge.js) 및 전용 시트 [sheet.html](holocrawl-0341/preview/forbidden-goods01/sheet.html) **`20/20`** 완비(`astra_batch.mjs --concurrency 2`, `--key blue` 분홍+초록+시안 동시 보호, `pixel_look.py cast --colors 32`, `ruler=0.9839..1.0`, `blueFringe=0`, 비정수 축소 0%).
+  - **20종 순정 1× 구성**: 랜드마크 3종(`lab_down_shutter`·`lab_vault_door`·`lab_rune_pedestal`), 벽 장식 4종(`lab_wall_beacon`·`lab_wall_board`·`lab_wall_pipe`·`lab_wall_chute`), 랩 설비 8종(`lab_bench_scanner`·`lab_vat_intact`·`lab_vat_broken`·`lab_reagent_rack`·`lab_slime_cage` 3칸/`lab_slime_cage_sm` 2칸·`lab_holox_crate`·`lab_reagent_cart`), 시약 드럼 5종(`lab_drum_yellow`·`lab_drum_tipped`·`lab_drum_sealed`·`lab_drum_corroded`·`lab_drum_canisters`).
+  - **16비트 랩 건축·바닥·점액 리뉴얼** ([layout.js](holocrawl-0341/preview/forbidden-goods01/layout.js), [art.js](holocrawl-0341/preview/forbidden-goods01/art.js), [preview.js](holocrawl-0341/preview/forbidden-goods01/preview.js)): 리벳 2베이 랩 격벽 + 노출 3면 베벨 파라펫 캡 + 북/서 6px 벽 AO 그림자 + 무광 저대비 64×64 정전기 방지 에폭시 바닥 + 발광 스테인리스 배수 그레이트 + 16비트 변이 점액 웅덩이(설비 아래·바닥 위 깔끔한 레이어 정렬) + 2단 실측 접지 그림자 + 3층 룬 제단 삼원 시약 방사형 글로우 + 정수 `2×` 클로즈업 + `?art=code` 폴백 보존.
+  - **1–2층 전용 격벽 연구실화 & 3층 룬 보관고 주변 산 영역 대폭 확장 (사용자 피드백 반영)**:
+    - 1층 3실(`분홍 시약 연구실` `13×9`·`슬라임 배양실` `15×10` 2실 분할·`실패작 분류실` `13×9`) 및 2층 2실(`배양조 파손 구역` `15×10` 파손 격벽·`대형 촉매 배양실` `15×10` 4기둥 원자로 홀)을 모두 실제 `#` 랩 격벽 외벽 + 내부 분할 격벽 + 최소 2개 이상의 2칸 폭 출입구(스테인리스 문턱 플레이트) 구조로 개편.
+    - 3층 중앙 `28×24` 보스 아레나 내 `10×8` 극비 룬 보관고 4면을 감싸는 **4분면 대형 산 웅덩이 해자(아레나 내부 `226–235`칸)** 확장 + 4방향 2칸 무피해 통로·금고 정문 앞 `4×2` 안전 발판·외곽 2칸 회랑 유지.
+  - **Playwright 검증 통과**: `20/20` 로드, **1–3층 × 40시드 = `120/120` 맵 `hasSafePath` 무피해 경로·전 연구실 도달·3층 4방향 입구→룬 무피해 경로 100% 통과**, `sheet.html`(`20/20`), `?art=code` 폴백, 전원 `ERRORS: []`, `BAD_RESP: []`.
+- **전역 인공 구역 네모 박스 전면 제거 및 영구 금지 규칙 확정 (사용자 지시)**:
+  - **영구 규칙**: 기존 및 향후 제작할 모든 던전·고정지형(`curtain-call01`, `encore01`, EN/ID 고정지형 등)의 열린 바닥 위에 **구분용 반투명 색깔 네모 박스·인공 영역 테두리·코너 브래킷 표시(`stagingMark` 등)를 절대 그리지 않는다**(`?art=code` 구 시안 폴백에만 보존).
+  - **전수 점검 및 제거 내역 (18개 활성 프리뷰 폴더 전수 감사)**:
+    - `forbidden-goods01` ([art.js](holocrawl-0341/preview/forbidden-goods01/art.js)): 1–3층 분홍/초록/시안 구역 네모 박스(`drawWarehouseZoneFloor`) 및 3층 사일로 외곽 분홍 선 전면 제거.
+    - `broadcast-stage01` ([work-areas.js](holocrawl-0341/preview/broadcast-stage01/work-areas.js), [loading-dock-layout.js](holocrawl-0341/preview/broadcast-stage01/loading-dock-layout.js), [loading-dock-art.js](holocrawl-0341/preview/broadcast-stage01/loading-dock-art.js)): 3–5층 보조 작업 구역 6×4 반투명 색깔 네모 박스, 5층 화물 리프트·셔터 앞 노란 코너 브래킷(`stagingMark`), 파렛트 저울 주변 회색 사각 틀 및 노란 코너 표시 전면 제거(Playwright v3 실렌더 및 `?art=code` 폴백 `ERRORS: []` 통과).
+    - 메인 던전 1–14층 4개 구역, JP 고정지형 10종, 5층 보상 고정지형 14종, `curtain-call01`, `encore01`: 인공 구역 네모 박스 **0건** 확인.
+- **방송 지하무대 5층(`Lair:5`) 보상 고정지형 14종 전량(1–14번 · 누적 순정 1× 스프라이트 `215/215`) Full Astra 순정 1× + 복수 입구 + 16비트 전용벽·무광 구역 바닥·벽 AO·실측 접지 그림자 전면 업그레이드 완주·승인 (`255bb54e`)**:
   - 공용 로더 [ending-forge.js](holocrawl-0341/preview/broadcast-stage01/ending-forge.js) 및 전용 시트 [endings-sheet.html](holocrawl-0341/preview/broadcast-stage01/endings-sheet.html) **`215/215`** 완비(`astra_batch.mjs --concurrency 2`, `pixel_look.py cast --colors 32`, 비정수 축소 0%, 고아/누락 PNG 0건).
   - **오늘 완료·승인 2종 (Batch 4 후반 · 13–14번, 신규 순정 1× 39종 추가)**:
     13. **13번 · 오카유의 냥냥 카 서비스 (`okayu-garage`, `dock-large-4`, `50×25`)**: 19종 순정 1×(라벤더 트림 정비소 롤업 셔터문·로보코 2주식 유압 리프트 & 보라색 튜닝 쿠페·오카유 주먹밥 쇼케이스 접수대·벽걸이 3색 고객 차량 열쇠 보드·부품창고 대형 스틸 랙·아오 마스킹 해치백 차체 & 도색 도어 & 시안 이젤 & 스프레이 카트·공구 페그보드 작업대·로보코 3셀 충전 독·황색 엔진 호이스트 & V6 엔진·적색 에어 컴프레서·타이어 더미·고압 세차 호스릴·거품 세차 키트·OBD-II 진단 카트·5단 공구함·부품 상자) + 무광 64×64 콘크리트 슬래브 4구역 바닥 + 북/서 벽 AO + 19종 실측 바퀴/다리/받침 밀착 접지 그림자 + 3입구 `(6,24)`·`(19,22)`·`(33,22)`.
@@ -12,8 +26,8 @@
   - **Playwright 최종 통합 회귀 검증 통과**: 전 14종 × 25시드 = **`350/350` 외부 도달 검증 전원 통과**, `endings-sheet.html`(`215/215`), `sheet.html`(`46/46`), `?art=code` 폴백, 고아/누락 PNG `0건`, 콘솔/네트워크 에러 `0건`.
 - **영구 접지·바닥 품질 기준 추가 (13–14번 확정)**:
   - 밝은 32×32 모눈 테두리 바닥을 금지하고, **무광 저대비 64×64 석재/콘크리트 슬래브 + `#` 벽면 북/서 6px AO 그림자 + 북쪽 벽선 밀착 가구 배치 + 스프라이트 하단 픽셀 실측 2단 접촉 그림자(바퀴·다리·받침별 정확 접지)**를 표준으로 유지한다.
-- **다음 작업 후보 (방송 지하무대 1–5층 + 5층 보상 고정지형 14/14 전량 완료 이후)**:
-  1. 잔여 구 코드 시안 Full Astra 순정 1× 전환: **코요리의 비밀 연구소 1–3층 (`forbidden-goods01`)** → **커튼콜 1–5층 (`curtain-call01`)** → **끝나지 않는 앙코르 1–3층 (`encore01`)**.
+- **다음 작업 후보 (`forbidden-goods01` 최종 확인·커밋 이후)**:
+  1. 잔여 구 코드 시안 Full Astra 순정 1× 전환: **커튼콜 1–5층 (`curtain-call01`)** → **끝나지 않는 앙코르 1–3층 (`encore01`)**.
   2. 또는 **EN/ID 고정지형** 제작 / 글로벌 설치한 `pixelcore` 기반 타이틀 화면·포스터 시안 착수.
 
 ## 2026-12-09 홀로돌죽 진행 위치

@@ -576,16 +576,11 @@ function createLoadingDockArt(art, atlas, rects, planes, forgeMap = {}) {
         }
       });
 
-  // Strictly 64x64 walkable floor weigh-scale bay
+  // Strictly 64x64 walkable floor weigh-scale bay (no artificial corner box overlay)
   const palletScale = useForge && forgeMap.dock_pallet_scale
     ? art.sprite(64, 64, ctx => {
-        const p = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
-        // Subtle recessed floor scale frame & amber corner safety ticks around pure-1x diamond-plate scale
-        p('rgba(20, 20, 18, 0.35)', 8, 12, 48, 42);
-        for (const [cx, cy, dx, dy] of [[8, 12, 1, 1], [55, 12, -1, 1], [8, 53, 1, -1], [55, 53, -1, -1]]) {
-          p('#b89a54', dx > 0 ? cx : cx - 6, cy, 7, 1);
-          p('#b89a54', cx, dy > 0 ? cy : cy - 6, 1, 7);
-        }
+        ctx.fillStyle = 'rgba(18, 20, 18, 0.42)';
+        ctx.fillRect(14, 49, 36, 4);
         drawStageForgeCentered(ctx, forgeMap.dock_pallet_scale, 0, 0, 64, 64, 0);
         paintStageRadialGlow(ctx, 32, 16, 12, 'rgba(130, 224, 146, 0.16)', 'rgba(80, 170, 96, 0.03)');
       })

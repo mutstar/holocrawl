@@ -52,9 +52,11 @@ function placeStageWorkAreas(map, sites, templates, extraReserved = []) {
 }
 
 function drawStageWorkAreas(layer, areas, templates) {
+  const showMat = typeof STAGE_FORGE_ENABLED !== 'undefined' && !STAGE_FORGE_ENABLED;
   for (const {kind, x, y} of areas) {
     const {ground, props} = templates[kind];
-    layer.drawImage(ground, x * 32, y * 32);
+    // Permanent in-game art rule: never draw translucent colored zone boxes on open dungeon floors
+    if (showMat && ground) layer.drawImage(ground, x * 32, y * 32);
     for (const {sprite, dx, dy} of props) layer.drawImage(sprite, (x + dx) * 32, (y + dy) * 32);
   }
 }
@@ -150,7 +152,7 @@ function createStageWorkAreaArt(art, equipment, dock, forgeMap = {}) {
     cable: {ground: green, props: [prop(spool, 1, 1), prop(spool, 2, 2), prop(casePair, 3, 1)]},
     loading: {ground: amber, props: [prop(equipment.cart, 1, 1), prop(casePair, 3, 2)]},
     service: {ground: blue, props: [prop(casePair, 1, 1), prop(lamp, 4, 1), prop(spool, 4, 2)]},
-    lift: {ground: amber, props: [prop(dock.stagingMark, 2, 1, true), prop(dock.cargoCrate, 1, 1), prop(dock.cargoCrate, 3, 2)]},
+    lift: {ground: amber, props: useForge ? [prop(dock.cargoCrate, 1, 1), prop(dock.cargoCrate, 3, 2)] : [prop(dock.stagingMark, 2, 1, true), prop(dock.cargoCrate, 1, 1), prop(dock.cargoCrate, 3, 2)]},
     warehouse: {ground: green, props: [prop(dock.sceneryPallet, 1, 1), prop(dock.cargoCrate, 4, 1)]},
     shutter: {ground: amber, props: [prop(dock.palletScale, 1, 1, true), prop(dock.cargoCrate, 3, 1), prop(dock.cargoCrate, 3, 2)]},
   };

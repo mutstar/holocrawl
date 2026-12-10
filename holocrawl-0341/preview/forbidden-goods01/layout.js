@@ -3,48 +3,82 @@ const warehouseZonesByFloor = {
     {
       id: 'inspection',
       name: '분홍 시약 연구실',
-      width: 11,
-      height: 7,
+      width: 13,
+      height: 9,
       distance: 22,
       band: '#e06c9c',
+      walled: true,
+      portals: [
+        { dx: 5, dy: 0, w: 2, h: 1, outX: 5, outY: -1 },
+        { dx: 5, dy: 8, w: 2, h: 1, outX: 5, outY: 9 },
+        { dx: 0, dy: 4, w: 1, h: 2, outX: -1, outY: 4 },
+        { dx: 12, dy: 4, w: 1, h: 2, outX: 13, outY: 4 },
+      ],
+      dividers: [
+        [1, 3], [2, 3],
+        [10, 3], [11, 3],
+      ],
       props: [
         ['scanner', 1, 1, 3],
-        ['scanner', 6, 1, 3],
-        ['cart', 1, 5, 2],
-        ['crate', 5, 5, 2],
-        ['drum', 9, 4, 1],
+        ['scanner', 8, 1, 3],
+        ['cart', 1, 7, 2],
+        ['crate', 8, 7, 2],
+        ['drum', 11, 7, 1],
       ],
     },
     {
       id: 'quarantine',
       name: '슬라임 배양실',
-      width: 13,
-      height: 8,
+      width: 15,
+      height: 10,
       distance: 52,
       band: '#52c49e',
+      walled: true,
+      portals: [
+        { dx: 6, dy: 0, w: 2, h: 1, outX: 6, outY: -1 },
+        { dx: 6, dy: 9, w: 2, h: 1, outX: 6, outY: 10 },
+        { dx: 0, dy: 4, w: 1, h: 2, outX: -1, outY: 4 },
+        { dx: 14, dy: 4, w: 1, h: 2, outX: 15, outY: 4 },
+      ],
+      dividers: [
+        [8, 1], [8, 2], [8, 3],
+        [8, 6], [8, 7], [8, 8],
+      ],
       props: [
         ['vat', 1, 1, 2],
         ['vat', 4, 1, 2],
-        ['cage', 8, 1, 3],
-        ['drum', 11, 2, 1],
-        ['cage', 1, 5, 3],
-        ['vat', 6, 5, 2],
-        ['crate', 9, 5, 2],
+        ['cage', 9, 1, 3],
+        ['drum', 13, 1, 1],
+        ['cage', 1, 8, 3],
+        ['vat', 9, 8, 2],
+        ['crate', 12, 8, 2],
       ],
     },
     {
       id: 'returns',
       name: '실패작 분류실',
-      width: 11,
-      height: 7,
+      width: 13,
+      height: 9,
       distance: 78,
       band: '#4cc4e6',
+      walled: true,
+      portals: [
+        { dx: 5, dy: 0, w: 2, h: 1, outX: 5, outY: -1 },
+        { dx: 5, dy: 8, w: 2, h: 1, outX: 5, outY: 9 },
+        { dx: 0, dy: 3, w: 1, h: 2, outX: -1, outY: 3 },
+        { dx: 12, dy: 3, w: 1, h: 2, outX: 13, outY: 3 },
+      ],
+      dividers: [
+        [1, 5], [2, 5],
+        [10, 5], [11, 5],
+      ],
       props: [
         ['rack', 1, 1, 3],
-        ['rack', 6, 1, 3],
-        ['drum', 1, 5, 1],
-        ['crate', 3, 5, 2],
-        ['cart', 7, 5, 2],
+        ['rack', 8, 1, 3],
+        ['drum', 1, 7, 1],
+        ['crate', 3, 7, 2],
+        ['cart', 8, 7, 2],
+        ['drum', 11, 7, 1],
       ],
     },
   ],
@@ -52,35 +86,63 @@ const warehouseZonesByFloor = {
     {
       id: 'breach',
       name: '배양조 파손 구역',
-      width: 13,
-      height: 8,
+      width: 15,
+      height: 10,
       distance: 32,
       band: '#e06c9c',
+      walled: true,
+      portals: [
+        { dx: 6, dy: 0, w: 2, h: 1, outX: 6, outY: -1 },
+        { dx: 6, dy: 9, w: 2, h: 1, outX: 6, outY: 10 },
+        { dx: 0, dy: 4, w: 1, h: 2, outX: -1, outY: 4 },
+        { dx: 14, dy: 4, w: 1, h: 2, outX: 15, outY: 4 },
+      ],
+      dividers: [
+        [8, 1], [8, 2],
+        [8, 6], [8, 7], [8, 8],
+        [1, 6], [2, 6],
+        [12, 6], [13, 6],
+      ],
       props: [
         ['broken-vat', 1, 1, 2],
         ['broken-vat', 4, 1, 2],
-        ['drum', 7, 1, 1],
         ['cage', 9, 1, 3],
-        ['crate', 1, 6, 2],
-        ['broken-vat', 5, 6, 2],
-        ['drum', 9, 6, 1],
+        ['drum', 13, 1, 1],
+        ['crate', 1, 8, 2],
+        ['broken-vat', 4, 8, 2],
+        ['broken-vat', 9, 8, 2],
+        ['drum', 12, 8, 1],
       ],
     },
     {
       id: 'tankbay',
       name: '대형 촉매 배양실',
-      width: 13,
-      height: 8,
+      width: 15,
+      height: 10,
       distance: 68,
       band: '#52c49e',
+      walled: true,
+      portals: [
+        { dx: 6, dy: 0, w: 2, h: 1, outX: 6, outY: -1 },
+        { dx: 6, dy: 9, w: 2, h: 1, outX: 6, outY: 10 },
+        { dx: 0, dy: 4, w: 1, h: 2, outX: -1, outY: 4 },
+        { dx: 14, dy: 4, w: 1, h: 2, outX: 15, outY: 4 },
+      ],
+      dividers: [
+        [3, 3], [4, 3],
+        [10, 3], [11, 3],
+        [3, 6], [4, 6],
+        [10, 6], [11, 6],
+      ],
       props: [
         ['vat', 1, 1, 2],
         ['broken-vat', 4, 1, 2],
-        ['vat', 7, 1, 2],
-        ['broken-vat', 10, 1, 2],
-        ['rack', 1, 6, 3],
-        ['drum', 6, 6, 1],
-        ['crate', 9, 6, 2],
+        ['vat', 9, 1, 2],
+        ['broken-vat', 12, 1, 2],
+        ['rack', 1, 8, 3],
+        ['drum', 5, 8, 1],
+        ['crate', 9, 8, 2],
+        ['cart', 12, 8, 2],
       ],
     },
   ],
@@ -164,7 +226,24 @@ function buildForbiddenWarehouse(seed, floor = 1) {
       map.validation = StreetGen.validate(map);
       map.path = StreetGen.route(map, map.start, map.exit);
       if (map.validation.ok && map.path.length > 0 && hasSafePath(map, extras.slimeTiles, map.exit)) {
-        return { map, zones: placed, level, ...extras };
+        const allZonesReachable = placed.every(z => {
+          const cx = z.x + Math.floor(z.width / 2);
+          const cy = z.y + Math.floor(z.height / 2);
+          if (map.cells[cy * map.w + cx] === StreetGen.FLOOR && !extras.slimeTiles.has(cy * map.w + cx)) {
+            return hasSafePath(map, extras.slimeTiles, { x: cx, y: cy });
+          }
+          for (let dy = 2; dy < z.height - 2; dy++) {
+            for (let dx = 2; dx < z.width - 2; dx++) {
+              const tx = z.x + dx;
+              const ty = z.y + dy;
+              if (map.cells[ty * map.w + tx] === StreetGen.FLOOR && !extras.slimeTiles.has(ty * map.w + tx)) {
+                return hasSafePath(map, extras.slimeTiles, { x: tx, y: ty });
+              }
+            }
+          }
+          return false;
+        });
+        if (allZonesReachable) return { map, zones: placed, level, ...extras };
       }
     }
   }
@@ -319,8 +398,8 @@ function buildFinalVaultFloor(seed) {
         ['broken-vat', aw - 4, 2, 2],
         ['broken-vat', 2, ah - 3, 2],
         ['broken-vat', aw - 4, ah - 3, 2],
-        ['drum', 5, 3, 1],
-        ['drum', aw - 6, ah - 4, 1],
+        ['drum', 4, 2, 1],
+        ['drum', aw - 5, ah - 3, 1],
         ['cage', 2, Math.floor(ah / 2) - 2, 3],
         ['cage', aw - 5, Math.floor(ah / 2) - 2, 3],
       ],
@@ -463,21 +542,51 @@ function buildFinalVaultFloor(seed) {
     return true;
   };
 
-  // (a) Central Boss Square 4 corner acid islands
-  const cornerOffsets = [
-    [ax + 5, ay + 5],
-    [ax + aw - 8, ay + 5],
-    [ax + 5, ay + ah - 8],
-    [ax + aw - 8, ay + ah - 8],
-  ];
-  for (const [bx, by] of cornerOffsets) {
-    for (let dy = 0; dy < 3; dy++) {
-      for (let dx = 0; dx < 3; dx++) {
-        const sx = bx + dx;
-        const sy = by + dy;
-        const k = sy * w + sx;
-        if (cells[k] === StreetGen.FLOOR && !(dx === 0 && dy === 0) && !(dx === 2 && dy === 2)) {
-          slimeTiles.add(k);
+  // (a) Central Boss Square expanded acid sea wrapping tightly around the 10x8 Rune Vault
+  //     with 4 crisp 2-tile dry cardinal causeways (N/S/W/E), dry vault-door apron, and 2-tile outer promenade!
+  const isBossCausewayOrSafe = (x, y) => {
+    // Keep 2-tile outer arena perimeter ring dry for tactical kiting
+    if (x < ax + 2 || x > ax + aw - 3 || y < ay + 2 || y > ay + ah - 3) return true;
+    // Keep Rune Vault interior & walls untouched
+    if (x >= vx && x < vx + vw && y >= vy && y < vy + vh) return true;
+    // Keep all 4 cardinal 2-tile causeway bridges 100% dry
+    if (x === 39 || x === 40) return true;
+    if (y === 34 || y === 35) return true;
+    // Keep 4x2 dry staging apron right outside the South Golden Vault Door (x=38..41, y=39..40)
+    if (x >= 38 && x <= 41 && y >= 39 && y <= 40) return true;
+    // Keep immediate approach around West/East specimen cages clear
+    if ((x <= ax + 5 || x >= ax + aw - 6) && y >= 32 && y <= 33) return true;
+    return false;
+  };
+  for (const sx of [-1, 1]) {
+    for (const sy of [-1, 1]) {
+      const wx = (random() - 0.5) * 0.7;
+      const wy = (random() - 0.5) * 0.7;
+      // 3 overlapping organic lobes hugging each Rune Vault corner & flank, swelling into the Boss Arena quadrant
+      const arenaLobes = [
+        { ox: cx + sx * 5.8, oy: cy + sy * 5.2, rx: 3.6, ry: 2.8 },
+        { ox: cx + sx * 8.4 + wx, oy: cy + sy * 6.4 + wy, rx: 3.4, ry: 3.1 },
+        { ox: cx + sx * 6.6 + wx, oy: cy + sy * 7.8 + wy, rx: 3.2, ry: 2.6 },
+      ];
+      for (let y = ay + 2; y <= ay + ah - 3; y++) {
+        for (let x = ax + 2; x <= ax + aw - 3; x++) {
+          if (isBossCausewayOrSafe(x, y)) continue;
+          const k = y * w + x;
+          if (!isFloor(x, y) || slimeTiles.has(k)) continue;
+          const inLobe = arenaLobes.some(l => {
+            const nx = (x - l.ox) / l.rx;
+            const ny = (y - l.oy) / l.ry;
+            return nx * nx + ny * ny <= 1.0 + (random() - 0.5) * 0.14;
+          });
+          // Also guarantee the tight acid moat directly along the Rune Vault outer N/W/E/S flanks
+          const onInnerMoat =
+            ((y === vy - 1 || y === vy - 2) && Math.abs(x - cx) >= 1.5 && Math.abs(x - cx) <= 7.5) ||
+            ((y === vy + vh || y === vy + vh + 1) && Math.abs(x - cx) >= 2.5 && Math.abs(x - cx) <= 7.5) ||
+            ((x === vx - 1 || x === vx - 2 || x === vx + vw || x === vx + vw + 1) && Math.abs(y - cy) >= 1.5 && Math.abs(y - cy) <= 5.5);
+          if (inLobe || onInnerMoat) {
+            slimeTiles.add(k);
+            if (!hasSafePath(map, slimeTiles, map.exit)) slimeTiles.delete(k);
+          }
         }
       }
     }
@@ -521,7 +630,7 @@ function buildFinalVaultFloor(seed) {
     }
   }
 
-  // 10. Architectural floor drainage grates flanking portals, pillars, and acid lagoons
+  // 10. Architectural floor drainage grates flanking portals, pillars, inner bridges, and acid lagoons
   const grates = new Set();
   const grateSpots = [
     [37, 20], [42, 20], [37, 49], [42, 49],
@@ -530,6 +639,8 @@ function buildFinalVaultFloor(seed) {
     [11, 32], [11, 37], [68, 32], [68, 37],
     [27, 17], [52, 17], [27, 52], [52, 52],
     [17, 23], [62, 23], [17, 46], [62, 46],
+    [39, 26], [40, 26], [39, 43], [40, 43],
+    [30, 34], [30, 35], [49, 34], [49, 35],
   ];
   for (const [gx, gy] of grateSpots) {
     const k = gy * w + gx;
@@ -541,7 +652,7 @@ function buildFinalVaultFloor(seed) {
   for (let y = 1; y < h - 1; y++) {
     for (let x = 1; x < w - 1; x++) {
       if (cells[y * w + x] !== StreetGen.WALL) continue;
-      if (cells[(y + 1) * w + x] === StreetGen.WALL) continue;
+      if (cells[(y + 1) * w + x] !== StreetGen.FLOOR) continue;
       const belowSlime = slimeTiles.has((y + 1) * w + x);
       const onVault = x >= vx && x < vx + vw && (y === vy || y === vy + vh - 1);
       if (belowSlime || (onVault && random() < 0.55) || random() < 0.42) oozeWalls.add(y * w + x);
@@ -558,11 +669,23 @@ function buildFinalVaultFloor(seed) {
 
 function placeWarehouseZone(map, zone, placed) {
   const { w, h, cells, start, upstairs, exit, exitDoor } = map;
-  const { width, height, distance } = zone;
+  const { width, height, distance, walled, portals = [], dividers = [] } = zone;
   const random = StreetGen.random(`${map.seed}:${zone.id}`);
   const { dist } = StreetGen.distances(map, start);
   const anchors = [start, upstairs, exit];
   const candidates = [];
+
+  const isOpenRect = (rx, ry, rw, rh) => {
+    for (let y = ry; y < ry + rh; y++) {
+      if (y < 1 || y >= h - 1) return false;
+      for (let x = rx; x < rx + rw; x++) {
+        if (x < 1 || x >= w - 1) return false;
+        if (cells[y * w + x] !== StreetGen.FLOOR) return false;
+      }
+    }
+    return true;
+  };
+
   for (let y = 2; y + height < h - 2; y++) {
     for (let x = 2; x + width < w - 2; x++) {
       if (anchors.some(p => p.x >= x - 2 && p.x < x + width + 2 && p.y >= y - 2 && p.y < y + height + 2)) continue;
@@ -575,28 +698,82 @@ function placeWarehouseZone(map, zone, placed) {
       ) {
         continue;
       }
-      if (placed.some(p => x < p.x + p.width + 3 && x + width + 3 > p.x && y < p.y + p.height + 3 && y + height + 3 > p.y)) {
+      if (placed.some(p => x < p.x + p.width + 2 && x + width + 2 > p.x && y < p.y + p.height + 2 && y + height + 2 > p.y)) {
         continue;
       }
-      let fits = true;
-      for (let row = y; row < y + height && fits; row++) {
-        fits = cells.subarray(row * w + x, row * w + x + width).every(tile => tile === StreetGen.FLOOR);
+
+      // Require the entire interior to be open FLOOR (for walled rooms, perimeter wall ring may fuse with existing WALL!)
+      const ix0 = walled ? x + 1 : x;
+      const iy0 = walled ? y + 1 : y;
+      const iw = walled ? width - 2 : width;
+      const ih = walled ? height - 2 : height;
+      if (!isOpenRect(ix0, iy0, iw, ih)) continue;
+
+      let openPortals = [];
+      if (walled) {
+        for (const pt of portals) {
+          const doorClear = isOpenRect(x + pt.dx, y + pt.dy, pt.w, pt.h);
+          const outClear = isOpenRect(x + pt.outX, y + pt.outY, pt.w, pt.h);
+          if (doorClear && outClear) {
+            openPortals.push({ x: x + pt.dx, y: y + pt.dy, w: pt.w, h: pt.h, dx: pt.dx, dy: pt.dy });
+          }
+        }
+        // Every walled lab room must have at least 2 wide exterior entrances so it never forms a dead-end trap
+        if (openPortals.length < 2) continue;
       }
-      if (!fits) continue;
+
       const center = (y + Math.floor(height / 2)) * w + x + Math.floor(width / 2);
-      candidates.push({ x, y, priority: Math.abs(dist[center] - distance) + random() * 14 });
+      const portalBonus = walled ? (4 - openPortals.length) * 6 : 0;
+      candidates.push({ x, y, openPortals, priority: Math.abs(dist[center] - distance) + portalBonus + random() * 12 });
     }
   }
+
   candidates.sort((a, b) => a.priority - b.priority);
-  for (const { x, y } of candidates) {
+  for (const { x, y, openPortals } of candidates) {
+    // Save exact tile snapshot over bounding box before mutating so rollback is lossless
+    const saved = new Uint8Array(width * height);
+    for (let dy = 0; dy < height; dy++) {
+      for (let dx = 0; dx < width; dx++) {
+        saved[dy * width + dx] = cells[(y + dy) * w + (x + dx)];
+      }
+    }
+
+    if (walled) {
+      const portalSet = new Set();
+      for (const pt of openPortals) {
+        for (let py = pt.dy; py < pt.dy + pt.h; py++) {
+          for (let px = pt.dx; px < pt.dx + pt.w; px++) {
+            portalSet.add(py * width + px);
+          }
+        }
+      }
+      // Build real lab bulkhead perimeter walls (leaving open 2-tile doorways!)
+      for (let dy = 0; dy < height; dy++) {
+        for (let dx = 0; dx < width; dx++) {
+          const onBorder = dx === 0 || dx === width - 1 || dy === 0 || dy === height - 1;
+          if (!onBorder) continue;
+          cells[(y + dy) * w + (x + dx)] = portalSet.has(dy * width + dx) ? StreetGen.FLOOR : StreetGen.WALL;
+        }
+      }
+      // Build interior lab bulkhead divider walls
+      for (const [dx, dy] of dividers) {
+        cells[(y + dy) * w + (x + dx)] = StreetGen.WALL;
+      }
+    }
+
     for (const [, dx, dy, span] of zone.props) {
       const index = (y + dy) * w + x + dx;
       cells.fill(StreetGen.BARRIER, index, index + span);
     }
-    if (StreetGen.validate(map).ok) return { ...zone, x, y };
-    for (const [, dx, dy, span] of zone.props) {
-      const index = (y + dy) * w + x + dx;
-      cells.fill(StreetGen.FLOOR, index, index + span);
+
+    if (StreetGen.validate(map).ok) {
+      return { ...zone, x, y, openPortals };
+    }
+
+    for (let dy = 0; dy < height; dy++) {
+      for (let dx = 0; dx < width; dx++) {
+        cells[(y + dy) * w + (x + dx)] = saved[dy * width + dx];
+      }
     }
   }
   return null;
@@ -621,6 +798,12 @@ function populateWarehouseDetails(map, zones, level) {
     if (runeVault) {
       const rv = runeVault.vault;
       if (x >= rv.x - 1 && x <= rv.x + rv.width && y >= rv.y - 1 && y <= rv.y + rv.height + 1) return true;
+    }
+    for (const z of zones) {
+      if (!z.openPortals) continue;
+      for (const pt of z.openPortals) {
+        if (x >= pt.x - 1 && x <= pt.x + pt.w && y >= pt.y - 1 && y <= pt.y + pt.h) return true;
+      }
     }
     return false;
   };
@@ -699,11 +882,14 @@ function populateWarehouseDetails(map, zones, level) {
   };
 
   const slimeSeeds = [];
-  // Seed leaks in front of breached vats/drums and inside quarantine/breach zones
+  // Seed leaks in front of breached vats/drums inside walled quarantine/breach/tankbay chambers
   for (const z of zones) {
     if (z.id === 'quarantine' || z.id === 'breach' || z.id === 'tankbay') {
-      slimeSeeds.push({ x: z.x + 2, y: z.y + 3, size: level === 2 ? 10 : 6 });
-      slimeSeeds.push({ x: z.x + 7, y: z.y + 4, size: level === 2 ? 9 : 5 });
+      slimeSeeds.push({ x: z.x + 2, y: z.y + 2, size: level === 2 ? 9 : 6 });
+      slimeSeeds.push({ x: z.x + 10, y: z.y + 2, size: level === 2 ? 8 : 5 });
+      if (z.id === 'breach') {
+        slimeSeeds.push({ x: z.x + 4, y: z.y + 7, size: 7 });
+      }
     }
   }
   for (const p of looseProps) {
@@ -752,7 +938,7 @@ function populateWarehouseDetails(map, zones, level) {
   for (let y = 1; y < h - 1; y++) {
     for (let x = 1; x < w - 1; x++) {
       if (cells[y * w + x] !== StreetGen.WALL) continue;
-      if (cells[(y + 1) * w + x] === StreetGen.WALL) continue;
+      if (cells[(y + 1) * w + x] !== StreetGen.FLOOR) continue;
       const belowSlime = slimeTiles.has((y + 1) * w + x);
       if (belowSlime || random() < wallRate) oozeWalls.add(y * w + x);
     }

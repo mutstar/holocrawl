@@ -119,7 +119,81 @@ function createWarehouseWallArt() {
   });
 }
 
+function labForgeActive() {
+  return (typeof window !== 'undefined' && window.LAB_FORGE_ENABLED !== false)
+    && typeof window.getLabForge === 'function';
+}
+
 function drawWallTile(p, left, top, hasOoze, seedHash) {
+  if (labForgeActive()) {
+    // 16-bit underground Koyori laboratory bulkhead: multi-panel riveted gunmetal steel,
+    // brushed white-silver top coping, rose-pink & burnished-gold containment baseboard.
+    p('#151b22', left, top + 3, 32, 29);
+    // Crisp brushed lab-coat silver-white cornice cap (y=4..6)
+    p('#9fb3be', left, top + 4, 32, 1);
+    p('#6f8591', left, top + 5, 32, 1);
+    p('#243039', left, top + 6, 32, 1);
+    // Recessed 2-bay modular bulkhead steel body (y=7..22)
+    p('#32414d', left, top + 7, 32, 16);
+    p('#222d36', left, top + 7, 1, 16);
+    p('#222d36', left + 31, top + 7, 1, 16);
+    p('#445765', left + 2, top + 8, 28, 13);
+    p('#566c7c', left + 3, top + 8, 26, 2);
+    p('#384955', left + 3, top + 19, 26, 2);
+    // Vertical center expansion rib on alternating tiles for non-repetitive rhythm
+    if ((seedHash & 1) === 0) {
+      p('#26333d', left + 15, top + 8, 2, 13);
+      p('#627a8a', left + 17, top + 8, 1, 13);
+    } else {
+      // Subtle horizontal Koyori rose-pink sector hairline & dark vent slits
+      p('#cf5d8e80', left + 5, top + 14, 22, 1);
+      p('#27333d', left + 5, top + 15, 22, 1);
+    }
+    // 4 machined corner hex rivets
+    for (const bx of [3, 27]) {
+      for (const by of [9, 18]) {
+        p('#1d262e', left + bx, top + by, 2, 2);
+        p('#92a9b5', left + bx, top + by, 1, 1);
+      }
+    }
+    // Containment baseboard: charcoal dado rail + alternating Koyori coral-pink & brushed-gold bars (y=23..29)
+    p('#1c232a', left, top + 23, 32, 7);
+    p('#556875', left, top + 23, 32, 1);
+    for (let i = 0; i < 32; i += 8) {
+      const pinkBar = ((i / 8) % 2) === 0;
+      p(pinkBar ? '#b84c7a' : '#b88e3e', left + i, top + 25, 4, 3);
+      p(pinkBar ? '#ea82ad' : '#e4be6c', left + i, top + 25, 4, 1);
+      p('#181d23', left + i + 4, top + 25, 4, 3);
+    }
+    // Dark grounded plinth base
+    p('#12171d', left, top + 29, 32, 3);
+    p('#2c3842', left, top + 29, 32, 1);
+
+    // Rich 16-bit mutagenic green slime oozing down laboratory walls (purely visual!)
+    if (hasOoze) {
+      const sx = 5 + (seedHash % 10);
+      const sw = 9 + (seedHash % 6);
+      p('#134640', left + sx - 1, top + 4, sw + 2, 6);
+      p('#25826d', left + sx, top + 5, sw, 5);
+      p('#54ca9c', left + sx + 1, top + 5, sw - 2, 3);
+      p('#9af084', left + sx + 2, top + 6, Math.max(2, sw - 5), 1);
+      p('#175049', left + sx, top + 10, sw - 1, 10);
+      p('#2e8f77', left + sx + 1, top + 10, sw - 3, 10);
+      p('#5ed2a0', left + sx + 2, top + 10, Math.max(2, sw - 6), 7);
+      const d1 = sx + 1;
+      const d2 = sx + sw - 4;
+      p('#164b45', left + d1 - 1, top + 19, 5, 11);
+      p('#31977d', left + d1, top + 19, 3, 11);
+      p('#7ee482', left + d1 + 1, top + 20, 1, 7);
+      p('#c2ff9e', left + d1 + 1, top + 27, 1, 2);
+      p('#164b45', left + d2, top + 19, 4, 8);
+      p('#31977d', left + d2 + 1, top + 19, 2, 8);
+      p('#8ef082', left + d2 + 1, top + 22, 1, 3);
+      p('#1f6b5dcc', left + sx - 2, top + 29, sw + 4, 3);
+      p('#5fd49f', left + sx, top + 30, sw, 1);
+    }
+    return;
+  }
   // High-tech underground Koyori laboratory bulkhead: cool lab-slate steel,
   // crisp white-silver upper coping, and subtle pink/gold lab containment baseboard.
   p('#181f26', left, top + 4, 32, 28);
@@ -178,6 +252,53 @@ function drawWallTile(p, left, top, hasOoze, seedHash) {
 }
 
 function drawFloorTile(p, left, top, x, y, hasGrate) {
+  if (labForgeActive()) {
+    // Matte low-contrast 64x64 anti-static underground lab epoxy slabs (no noisy 32x32 bright graph lines!)
+    const slab = ((x >> 1) + (y >> 1)) % 2 === 0;
+    p(slab ? '#2a333c' : '#273038', left, top, 32, 32);
+    // Subtle dark expansion seam every 64px
+    if (y % 2 === 0) p('#1e252c', left, top, 32, 1);
+    if (x % 2 === 0) p('#1e252c', left, top, 1, 32);
+    // Subtle concrete/epoxy micro-grain
+    const h = Math.imul(x * 73856093 ^ y * 19349663, 0x27d4eb2d) >>> 0;
+    for (let i = 0; i < 4; i++) {
+      const gx = 3 + ((h >> (i * 5)) & 23);
+      const gy = 3 + ((h >> (i * 5 + 3)) & 23);
+      p(i % 2 === 0 ? '#1f262d66' : '#36424d55', left + gx, top + gy, 2, 1);
+    }
+    // Occasional hairline expansion scuff or rare dropped lab memo slip
+    if ((x * 7 + y * 13) % 13 === 0) {
+      p('#1d242b', left + 7, top + 20, 9, 1);
+      p('#37434e80', left + 8, top + 19, 6, 1);
+    }
+    if ((x * 11 + y * 5) % 41 === 0 && !hasGrate) {
+      p('#1a202780', left + 12, top + 15, 6, 5);
+      p('#c7d2d9', left + 11, top + 14, 5, 4);
+      p((x + y) % 2 === 0 ? '#d96294' : '#4cc4e6', left + 12, top + 15, 3, 1);
+      p('#556570', left + 12, top + 17, 2, 1);
+    }
+    if (hasGrate) {
+      // Flush, recessed walkable floor drainage grate (concave bevel + low-contrast slate so it never reads like a raised obstacle)
+      p('#1d252c', left + 4, top + 5, 24, 22);
+      p('#35414b', left + 5, top + 6, 22, 20);
+      // Recessed concave rim: darker top/left lip, subtle catch-light along bottom edge only
+      p('#182026', left + 5, top + 6, 22, 1);
+      p('#182026', left + 5, top + 6, 1, 20);
+      p('#42505c', left + 5, top + 25, 22, 1);
+      // Dark sunken drain sump with faint muted coolant reflection far below
+      p('#161e24', left + 7, top + 8, 18, 16);
+      p('#1c3a39', left + 9, top + 11, 14, 10);
+      p('#295c5266', left + 11, top + 13, 10, 6);
+      // Flat flush slate steel grate bars
+      for (let gy = 9; gy <= 21; gy += 4) {
+        p('#252f37', left + 7, top + gy + 1, 18, 1);
+        p('#3d4b56', left + 7, top + gy, 18, 1);
+      }
+      p('#35424c', left + 15, top + 8, 2, 16);
+      p('#44535f', left + 15, top + 8, 1, 16);
+    }
+    return;
+  }
   // Clean anti-static underground lab tile floor (dark slate so green puddles & pink reagents pop cleanly)
   const v = (x * 19 + y * 31 + x * y) & 7;
   p(v % 2 === 0 ? '#272f37' : '#2a333c', left, top, 32, 32);
@@ -243,6 +364,50 @@ function drawSlimeOverlay(p, x, y, slimeTiles, w) {
     }
   }
 
+  if (labForgeActive()) {
+    // 16-bit luminous bubbling mutagenic bio-slime pool with crisp organic shore meniscus
+    const ul = has(x - 1, y - 1);
+    const ur = has(x + 1, y - 1);
+    const dl = has(x - 1, y + 1);
+    const dr = has(x + 1, y + 1);
+    fillRounded('#113b37d8', 1);
+    fillRounded('#1d6a5de0', 3);
+    fillRounded('#32a684e4', 5);
+    fillRounded('#5cd49ac8', 8);
+    // Subtle inner corner bridge fills for multi-tile acid lagoons
+    if (up && lt && !ul) { p('#1d6a5d', left, top, 4, 4); p('#113b37', left, top, 2, 2); }
+    if (up && rt && !ur) { p('#1d6a5d', left + 28, top, 4, 4); p('#113b37', left + 30, top, 2, 2); }
+    if (dn && lt && !dl) { p('#1d6a5d', left, top + 28, 4, 4); p('#113b37', left, top + 30, 2, 2); }
+    if (dn && rt && !dr) { p('#1d6a5d', left + 28, top + 28, 4, 4); p('#113b37', left + 30, top + 30, 2, 2); }
+    // Subtle specular liquid swirl bands & rising mutagenic bubbles
+    const h = (x * 29 + y * 17) & 63;
+    const swx = 6 + (h % 9);
+    const swy = 10 + ((h * 5) % 10);
+    p('#7ee89878', left + swx, top + swy, 9, 2);
+    p('#a8f68c55', left + swx + 2, top + swy, 5, 1);
+    const bx = 8 + ((h * 3) % 12);
+    const by = 7 + ((h * 7) % 12);
+    p('#247a69', left + bx - 1, top + by + 2, 7, 3);
+    p('#95f07ee0', left + bx, top + by, 5, 4);
+    p('#95f07ee0', left + bx + 1, top + by - 1, 3, 6);
+    p('#e6ffd0', left + bx + 1, top + by, 2, 2);
+    if ((x + y) % 2 === 0) {
+      const dx = 19 - (h % 8);
+      const dy = 19 - ((h * 5) % 8);
+      p('#aef88e', left + dx, top + dy, 3, 2);
+      p('#f2ffe0', left + dx, top + dy, 1, 1);
+    }
+    if (!rt && h % 3 === 0) {
+      p('#1d6a5dcc', left + 29, top + 11 + (h % 9), 3, 3);
+      p('#8ef082', left + 30, top + 12 + (h % 9), 1, 1);
+    }
+    if (!dn && h % 4 === 1) {
+      p('#1d6a5dcc', left + 10 + (h % 11), top + 29, 4, 3);
+      p('#8ef082', left + 11 + (h % 11), top + 30, 2, 1);
+    }
+    return;
+  }
+
   fillRounded('#194d47b0', 2);
   fillRounded('#277d6bd0', 4);
   fillRounded('#44ba95d8', 6);
@@ -272,6 +437,68 @@ function drawSlimeOverlay(p, x, y, slimeTiles, w) {
 
 function drawWarehouseProp(paint, kind, left, top, width, band, variantOverride) {
   const p = (c, x, y, w, h) => paint(c, left + x, top + y, w, h);
+  if (paint.ctx && labForgeActive() && typeof drawLabForgeGrounded === 'function') {
+    const groundBox = (cx, by, span, bh = 5) => {
+      const lx = Math.round(cx - span / 2);
+      p('rgba(8, 12, 16, 0.34)', lx + 2, by - Math.floor(bh / 2) + 1, span + 2, bh + 2);
+      p('rgba(6, 10, 14, 0.62)', lx, by - 2, span, 4);
+    };
+    const groundPoint = (px, py, fw = 10, fh = 3) => {
+      const lx = Math.round(px - fw / 2);
+      p('rgba(8, 12, 16, 0.32)', lx + 1, py - 1, fw + 2, fh + 2);
+      p('rgba(6, 10, 14, 0.64)', lx, py - 1, fw, fh);
+    };
+    const cx = width / 2;
+    const by = 30;
+    if (kind === 'drum') {
+      const tx = Math.floor(left / 32);
+      const ty = Math.floor(top / 32);
+      let h = Math.imul((tx + 19) ^ Math.imul(ty + 37, 0x9e3779b1), 0x85ebca6b);
+      h = (h ^ (h >>> 13)) >>> 0;
+      const variant = typeof variantOverride === 'number' ? variantOverride : h % 5;
+      const keys = ['lab_drum_yellow', 'lab_drum_tipped', 'lab_drum_sealed', 'lab_drum_corroded', 'lab_drum_canisters'];
+      const key = keys[variant % 5];
+      if (getLabForge(key)) {
+        if (variant === 1) {
+          // Tipped sideways barrel: shadow beneath barrel body + slight slime spill right
+          groundBox(cx - 2, by - 1, 26, 4);
+          p('#287a6a66', Math.round(cx + 2), by - 3, 14, 5);
+        } else {
+          groundBox(cx, by, 22, 4);
+        }
+        drawLabForgeGrounded(paint.ctx, key, left + cx, top + by);
+        return;
+      }
+    }
+    if (kind === 'cart' && getLabForge('lab_reagent_cart')) {
+      // Rolling stainless lab cart: cast underside shadow + exact caster wheel points (-20, +16)
+      p('rgba(8, 12, 16, 0.28)', Math.round(cx - 24), by - 5, 48, 5);
+      groundPoint(cx - 20, by, 10, 3);
+      groundPoint(cx + 16, by, 10, 3);
+      drawLabForgeGrounded(paint.ctx, 'lab_reagent_cart', left + cx, top + by);
+      return;
+    }
+    const propMap = {
+      scanner: ['lab_bench_scanner', 92],
+      vat: ['lab_vat_intact', 68],
+      'broken-vat': ['lab_vat_broken', 62],
+      rack: ['lab_reagent_rack', 102],
+      cage: width >= 90 ? ['lab_slime_cage', 96] : ['lab_slime_cage_sm', 70],
+      crate: ['lab_holox_crate', 64],
+    }[kind];
+    if (propMap && getLabForge(propMap[0])) {
+      groundBox(cx, by, propMap[1], 5);
+      // Subtle ambient floor glow under glowing bio-vats and broken acid vats
+      if (kind === 'vat') {
+        p('#38b49228', Math.round(cx - 32), by - 4, 30, 8);
+        p('#e874a424', Math.round(cx + 2), by - 4, 30, 8);
+      } else if (kind === 'broken-vat') {
+        p('#4cc89634', Math.round(cx - 30), by - 4, 60, 9);
+      }
+      drawLabForgeGrounded(paint.ctx, propMap[0], left + cx, top + by);
+      return;
+    }
+  }
   // Ground contact shadow
   p('#10151b99', 2, 24, width - 4, 6);
 
@@ -614,6 +841,14 @@ function drawWarehouseProp(paint, kind, left, top, width, band, variantOverride)
 }
 
 function drawDownShutter(p, left, top) {
+  if (p.ctx && labForgeActive() && getLabForge('lab_down_shutter')) {
+    // 2-tile wall-flush underground laboratory blast airlock shutter + oozing threshold shadow
+    p('#12171d', left, top + 3, 64, 29);
+    p('#243039', left, top + 4, 64, 28);
+    p('#38a88540', left + 8, top + 29, 48, 5);
+    drawLabForgeGrounded(p.ctx, 'lab_down_shutter', left + 32, top + 31);
+    return;
+  }
   // Underground Lab Blast Airlock Shutter to next lab level, pink-gold hazard bar + glowing green leak!
   p('#151b21', left - 2, top, 68, 32);
   p('#627582', left, top + 2, 64, 28);
@@ -643,8 +878,46 @@ function drawDownShutter(p, left, top) {
   p('#a2ef80', left + 18, top + 29, 28, 2);
 }
 
-function drawWarehouseZone(paint, zone) {
-  const { x, y, band, width, height, props } = zone;
+function drawWarehouseZoneFloor(paint, zone) {
+  // Permanent in-game art rule: NEVER draw artificial tinted zone boxes or preview frames on floors.
+  // For walled 1F/2F lab rooms, only render recessed stainless doorway threshold plates strictly inside open bulkhead portals.
+  if (labForgeActive()) {
+    if (zone.openPortals && zone.openPortals.length) {
+      for (const pt of zone.openPortals) {
+        const tx = pt.x * 32;
+        const ty = pt.y * 32;
+        const tw = pt.w * 32;
+        const th = pt.h * 32;
+        paint('#1f2831', tx, ty, tw, th);
+        if (pt.w > pt.h) {
+          paint('#3b4a56', tx, ty + 1, tw, 2);
+          paint('#13191f', tx, ty + th - 2, tw, 2);
+          for (let i = 4; i < tw - 4; i += 8) {
+            pBar(paint, tx + i, ty + 4, 4, 2, i % 16 === 4);
+            pBar(paint, tx + i, ty + th - 6, 4, 2, i % 16 === 4);
+          }
+          paint('#2b3640', tx + 4, ty + 9, tw - 8, th - 18);
+          paint('#4a5b68', tx + 8, ty + 15, tw - 16, 2);
+        } else {
+          paint('#3b4a56', tx + 1, ty, 2, th);
+          paint('#13191f', tx + tw - 2, ty, 2, th);
+          for (let i = 4; i < th - 4; i += 8) {
+            pBar(paint, tx + 4, ty + i, 2, 4, i % 16 === 4);
+            pBar(paint, tx + tw - 6, ty + i, 2, 4, i % 16 === 4);
+          }
+          paint('#2b3640', tx + 9, ty + 4, tw - 18, th - 8);
+          paint('#4a5b68', tx + 15, ty + 8, 2, th - 16);
+        }
+      }
+    }
+    return;
+  }
+  const inset = zone.walled ? 1 : 0;
+  const x = zone.x + inset;
+  const y = zone.y + inset;
+  const width = zone.width - inset * 2;
+  const height = zone.height - inset * 2;
+  const { band } = zone;
   const left = x * 32;
   const top = y * 32;
   paint(`${band}24`, left + 2, top + 2, width * 32 - 4, height * 32 - 4);
@@ -656,15 +929,49 @@ function drawWarehouseZone(paint, zone) {
     paint(`${band}80`, left + 4, top + t * 32 + 6, 2, 20);
     paint(`${band}80`, left + width * 32 - 6, top + t * 32 + 6, 2, 20);
   }
+}
+
+function drawWarehouseZoneProps(paint, zone) {
+  const { x, y, band, props } = zone;
+  const left = x * 32;
+  const top = y * 32;
   for (const [kind, dx, dy, span] of props) {
     drawWarehouseProp(paint, kind, left + dx * 32, top + dy * 32, span * 32, band);
   }
+}
+
+function drawWarehouseZone(paint, zone) {
+  drawWarehouseZoneFloor(paint, zone);
+  drawWarehouseZoneProps(paint, zone);
 }
 
 function drawRunePedestal(paint, cx, cy) {
   const left = cx * 32;
   const top = cy * 32;
   const p = (c, x, y, w, h) => paint(c, left + x, top + y, w, h);
+  if (paint.ctx && labForgeActive() && getLabForge('lab_rune_pedestal')) {
+    const ctx = paint.ctx;
+    // Soft luminous radial tri-reagent floor aura beneath Koyori's Reagent Rune
+    const gx = left + 16;
+    const gy = top + 18;
+    const rad = ctx.createRadialGradient(gx, gy, 4, gx, gy, 54);
+    rad.addColorStop(0, 'rgba(116, 236, 176, 0.34)');
+    rad.addColorStop(0.45, 'rgba(232, 124, 168, 0.22)');
+    rad.addColorStop(1, 'rgba(232, 124, 168, 0)');
+    ctx.fillStyle = rad;
+    ctx.fillRect(left - 44, top - 40, 120, 116);
+    // Crisp recessed octagonal brass-ring floor seal & grounded base shadow
+    p('#171e25', -6, -2, 44, 38);
+    p('#323d48', -4, 0, 40, 34);
+    p('#c8a25078', -2, 2, 36, 1);
+    p('#c8a25078', -2, 31, 36, 1);
+    p('#e06c9c78', -2, 2, 1, 30);
+    p('#e06c9c78', 33, 2, 1, 30);
+    p('rgba(6, 10, 14, 0.45)', 0, 24, 34, 8);
+    p('rgba(4, 8, 12, 0.68)', 2, 26, 28, 5);
+    drawLabForgeGrounded(ctx, 'lab_rune_pedestal', left + 16, top + 30);
+    return;
+  }
   // Radiant tri-reagent floor halo under Koyori's Reagent Rune
   p('#e87ca828', -14, -10, 60, 52);
   p('#52c49e30', -6, -4, 44, 40);
@@ -700,6 +1007,14 @@ function drawVaultDoor(paint, x, y) {
   const left = x * 32;
   const top = y * 32;
   const p = (c, ox, oy, w, h) => paint(c, left + ox, top + oy, w, h);
+  if (paint.ctx && labForgeActive() && getLabForge('lab_vault_door')) {
+    p('#12171d', 0, 0, 64, 32);
+    // Soft warm-gold & emerald threshold glow on floor directly south of 3F Rune Vault blast gate
+    p('rgba(214, 174, 84, 0.18)', 4, 30, 56, 7);
+    p('rgba(82, 196, 158, 0.24)', 14, 31, 36, 4);
+    drawLabForgeGrounded(paint.ctx, 'lab_vault_door', left + 32, top + 32);
+    return;
+  }
   // 2-tile golden & Koyori-pink reinforced blast gate leading into the 3F Core Rune Vault
   p('#171e24', 0, 2, 64, 28);
   p('#cfa046', 1, 3, 62, 3);
@@ -753,15 +1068,17 @@ function drawFinalSiloFloor(paint, map) {
     }
   }
 
-  // 2. Concentric containment guide track around the inner moat promenade
-  const px = (arena.x - 3) * 32;
-  const py = (arena.y - 3) * 32;
-  const pw = (arena.width + 6) * 32;
-  const ph = (arena.height + 6) * 32;
-  paint('#e06c9c3a', px, py, pw, 2);
-  paint('#e06c9c3a', px, py + ph - 2, pw, 2);
-  paint('#e06c9c3a', px, py, 2, ph);
-  paint('#e06c9c3a', px + pw - 2, py, 2, ph);
+  // 2. Skip artificial floating outer promenade box in forge mode (keep clean continuous 3F silo concrete)
+  if (!labForgeActive()) {
+    const px = (arena.x - 3) * 32;
+    const py = (arena.y - 3) * 32;
+    const pw = (arena.width + 6) * 32;
+    const ph = (arena.height + 6) * 32;
+    paint('#e06c9c3a', px, py, pw, 2);
+    paint('#e06c9c3a', px, py + ph - 2, pw, 2);
+    paint('#e06c9c3a', px, py, 2, ph);
+    paint('#e06c9c3a', px + pw - 2, py, 2, ph);
+  }
 
   // 3. Reinforced hazard blast thresholds on all 4 cardinal portals into the Central Core Arena
   for (const pt of portals) {
@@ -799,8 +1116,12 @@ function drawWarehouse(context, map, zones, wallDecorations, extras, stairsUp) {
     context.fillStyle = color;
     context.fillRect(x, y, width, height);
   };
+  paint.ctx = context;
+  const useForge = labForgeActive();
   context.imageSmoothingEnabled = false;
   paint('#12171d', 0, 0, w * size, h * size);
+
+  const wallDecorKeys = new Set(wallDecorations.map(d => d.y * w + d.x));
 
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
@@ -809,8 +1130,41 @@ function drawWarehouse(context, map, zones, wallDecorations, extras, stairsUp) {
       const k = y * w + x;
       if (floor(x, y)) {
         drawFloorTile(paint, left, top, x, y, grates.has(k));
+        if (useForge) {
+          // 6px North & West wall ambient-occlusion drop shadows grounding every room & corridor
+          if (!floor(x, y - 1)) {
+            paint('rgba(8, 12, 16, 0.42)', left, top, 32, 3);
+            paint('rgba(8, 12, 16, 0.18)', left, top + 3, 32, 4);
+          }
+          if (!floor(x - 1, y)) {
+            paint('rgba(8, 12, 16, 0.28)', left, top, 3, 32);
+            paint('rgba(8, 12, 16, 0.12)', left + 3, top, 3, 32);
+          }
+        }
       } else if (floor(x, y + 1)) {
-        drawWallTile(paint, left, top, oozeWalls.has(k), (x * 37 + y * 17) & 255);
+        drawWallTile(paint, left, top, oozeWalls.has(k) && !(useForge && wallDecorKeys.has(k)), (x * 37 + y * 17) & 255);
+      } else if (useForge) {
+        // Beveled metallic parapet cap along exposed N/W/E wall edges bordering walkable floor
+        const fn = floor(x, y - 1);
+        const fw = floor(x - 1, y);
+        const fe = floor(x + 1, y);
+        if (fn || fw || fe) {
+          if (fn) {
+            paint('#2a3640', left, top, size, 4);
+            paint('#748996', left, top, size, 1);
+            paint('#495c68', left, top + 1, size, 2);
+          }
+          if (fw) {
+            paint('#2a3640', left, top, 4, size);
+            paint('#748996', left, top, 1, size);
+            paint('#495c68', left + 1, top, 2, size);
+          }
+          if (fe) {
+            paint('#2a3640', left + 28, top, 4, size);
+            paint('#748996', left + 31, top, 1, size);
+            paint('#495c68', left + 29, top, 2, size);
+          }
+        }
       } else if (floor(x - 1, y) || floor(x + 1, y)) {
         if (floor(x - 1, y)) {
           paint('#3a4852', left, top, 3, size);
@@ -825,6 +1179,8 @@ function drawWarehouse(context, map, zones, wallDecorations, extras, stairsUp) {
   }
 
   if (map.siloRing) drawFinalSiloFloor(paint, map);
+  // Draw grounded zone work-bay mats BEFORE acid puddles so toxic slime glows identically bright everywhere!
+  for (const zone of zones) drawWarehouseZoneFloor(paint, zone);
 
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
@@ -833,8 +1189,28 @@ function drawWarehouse(context, map, zones, wallDecorations, extras, stairsUp) {
     }
   }
 
-  for (const { sprite, x, y } of wallDecorations) context.drawImage(sprite, x * size, y * size);
-  for (const zone of zones) drawWarehouseZone(paint, zone);
+  for (const { id, sprite, x, y } of wallDecorations) {
+    const forgeKey = `lab_wall_${id}`;
+    if (useForge && getLabForge(forgeKey)) {
+      const img = getLabForge(forgeKey);
+      const hasLeftWall = !floor(x - 1, y) && floor(x - 1, y + 1);
+      const hasRightWall = !floor(x + 1, y) && floor(x + 1, y + 1);
+      if (img.naturalWidth > 32 && (!hasLeftWall || !hasRightWall)) {
+        // Clip wide wall pipe cleanly to the wall face when perched on an outer corner
+        context.save();
+        context.beginPath();
+        context.rect(hasLeftWall ? x * size - 6 : x * size, y * size + 4, (hasLeftWall ? 6 : 0) + size + (hasRightWall ? 6 : 0), 28);
+        context.clip();
+        drawLabForgeCentered(context, forgeKey, x * size, y * size + 5, 32, 22);
+        context.restore();
+      } else {
+        drawLabForgeCentered(context, forgeKey, x * size, y * size + 5, 32, 22);
+      }
+    } else {
+      context.drawImage(sprite, x * size, y * size);
+    }
+  }
+  for (const zone of zones) drawWarehouseZoneProps(paint, zone);
   for (const prop of looseProps) {
     drawWarehouseProp(paint, prop.kind, prop.x * size, prop.y * size, prop.span * size, prop.band);
   }
