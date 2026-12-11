@@ -1,6 +1,6 @@
-// Houshou Shipwreck Coast 16-bit Renderer (호쇼 난파 해변 1-3층 · DCSS Shoals equivalent)
+// Houshou Shipwreck Coast 16-bit Renderer (호쇼 난파 해변 1-3층 · DCSS 0.34.1 Shoals equivalent)
 // Uses shared HoloWater (lagoon theme), seamless 128x128 coastal sand, weathered boardwalk planks,
-// stratified coastal sea-stack rock cliffs, Low/High Tide toggle, and 18 pure-1x Astra sprites.
+// stratified coastal sea-stack rock cliffs, authentic DCSS Low(-18)/High(+25) Tide toggle, and 22 pure-1x Astra sprites.
 (() => {
   const view = document.querySelector('canvas');
   const layer = document.createElement('canvas');
@@ -49,7 +49,7 @@
     const img = ctx.createImageData(S, S);
     const data = img.data;
     const ramp = wet
-      ? [[160, 141, 106], [170, 150, 114], [180, 159, 122], [190, 169, 130]]
+      ? [[169, 148, 111], [179, 158, 119], [190, 168, 128], [200, 178, 138]]
       : [[184, 161, 119], [195, 172, 129], [206, 183, 139], [216, 194, 150]];
     const TAU = Math.PI * 2;
     for (let y = 0; y < S; y++) {
@@ -73,7 +73,7 @@
 
   function effAt(x, y) {
     if (x < 0 || y < 0 || x >= map.w || y >= map.h) return HoshoShoals.DEEP;
-    return HoshoShoals.effectiveTile(map.cells[y * map.w + x], tide);
+    return HoshoShoals.tileAt(map, x, y, tide);
   }
 
   function waterNeighborKind(x, y) {
@@ -84,11 +84,39 @@
     return 'land';
   }
 
+  function isIntertidalSand(x, y) {
+    if (tide !== 'low' || !map.intertidal) return false;
+    if (x < 0 || y < 0 || x >= map.w || y >= map.h) return false;
+    return effAt(x, y) === HoshoShoals.SAND && map.intertidal[y * map.w + x] === 1;
+  }
+
   function drawSandTile(x, y, wet) {
     const px = x * tile, py = y * tile;
     const sheet = getSandSheet(wet);
     const sx = ((x & 3) * 32), sy = ((y & 3) * 32);
     paint.drawImage(sheet, sx, sy, 32, 32, px, py, 32, 32);
+
+    // Soft organic 16-bit feathered edge where dry sand meets damp intertidal sand (ZERO hard 32px seams!)
+    if (!wet && tide === 'low') {
+      const feather = 'rgba(154, 132, 96, 0.24)';
+      const feather2 = 'rgba(154, 132, 96, 0.12)';
+      if (isIntertidalSand(x, y - 1)) {
+        box(feather, px, py, 32, 2);
+        box(feather2, px, py + 2, 32, 3);
+      }
+      if (isIntertidalSand(x, y + 1)) {
+        box(feather, px, py + 30, 32, 2);
+        box(feather2, px, py + 27, 32, 3);
+      }
+      if (isIntertidalSand(x - 1, y)) {
+        box(feather, px, py, 2, 32);
+        box(feather2, px + 2, py, 3, 32);
+      }
+      if (isIntertidalSand(x + 1, y)) {
+        box(feather, px + 30, py, 2, 32);
+        box(feather2, px + 27, py, 3, 32);
+      }
+    }
 
     // Subtle damp shoreline border where sand touches water
     const wn = effAt(x, y - 1) <= HoshoShoals.SHALLOW;
@@ -337,18 +365,26 @@
     }
   }
 
-  function drawGroundedShadow(cx, bottomY, imgW, segs, inWater = false) {
+  function drawGroundedShadow(cx, bottomY, imgW, segs, surface = 'sand') {
     const left = Math.round(cx - imgW / 2);
-    const outer = inWater ? 'rgba(6, 26, 40, 0.34)' : 'rgba(34, 24, 16, 0.28)';
-    const inner = inWater ? 'rgba(4, 18, 30, 0.50)' : 'rgba(26, 18, 12, 0.46)';
+    const outer = surface === 'water'
+      ? 'rgba(6, 26, 40, 0.36)'
+      : surface === 'deck'
+        ? 'rgba(14, 8, 5, 0.44)'
+        : 'rgba(34, 24, 14, 0.34)';
+    const inner = surface === 'water'
+      ? 'rgba(4, 18, 30, 0.54)'
+      : surface === 'deck'
+        ? 'rgba(8, 4, 2, 0.72)'
+        : 'rgba(24, 16, 10, 0.58)';
     for (const [x0, x1] of segs) {
       const fw = Math.max(4, x1 - x0 + 1);
-      box(outer, left + x0 - 1, bottomY - 2, fw + 2, 5);
-      box(inner, left + x0, bottomY - 1, fw, 3);
+      box(outer, left + x0 - 2, bottomY - 3, fw + 4, 6);
+      box(inner, left + x0 - 1, bottomY - 2, fw + 2, 4);
     }
   }
 
-  // Exact pixel-measured foot contact segments from cast_shoals_forge.py
+  // Exact pixel-measured foot contact segments from cast_shoals_forge.py (22 sprites!)
   const FORGE_SPECS = {
     pirate_ship_bow:   { key: 'shoals_pirate_ship_bow',   foot: [[8, 64]], by: 56, spanW: 3 },
     pirate_ship_stern: { key: 'shoals_pirate_ship_stern', foot: [[16, 62]], by: 58, spanW: 3, glow: 'rgba(255, 206, 118, 0.26)', glowY: -40, glowR: 44 },
@@ -356,12 +392,16 @@
     rune_shrine:       { key: 'shoals_rune_shrine',       foot: [[2, 63]], by: 30, spanW: 1, runeAura: true },
     palm_tree:         { key: 'shoals_palm_tree',         foot: [[18, 34]], by: 30, spanW: 2 },
     pirate_hut:        { key: 'shoals_pirate_hut',        foot: [[5, 52]], by: 54, spanW: 2, glow: 'rgba(255, 198, 108, 0.24)', glowY: -18, glowR: 26 },
-    cannon:            { key: 'shoals_cannon',            foot: [[10, 38]], by: 30, spanW: 1 },
+    cannon:            { key: 'shoals_cannon',            foot: [[5, 12], [27, 34], [38, 47]], by: 30, spanW: 1 },
     treasure_chest:    { key: 'shoals_treasure_chest',    foot: [[1, 37]], by: 30, spanW: 1, glow: 'rgba(255, 218, 116, 0.22)', glowY: -16, glowR: 24 },
     anchor:            { key: 'shoals_anchor',            foot: [[12, 31]], by: 30, spanW: 1 },
     rum_barrels:       { key: 'shoals_rum_barrels',       foot: [[3, 36]], by: 30, spanW: 1 },
     parasol:           { key: 'shoals_parasol',           foot: [[17, 32]], by: 30, spanW: 1 },
-    captain_flag:      { key: 'shoals_captain_flag',      foot: [[2, 16]], by: 30, spanW: 1 },
+    captain_flag:      { key: 'shoals_captain_flag',      foot: [[0, 11]], by: 30, spanW: 1 },
+    marine_helm:       { key: 'shoals_marine_helm',       foot: [[5, 29]], by: 30, spanW: 1 },
+    dokuro_statue:     { key: 'shoals_dokuro_statue',     foot: [[0, 33]], by: 30, spanW: 1 },
+    marine_easel:      { key: 'shoals_marine_easel',      foot: [[0, 5], [13, 17], [23, 50]], by: 30, spanW: 1 },
+    dokuro_sandcastle: { key: 'shoals_dokuro_sandcastle', foot: [[0, 58]], by: 30, spanW: 2 },
     coral_pink:        { key: 'shoals_coral_pink',        foot: [[6, 27]], by: 29, spanW: 1, waterRipple: true },
     coral_teal:        { key: 'shoals_coral_teal',        foot: [[2, 28]], by: 29, spanW: 1, waterRipple: true },
     rowboat:           { key: 'shoals_rowboat',           foot: [[8, 42]], by: 30, spanW: 2 },
@@ -408,6 +448,17 @@
     }
     if (p.kind === 'coral_pink' || p.kind === 'coral_teal') {
       box(p.kind === 'coral_pink' ? '#e07a88' : '#40b8b0', x + 6, y + 8, 20, 18);
+      return;
+    }
+    if (p.kind === 'dokuro_sandcastle') {
+      box('#d6b984', x + 6, y + 8, 52, 20);
+      box('#f0ece0', x + 24, y + 4, 16, 12);
+      box('#b82830', x + 30, y - 4, 8, 6);
+      return;
+    }
+    if (p.kind === 'marine_helm' || p.kind === 'dokuro_statue' || p.kind === 'marine_easel') {
+      box('#7a242c', x + 6, y + 6, 20, 22);
+      box('#e2b85c', x + 10, y + 4, 12, 8);
       return;
     }
     if (p.kind === 'buoy') {
@@ -464,9 +515,10 @@
       paint.fill();
     }
 
-    // Pixel-measured 2-layer grounded shadow
+    // Pixel-measured 2-layer grounded shadow (heavier contact occlusion on wood deck planks!)
     const footSegs = spec.foot || [[3, Math.max(4, im.naturalWidth - 4)]];
-    drawGroundedShadow(cx, by, im.naturalWidth, footSegs, inWater);
+    const surface = inWater ? 'water' : (cellEff === HoshoShoals.DECK ? 'deck' : 'sand');
+    drawGroundedShadow(cx, by, im.naturalWidth, footSegs, surface);
 
     // Draw pure-1x sprite!
     drawShoalsForgeGrounded(paint, spec.key, cx, by);
@@ -490,11 +542,11 @@
     layer.height = map.h * tile;
     paint.imageSmoothingEnabled = false;
 
-    // 1. Render base terrain (HoloWater lagoon deep/shallow + matte sand + weathered deck + sea-stack cliffs)
+    // 1. Render base terrain (HoloWater lagoon deep/shallow + matte/intertidal sand + weathered deck + cliffs + hulls)
     for (let y = 0; y < map.h; y++) {
       for (let x = 0; x < map.w; x++) {
-        const raw = map.cells[y * map.w + x];
-        const eff = HoshoShoals.effectiveTile(raw, tide);
+        const idx = y * map.w + x;
+        const eff = effAt(x, y);
         const px = x * tile, py = y * tile;
         if (eff === HoshoShoals.DEEP || eff === HoshoShoals.SHALLOW) {
           const neighbors = {
@@ -513,7 +565,8 @@
             box(eff === HoshoShoals.SHALLOW ? '#2e90ae' : '#0e2c4a', px, py, 32, 32);
           }
         } else if (eff === HoshoShoals.SAND) {
-          drawSandTile(x, y, raw === HoshoShoals.TIDAL_SAND);
+          const isIntertidal = tide === 'low' && map.intertidal && map.intertidal[idx] === 1;
+          drawSandTile(x, y, isIntertidal);
         } else if (eff === HoshoShoals.DECK) {
           drawDeckTile(x, y);
         } else if (eff === HoshoShoals.ROCK) {
@@ -573,8 +626,8 @@
     fortressBtn.hidden = level !== 3;
     tideBtn.dataset.tide = tide;
     tideBtn.textContent = tide === 'low'
-      ? '조수: 썰물 (Low Tide · 모래톱 개방)'
-      : '조수: 밀물 (High Tide · 지름길 침수)';
+      ? '조수: 썰물 (Low Tide -18 · 모래톱 드러남)'
+      : '조수: 밀물 (High Tide +25 · 해안 모래 침수)';
     const forgeCnt = Object.keys(window.SHOALS_FORGE_LOADED_MAP || {}).length;
     const modeTag = window.SHOALS_FORGE_ENABLED === false
       ? '코드 폴백'
@@ -585,8 +638,10 @@
       '3층 난파선 구역 6곳 · 룬 난파선 탐색 (Shoals:4)',
     ][level - 1];
     const v = map.validation;
+    const sandNow = tide === 'low' ? v.lowSandCount : v.highSandCount;
+    const shallowNow = tide === 'low' ? v.lowShallowCount : v.highShallowCount;
     statusEl.textContent =
-      `호쇼 난파 해변 (돌죽 여울 / Shoals 대응) · ${sub} · ${tide === 'low' ? '썰물' : '밀물'} (통행칸 ${tide === 'low' ? v.lowReach : v.highReach}) · ${modeTag} · 지도 클릭으로 2배 확대`;
+      `호쇼 난파 해변 (돌죽 0.34.1 여울 / Shoals 높이맵 대응) · ${sub} · ${tide === 'low' ? '썰물(-18)' : '밀물(+25)'} (모래 ${sandNow} · 얕은물 ${shallowNow} · 조간대 ${v.intertidalCount}칸) · ${modeTag} · 지도 클릭으로 2배 확대`;
   }
 
   function generate() {

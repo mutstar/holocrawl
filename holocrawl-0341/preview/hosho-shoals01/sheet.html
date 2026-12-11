@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<title>호쇼 난파 해변 (돌죽 여울 / Shoals 대응) · 순정 1× 시트 (18종)</title>
+<title>호쇼 난파 해변 (돌죽 여울 / Shoals 대응) · 순정 1× 시트 (22종)</title>
 <style>
   *{box-sizing:border-box}
   body{margin:0;background:#0a1c2e;color:#eef2f6;font:14px/1.5 system-ui,sans-serif}
@@ -21,7 +21,7 @@
 </style>
 <main>
   <header>
-    <h1>호쇼 난파 해변 (돌죽 여울 / Shoals 대응) · Astra 순정 1× 18종 시트</h1>
+    <h1>호쇼 난파 해변 (돌죽 여울 / Shoals 대응) · Astra 순정 1× 22종 시트</h1>
     <a href="index.html">해변 미리보기로 돌아가기</a>
   </header>
   <section class="grid" id="grid"></section>
@@ -34,12 +34,16 @@ const ITEMS = [
   ['shoals_rune_shrine', '파도의 룬 제단 (3층 목표)', false],
   ['shoals_palm_tree', '열대 야자수 (2칸)', false],
   ['shoals_pirate_hut', '해적 표류목 오두막 (2칸)', false],
-  ['shoals_cannon', '해적 함포 & 포탄', false],
+  ['shoals_cannon', '호쇼 함포 & 포탄 (수평 접지)', false],
   ['shoals_treasure_chest', '열린 보물 상자', false],
   ['shoals_anchor', '녹슨 대형 닻', false],
   ['shoals_rum_barrels', '해적 럼주통 & 상자', false],
   ['shoals_parasol', '썸머 해변 파라솔', false],
-  ['shoals_captain_flag', '호쇼 해적단 깃발', false],
+  ['shoals_captain_flag', '센쵸 도쿠로군 깃발 (컴팩트)', false],
+  ['shoals_marine_helm', '센쵸 조타륜 & 해적 선장 모자', false],
+  ['shoals_dokuro_statue', '도쿠로군 마스코트 석상', false],
+  ['shoals_marine_easel', '센쵸 스케치 이젤 & 선장 코트', false],
+  ['shoals_dokuro_sandcastle', '도쿠로군 썸머 모래성 (2칸)', false],
   ['shoals_coral_pink', '분홍 산호초 암초', true],
   ['shoals_coral_teal', '청록 산호·불가사리 암초', true],
   ['shoals_rowboat', '좌초된 노 젓는 보트 (2칸)', false],
@@ -56,7 +60,7 @@ for (const [name, title, onWater] of ITEMS) {
   stage.className = 'stage' + (onWater ? ' water' : '');
   const img = document.createElement('img');
   img.alt = title;
-  img.src = `assets/forge/${name}.png?v=1`;
+  img.src = `assets/forge/${name}.png?v=2`;
   const label = document.createElement('div');
   label.className = 'label';
   label.textContent = title;

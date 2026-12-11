@@ -23,6 +23,10 @@
     'shoals_buoy',
     'shoals_driftwood',
     'shoals_lantern_post',
+    'shoals_marine_helm',
+    'shoals_dokuro_statue',
+    'shoals_marine_easel',
+    'shoals_dokuro_sandcastle',
   ];
 
   const loaded = {};
@@ -41,7 +45,7 @@
               resolve();
             };
             img.onerror = () => resolve();
-            img.src = `${baseUrl}assets/forge/${name}.png?v=1`;
+            img.src = `${baseUrl}assets/forge/${name}.png?v=2`;
           })
       )
     ).then(() => loaded);
