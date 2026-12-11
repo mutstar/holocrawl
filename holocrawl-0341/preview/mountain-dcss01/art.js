@@ -547,12 +547,16 @@ function drawGen0FaceMonument(ctx, gx, gy) {
     const sx = 16 + i * 31;
     const gxGlow = left + sx + 3.5;
     const gyGlow = top + 24;
-    const g = ctx.createRadialGradient(gxGlow, gyGlow, 2, gxGlow, gyGlow - 10, 22);
-    g.addColorStop(0, 'rgba(255, 238, 178, 0.24)');
-    g.addColorStop(0.55, 'rgba(255, 220, 145, 0.08)');
-    g.addColorStop(1, 'rgba(255, 220, 145, 0)');
-    ctx.fillStyle = g;
-    ctx.fillRect(gxGlow - 22, gyGlow - 32, 44, 42);
+    if (typeof HoloPixelLight !== 'undefined') {
+      HoloPixelLight.drawGlow(ctx, gxGlow, gyGlow - 6, 22, 22, ['rgba(255, 238, 178, 0.24)', 'rgba(255, 220, 145, 0.08)'], { clipRect: [gxGlow - 22, gyGlow - 32, 44, 42] });
+    } else {
+      const g = ctx.createRadialGradient(gxGlow, gyGlow, 2, gxGlow, gyGlow - 10, 22);
+      g.addColorStop(0, 'rgba(255, 238, 178, 0.24)');
+      g.addColorStop(0.55, 'rgba(255, 220, 145, 0.08)');
+      g.addColorStop(1, 'rgba(255, 220, 145, 0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(gxGlow - 22, gyGlow - 32, 44, 42);
+    }
     p('#1c0e0b66', sx - 1, 35, 9, 3);
     p('#12151a', sx, 30, 7, 6);
     p('#2c333d', sx + 1, 31, 5, 4);
@@ -621,12 +625,16 @@ function drawMountainParkGate(ctx, gx, gy, doorsOpen) {
     // Soft warm amber radial glows on the twin iron pier lanterns (x=21, y=42 and x=89, y=42 inside 110x61)
     for (const lx of [dx + 21, dx + img.naturalWidth - 21]) {
       const ly = dy + 41;
-      const g = ctx.createRadialGradient(lx, ly, 1, lx, ly, 13);
-      g.addColorStop(0, 'rgba(255, 210, 118, 0.34)');
-      g.addColorStop(0.55, 'rgba(255, 185, 92, 0.10)');
-      g.addColorStop(1, 'rgba(255, 185, 92, 0)');
-      ctx.fillStyle = g;
-      ctx.fillRect(lx - 13, ly - 13, 26, 26);
+      if (typeof HoloPixelLight !== 'undefined') {
+        HoloPixelLight.drawGlow(ctx, lx, ly, 13, 13, ['rgba(255, 210, 118, 0.34)', 'rgba(255, 185, 92, 0.10)']);
+      } else {
+        const g = ctx.createRadialGradient(lx, ly, 1, lx, ly, 13);
+        g.addColorStop(0, 'rgba(255, 210, 118, 0.34)');
+        g.addColorStop(0.55, 'rgba(255, 185, 92, 0.10)');
+        g.addColorStop(1, 'rgba(255, 185, 92, 0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(lx - 13, ly - 13, 26, 26);
+      }
     }
     if (doorsOpen) {
       // Pixel-exact recessed open park gate aligned to pure-1x park_gate.png (110x61) doorway x=35..74, y=28..59
@@ -792,12 +800,16 @@ function drawMountainProp(ctx, kind, gx, gy, spanW = 1) {
     if (spec.glow) {
       const gxGlow = dx + Math.round(img.naturalWidth * spec.glow.ox);
       const gyGlow = dy + spec.glow.oy;
-      const g = ctx.createRadialGradient(gxGlow, gyGlow, 2, gxGlow, gyGlow, spec.glow.r);
-      g.addColorStop(0, spec.glow.c0);
-      g.addColorStop(0.55, spec.glow.c1);
-      g.addColorStop(1, 'rgba(255, 190, 96, 0)');
-      ctx.fillStyle = g;
-      ctx.fillRect(gxGlow - spec.glow.r, gyGlow - spec.glow.r, spec.glow.r * 2, spec.glow.r * 2);
+      if (typeof HoloPixelLight !== 'undefined') {
+        HoloPixelLight.drawGlow(ctx, gxGlow, gyGlow, spec.glow.r, spec.glow.r, [spec.glow.c0, spec.glow.c1]);
+      } else {
+        const g = ctx.createRadialGradient(gxGlow, gyGlow, 2, gxGlow, gyGlow, spec.glow.r);
+        g.addColorStop(0, spec.glow.c0);
+        g.addColorStop(0.55, spec.glow.c1);
+        g.addColorStop(1, 'rgba(255, 190, 96, 0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(gxGlow - spec.glow.r, gyGlow - spec.glow.r, spec.glow.r * 2, spec.glow.r * 2);
+      }
     }
     ctx.drawImage(img, dx, dy);
     ctx.restore();

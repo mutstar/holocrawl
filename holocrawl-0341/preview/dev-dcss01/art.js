@@ -94,6 +94,10 @@ function drawDevShadowEllipse(ctx, cx, cy, rx, ry, alpha = 0.32) {
 }
 
 function drawDevGlow(ctx, cx, cy, radius, innerCol, midCol) {
+  if (typeof HoloPixelLight !== 'undefined') {
+    HoloPixelLight.drawGlow(ctx, cx, cy, radius, radius, [innerCol, midCol]);
+    return;
+  }
   ctx.save();
   const g = ctx.createRadialGradient(cx, cy, 1, cx, cy, radius);
   g.addColorStop(0, innerCol);

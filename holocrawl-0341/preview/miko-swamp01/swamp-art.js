@@ -702,11 +702,15 @@
     }
     if (p.kind === 'rune_shrine') {
       const cx = x + 16, cy = y + 12;
-      const g = paint.createRadialGradient(cx, cy, 4, cx, cy, 40);
-      g.addColorStop(0, 'rgba(148, 224, 186, 0.45)');
-      g.addColorStop(1, 'rgba(0,0,0,0)');
-      paint.fillStyle = g;
-      paint.beginPath(); paint.arc(cx, cy, 40, 0, Math.PI * 2); paint.fill();
+      if (typeof HoloPixelLight !== 'undefined') {
+        HoloPixelLight.drawGlow(paint, cx, cy, 40, 40, ['rgba(148, 224, 186, 0.45)']);
+      } else {
+        const g = paint.createRadialGradient(cx, cy, 4, cx, cy, 40);
+        g.addColorStop(0, 'rgba(148, 224, 186, 0.45)');
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        paint.fillStyle = g;
+        paint.beginPath(); paint.arc(cx, cy, 40, 0, Math.PI * 2); paint.fill();
+      }
       box('#6e7068', cx - 16, y + 6, 32, 20);
       box('#88d8b0', cx - 6, y - 6, 12, 12);
       return;
@@ -758,15 +762,23 @@
 
     // 3F Submerged Shrine Rune Pedestal misty pale-jade & muted sakura-gold aura (draft rune!)
     if (spec.runeAura) {
-      const aura = paint.createRadialGradient(cx, by - 32, 4, cx, by - 30, 68);
-      aura.addColorStop(0, 'rgba(166, 232, 198, 0.46)');
-      aura.addColorStop(0.38, 'rgba(124, 184, 158, 0.24)');
-      aura.addColorStop(0.72, 'rgba(196, 154, 162, 0.12)');
-      aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      paint.fillStyle = aura;
-      paint.beginPath();
-      paint.arc(cx, by - 30, 68, 0, Math.PI * 2);
-      paint.fill();
+      if (typeof HoloPixelLight !== 'undefined') {
+        HoloPixelLight.drawGlow(paint, cx, by - 30, 68, 68, [
+          'rgba(166, 232, 198, 0.46)',
+          'rgba(124, 184, 158, 0.24)',
+          'rgba(196, 154, 162, 0.12)',
+        ]);
+      } else {
+        const aura = paint.createRadialGradient(cx, by - 32, 4, cx, by - 30, 68);
+        aura.addColorStop(0, 'rgba(166, 232, 198, 0.46)');
+        aura.addColorStop(0.38, 'rgba(124, 184, 158, 0.24)');
+        aura.addColorStop(0.72, 'rgba(196, 154, 162, 0.12)');
+        aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        paint.fillStyle = aura;
+        paint.beginPath();
+        paint.arc(cx, by - 30, 68, 0, Math.PI * 2);
+        paint.fill();
+      }
     }
 
     const footSegs = spec.foot || [[3, Math.max(4, im.naturalWidth - 4)]];
@@ -776,13 +788,17 @@
     if (spec.glow) {
       const gy = by + (spec.glowY || -24);
       const gr = spec.glowR || 26;
-      const rad = paint.createRadialGradient(cx, gy, 2, cx, gy, gr);
-      rad.addColorStop(0, spec.glow);
-      rad.addColorStop(1, 'rgba(0,0,0,0)');
-      paint.fillStyle = rad;
-      paint.beginPath();
-      paint.arc(cx, gy, gr, 0, Math.PI * 2);
-      paint.fill();
+      if (typeof HoloPixelLight !== 'undefined') {
+        HoloPixelLight.drawGlow(paint, cx, gy, gr, gr, [spec.glow]);
+      } else {
+        const rad = paint.createRadialGradient(cx, gy, 2, cx, gy, gr);
+        rad.addColorStop(0, spec.glow);
+        rad.addColorStop(1, 'rgba(0,0,0,0)');
+        paint.fillStyle = rad;
+        paint.beginPath();
+        paint.arc(cx, gy, gr, 0, Math.PI * 2);
+        paint.fill();
+      }
     }
   }
 
@@ -859,14 +875,21 @@
       const mx = (m.x + 0.5) * tile;
       const my = (m.y + 0.5) * tile;
       const mr = m.r * tile;
-      const grad = paint.createRadialGradient(mx, my, mr * 0.1, mx, my, mr);
-      grad.addColorStop(0, 'rgba(186, 204, 196, 0.11)');
-      grad.addColorStop(0.55, 'rgba(174, 192, 186, 0.05)');
-      grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      paint.fillStyle = grad;
-      paint.beginPath();
-      paint.arc(mx, my, mr, 0, Math.PI * 2);
-      paint.fill();
+      if (typeof HoloPixelLight !== 'undefined') {
+        HoloPixelLight.drawMist(paint, mx, my, mr, mr, [
+          'rgba(186, 204, 196, 0.11)',
+          'rgba(174, 192, 186, 0.05)',
+        ]);
+      } else {
+        const grad = paint.createRadialGradient(mx, my, mr * 0.1, mx, my, mr);
+        grad.addColorStop(0, 'rgba(186, 204, 196, 0.11)');
+        grad.addColorStop(0.55, 'rgba(174, 192, 186, 0.05)');
+        grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        paint.fillStyle = grad;
+        paint.beginPath();
+        paint.arc(mx, my, mr, 0, Math.PI * 2);
+        paint.fill();
+      }
     }
   }
 

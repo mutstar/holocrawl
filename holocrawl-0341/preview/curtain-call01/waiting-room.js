@@ -230,14 +230,18 @@ function drawCueLampAt(gx, gy, damaged) {
       if (!hasLeftWall && !hasRightWall && img.naturalWidth > 34) return;
       const shiftX = (!hasLeftWall && hasRightWall) ? 4 : (hasLeftWall && !hasRightWall) ? -4 : 0;
       if (!damaged) {
-        const rad = ctx.createRadialGradient(left + 16 + shiftX, top + 16, 3, left + 16 + shiftX, top + 16, 28);
-        rad.addColorStop(0, 'rgba(255, 206, 118, 0.28)');
-        rad.addColorStop(0.55, 'rgba(220, 152, 74, 0.10)');
-        rad.addColorStop(1, 'rgba(220, 152, 74, 0)');
-        ctx.fillStyle = rad;
-        ctx.beginPath();
-        ctx.arc(left + 16 + shiftX, top + 16, 28, 0, Math.PI * 2);
-        ctx.fill();
+        if (typeof HoloPixelLight !== 'undefined') {
+          HoloPixelLight.drawGlow(ctx, left + 16 + shiftX, top + 16, 28, 28, ['rgba(255, 206, 118, 0.28)', 'rgba(220, 152, 74, 0.10)']);
+        } else {
+          const rad = ctx.createRadialGradient(left + 16 + shiftX, top + 16, 3, left + 16 + shiftX, top + 16, 28);
+          rad.addColorStop(0, 'rgba(255, 206, 118, 0.28)');
+          rad.addColorStop(0.55, 'rgba(220, 152, 74, 0.10)');
+          rad.addColorStop(1, 'rgba(220, 152, 74, 0)');
+          ctx.fillStyle = rad;
+          ctx.beginPath();
+          ctx.arc(left + 16 + shiftX, top + 16, 28, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
       ctx.save();
       if (img.naturalWidth > 32 && (!hasLeftWall || !hasRightWall)) {
@@ -321,13 +325,17 @@ function drawPartAProp(gx, gy, specName) {
       rect('rgba(10, 4, 10, 0.48)', left + x0, bottomY - 1, fw, 3);
     }
     if (spec.glow) {
-      const rad = ctx.createRadialGradient(cx, bottomY - 22, 2, cx, bottomY - 22, 20);
-      rad.addColorStop(0, 'rgba(255, 224, 162, 0.24)');
-      rad.addColorStop(1, 'rgba(255, 224, 162, 0)');
-      ctx.fillStyle = rad;
-      ctx.beginPath();
-      ctx.arc(cx, bottomY - 22, 20, 0, Math.PI * 2);
-      ctx.fill();
+      if (typeof HoloPixelLight !== 'undefined') {
+        HoloPixelLight.drawGlow(ctx, cx, bottomY - 22, 20, 20, ['rgba(255, 224, 162, 0.24)']);
+      } else {
+        const rad = ctx.createRadialGradient(cx, bottomY - 22, 2, cx, bottomY - 22, 20);
+        rad.addColorStop(0, 'rgba(255, 224, 162, 0.24)');
+        rad.addColorStop(1, 'rgba(255, 224, 162, 0)');
+        ctx.fillStyle = rad;
+        ctx.beginPath();
+        ctx.arc(cx, bottomY - 22, 20, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
     drawCurtainForgeGrounded(ctx, spec.key, cx, bottomY);
     return true;
@@ -475,14 +483,18 @@ function drawWaitingRoom() {
     if (d.kind === 'sconce') {
       const lit = map.level === 1 || ((d.x + d.y) % 3 !== 0);
       if (lit) {
-        const rad = ctx.createRadialGradient(left + 16, top + 16, 3, left + 16, top + 20, 30);
-        rad.addColorStop(0, 'rgba(255, 212, 134, 0.25)');
-        rad.addColorStop(0.55, 'rgba(220, 154, 82, 0.10)');
-        rad.addColorStop(1, 'rgba(220, 154, 82, 0)');
-        ctx.fillStyle = rad;
-        ctx.beginPath();
-        ctx.arc(left + 16, top + 20, 30, 0, Math.PI * 2);
-        ctx.fill();
+        if (typeof HoloPixelLight !== 'undefined') {
+          HoloPixelLight.drawGlow(ctx, left + 16, top + 20, 30, 30, ['rgba(255, 212, 134, 0.25)', 'rgba(220, 154, 82, 0.10)']);
+        } else {
+          const rad = ctx.createRadialGradient(left + 16, top + 16, 3, left + 16, top + 20, 30);
+          rad.addColorStop(0, 'rgba(255, 212, 134, 0.25)');
+          rad.addColorStop(0.55, 'rgba(220, 154, 82, 0.10)');
+          rad.addColorStop(1, 'rgba(220, 154, 82, 0)');
+          ctx.fillStyle = rad;
+          ctx.beginPath();
+          ctx.arc(left + 16, top + 20, 30, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
     }
     drawCurtainForgeCentered(ctx, key, left, top + 4, 32, 24);

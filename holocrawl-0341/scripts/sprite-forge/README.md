@@ -20,11 +20,18 @@
 
 ## 2. 영구 풀-포지(`Full Sprite-Forge`) 분업 & 바닥 기준
 
-1. **생 `<canvas>` 코드 도트 (`art.js`) — 반복 바닥·구조 코핑·D-1 문·반투명 광원 전용**
+1. **생 `<canvas>` 코드 도트 (`art.js`) — 반복 바닥·구조 코핑·D-1 문·16비트 베이어 광원 전용**
    - **차분한 대형 판석 바닥 (`32×32` + 병합 `64×32` 또는 무광 `64×64` 슬래브)**: 14~16px 자잘한 격자 분할, 밝은 모눈 테두리, 1~2px 밝은 잡티 점을 금지한다. 4종 저대비 넓은 표면 워시 × 90° 회전 4방향 = 16종을 좌표 해시로 섞고, 회전 **이후**에 통일된 좌상단 베벨과 연한 줄눈을 얹으며 약 48% 확률로 가로 `64×32` 대형 판석으로 병합한다. 벽면과 맞닿는 바닥에는 북/서 6px AO 그림자를 깔고, 소품 하단에는 픽셀 실측 2단 접촉 그림자로 밀착 접지한다.
    - **인공 구역 네모 박스 전면 금지 (2026-12-10 영구 규칙)**: 열린 던전·고정지형 바닥 위에 구역 구분용 반투명 색깔 사각형, 영역 테두리 선, 노란 코너 브래킷(`stagingMark` 류) 등 인게임에 존재하지 않는 인공 네모 오버레이를 절대 그리지 않는다. 구역 구분이 필요하면 실제 벽체·바닥 재질 전환·소품 배치로만 표현한다.
+   - **16비트 3단계 + 4×4 베이어 픽셀 디더링 광원 통일 (2026-12-12 영구 규칙 · `preview/pixel-light-16bit.js` · `HoloPixelLight`)**:
+     - 모든 조명·발광·룬 오라·스포트라이트·볼류메트릭 광선·환경 안개에 생 `ctx.createRadialGradient` / `ctx.createLinearGradient` 부드러운 그라데이션을 직접 쓰지 않는다.
+     - 반드시 `index.html`에 `<script src="../pixel-light-16bit.js?v=1"></script>`를 로드하고, `if (typeof HoloPixelLight !== 'undefined')` 가드 아래 공용 API를 사용한다(반드시 스프라이트/맵 1× 정수 픽셀 좌표 기준):
+       - 원형/타원형 로컬 조명·룬 오라·바닥 빛: `HoloPixelLight.drawGlow(ctx, cx, cy, rx, ry, stops, opts)` (1–3스톱 다색 휴 시프트 보존 · 14px 미만 소형 램프 2단계 베이어 자동 보정 · 타일 클리핑은 `opts.clipRect`).
+       - 영사기·팔로우스팟 볼류메트릭 광선: `HoloPixelLight.drawBeam(ctx, pts, x0, y0, x1, y1, stops, opts)`.
+       - 늪·환경 안개 포켓: `HoloPixelLight.drawMist(ctx, cx, cy, rx, ry, stops, opts)`.
+     - URL `?light=smooth` 비교 토글을 항상 유지하며, 스프라이트 PNG·전역 팔레트는 강제 압축하지 않는다(어두운 외곽 배경 페이드 마스크는 광원이 아니므로 제외).
    - **비반복 마모 2종**: 맵 전역 360° 독립 랜덤워커 외벽·바닥 균열(`Wear110` 방식) + 노후/폐허층 `preview/floor-overgrowth.js`(`FloorOvergrowth`).
-   - **외벽·문·글로우**: 22px 8방향 코핑 외벽, D-1 `28×32px` 아치형 양개문, `createRadialGradient` 기반 부드러운 원형 방사형 조명 광원(반드시 스프라이트 로컬 좌표 기준으로 배치).
+   - **외벽·문**: 22px 8방향 코핑 외벽, D-1 `28×32px` 아치형 양개문.
 2. **Astra + `pixel_look.py cast` — 모든 건물·입구·동상·차량·포장마차·가구·소품·외벽 장식·캐릭터**
    - **프롬프트 및 레퍼런스 규칙 (2026-12-04 A/B 검증 확정 · 제약 없이 작성)**:
      - **일반 소품·상점가·포장마차·차량·구조물**: `ask_<name>/reference.png`(왼쪽에 `statue_angel.png` 자가 놓인 크로마키 보드) **단 1장만 첨부**한다. **기존 코드 도트 PNG를 2번 레퍼런스로 넣지 않는다**(코드 도트의 투박한 사각형을 모델이 그대로 복제함). 대신 풍부하고 구체적인 16비트 다크 판타지 로그라이크 픽셀 아트 텍스트 묘사를 제약 없이 전달한다.
@@ -82,7 +89,7 @@ python -B holocrawl-0341/scripts/sprite-forge/pixel_look.py cast `
 1. **추출 QA**: `warnings == []`, `outlineClosed == true`, `rulerEqualShare >= 0.88` (일반적으로 `0.95~1.0`), 전체 컨택트 시트 육안 검수 필수.
 2. **브라우저 연동**:
    - `ASSET_BASE`는 반드시 `document.currentScript.src` 기준으로 계산해 타 프리뷰 교차 로드 시에도 경로가 깨지지 않게 한다.
-   - `?art=code` 쿼리로 기존 코드 도트 폴백(Before 비교용)을 유지한다.
+   - `?art=code` 쿼리로 기존 코드 도트 폴백(Before 비교용)을 유지하고, 광원이 있는 프리뷰는 `../pixel-light-16bit.js`(`HoloPixelLight`)를 연동해 `?light=smooth` 비교 토글도 함께 유지한다.
    - 이미지 준비 여부는 반드시 `img.complete && img.naturalWidth > 0`으로 확인한다.
    - `sheet.html` / `index.html`에 `<link rel="icon" href="data:,">`을 넣어 404 콘솔 오류를 없앤다.
 3. **Playwright 실렌더 검증**: 로컬 서버는 `socketserver.ThreadingTCPServer` (`request_queue_size = 128`)를 사용해 동시 다수 PNG 로드를 안정화하고, 전체 스프라이트 로드율 100% + 층당 40시드 맵 검증 + `ERRORS: []` / `BAD_RESP: []` + 렌더링 스크린샷 전수 육안 확인 후 최종 보고한다.

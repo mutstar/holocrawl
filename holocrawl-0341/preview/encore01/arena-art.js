@@ -181,17 +181,25 @@ function wallArt(x, y, v) {
       const img = key ? getEncoreForge(key) : null;
       if (img) {
         if (decor === 'sign') {
-          const rad = paint.createRadialGradient(px + 16, py + 13, 3, px + 16, py + 14, 24);
-          rad.addColorStop(0, 'rgba(92, 224, 152, 0.24)');
-          rad.addColorStop(1, 'rgba(92, 224, 152, 0)');
-          paint.fillStyle = rad;
-          paint.beginPath(); paint.arc(px + 16, py + 14, 24, 0, Math.PI * 2); paint.fill();
+          if (typeof HoloPixelLight !== 'undefined') {
+            HoloPixelLight.drawGlow(paint, px + 16, py + 14, 24, 24, ['rgba(92, 224, 152, 0.24)']);
+          } else {
+            const rad = paint.createRadialGradient(px + 16, py + 13, 3, px + 16, py + 14, 24);
+            rad.addColorStop(0, 'rgba(92, 224, 152, 0.24)');
+            rad.addColorStop(1, 'rgba(92, 224, 152, 0)');
+            paint.fillStyle = rad;
+            paint.beginPath(); paint.arc(px + 16, py + 14, 24, 0, Math.PI * 2); paint.fill();
+          }
         } else if (decor === 'monitor') {
-          const rad = paint.createRadialGradient(px + 16, py + 13, 3, px + 16, py + 14, 22);
-          rad.addColorStop(0, 'rgba(136, 213, 223, 0.16)');
-          rad.addColorStop(1, 'rgba(136, 213, 223, 0)');
-          paint.fillStyle = rad;
-          paint.beginPath(); paint.arc(px + 16, py + 14, 22, 0, Math.PI * 2); paint.fill();
+          if (typeof HoloPixelLight !== 'undefined') {
+            HoloPixelLight.drawGlow(paint, px + 16, py + 14, 22, 22, ['rgba(136, 213, 223, 0.16)']);
+          } else {
+            const rad = paint.createRadialGradient(px + 16, py + 13, 3, px + 16, py + 14, 22);
+            rad.addColorStop(0, 'rgba(136, 213, 223, 0.16)');
+            rad.addColorStop(1, 'rgba(136, 213, 223, 0)');
+            paint.fillStyle = rad;
+            paint.beginPath(); paint.arc(px + 16, py + 14, 22, 0, Math.PI * 2); paint.fill();
+          }
         }
         if (decor === 'array') {
           drawEncoreForgeCentered(paint, key, px, py + 1, 32, 30);
@@ -367,11 +375,16 @@ function fixture(p) {
       drawGroundedShadow(cx, by, im.naturalWidth, spec.foot);
       if (spec.glow) {
         const gy = by + (spec.glowY || -16);
-        const rad = paint.createRadialGradient(cx, gy, 2, cx, gy, spec.glowR || 24);
-        rad.addColorStop(0, spec.glow);
-        rad.addColorStop(1, 'rgba(0,0,0,0)');
-        paint.fillStyle = rad;
-        paint.beginPath(); paint.arc(cx, gy, spec.glowR || 24, 0, Math.PI * 2); paint.fill();
+        const gr = spec.glowR || 24;
+        if (typeof HoloPixelLight !== 'undefined') {
+          HoloPixelLight.drawGlow(paint, cx, gy, gr, gr, [spec.glow]);
+        } else {
+          const rad = paint.createRadialGradient(cx, gy, 2, cx, gy, gr);
+          rad.addColorStop(0, spec.glow);
+          rad.addColorStop(1, 'rgba(0,0,0,0)');
+          paint.fillStyle = rad;
+          paint.beginPath(); paint.arc(cx, gy, gr, 0, Math.PI * 2); paint.fill();
+        }
       }
       drawEncoreForgeGrounded(paint, spec.key, cx, by);
       return;
@@ -417,30 +430,49 @@ function mainStage() {
     const hasForgeSpot = useForge && getEncoreForge(side < 0 ? 'encore_followspot_l' : 'encore_followspot_r');
     const lensX = hasForgeSpot ? lampX - side * 8 : lampX;
     const lensY = hasForgeSpot ? lampY - 5 : lampY;
-    const wash = paint.createLinearGradient(0, lensY, 0, cy + 66);
-    wash.addColorStop(0, 'rgba(' + rgb + ',.32)');
-    wash.addColorStop(0.55, 'rgba(' + rgb + ',.14)');
-    wash.addColorStop(0.84, 'rgba(' + rgb + ',.03)');
-    wash.addColorStop(1, 'rgba(' + rgb + ',0)');
-    paint.fillStyle = wash;
-    paint.beginPath();
-    paint.moveTo(lensX - 5, lensY - 2);
-    paint.lineTo(lensX + 5, lensY + 2);
-    paint.lineTo(cx + 76, cy + 72);
-    paint.lineTo(cx - 76, cy + 72);
-    paint.closePath();
-    paint.fill();
+    if (typeof HoloPixelLight !== 'undefined') {
+      HoloPixelLight.drawBeam(
+        paint,
+        [
+          [lensX - 5, lensY - 2],
+          [lensX + 5, lensY + 2],
+          [cx + 76, cy + 72],
+          [cx - 76, cy + 72],
+        ],
+        0, lensY, 0, cy + 66,
+        ['rgba(' + rgb + ',.32)', 'rgba(' + rgb + ',.14)', 'rgba(' + rgb + ',.05)'],
+        { fadeToZero: true }
+      );
+    } else {
+      const wash = paint.createLinearGradient(0, lensY, 0, cy + 66);
+      wash.addColorStop(0, 'rgba(' + rgb + ',.32)');
+      wash.addColorStop(0.55, 'rgba(' + rgb + ',.14)');
+      wash.addColorStop(0.84, 'rgba(' + rgb + ',.03)');
+      wash.addColorStop(1, 'rgba(' + rgb + ',0)');
+      paint.fillStyle = wash;
+      paint.beginPath();
+      paint.moveTo(lensX - 5, lensY - 2);
+      paint.lineTo(lensX + 5, lensY + 2);
+      paint.lineTo(cx + 76, cy + 72);
+      paint.lineTo(cx - 76, cy + 72);
+      paint.closePath();
+      paint.fill();
+    }
 
     if (hasForgeSpot) {
       const fkey = side < 0 ? 'encore_followspot_l' : 'encore_followspot_r';
       const fim = getEncoreForge(fkey);
       drawGroundedShadow(lampX, lampY + 14, fim.naturalWidth, [[2, fim.naturalWidth - 3]]);
       drawEncoreForgeGrounded(paint, fkey, lampX, lampY + 14);
-      const flare = paint.createRadialGradient(lensX, lensY, 1, lensX, lensY, 13);
-      flare.addColorStop(0, 'rgba(' + rgb + ',.42)');
-      flare.addColorStop(1, 'rgba(' + rgb + ',0)');
-      paint.fillStyle = flare;
-      paint.beginPath(); paint.arc(lensX, lensY, 13, 0, Math.PI * 2); paint.fill();
+      if (typeof HoloPixelLight !== 'undefined') {
+        HoloPixelLight.drawGlow(paint, lensX, lensY, 13, 13, ['rgba(' + rgb + ',.42)']);
+      } else {
+        const flare = paint.createRadialGradient(lensX, lensY, 1, lensX, lensY, 13);
+        flare.addColorStop(0, 'rgba(' + rgb + ',.42)');
+        flare.addColorStop(1, 'rgba(' + rgb + ',0)');
+        paint.fillStyle = flare;
+        paint.beginPath(); paint.arc(lensX, lensY, 13, 0, Math.PI * 2); paint.fill();
+      }
     } else {
       box('#242434', lampX - 6, lampY - 5, 13, 8); box(side < 0 ? colors[1] : colors[0], lampX - 4, lampY + 2, 9, 2);
     }
@@ -455,23 +487,35 @@ function mainStage() {
     // 1. Broken concert dome LED truss arch framing the back of the Finale Orb!
     const archIm = getEncoreForge('encore_arch_pylon');
     const archY = cy - 14;
-    const archGlow = paint.createRadialGradient(cx, archY - 26, 6, cx, archY - 22, 54);
-    archGlow.addColorStop(0, 'rgba(156, 214, 236, 0.24)');
-    archGlow.addColorStop(0.55, 'rgba(232, 152, 204, 0.14)');
-    archGlow.addColorStop(1, 'rgba(0,0,0,0)');
-    paint.fillStyle = archGlow;
-    paint.beginPath(); paint.arc(cx, archY - 22, 54, 0, Math.PI * 2); paint.fill();
+    if (typeof HoloPixelLight !== 'undefined') {
+      HoloPixelLight.drawGlow(paint, cx, archY - 22, 54, 54, ['rgba(156, 214, 236, 0.24)', 'rgba(232, 152, 204, 0.14)']);
+    } else {
+      const archGlow = paint.createRadialGradient(cx, archY - 26, 6, cx, archY - 22, 54);
+      archGlow.addColorStop(0, 'rgba(156, 214, 236, 0.24)');
+      archGlow.addColorStop(0.55, 'rgba(232, 152, 204, 0.14)');
+      archGlow.addColorStop(1, 'rgba(0,0,0,0)');
+      paint.fillStyle = archGlow;
+      paint.beginPath(); paint.arc(cx, archY - 22, 54, 0, Math.PI * 2); paint.fill();
+    }
     drawGroundedShadow(cx, archY, archIm.naturalWidth, [[0, 18], [62, 80]]);
     drawEncoreForgeGrounded(paint, 'encore_arch_pylon', cx, archY);
 
     // 2. Celestial multi-layered radial spotlight bloom beneath THE FINALE ORB (Hololive Orb of Zot!)
-    const orbAura = paint.createRadialGradient(cx, cy + 4, 4, cx, cy + 4, 78);
-    orbAura.addColorStop(0, 'rgba(255, 248, 224, 0.50)');
-    orbAura.addColorStop(0.28, 'rgba(152, 224, 242, 0.30)');
-    orbAura.addColorStop(0.58, 'rgba(232, 154, 210, 0.16)');
-    orbAura.addColorStop(1, 'rgba(140, 118, 186, 0)');
-    paint.fillStyle = orbAura;
-    paint.beginPath(); paint.arc(cx, cy + 4, 78, 0, Math.PI * 2); paint.fill();
+    if (typeof HoloPixelLight !== 'undefined') {
+      HoloPixelLight.drawGlow(paint, cx, cy + 4, 78, 78, [
+        'rgba(255, 248, 224, 0.50)',
+        'rgba(152, 224, 242, 0.30)',
+        'rgba(232, 154, 210, 0.16)',
+      ]);
+    } else {
+      const orbAura = paint.createRadialGradient(cx, cy + 4, 4, cx, cy + 4, 78);
+      orbAura.addColorStop(0, 'rgba(255, 248, 224, 0.50)');
+      orbAura.addColorStop(0.28, 'rgba(152, 224, 242, 0.30)');
+      orbAura.addColorStop(0.58, 'rgba(232, 154, 210, 0.16)');
+      orbAura.addColorStop(1, 'rgba(140, 118, 186, 0)');
+      paint.fillStyle = orbAura;
+      paint.beginPath(); paint.arc(cx, cy + 4, 78, 0, Math.PI * 2); paint.fill();
+    }
 
     // Crisp recessed dark star-ring stage plinth around the pedestal base
     const orbIm = getEncoreForge('encore_finale_orb');

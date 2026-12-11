@@ -131,6 +131,10 @@ function drawDiningShadowEllipse(ctx, cx, cy, rx, ry, alpha = 0.28) {
 }
 
 function drawDiningWarmGlow(ctx, cx, cy, radius, colorInner, colorMid) {
+  if (typeof HoloPixelLight !== 'undefined') {
+    HoloPixelLight.drawGlow(ctx, cx, cy, radius, radius, [colorInner, colorMid]);
+    return;
+  }
   ctx.save();
   const g = ctx.createRadialGradient(cx, cy, 1, cx, cy, radius);
   g.addColorStop(0, colorInner);

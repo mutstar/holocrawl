@@ -126,6 +126,10 @@ function drawTheaterShadowEllipse(ctx, cx, cy, rx, ry, alpha = 0.34) {
 }
 
 function drawTheaterRadialGlow(ctx, cx, cy, radius, innerCol, midCol) {
+  if (typeof HoloPixelLight !== 'undefined') {
+    HoloPixelLight.drawGlow(ctx, cx, cy, radius, radius, [innerCol, midCol]);
+    return;
+  }
   ctx.save();
   const g = ctx.createRadialGradient(cx, cy, 1, cx, cy, radius);
   g.addColorStop(0, innerCol);
@@ -338,20 +342,36 @@ function drawTheaterFloorOverlays(ctx, tx, ty) {
   }
 
   // 4. Subtle Cool Blue-White Cinema Projector Volumetric Beam streaming toward the 7-tile screen!
-  ctx.save();
-  const beamGrad = ctx.createLinearGradient((tx + 12.8) * 32, (ty + 10) * 32, (tx + 8.5) * 32, (ty + 1.8) * 32);
-  beamGrad.addColorStop(0, 'rgba(145, 224, 255, 0.14)');
-  beamGrad.addColorStop(0.55, 'rgba(130, 210, 255, 0.065)');
-  beamGrad.addColorStop(1, 'rgba(180, 232, 255, 0.03)');
-  ctx.fillStyle = beamGrad;
-  ctx.beginPath();
-  ctx.moveTo((tx + 12) * 32 + 24, (ty + 10) * 32 + 2);
-  ctx.lineTo((tx + 13) * 32 + 4, (ty + 10) * 32 + 2);
-  ctx.lineTo((tx + 11) * 32 + 24, (ty + 2) * 32);
-  ctx.lineTo((tx + 6) * 32 + 8, (ty + 2) * 32);
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
+  if (typeof HoloPixelLight !== 'undefined') {
+    HoloPixelLight.drawBeam(
+      ctx,
+      [
+        [(tx + 12) * 32 + 24, (ty + 10) * 32 + 2],
+        [(tx + 13) * 32 + 4, (ty + 10) * 32 + 2],
+        [(tx + 11) * 32 + 24, (ty + 2) * 32],
+        [(tx + 6) * 32 + 8, (ty + 2) * 32],
+      ],
+      (tx + 12.8) * 32, (ty + 10) * 32,
+      (tx + 8.5) * 32, (ty + 1.8) * 32,
+      ['rgba(145, 224, 255, 0.14)', 'rgba(130, 210, 255, 0.065)', 'rgba(180, 232, 255, 0.03)'],
+      { fadeToZero: false }
+    );
+  } else {
+    ctx.save();
+    const beamGrad = ctx.createLinearGradient((tx + 12.8) * 32, (ty + 10) * 32, (tx + 8.5) * 32, (ty + 1.8) * 32);
+    beamGrad.addColorStop(0, 'rgba(145, 224, 255, 0.14)');
+    beamGrad.addColorStop(0.55, 'rgba(130, 210, 255, 0.065)');
+    beamGrad.addColorStop(1, 'rgba(180, 232, 255, 0.03)');
+    ctx.fillStyle = beamGrad;
+    ctx.beginPath();
+    ctx.moveTo((tx + 12) * 32 + 24, (ty + 10) * 32 + 2);
+    ctx.lineTo((tx + 13) * 32 + 4, (ty + 10) * 32 + 2);
+    ctx.lineTo((tx + 11) * 32 + 24, (ty + 2) * 32);
+    ctx.lineTo((tx + 6) * 32 + 8, (ty + 2) * 32);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
 }
 
 // =========================================================================

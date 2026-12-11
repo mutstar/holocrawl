@@ -11,11 +11,15 @@ function createBroadcastPropArt(sprite, forgeMap) {
           const cx = w / 2;
           const cy = dy + img.naturalHeight / 2;
           const rad = Math.max(14, Math.round(img.naturalWidth * 0.55));
-          const g = ctx.createRadialGradient(cx, cy, 2, cx, cy, rad);
-          g.addColorStop(0, glowRgba);
-          g.addColorStop(1, 'rgba(0,0,0,0)');
-          ctx.fillStyle = g;
-          ctx.fillRect(0, 4, w, 26);
+          if (typeof HoloPixelLight !== 'undefined') {
+            HoloPixelLight.drawGlow(ctx, cx, cy, rad, rad, [glowRgba], { clipRect: [0, 4, w, 26] });
+          } else {
+            const g = ctx.createRadialGradient(cx, cy, 2, cx, cy, rad);
+            g.addColorStop(0, glowRgba);
+            g.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 4, w, 26);
+          }
         }
         ctx.fillStyle = 'rgba(10, 14, 19, 0.34)';
         ctx.fillRect(dx + 1, dy + img.naturalHeight - 1, Math.max(2, img.naturalWidth - 2), 2);
@@ -38,11 +42,15 @@ function createBroadcastPropArt(sprite, forgeMap) {
         if (glowSpec) {
           const cx = dx + Math.round(img.naturalWidth * glowSpec.rx);
           const cy = dy + Math.round(img.naturalHeight * glowSpec.ry);
-          const g = ctx.createRadialGradient(cx, cy, 1, cx, cy, glowSpec.r);
-          g.addColorStop(0, glowSpec.rgba);
-          g.addColorStop(1, 'rgba(0,0,0,0)');
-          ctx.fillStyle = g;
-          ctx.fillRect(Math.max(0, cx - glowSpec.r), Math.max(0, cy - glowSpec.r), glowSpec.r * 2, glowSpec.r * 2);
+          if (typeof HoloPixelLight !== 'undefined') {
+            HoloPixelLight.drawGlow(ctx, cx, cy, glowSpec.r, glowSpec.r, [glowSpec.rgba]);
+          } else {
+            const g = ctx.createRadialGradient(cx, cy, 1, cx, cy, glowSpec.r);
+            g.addColorStop(0, glowSpec.rgba);
+            g.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = g;
+            ctx.fillRect(Math.max(0, cx - glowSpec.r), Math.max(0, cy - glowSpec.r), glowSpec.r * 2, glowSpec.r * 2);
+          }
         }
         ctx.drawImage(img, dx, dy);
       });

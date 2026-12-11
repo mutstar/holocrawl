@@ -372,22 +372,30 @@ const BackstageStage = (() => {
       const top = d.y * tile;
       if (d.kind === 'sconce') {
         // Warm golden candlelight wall wash spilling gently onto the dark stage planks below
-        const rad = ctx.createRadialGradient(left + 16, top + 16, 3, left + 16, top + 20, 32);
-        rad.addColorStop(0, 'rgba(255, 214, 134, 0.26)');
-        rad.addColorStop(0.55, 'rgba(224, 158, 86, 0.10)');
-        rad.addColorStop(1, 'rgba(224, 158, 86, 0)');
-        ctx.fillStyle = rad;
-        ctx.beginPath();
-        ctx.arc(left + 16, top + 20, 32, 0, Math.PI * 2);
-        ctx.fill();
+        if (typeof HoloPixelLight !== 'undefined') {
+          HoloPixelLight.drawGlow(ctx, left + 16, top + 20, 32, 32, ['rgba(255, 214, 134, 0.26)', 'rgba(224, 158, 86, 0.10)']);
+        } else {
+          const rad = ctx.createRadialGradient(left + 16, top + 16, 3, left + 16, top + 20, 32);
+          rad.addColorStop(0, 'rgba(255, 214, 134, 0.26)');
+          rad.addColorStop(0.55, 'rgba(224, 158, 86, 0.10)');
+          rad.addColorStop(1, 'rgba(224, 158, 86, 0)');
+          ctx.fillStyle = rad;
+          ctx.beginPath();
+          ctx.arc(left + 16, top + 20, 32, 0, Math.PI * 2);
+          ctx.fill();
+        }
       } else if (d.kind === 'switchboard') {
-        const rad = ctx.createRadialGradient(left + 16, top + 16, 2, left + 16, top + 16, 20);
-        rad.addColorStop(0, 'rgba(130, 214, 232, 0.16)');
-        rad.addColorStop(1, 'rgba(130, 214, 232, 0)');
-        ctx.fillStyle = rad;
-        ctx.beginPath();
-        ctx.arc(left + 16, top + 16, 20, 0, Math.PI * 2);
-        ctx.fill();
+        if (typeof HoloPixelLight !== 'undefined') {
+          HoloPixelLight.drawGlow(ctx, left + 16, top + 16, 20, 20, ['rgba(130, 214, 232, 0.16)']);
+        } else {
+          const rad = ctx.createRadialGradient(left + 16, top + 16, 2, left + 16, top + 16, 20);
+          rad.addColorStop(0, 'rgba(130, 214, 232, 0.16)');
+          rad.addColorStop(1, 'rgba(130, 214, 232, 0)');
+          ctx.fillStyle = rad;
+          ctx.beginPath();
+          ctx.arc(left + 16, top + 16, 20, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
       drawCurtainForgeCentered(ctx, key, left, top + 4, 32, 24);
     }
@@ -397,16 +405,24 @@ const BackstageStage = (() => {
       const cy = py * tile + 16;
       const r = 54 + (i % 3) * 8;
       if (useForge) {
-        const outerRad = ctx.createRadialGradient(cx, cy, 4, cx, cy, r + 6);
-        outerRad.addColorStop(0, 'rgba(248, 228, 196, 0.25)');
-        outerRad.addColorStop(0.38, 'rgba(214, 186, 176, 0.17)');
-        outerRad.addColorStop(0.74, 'rgba(154, 128, 158, 0.10)');
-        outerRad.addColorStop(0.88, 'rgba(130, 108, 140, 0.04)');
-        outerRad.addColorStop(1, 'rgba(110, 88, 126, 0)');
-        ctx.fillStyle = outerRad;
-        ctx.beginPath();
-        ctx.arc(cx, cy, r + 6, 0, Math.PI * 2);
-        ctx.fill();
+        if (typeof HoloPixelLight !== 'undefined') {
+          HoloPixelLight.drawGlow(ctx, cx, cy, r + 6, r + 6, [
+            'rgba(248, 228, 196, 0.25)',
+            'rgba(214, 186, 176, 0.17)',
+            'rgba(154, 128, 158, 0.09)',
+          ]);
+        } else {
+          const outerRad = ctx.createRadialGradient(cx, cy, 4, cx, cy, r + 6);
+          outerRad.addColorStop(0, 'rgba(248, 228, 196, 0.25)');
+          outerRad.addColorStop(0.38, 'rgba(214, 186, 176, 0.17)');
+          outerRad.addColorStop(0.74, 'rgba(154, 128, 158, 0.10)');
+          outerRad.addColorStop(0.88, 'rgba(130, 108, 140, 0.04)');
+          outerRad.addColorStop(1, 'rgba(110, 88, 126, 0)');
+          ctx.fillStyle = outerRad;
+          ctx.beginPath();
+          ctx.arc(cx, cy, r + 6, 0, Math.PI * 2);
+          ctx.fill();
+        }
         box('rgba(20, 15, 22, 0.45)', cx - 12, cy - 1, 25, 4);
         box('rgba(20, 15, 22, 0.45)', cx - 2, cy - 11, 5, 25);
         box('#bfa072', cx - 12, cy - 1, 23, 3);
@@ -446,13 +462,17 @@ const BackstageStage = (() => {
         }
         if (spec.glowR) {
           const gyGlow = bottomY + (spec.glowY || -14);
-          const rad = ctx.createRadialGradient(cx, gyGlow, 2, cx, gyGlow, spec.glowR);
-          rad.addColorStop(0, 'rgba(255, 218, 144, 0.24)');
-          rad.addColorStop(1, 'rgba(255, 218, 144, 0)');
-          ctx.fillStyle = rad;
-          ctx.beginPath();
-          ctx.arc(cx, gyGlow, spec.glowR, 0, Math.PI * 2);
-          ctx.fill();
+          if (typeof HoloPixelLight !== 'undefined') {
+            HoloPixelLight.drawGlow(ctx, cx, gyGlow, spec.glowR, spec.glowR, ['rgba(255, 218, 144, 0.24)']);
+          } else {
+            const rad = ctx.createRadialGradient(cx, gyGlow, 2, cx, gyGlow, spec.glowR);
+            rad.addColorStop(0, 'rgba(255, 218, 144, 0.24)');
+            rad.addColorStop(1, 'rgba(255, 218, 144, 0)');
+            ctx.fillStyle = rad;
+            ctx.beginPath();
+            ctx.arc(cx, gyGlow, spec.glowR, 0, Math.PI * 2);
+            ctx.fill();
+          }
         }
         drawCurtainForgeGrounded(ctx, spec.key, cx, bottomY);
         return;
@@ -498,26 +518,38 @@ const BackstageStage = (() => {
         const cx = gx * tile + mid;
         const bottomY = gy * tile + 64;
         box('#15111b', Math.round(cx - 47), gy * tile + 32, 94, 32);
-        const spill = ctx.createRadialGradient(cx, bottomY - 2, 8, cx, bottomY + 10, 68);
-        spill.addColorStop(0, 'rgba(255, 234, 170, 0.56)');
-        spill.addColorStop(0.38, 'rgba(240, 192, 118, 0.28)');
-        spill.addColorStop(0.72, 'rgba(186, 128, 108, 0.10)');
-        spill.addColorStop(1, 'rgba(140, 92, 102, 0)');
-        ctx.fillStyle = spill;
-        ctx.beginPath();
-        ctx.ellipse(cx, bottomY + 8, 68, 30, 0, 0, Math.PI * 2);
-        ctx.fill();
+        if (typeof HoloPixelLight !== 'undefined') {
+          HoloPixelLight.drawGlow(ctx, cx, bottomY + 8, 68, 30, [
+            'rgba(255, 234, 170, 0.54)',
+            'rgba(240, 192, 118, 0.28)',
+            'rgba(186, 128, 108, 0.11)',
+          ]);
+        } else {
+          const spill = ctx.createRadialGradient(cx, bottomY - 2, 8, cx, bottomY + 10, 68);
+          spill.addColorStop(0, 'rgba(255, 234, 170, 0.56)');
+          spill.addColorStop(0.38, 'rgba(240, 192, 118, 0.28)');
+          spill.addColorStop(0.72, 'rgba(186, 128, 108, 0.10)');
+          spill.addColorStop(1, 'rgba(140, 92, 102, 0)');
+          ctx.fillStyle = spill;
+          ctx.beginPath();
+          ctx.ellipse(cx, bottomY + 8, 68, 30, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
         box('rgba(8, 6, 12, 0.44)', cx - 46, bottomY - 2, 92, 4);
         drawCurtainForgeGrounded(ctx, 'curtain_encore_gate', cx, bottomY);
         const lampY = bottomY - 27;
         for (const [dx, col] of [[-16, 'rgba(140, 224, 248, 0.24)'], [0, 'rgba(244, 152, 200, 0.24)'], [16, 'rgba(255, 218, 124, 0.24)']]) {
-          const halo = ctx.createRadialGradient(cx + dx, lampY, 2, cx + dx, lampY, 10);
-          halo.addColorStop(0, col);
-          halo.addColorStop(1, 'rgba(0,0,0,0)');
-          ctx.fillStyle = halo;
-          ctx.beginPath();
-          ctx.arc(cx + dx, lampY, 10, 0, Math.PI * 2);
-          ctx.fill();
+          if (typeof HoloPixelLight !== 'undefined') {
+            HoloPixelLight.drawGlow(ctx, cx + dx, lampY, 10, 10, [col]);
+          } else {
+            const halo = ctx.createRadialGradient(cx + dx, lampY, 2, cx + dx, lampY, 10);
+            halo.addColorStop(0, col);
+            halo.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = halo;
+            ctx.beginPath();
+            ctx.arc(cx + dx, lampY, 10, 0, Math.PI * 2);
+            ctx.fill();
+          }
         }
         return;
       }

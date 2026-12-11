@@ -411,11 +411,15 @@ function createBroadcastArt(atlas, rects, planes, forgeMap) {
       const dx = Math.floor((size - img.naturalWidth) / 2);
       const dy = Math.max(8, Math.min(30 - img.naturalHeight, Math.round(19 - img.naturalHeight / 2)));
       if (glowRgba) {
-        const g = ctx.createRadialGradient(size / 2, dy + img.naturalHeight / 2, 2, size / 2, dy + img.naturalHeight / 2, 16);
-        g.addColorStop(0, glowRgba);
-        g.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 4, size, 26);
+        if (typeof HoloPixelLight !== 'undefined') {
+          HoloPixelLight.drawGlow(ctx, size / 2, dy + img.naturalHeight / 2, 16, 16, [glowRgba], { clipRect: [0, 4, size, 26] });
+        } else {
+          const g = ctx.createRadialGradient(size / 2, dy + img.naturalHeight / 2, 2, size / 2, dy + img.naturalHeight / 2, 16);
+          g.addColorStop(0, glowRgba);
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 4, size, 26);
+        }
       }
       ctx.fillStyle = 'rgba(10, 14, 19, 0.34)';
       ctx.fillRect(dx + 1, dy + img.naturalHeight - 1, Math.max(2, img.naturalWidth - 2), 2);

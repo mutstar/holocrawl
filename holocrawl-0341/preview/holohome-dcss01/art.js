@@ -661,12 +661,16 @@ function drawHoloHomeWallSconce(ctx, gx, gy) {
     const dy = top + Math.max(8, 30 - img.naturalHeight);
     const cx = dx + img.naturalWidth / 2;
     const cy = dy + Math.round(img.naturalHeight * 0.36);
-    const g = ctx.createRadialGradient(cx, cy, 2, cx, cy, 16);
-    g.addColorStop(0, 'rgba(255, 224, 138, 0.28)');
-    g.addColorStop(0.55, 'rgba(255, 212, 118, 0.09)');
-    g.addColorStop(1, 'rgba(255, 212, 118, 0)');
-    ctx.fillStyle = g;
-    ctx.fillRect(cx - 16, cy - 16, 32, 32);
+    if (typeof HoloPixelLight !== 'undefined') {
+      HoloPixelLight.drawGlow(ctx, cx, cy, 16, 16, ['rgba(255, 224, 138, 0.28)', 'rgba(255, 212, 118, 0.09)']);
+    } else {
+      const g = ctx.createRadialGradient(cx, cy, 2, cx, cy, 16);
+      g.addColorStop(0, 'rgba(255, 224, 138, 0.28)');
+      g.addColorStop(0.55, 'rgba(255, 212, 118, 0.09)');
+      g.addColorStop(1, 'rgba(255, 212, 118, 0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(cx - 16, cy - 16, 32, 32);
+    }
     ctx.drawImage(img, dx, dy);
     return;
   }
@@ -744,11 +748,15 @@ function drawHoloHomePortico(ctx, gx, gy, doorsOpen) {
     // Subtle cyan glow behind Hololive play-triangle emblem at top crown
     const cx = dx + Math.round(img.naturalWidth / 2);
     const cy = dy + 4;
-    const g = ctx.createRadialGradient(cx, cy, 1, cx, cy, 10);
-    g.addColorStop(0, 'rgba(92, 230, 245, 0.28)');
-    g.addColorStop(1, 'rgba(92, 230, 245, 0)');
-    ctx.fillStyle = g;
-    ctx.fillRect(cx - 10, cy - 10, 20, 20);
+    if (typeof HoloPixelLight !== 'undefined') {
+      HoloPixelLight.drawGlow(ctx, cx, cy, 10, 10, ['rgba(92, 230, 245, 0.28)']);
+    } else {
+      const g = ctx.createRadialGradient(cx, cy, 1, cx, cy, 10);
+      g.addColorStop(0, 'rgba(92, 230, 245, 0.28)');
+      g.addColorStop(1, 'rgba(92, 230, 245, 0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(cx - 10, cy - 10, 20, 20);
+    }
     ctx.drawImage(img, dx, dy);
     if (doorsOpen) {
       // Pixel-exact recessed open doorway aligned to pure 1x portico.png (96x45) door opening x=37..58, y=20..41
@@ -984,12 +992,16 @@ function drawHoloHomeProp(ctx, kind, gx, gy, spanW = 1) {
     if (spec.lampGlow) {
       const gxGlow = dx + img.naturalWidth / 2;
       const gyGlow = dy + 7;
-      const g = ctx.createRadialGradient(gxGlow, gyGlow, 2, gxGlow, gyGlow, 18);
-      g.addColorStop(0, 'rgba(255, 235, 168, 0.38)');
-      g.addColorStop(0.55, 'rgba(255, 218, 132, 0.12)');
-      g.addColorStop(1, 'rgba(255, 218, 132, 0)');
-      ctx.fillStyle = g;
-      ctx.fillRect(gxGlow - 18, gyGlow - 18, 36, 36);
+      if (typeof HoloPixelLight !== 'undefined') {
+        HoloPixelLight.drawGlow(ctx, gxGlow, gyGlow, 18, 18, ['rgba(255, 235, 168, 0.38)', 'rgba(255, 218, 132, 0.12)']);
+      } else {
+        const g = ctx.createRadialGradient(gxGlow, gyGlow, 2, gxGlow, gyGlow, 18);
+        g.addColorStop(0, 'rgba(255, 235, 168, 0.38)');
+        g.addColorStop(0.55, 'rgba(255, 218, 132, 0.12)');
+        g.addColorStop(1, 'rgba(255, 218, 132, 0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(gxGlow - 18, gyGlow - 18, 36, 36);
+      }
     }
     if (spec.flipX) {
       ctx.translate(dx + img.naturalWidth, dy);

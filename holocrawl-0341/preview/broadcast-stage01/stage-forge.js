@@ -109,6 +109,10 @@ function drawStageForgeGrounded(ctx, img, cx, bottomY) {
 }
 
 function paintStageRadialGlow(ctx, cx, cy, radius, innerRgba, midRgba) {
+  if (typeof HoloPixelLight !== 'undefined') {
+    HoloPixelLight.drawGlow(ctx, cx, cy, radius, radius, midRgba ? [innerRgba, midRgba] : [innerRgba]);
+    return;
+  }
   ctx.save();
   const g = ctx.createRadialGradient(cx, cy, 2, cx, cy, radius);
   g.addColorStop(0, innerRgba);

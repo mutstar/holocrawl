@@ -954,12 +954,16 @@ function drawRunePedestal(paint, cx, cy) {
     // Soft luminous radial tri-reagent floor aura beneath Koyori's Reagent Rune
     const gx = left + 16;
     const gy = top + 18;
-    const rad = ctx.createRadialGradient(gx, gy, 4, gx, gy, 54);
-    rad.addColorStop(0, 'rgba(116, 236, 176, 0.34)');
-    rad.addColorStop(0.45, 'rgba(232, 124, 168, 0.22)');
-    rad.addColorStop(1, 'rgba(232, 124, 168, 0)');
-    ctx.fillStyle = rad;
-    ctx.fillRect(left - 44, top - 40, 120, 116);
+    if (typeof HoloPixelLight !== 'undefined') {
+      HoloPixelLight.drawGlow(ctx, gx, gy, 54, 54, ['rgba(116, 236, 176, 0.34)', 'rgba(232, 124, 168, 0.22)']);
+    } else {
+      const rad = ctx.createRadialGradient(gx, gy, 4, gx, gy, 54);
+      rad.addColorStop(0, 'rgba(116, 236, 176, 0.34)');
+      rad.addColorStop(0.45, 'rgba(232, 124, 168, 0.22)');
+      rad.addColorStop(1, 'rgba(232, 124, 168, 0)');
+      ctx.fillStyle = rad;
+      ctx.fillRect(left - 44, top - 40, 120, 116);
+    }
     // Crisp recessed octagonal brass-ring floor seal & grounded base shadow
     p('#171e25', -6, -2, 44, 38);
     p('#323d48', -4, 0, 40, 34);

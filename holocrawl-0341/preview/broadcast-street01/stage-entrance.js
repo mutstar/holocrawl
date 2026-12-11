@@ -7,11 +7,15 @@ function createStageEntrance(art, forgeMap) {
       // Soft recessed curb shadow + subtle mint-aqua understage beacon halo
       ctx.fillStyle = 'rgba(10, 14, 19, 0.48)';
       ctx.fillRect(Math.max(0, dx - 1), Math.max(0, dy + 1), Math.min(32, img.naturalWidth + 2), Math.min(32 - dy, img.naturalHeight + 1));
-      const g = ctx.createRadialGradient(16, dy + 4, 1, 16, dy + 4, 10);
-      g.addColorStop(0, 'rgba(110, 240, 215, 0.24)');
-      g.addColorStop(1, 'rgba(110, 240, 215, 0)');
-      ctx.fillStyle = g;
-      ctx.fillRect(4, 0, 24, 14);
+      if (typeof HoloPixelLight !== 'undefined') {
+        HoloPixelLight.drawGlow(ctx, 16, dy + 4, 10, 10, ['rgba(110, 240, 215, 0.24)'], { clipRect: [4, 0, 24, 14] });
+      } else {
+        const g = ctx.createRadialGradient(16, dy + 4, 1, 16, dy + 4, 10);
+        g.addColorStop(0, 'rgba(110, 240, 215, 0.24)');
+        g.addColorStop(1, 'rgba(110, 240, 215, 0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(4, 0, 24, 14);
+      }
       ctx.drawImage(img, dx, dy);
     });
   }

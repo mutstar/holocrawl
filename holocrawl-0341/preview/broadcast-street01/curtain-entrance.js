@@ -16,12 +16,16 @@ function createCurtainEntrance(art, forgeMap) {
       const sconceInset = 4.5;
       const gy = dy + Math.round(img.naturalHeight * 0.49) + 0.5;
       for (const gx of [dx + sconceInset, dx + img.naturalWidth - sconceInset - 0.5]) {
-        const g = ctx.createRadialGradient(gx, gy, 1, gx, gy, 9);
-        g.addColorStop(0, 'rgba(235, 182, 108, 0.24)');
-        g.addColorStop(0.5, 'rgba(210, 152, 84, 0.08)');
-        g.addColorStop(1, 'rgba(210, 152, 84, 0)');
-        ctx.fillStyle = g;
-        ctx.fillRect(Math.max(0, Math.floor(gx - 9)), Math.max(0, Math.floor(gy - 9)), 18, 18);
+        if (typeof HoloPixelLight !== 'undefined') {
+          HoloPixelLight.drawGlow(ctx, gx, gy, 9, 9, ['rgba(235, 182, 108, 0.24)', 'rgba(210, 152, 84, 0.08)']);
+        } else {
+          const g = ctx.createRadialGradient(gx, gy, 1, gx, gy, 9);
+          g.addColorStop(0, 'rgba(235, 182, 108, 0.24)');
+          g.addColorStop(0.5, 'rgba(210, 152, 84, 0.08)');
+          g.addColorStop(1, 'rgba(210, 152, 84, 0)');
+          ctx.fillStyle = g;
+          ctx.fillRect(Math.max(0, Math.floor(gx - 9)), Math.max(0, Math.floor(gy - 9)), 18, 18);
+        }
       }
     });
   }

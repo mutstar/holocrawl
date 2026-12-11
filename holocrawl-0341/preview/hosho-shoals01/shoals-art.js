@@ -415,11 +415,15 @@
     const sw = (p.spanW || 1) * tile;
     if (p.kind === 'rune_shrine') {
       const cx = x + tile, cy = y + 16;
-      const g = paint.createRadialGradient(cx, cy, 4, cx, cy, 42);
-      g.addColorStop(0, 'rgba(118, 244, 250, 0.48)');
-      g.addColorStop(1, 'rgba(0,0,0,0)');
-      paint.fillStyle = g;
-      paint.beginPath(); paint.arc(cx, cy, 42, 0, Math.PI * 2); paint.fill();
+      if (typeof HoloPixelLight !== 'undefined') {
+        HoloPixelLight.drawGlow(paint, cx, cy, 42, 42, ['rgba(118, 244, 250, 0.48)']);
+      } else {
+        const g = paint.createRadialGradient(cx, cy, 4, cx, cy, 42);
+        g.addColorStop(0, 'rgba(118, 244, 250, 0.48)');
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        paint.fillStyle = g;
+        paint.beginPath(); paint.arc(cx, cy, 42, 0, Math.PI * 2); paint.fill();
+      }
       box('#d6b05c', cx - 18, y + 10, 36, 18);
       box('#5be4f0', cx - 8, y - 8, 16, 16);
       return;
@@ -504,15 +508,23 @@
 
     // 3F Wave Rune Shrine (파도의 룬) celestial aqua-cyan + warm gold tidal aura!
     if (spec.runeAura) {
-      const aura = paint.createRadialGradient(cx, by - 42, 4, cx, by - 38, 72);
-      aura.addColorStop(0, 'rgba(176, 252, 255, 0.56)');
-      aura.addColorStop(0.35, 'rgba(72, 212, 232, 0.30)');
-      aura.addColorStop(0.70, 'rgba(246, 198, 108, 0.14)');
-      aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      paint.fillStyle = aura;
-      paint.beginPath();
-      paint.arc(cx, by - 38, 72, 0, Math.PI * 2);
-      paint.fill();
+      if (typeof HoloPixelLight !== 'undefined') {
+        HoloPixelLight.drawGlow(paint, cx, by - 38, 72, 72, [
+          'rgba(176, 252, 255, 0.56)',
+          'rgba(72, 212, 232, 0.30)',
+          'rgba(246, 198, 108, 0.14)',
+        ]);
+      } else {
+        const aura = paint.createRadialGradient(cx, by - 42, 4, cx, by - 38, 72);
+        aura.addColorStop(0, 'rgba(176, 252, 255, 0.56)');
+        aura.addColorStop(0.35, 'rgba(72, 212, 232, 0.30)');
+        aura.addColorStop(0.70, 'rgba(246, 198, 108, 0.14)');
+        aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        paint.fillStyle = aura;
+        paint.beginPath();
+        paint.arc(cx, by - 38, 72, 0, Math.PI * 2);
+        paint.fill();
+      }
     }
 
     // Pixel-measured 2-layer grounded shadow (heavier contact occlusion on wood deck planks!)
@@ -527,13 +539,17 @@
     if (spec.glow) {
       const gy = by + (spec.glowY || -24);
       const gr = spec.glowR || 26;
-      const rad = paint.createRadialGradient(cx, gy, 2, cx, gy, gr);
-      rad.addColorStop(0, spec.glow);
-      rad.addColorStop(1, 'rgba(0,0,0,0)');
-      paint.fillStyle = rad;
-      paint.beginPath();
-      paint.arc(cx, gy, gr, 0, Math.PI * 2);
-      paint.fill();
+      if (typeof HoloPixelLight !== 'undefined') {
+        HoloPixelLight.drawGlow(paint, cx, gy, gr, gr, [spec.glow]);
+      } else {
+        const rad = paint.createRadialGradient(cx, gy, 2, cx, gy, gr);
+        rad.addColorStop(0, spec.glow);
+        rad.addColorStop(1, 'rgba(0,0,0,0)');
+        paint.fillStyle = rad;
+        paint.beginPath();
+        paint.arc(cx, gy, gr, 0, Math.PI * 2);
+        paint.fill();
+      }
     }
   }
 

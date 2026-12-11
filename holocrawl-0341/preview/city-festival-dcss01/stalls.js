@@ -115,6 +115,10 @@ const FESTIVAL_STALL_FORGE_KEYS = {
 };
 
 function drawSoftFestivalGlow(ctx, cx, cy, r, rgbaInner) {
+  if (typeof HoloPixelLight !== 'undefined') {
+    HoloPixelLight.drawGlow(ctx, cx, cy, r, r, [rgbaInner]);
+    return;
+  }
   const g = ctx.createRadialGradient(cx, cy, 1, cx, cy, r);
   g.addColorStop(0, rgbaInner);
   g.addColorStop(1, 'rgba(255, 190, 95, 0)');

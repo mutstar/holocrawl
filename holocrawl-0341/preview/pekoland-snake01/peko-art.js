@@ -449,11 +449,15 @@
     }
     if (p.kind === 'rune_altar') {
       const cx = x + 16, cy = y + 12;
-      const g = paint.createRadialGradient(cx, cy, 4, cx, cy, 42);
-      g.addColorStop(0, 'rgba(130, 236, 150, 0.48)');
-      g.addColorStop(1, 'rgba(0,0,0,0)');
-      paint.fillStyle = g;
-      paint.beginPath(); paint.arc(cx, cy, 42, 0, Math.PI * 2); paint.fill();
+      if (typeof HoloPixelLight !== 'undefined') {
+        HoloPixelLight.drawGlow(paint, cx, cy, 42, 42, ['rgba(130, 236, 150, 0.48)']);
+      } else {
+        const g = paint.createRadialGradient(cx, cy, 4, cx, cy, 42);
+        g.addColorStop(0, 'rgba(130, 236, 150, 0.48)');
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        paint.fillStyle = g;
+        paint.beginPath(); paint.arc(cx, cy, 42, 0, Math.PI * 2); paint.fill();
+      }
       box('#c8a252', cx - 14, y + 6, 28, 22);
       box('#6ce284', cx - 6, y - 6, 12, 12);
       return;
@@ -493,15 +497,23 @@
     const by = p.y * tile + spec.by;
 
     if (spec.runeAura) {
-      const aura = paint.createRadialGradient(cx, by - 30, 4, cx, by - 28, 66);
-      aura.addColorStop(0, 'rgba(146, 240, 158, 0.46)');
-      aura.addColorStop(0.4, 'rgba(240, 194, 88, 0.24)');
-      aura.addColorStop(0.75, 'rgba(84, 152, 240, 0.12)');
-      aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      paint.fillStyle = aura;
-      paint.beginPath();
-      paint.arc(cx, by - 28, 66, 0, Math.PI * 2);
-      paint.fill();
+      if (typeof HoloPixelLight !== 'undefined') {
+        HoloPixelLight.drawGlow(paint, cx, by - 28, 66, 66, [
+          'rgba(146, 240, 158, 0.46)',
+          'rgba(240, 194, 88, 0.24)',
+          'rgba(84, 152, 240, 0.12)',
+        ]);
+      } else {
+        const aura = paint.createRadialGradient(cx, by - 30, 4, cx, by - 28, 66);
+        aura.addColorStop(0, 'rgba(146, 240, 158, 0.46)');
+        aura.addColorStop(0.4, 'rgba(240, 194, 88, 0.24)');
+        aura.addColorStop(0.75, 'rgba(84, 152, 240, 0.12)');
+        aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        paint.fillStyle = aura;
+        paint.beginPath();
+        paint.arc(cx, by - 28, 66, 0, Math.PI * 2);
+        paint.fill();
+      }
     }
 
     if (spec.wallMount) {
@@ -518,13 +530,17 @@
     if (spec.glow) {
       const gy = by + (spec.glowY || -24);
       const gr = spec.glowR || 28;
-      const rad = paint.createRadialGradient(cx, gy, 2, cx, gy, gr);
-      rad.addColorStop(0, spec.glow);
-      rad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      paint.fillStyle = rad;
-      paint.beginPath();
-      paint.arc(cx, gy, gr, 0, Math.PI * 2);
-      paint.fill();
+      if (typeof HoloPixelLight !== 'undefined') {
+        HoloPixelLight.drawGlow(paint, cx, gy, gr, gr, [spec.glow]);
+      } else {
+        const rad = paint.createRadialGradient(cx, gy, 2, cx, gy, gr);
+        rad.addColorStop(0, spec.glow);
+        rad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        paint.fillStyle = rad;
+        paint.beginPath();
+        paint.arc(cx, gy, gr, 0, Math.PI * 2);
+        paint.fill();
+      }
     }
   }
 
