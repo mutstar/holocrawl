@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>수몰 신사 (돌죽 늪지대 / Swamp 대응) · 순정 1× 시트 (24종)</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#101917;color:#e6ebe8;font:14px/1.5 system-ui,sans-serif}
+  main{max-width:1200px;margin:auto;padding:20px}
+  header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+  h1{margin:0;font-size:1.3rem;color:#d6b2b6}
+  a{color:#e6ebe8;background:#1c2d29;border:1px solid #4e6e62;border-radius:4px;padding:5px 10px;text-decoration:none}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+  .card{background:#172521;border:1px solid #3c574d;border-radius:6px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px}
+  .stage{width:100%;height:150px;background:#595645;border:1px solid #3c3a2e;border-radius:4px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .stage.water{background:#2d4f43;border-color:#4b7866}
+  .stage img{image-rendering:pixelated}
+  .label{font-weight:600;color:#e4c8cb;text-align:center}
+  .meta{font-size:12px;color:#9eb5aa}
+</style>
+<main>
+  <header>
+    <h1>수몰 신사 (사쿠라 미코 · 탁한 벚나무 늪지대 · 돌죽 늪지대 / Swamp 대응) · Astra 순정 1× 24종 시트</h1>
+    <a href="index.html">수몰 신사 미리보기로 돌아가기</a>
+  </header>
+  <section class="grid" id="grid"></section>
+</main>
+<script>
+const ITEMS = [
+  ['swamp_tree_a', '탁한 수양 벚나무 숲 A', true],
+  ['swamp_tree_b', '탁한 수양 벚나무 숲 B (기운 수형)', true],
+  ['swamp_tree_c', '탁한 수양 벚나무 숲 C (쌍줄기)', true],
+  ['swamp_tree_d', '이끼 낀 고목 벚나무 가지 D', true],
+  ['swamp_tree_e', '어두운 이끼잎 반개화 벚나무 E', true],
+  ['swamp_tree_f', '신사 삼나무·편백 늪나무 F', true],
+  ['swamp_tree_g', '잿빛 시든 수양 벚나무 G', true],
+  ['swamp_tree_h', '낮은 이끼 뿌리 덤불 H', true],
+  ['swamp_torii_gate', '이끼 낀 침수 도리이 (3칸)', true],
+  ['swamp_rune_shrine', '수몰 신사 룬 제단 (3층 · 초안)', false],
+  ['swamp_sakura_gnarled', '탁한 수양 벚나무 (2칸)', true],
+  ['swamp_35p_statue', '이끼 낀 35P 수호 석상', false],
+  ['swamp_bell_stand', '신사 방울대 & 시메나와', false],
+  ['swamp_ema_board', '이끼 낀 에마 걸이대 (2칸)', false],
+  ['swamp_omikuji_box', '오미쿠지 함 & 종이 가지', false],
+  ['swamp_chozuya', '이끼 낀 초즈야 수반 (2칸)', false],
+  ['swamp_stone_lantern', '이끼 석등롱 (점등)', false],
+  ['swamp_broken_lantern', '쓰러진 파손 석등롱', false],
+  ['swamp_offertory_box', '낡은 새전함 (2칸)', false],
+  ['swamp_komainu', '이끼 낀 여우 석상', false],
+  ['swamp_sunken_boat', '반침수 신사 나룻배 (2칸)', true],
+  ['swamp_reeds_lotus', '늪 갈대 & 빛바랜 연꽃', true],
+  ['swamp_mossy_stump', '이끼·버섯 벚나무 그루터기', false],
+  ['swamp_shrine_banner', '해진 신사 노보리 깃발', false],
+];
+const grid = document.querySelector('#grid');
+let done = 0;
+for (const [name, title, onWater] of ITEMS) {
+  const card = document.createElement('article');
+  card.className = 'card';
+  const stage = document.createElement('div');
+  stage.className = 'stage' + (onWater ? ' water' : '');
+  const img = document.createElement('img');
+  img.alt = title;
+  img.src = `assets/forge/${name}.png?v=1`;
+  const label = document.createElement('div');
+  label.className = 'label';
+  label.textContent = title;
+  const meta = document.createElement('div');
+  meta.className = 'meta';
+  img.onload = () => {
+    const sc = Math.max(img.naturalWidth, img.naturalHeight) > 68 ? 2 : 3;
+    img.style.width = `${img.naturalWidth * sc}px`;
+    img.style.height = `${img.naturalHeight * sc}px`;
+    meta.textContent = `${name}.png · ${img.naturalWidth}×${img.naturalHeight}px (×${sc})`;
+    if (++done === ITEMS.length) window.SWAMP_SHEET_READY = true;
+  };
+  img.onerror = () => {
+    meta.textContent = `${name}.png 로드 실패`;
+    if (++done === ITEMS.length) window.SWAMP_SHEET_READY = true;
+  };
+  stage.appendChild(img);
+  card.append(stage, label, meta);
+  grid.appendChild(card);
+}
+</script>
+</html>

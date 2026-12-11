@@ -30,6 +30,15 @@ const HoloWater = (() => {
       rimDeep:     'rgba(5, 16, 30, 0.72)',
       rimShallow:  'rgba(14, 48, 66, 0.50)',
     },
+    swamp: {
+      deep:        ['#0b1817', '#10221f', '#162d29', '#1d3a33', '#26493f', '#3d695a'],
+      shallow:     ['#1e3830', '#27463b', '#325648', '#3f6856', '#527c68', '#7ea690'],
+      shelf:       ['#152b26', '#1c3730', '#24443b'],
+      foamDeep:    'rgba(78, 114, 98, 0.28)',
+      foamShallow: 'rgba(136, 174, 152, 0.34)',
+      rimDeep:     'rgba(5, 12, 11, 0.80)',
+      rimShallow:  'rgba(14, 28, 24, 0.58)',
+    },
   };
 
   const sheetCache = new Map();

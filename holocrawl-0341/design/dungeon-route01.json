@@ -449,9 +449,9 @@
           "dcssEquivalent": "Swamp",
           "name": "수몰 신사",
           "motif": "사쿠라 미코 + 탁하고 습한 시든 벚나무 늪지대",
-          "palette": "탁한 이끼 늪물(HoloWater shrine), 습하고 어두운 고목·탁한 벚꽃잎, 이끼 낀 낡은 주홍 도리이",
-          "gimmick": "얕은/깊은 늪물 + 시야를 가리는 탁한 벚나무 고목 숲 + 부패·독안개 + 3층 깊은 늪 중앙 수몰 미코 본전(벚꽃 늪의 룬)",
-          "browserPreview": "planned"
+          "palette": "탁한 이끼 늪물(HoloWater swamp), 습하고 어두운 고목·탁한 벚꽃잎, 이끼 낀 낡은 주홍 도리이",
+          "gimmick": "DCSS 0.34.1 dgn-swamp.cc 높이맵 + 탁한 벚나무 숲(MANGROVE)·얕은/깊은 늪물·안개 + 1–2층 반파 수몰 신사 유적 + 3층 수몰 본전 성역(룬 초안)",
+          "browserPreview": "preview/miko-swamp01/index.html"
         },
         {
           "slot": "C",

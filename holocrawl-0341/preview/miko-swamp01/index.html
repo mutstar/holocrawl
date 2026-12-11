@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>수몰 신사 1–3층 (사쿠라 미코 · 돌죽 늪지대 / Swamp 대응)</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#101917;color:#e6ebe8;font:15px/1.5 system-ui,sans-serif}
+  main{max-width:1180px;margin:auto;padding:18px}
+  h1{font-size:1.35rem;margin:0 0 10px;color:#ddb9be}
+  nav,form{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+  button,input,a{font:inherit;color:inherit;background:#1c2d29;border:1px solid #4d6e62;border-radius:4px;padding:5px 10px;text-decoration:none}
+  button{cursor:pointer}
+  button[aria-pressed=true]{color:#fff;background:#78383f;border-color:#d8a8ae}
+  #status{color:#b6cbc2;margin:6px 0 10px}
+  canvas{display:block;max-width:100%;max-height:78vh;width:auto;height:auto;image-rendering:pixelated;cursor:zoom-in;border:1px solid #355046}
+  canvas[data-zoom=detail]{cursor:zoom-out}
+</style>
+<main>
+  <h1>수몰 신사 1–3층 (사쿠라 미코 · 탁한 벚나무 늪지대 · 돌죽 늪지대 / Swamp 대응 · JP 위험 분기 B)</h1>
+  <nav aria-label="층 선택">
+    <button type="button" data-floor="1">1층 안개 낀 수몰 참배길 (Swamp:1–2)</button>
+    <button type="button" data-floor="2">2층 잠긴 벚꽃 연못 숲 (Swamp:3)</button>
+    <button type="button" data-floor="3">3층 수몰 본전 성역 · 룬 초안 (Swamp:4)</button>
+  </nav>
+  <form>
+    <label>시드 <input id="seed" value="miko-01" maxlength="64"></label>
+    <button>시드 적용</button>
+    <button type="button" id="random">랜덤 시드</button>
+    <button type="button" id="overview">전체 보기</button>
+    <button type="button" id="sanctuary" hidden>수몰 본전 성역 보기</button>
+    <a href="sheet.html">순정 1× 시트 (24종)</a>
+    <a href="../hosho-shoals01/">호쇼 난파 해변 (여울)으로</a>
+    <a href="../broadcast-stage01/?floor=2">방송 지하무대 2층 (짐굴)으로</a>
+  </form>
+  <p id="status" role="status">수몰 신사 지도를 불러오는 중…</p>
+  <canvas aria-label="수몰 신사 지도"></canvas>
+</main>
+<script src="../water-16bit.js?v=2"></script>
+<script src="swamp-forge.js?v=3"></script>
+<script src="swamp-gen.js?v=4"></script>
+<script src="swamp-art.js?v=7"></script>
+</html>
