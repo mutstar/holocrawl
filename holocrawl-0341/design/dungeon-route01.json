@@ -459,9 +459,9 @@
           "dcssEquivalent": "Snake Pit",
           "name": "페코랜드 지하 요새",
           "motif": "우사다 페코라 / 우사다 건설 지하 미궁",
-          "palette": "사암·황금·비취 석조 회랑, 당근·노우사기 석상, 독·폭약 함정",
-          "gimmick": "구불구불한 2-3칸 S자 석조 회랑 + 코너 포위·원거리/독 함정 + 3층 이중 문 너머 황금 페코상 보물고(당근의 룬)",
-          "browserPreview": "planned"
+          "palette": "사암·황금·로열 블루 석조 회랑, 당근·노우사기 석상, 용암 해자·TNT/압력판 함정",
+          "gimmick": "DCSS 0.34.1 뱀굴 정통 레이아웃(1층 S자 굴곡 회랑·동심원 미궁, 2층 대형 지하 군영 layout_cave_town) + 3층 정통 Snake:$ 엔딩 볼트 3종(쌍둥이 소용돌이·사행 알현실·비늘 4금고 · 룬 초안)",
+          "browserPreview": "preview/pekoland-snake01/index.html"
         },
         {
           "slot": "D",
