@@ -1,0 +1,608 @@
+{
+  "created": "2026-12-12",
+  "target_model": "gpt-6.3-astra",
+  "mode": "fresh_only_never_pass_62_sprite",
+  "already_complete": {
+    "clockwork-spider01": {
+      "sprites": 26,
+      "status": "DONE_6.3_PURE_1X",
+      "commit": "593ecb1f"
+    }
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "name": "JP 위험 분기 잔여 3종 (68종)",
+      "zones": [
+        {
+          "zone": "pekoland-snake01",
+          "forge_count": 22,
+          "standalone_count": 0,
+          "ref_map": {
+            "peko_megami_portrait": [
+              "references/official_pekora_megami.png"
+            ],
+            "peko_golden_statue": [
+              "references/official_pekora_full.png"
+            ],
+            "peko_pekora_bust": [
+              "references/official_pekora_full.png"
+            ],
+            "peko_nousagi_statue": [
+              "references/official_nousagi_plush.png"
+            ],
+            "peko_nousagi_smug": [
+              "references/official_nousagi_plush.png"
+            ],
+            "peko_nousagi_stack": [
+              "references/official_nousagi_plush.png"
+            ]
+          },
+          "fresh_only_count": 16
+        },
+        {
+          "zone": "miko-swamp01",
+          "forge_count": 24,
+          "standalone_count": 0,
+          "ref_map": {
+            "swamp_35p_statue": [
+              "references/official_35p_front.png"
+            ]
+          },
+          "fresh_only_count": 23
+        },
+        {
+          "zone": "hosho-shoals01",
+          "forge_count": 22,
+          "standalone_count": 0,
+          "ref_map": {
+            "shoals_marine_helm": [
+              "references/official_marine_hat_coat.png"
+            ],
+            "shoals_marine_easel": [
+              "references/official_marine_costume02.png"
+            ],
+            "shoals_captain_flag": [
+              "references/official_dokuro_kun.png",
+              "references/official_marine_hat_coat.png"
+            ],
+            "shoals_dokuro_statue": [
+              "references/official_dokuro_kun.png"
+            ],
+            "shoals_dokuro_sandcastle": [
+              "references/official_dokuro_kun.png"
+            ]
+          },
+          "fresh_only_count": 17
+        }
+      ]
+    },
+    {
+      "wave": 2,
+      "name": "JP 고정지형 A그룹 5종 (80 forge + 3 standalone = 83종)",
+      "zones": [
+        {
+          "zone": "dining-dcss01",
+          "forge_count": 24,
+          "standalone_count": 0,
+          "ref_map": {
+            "blue_awning_mascots": [
+              "references/crop_ebifrion_rosetai_awning.png"
+            ],
+            "entry_portal": [
+              "references/crop_sukonbu_facade.png"
+            ],
+            "display_fubuki": [
+              "references/crop_sukonbu.png"
+            ],
+            "display_haachama": [
+              "references/crop_haaton.png"
+            ],
+            "display_matsuri": [
+              "references/crop_ebifrion.png"
+            ],
+            "display_aki": [
+              "references/crop_rosetai.png"
+            ],
+            "apple_tree": [
+              "references/crop_haaton_tree.png"
+            ]
+          },
+          "fresh_only_count": 17
+        },
+        {
+          "zone": "theater-dcss01",
+          "forge_count": 14,
+          "standalone_count": 1,
+          "standalone_assets": [
+            "assets/macho-subarudo-duck.png"
+          ],
+          "ref_map": {
+            "macho-subarudo-duck": [
+              "references/crop_macho_duck.png"
+            ],
+            "cinema_arch_door": [
+              "references/crop_cinema_arch.png"
+            ],
+            "banner_choco": [
+              "references/crop_banner_choco.png"
+            ],
+            "banner_ayame": [
+              "references/crop_banner_ayame.png"
+            ],
+            "choco_vanity": [
+              "references/crop_chocola.png"
+            ],
+            "ayame_oni_stand": [
+              "references/official_poyoyo.png"
+            ],
+            "subaru_gramophone": [
+              "references/official_subarudo_duck.png"
+            ],
+            "duck_railing": [
+              "references/official_subarudo_duck.png"
+            ],
+            "curtain_drape": [
+              "references/holodori_cinemas_interior.png"
+            ]
+          },
+          "fresh_only_count": 6
+        },
+        {
+          "zone": "gamers-dcss01",
+          "forge_count": 15,
+          "standalone_count": 2,
+          "standalone_assets": [
+            "assets/hatotaurus-onigirya.png",
+            "assets/sukonbu-okayu-mascots.png"
+          ],
+          "ref_map": {
+            "hatotaurus-onigirya": [
+              "references/crop_hatotaurus_onigirya.png"
+            ],
+            "sukonbu-okayu-mascots": [
+              "references/crop_sukonbu_okayu.png"
+            ],
+            "kiosk": [
+              "references/crop_gamers_kiosk.png"
+            ],
+            "koronesuki": [
+              "references/crop_koronesuki_bench.png"
+            ],
+            "notice_board": [
+              "references/crop_gamers_notice_board.png"
+            ],
+            "okayu_vending": [
+              "references/crop_onigirya.png"
+            ],
+            "sukonbu_counter": [
+              "references/crop_sukonbu_okayu.png"
+            ],
+            "signal": [
+              "references/crop_sukonbu_okayu.png"
+            ],
+            "park_bench": [
+              "references/holodori_gamers_bench.png"
+            ]
+          },
+          "fresh_only_count": 8
+        },
+        {
+          "zone": "holohome-dcss01",
+          "forge_count": 18,
+          "standalone_count": 0,
+          "ref_map": {
+            "portico": [
+              "references/holodori_holohome_real.png"
+            ],
+            "wall_window": [
+              "references/holodori_holohome_real.png"
+            ],
+            "grand_stair_left": [
+              "references/holohome_lobby.jpg"
+            ],
+            "tv_corner": [
+              "references/holohome_tv_corner.jpg"
+            ],
+            "tv_sofa": [
+              "references/holohome_tv_corner.jpg"
+            ],
+            "sofa_north": [
+              "references/holohome_lounge.jpg"
+            ],
+            "sofa_south": [
+              "references/holohome_lounge.jpg"
+            ],
+            "kotatsu": [
+              "references/holohome_opposite.jpg"
+            ]
+          },
+          "fresh_only_count": 10
+        },
+        {
+          "zone": "mountain-dcss01",
+          "forge_count": 9,
+          "standalone_count": 0,
+          "ref_map": {
+            "lantern_post": [
+              "references/holodori_mountain_real.png"
+            ]
+          },
+          "notes": "0기생 5인 사암 암벽 부조(gen0-busts.js)는 코드 매트릭스 유지 또는 holodori_mountain_real.png 기반 1x 리포지 선택 가능",
+          "fresh_only_count": 8
+        }
+      ]
+    },
+    {
+      "wave": 3,
+      "name": "JP 고정지형 B그룹 5종 (74종 · 기존 references/ 완비 + 노우사기 보강)",
+      "zones": [
+        {
+          "zone": "fantasy-dcss01",
+          "forge_count": 15,
+          "standalone_count": 0,
+          "ref_map": {
+            "entrance_arch": [
+              "references/ref-arch-center.png"
+            ],
+            "panel_pekora_noel": [
+              "references/ref-left-pekora-noel.png"
+            ],
+            "panel_marine_flare": [
+              "references/ref-right-marine-flare.png"
+            ],
+            "giant_gyudon": [
+              "references/ref-gyudon.png"
+            ],
+            "red_jungle_gym": [
+              "references/dotabata-interior-junglegym.png"
+            ],
+            "bouldering_wall": [
+              "references/dotabata-interior-arena.png"
+            ],
+            "nousagi_props": [
+              "references/official_nousagi_plush.png"
+            ]
+          },
+          "fresh_only_count": 8
+        },
+        {
+          "zone": "wheel-dcss01",
+          "forge_count": 14,
+          "standalone_count": 0,
+          "ref_map": {
+            "wheel_monument": [
+              "references/ref-ferris-wheel.png"
+            ],
+            "kiseki_gate_arch": [
+              "references/ref-kiseki-arch.png"
+            ],
+            "mascot_photo_board": [
+              "references/ref-4mascots-hub.png"
+            ],
+            "luna_gondola_display": [
+              "references/ref-luna-gondola.png"
+            ],
+            "ticket_kiosk": [
+              "references/ref-ticket-kiosk.png"
+            ],
+            "deck_railing_seg": [
+              "references/ref-deck-railing.png"
+            ],
+            "park_lantern_tree": [
+              "references/ref-lantern-tree.png"
+            ]
+          },
+          "fresh_only_count": 7
+        },
+        {
+          "zone": "market-dcss01",
+          "forge_count": 15,
+          "standalone_count": 0,
+          "ref_map": {
+            "ssrb_dome_shop": [
+              "references/ref-ssrb-dome.png"
+            ],
+            "mart_entrance_arch": [
+              "references/nepolabo-exterior-real.png"
+            ],
+            "nekko_white": [
+              "references/ref-nekko-white.png"
+            ],
+            "nekko_orange": [
+              "references/ref-nekko-orange.png"
+            ],
+            "zahouin_paw_statue": [
+              "references/ref-zahouin-paw.png"
+            ],
+            "nene_beetle_shelf": [
+              "references/ref-nene-shelf.png"
+            ],
+            "penlight_happi_rack": [
+              "references/ref-penlight-rack.png"
+            ],
+            "wooden_sword_barrel": [
+              "references/ref-sword-barrel.png"
+            ]
+          },
+          "fresh_only_count": 7
+        },
+        {
+          "zone": "holox-dcss01",
+          "forge_count": 15,
+          "standalone_count": 0,
+          "ref_map": {
+            "holox_base_dome": [
+              "references/crop_holox_dome.png"
+            ],
+            "holox_gate_arch": [
+              "references/crop_bunker_gate.png"
+            ],
+            "koyori_pup_pedestal": [
+              "references/crop_koyori_pup.png"
+            ],
+            "plusmate_pedestal": [
+              "references/crop_plusmate_pokobee.png"
+            ],
+            "pokobee_statue": [
+              "references/crop_plusmate_pokobee.png"
+            ],
+            "crimson_hawk_flag": [
+              "references/crop_crimson_flag.png"
+            ],
+            "holox_bollard_lamp": [
+              "references/crop_bollard.png"
+            ],
+            "pa_speaker_pole": [
+              "references/crop_pa_pole.png"
+            ],
+            "steel_thruster_pod": [
+              "references/crop_thruster.png"
+            ]
+          },
+          "fresh_only_count": 6
+        },
+        {
+          "zone": "dev-dcss01",
+          "forge_count": 15,
+          "standalone_count": 0,
+          "ref_map": {
+            "choberiba_livehouse": [
+              "references/crop_choberiba_building.png"
+            ],
+            "choberiba_gate_arch": [
+              "references/crop_choberiba_entry.png"
+            ],
+            "flowglow_shades_mascot": [
+              "references/crop_shades_mascot.png"
+            ],
+            "urban_cable_pole": [
+              "references/crop_cable_pole.png"
+            ],
+            "graffiti_utility_box": [
+              "references/crop_graffiti_box.png"
+            ],
+            "street_traffic_signal": [
+              "references/crop_signal_aframe.png"
+            ],
+            "livehouse_a_frame": [
+              "references/crop_signal_aframe.png"
+            ]
+          },
+          "fresh_only_count": 8
+        }
+      ]
+    },
+    {
+      "wave": 4,
+      "name": "잔향도시 메인 1–14층 4개 구역 (125종 · 축제 포장마차 18종 공식 마스코트 첨부)",
+      "zones": [
+        {
+          "zone": "city-festival-dcss01",
+          "forge_count": 51,
+          "standalone_count": 0,
+          "ref_map": {
+            "stall_matsuri": [
+              "references/official_ebifrion.png"
+            ],
+            "stall_matsuri_broken": [
+              "references/official_ebifrion.png"
+            ],
+            "stall_subaru": [
+              "references/official_subarudo_duck.png"
+            ],
+            "stall_subaru_broken": [
+              "references/official_subarudo_duck.png"
+            ],
+            "stall_aki": [
+              "references/official_rosetai.png"
+            ],
+            "stall_aki_broken": [
+              "references/official_rosetai.png"
+            ],
+            "stall_gura": [
+              "references/official_bloop.png"
+            ],
+            "stall_gura_broken": [
+              "references/official_bloop.png"
+            ],
+            "stall_lamy": [
+              "references/official_yukimin.png"
+            ],
+            "stall_lamy_broken": [
+              "references/official_yukimin.png"
+            ],
+            "stall_watame": [
+              "references/official_watamate.png"
+            ],
+            "stall_watame_broken": [
+              "references/official_watamate.png"
+            ],
+            "stall_okayu": [
+              "references/official_onigirya.png"
+            ],
+            "stall_okayu_broken": [
+              "references/official_onigirya.png"
+            ],
+            "stall_polka": [
+              "references/official_zain_front.png"
+            ],
+            "stall_polka_broken": [
+              "references/official_zain_front.png"
+            ],
+            "stall_miko": [
+              "references/official_35p_front.png"
+            ],
+            "stall_miko_broken": [
+              "references/official_35p_front.png"
+            ]
+          },
+          "fresh_only_count": 33
+        },
+        {
+          "zone": "city-street-dcss01",
+          "forge_count": 18,
+          "standalone_count": 0,
+          "ref_map": {},
+          "fresh_only_count": 18
+        },
+        {
+          "zone": "city-market-dcss01",
+          "forge_count": 27,
+          "standalone_count": 0,
+          "ref_map": {},
+          "fresh_only_count": 27
+        },
+        {
+          "zone": "broadcast-street01",
+          "forge_count": 29,
+          "standalone_count": 0,
+          "ref_map": {},
+          "fresh_only_count": 29
+        }
+      ]
+    },
+    {
+      "wave": 5,
+      "name": "핵심 분기·피날레 3개 구역 (62종)",
+      "zones": [
+        {
+          "zone": "forbidden-goods01",
+          "forge_count": 20,
+          "standalone_count": 0,
+          "ref_map": {
+            "lab_holox_crate": [
+              "references/official_holox_emblem.png"
+            ]
+          },
+          "fresh_only_count": 19
+        },
+        {
+          "zone": "curtain-call01",
+          "forge_count": 24,
+          "standalone_count": 0,
+          "ref_map": {},
+          "fresh_only_count": 24
+        },
+        {
+          "zone": "encore01",
+          "forge_count": 18,
+          "standalone_count": 0,
+          "ref_map": {},
+          "fresh_only_count": 18
+        }
+      ]
+    },
+    {
+      "wave": 6,
+      "name": "방송 지하무대 1–5층 코어 (46종) + 5층 보상 고정지형 14종 (215종) = 261종",
+      "zones": [
+        {
+          "zone": "broadcast-stage01",
+          "forge_count": 261,
+          "standalone_count": 0,
+          "ref_map": {
+            "endings/office_yagoo_display": [
+              "references/official_yagoo.png"
+            ],
+            "endings/office_window_left": [
+              "references/official_hololive_logo.png"
+            ],
+            "endings/office_window_right": [
+              "references/official_hololive_logo.png"
+            ],
+            "endings/mirror_costume_holo_a": [
+              "references/official_pekora_full.png",
+              "references/official_marine_full.png",
+              "references/official_suisei_full.png",
+              "references/official_fubuki_full.png"
+            ],
+            "endings/mirror_costume_holo_b": [
+              "references/official_miko_full.png",
+              "references/official_sora_full.png",
+              "references/official_korone_full.png",
+              "references/official_subaru_full.png"
+            ],
+            "endings/rail_pekodam": [
+              "references/rail/rail_pekodam.png"
+            ],
+            "endings/rail_aquamarine": [
+              "references/rail/rail_aquamarine.png"
+            ],
+            "endings/rail_sakura_tree": [
+              "references/rail/rail_sakura_tree.png"
+            ],
+            "endings/rail_menya_botan": [
+              "references/rail/rail_menya_botan.png"
+            ],
+            "endings/rail_pekoland": [
+              "references/rail/rail_pekoland.png"
+            ],
+            "endings/rail_rabbit_office": [
+              "references/rail/rail_rabbit_office.png"
+            ],
+            "endings/rail_sora_station": [
+              "references/rail/rail_sora_station.png"
+            ],
+            "endings/rail_subaru_duck": [
+              "references/rail/rail_subaru_duck.png"
+            ],
+            "endings/fubuki_er_director_portrait": [
+              "references/official_fubuki_full.png"
+            ],
+            "endings/fubuki_er_fox_sign": [
+              "references/official_sukonbu_fox.png"
+            ],
+            "endings/fubuki_er_ambulance": [
+              "references/official_fuwawa.png",
+              "references/official_mococo.png"
+            ],
+            "endings/fubuki_er_nurses": [
+              "references/official_fuwawa.png",
+              "references/official_mococo.png"
+            ],
+            "endings/okayu_garage_onigiri_counter": [
+              "references/official_onigirya.png"
+            ],
+            "endings/oozora_police_subaru_crest": [
+              "references/official_oozora_police_badge.png"
+            ],
+            "endings/oozora_police_baelz_crest": [
+              "references/official_mr_squeaks.png"
+            ]
+          },
+          "fresh_only_count": 241
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "zones_to_reforge": 21,
+    "total_forge_sprites": 670,
+    "total_standalone_sprites": 3,
+    "total_sprites": 673,
+    "sprites_with_official_ref": 123,
+    "sprites_fresh_text_only": 550,
+    "missing_ref_files": []
+  }
+}
