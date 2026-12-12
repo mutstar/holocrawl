@@ -7,6 +7,10 @@
       "sprites": 26,
       "status": "DONE_6.3_PURE_1X",
       "commit": "593ecb1f"
+    },
+    "city-street-dcss01": {
+      "sprites": 26,
+      "status": "DONE_6.3_FULL_WALLS_DOORS_PROPS"
     }
   },
   "waves": [

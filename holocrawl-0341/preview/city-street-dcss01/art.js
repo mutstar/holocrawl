@@ -14,6 +14,9 @@ const CS_FORGE_NAMES = [
   'delivery_boxes', 'traffic_cones', 'trash_bin',
   'wall_live_poster', 'wall_ticket_window', 'wall_venue_monitor',
   'wall_ac_unit', 'wall_vent', 'wall_power_box',
+  'wall_face_1f_0', 'wall_face_1f_1', 'wall_face_1f_2',
+  'wall_face_3f_0', 'wall_face_3f_1', 'wall_face_3f_2',
+  'door_glass_closed', 'door_glass_open',
 ];
 const CS_FORGE_SPRITES = {};
 const CS_ASSET_LISTENERS = [];
@@ -32,7 +35,7 @@ function allCityStreetSpritesComplete() {
   return true;
 }
 function paintWallSpriteCanvas(entry) {
-  const key = 'wall_' + entry.id.replace(/-/g, '_');
+  const key = entry.id.startsWith('wall-') ? entry.id.replace(/-/g, '_') : ('wall_' + entry.id.replace(/-/g, '_'));
   if (!isCityStreetForgeReady(key)) return false;
   const img = CS_FORGE_SPRITES[key];
   const ctx = entry.sprite.getContext('2d');
@@ -56,7 +59,7 @@ if (CS_FORGE_ENABLED) {
   for (const n of CS_FORGE_NAMES) {
     const img = new Image();
     img.onload = img.onerror = checkCityStreetAssets;
-    img.src = `${CS_ASSET_BASE}${n}.png?v=3`;
+    img.src = `${CS_ASSET_BASE}${n}.png?v=5`;
     CS_FORGE_SPRITES[n] = img;
   }
 }
@@ -267,6 +270,23 @@ function drawCityWallTile(p, left, top, level, seedHash, edges) {
     p('#5a6b76', left + 29, top, 1, 6);
     p('#7b8e9a', left + 30, top, 1, 6);
     p('#0d1218', left + 31, top, 1, 6);
+  }
+
+  // FULL SPRITE-FORGE MODE: seamless 3-tile gpt-6.3-astra pure-1x precast concrete masonry (rows 6-31)!
+  const wallKey = (level >= 3 ? 'wall_face_3f_' : 'wall_face_1f_') + (((gx % 3) + 3) % 3);
+  if (CS_FORGE_ENABLED && p && p.ctx && isCityStreetForgeReady(wallKey)) {
+    const wimg = CS_FORGE_SPRITES[wallKey];
+    p.ctx.imageSmoothingEnabled = false;
+    p.ctx.drawImage(wimg, left, top + 6);
+    if (openW) {
+      p('#0f141a', left, top + 6, 1, 26);
+      p('#8fa3b0', left + 1, top + 7, 1, 23);
+    }
+    if (openE) {
+      p('#202830', left + 30, top + 7, 1, 23);
+      p('#0f141a', left + 31, top + 6, 1, 26);
+    }
+    return;
   }
 
   // Carved Precast Concrete Cornice Cap with segmented coping joints (rows 6-9)
@@ -931,12 +951,28 @@ function getCityGlassDoorSprite(open) {
   return c;
 }
 
-function drawCityGlassDoor(p, left, top, open) {
-  // Standalone preview helper (draws centered 28x32 door sprite onto a canvas context or paint fn)
+function drawCityDoorCore(ctx, x, y, open) {
+  const key = open ? 'door_glass_open' : 'door_glass_closed';
+  if (CS_FORGE_ENABLED && isCityStreetForgeReady(key)) {
+    const img = CS_FORGE_SPRITES[key];
+    ctx.imageSmoothingEnabled = false;
+    const dx = Math.floor((32 - img.naturalWidth) / 2);
+    const dy = 32 - img.naturalHeight;
+    ctx.drawImage(img, x + dx, y + dy);
+    return;
+  }
   const sp = getCityGlassDoorSprite(open);
+  ctx.drawImage(sp, x + 2, y);
+}
+
+function drawCityGlassDoor(p, left, top, open) {
+  // Standalone preview helper (draws centered 1x door sprite onto a canvas context or paint fn)
   if (p && typeof p.drawImage === 'function') {
-    p.drawImage(sp, left + 2, top);
+    drawCityDoorCore(p, left, top, open);
+  } else if (p && p.ctx) {
+    drawCityDoorCore(p.ctx, left, top, open);
   } else {
+    const sp = getCityGlassDoorSprite(open);
     const tmp = sp.getContext('2d').getImageData(0, 0, 28, 32).data;
     for (let y = 0; y < 32; y++) {
       for (let x = 0; x < 28; x++) {
@@ -952,7 +988,6 @@ function drawCityGlassDoor(p, left, top, open) {
 function drawFittedCityDoor(ctx, baseCanvas, map, door, open) {
   const x = door.x * 32;
   const y = door.y * 32;
-  const sp = getCityGlassDoorSprite(open);
   const dir = door.dir || 'horizontal';
   ctx.save();
   ctx.imageSmoothingEnabled = false;
@@ -992,10 +1027,10 @@ function drawFittedCityDoor(ctx, baseCanvas, map, door, open) {
         ctx.fillRect(x + 2 + col, y + op + 2, 1, 2);
       }
     }
-    // Crisp 28x32 arched glass door centered between the protruding wall cheeks
-    ctx.drawImage(sp, x + 2, y);
+    // Crisp pure-1x arched glass door centered between the protruding wall cheeks
+    drawCityDoorCore(ctx, x, y, open);
   } else {
-    // Vertical door (Approved D-1 Concrete Parapet Arch — IDENTICAL 28x32 door size as Horizontal Door!):
+    // Vertical door (Approved D-1 Concrete Parapet Arch — IDENTICAL door size as Horizontal Door!):
     // Framed cleanly between upper wall's 4px parapet cap (y-1) and lower wall's 4px parapet cap (y+1),
     // with 2px protruding concrete parapet cheeks on BOTH left & right + seamless concrete arch spandrels!
     const p = (col, rx, ry, rw, rh) => { ctx.fillStyle = col; ctx.fillRect(x + rx, y + ry, rw, rh); };
@@ -1030,8 +1065,8 @@ function drawFittedCityDoor(ctx, baseCanvas, map, door, open) {
         p('rgba(8, 12, 18, 0.22)', 2 + col, op + 2, 1, 2);
       }
     }
-    // EXACT same 28x32 arched glass double door sprite as horizontal doors (100% identical width & height!)
-    ctx.drawImage(sp, x + 2, y);
+    // EXACT same arched glass double door sprite as horizontal doors (100% identical width & height!)
+    drawCityDoorCore(ctx, x, y, open);
   }
   ctx.restore();
 }
@@ -1423,6 +1458,7 @@ function drawCityStreet(context, map, zones, wallDecorations, extras, stairsUp, 
     bctx.fillStyle = color;
     bctx.fillRect(x, y, width, height);
   };
+  bpaint.ctx = bctx;
   bpaint('#14191f', 0, 0, w * size, h * size);
 
   for (let y = 0; y < h; y++) {
