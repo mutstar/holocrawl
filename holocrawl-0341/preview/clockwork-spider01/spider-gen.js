@@ -903,10 +903,10 @@ const ClockworkSpider = (() => {
       }
 
       if (vault.archetype === 'arachne_ring') {
-        // Grand Central Stage: Marionette Frame + Polka Ringmaster Podium + CC Automaton, Zain-kun & Otomo mascots!
+        // Grand Central Stage: Marionette Frame + Polka Ringmaster Podium + CC Ballet & Violin Automatons + Zain-kun & Otomo!
         addProp('marionette_stage', vault.cx, vault.cy - 2, { solid: true });
         addProp('ringmaster_podium', vault.cx, vault.cy + 1, { solid: true });
-        addProp('cc_automaton', vault.cx - 3, vault.cy - 1, { solid: true });
+        addProp('cc_ballet', vault.cx - 3, vault.cy - 1, { solid: true });
         addProp('cc_automaton', vault.cx + 3, vault.cy - 1, { solid: true, flipX: true });
         addProp('zain_statue', vault.cx - 2, vault.cy + 2, { solid: true });
         addProp('otomo_statue', vault.cx + 2, vault.cy + 2, { solid: true });
@@ -917,7 +917,7 @@ const ClockworkSpider = (() => {
         addProp('polka_tent_arch', vault.cx, vault.y0 + vault.h - 2, { solid: false });
 
         // Decorate the 5 non-rune alcoves with distinct CC x Polka rewards/monuments
-        const decoyKinds = ['jack_in_box', 'giant_gear_wheel', 'clockwork_violin_stand', 'circus_cannon', 'gear_workbench'];
+        const decoyKinds = ['cc_curtsy', 'giant_gear_wheel', 'clockwork_violin_stand', 'circus_cannon', 'jack_in_box'];
         let di = 0;
         for (let i = 0; i < vault.chambers.length; i++) {
           if (i === vault.winIdx) continue;
@@ -936,7 +936,7 @@ const ClockworkSpider = (() => {
         addProp('circus_banner', vault.cx + 4, vault.cy + 2, { solid: true });
 
         // Decorate the 3 non-rune corner chambers (airy single monument + corner brazier)
-        const decoyKinds = ['cc_automaton', 'giant_gear_wheel', 'otomo_stack'];
+        const decoyKinds = ['cc_ballet', 'cc_curtsy', 'giant_gear_wheel'];
         let di = 0;
         for (let i = 0; i < vault.chambers.length; i++) {
           if (i === vault.winIdx) continue;
@@ -947,8 +947,8 @@ const ClockworkSpider = (() => {
       } else if (vault.archetype === 'moat_tent') {
         // West drawbridge circus archway (walk-through!)
         addProp('polka_tent_arch', vault.x0 + 4, vault.cy, { solid: false });
-        addProp('cc_automaton', vault.cx - 3, vault.cy - 2, { solid: true });
-        addProp('cc_automaton', vault.cx + 3, vault.cy - 2, { solid: true, flipX: true });
+        addProp('cc_ballet', vault.cx - 3, vault.cy - 2, { solid: true });
+        addProp('cc_curtsy', vault.cx + 3, vault.cy - 2, { solid: true, flipX: true });
         addProp('zain_statue', vault.cx - 2, vault.cy + 2, { solid: true });
         addProp('otomo_statue', vault.cx + 2, vault.cy + 2, { solid: true });
         addProp('marionette_stage', vault.cx, vault.cy - 3, { solid: true });
@@ -959,7 +959,7 @@ const ClockworkSpider = (() => {
 
     // B. Backstage Circus & Clockwork Pavilions (airy single hero centerpiece + corner lamp, zero crowding!)
     const circusPool = ['ringmaster_podium', 'zain_statue', 'circus_cannon', 'juggling_rack', 'striped_drum', 'ticket_booth', 'circus_banner', 'doll_crate'];
-    const clockPool = ['cc_automaton', 'otomo_statue', 'otomo_stack', 'giant_gear_wheel', 'gear_workbench', 'clockwork_violin_stand', 'pendulum_pillar', 'wire_winch', 'jack_in_box'];
+    const clockPool = ['cc_ballet', 'cc_automaton', 'cc_curtsy', 'otomo_statue', 'otomo_stack', 'giant_gear_wheel', 'gear_workbench', 'clockwork_violin_stand', 'pendulum_pillar', 'wire_winch', 'jack_in_box'];
 
     for (let i = 0; i < pavilions.length; i++) {
       const pv = pavilions[i];
@@ -973,9 +973,10 @@ const ClockworkSpider = (() => {
       addProp(pv.theme === 'circus' ? 'marquee_lamp' : 'brass_brazier', pv.x0 + 1, pv.y0 + 2, { solid: true });
     }
 
-    // C. Guaranteed Signature Variety Pass across cavern floor (so every single 1 of the 24 sprites shines naturally!)
+    // C. Guaranteed Signature Variety Pass across cavern floor (so every single 1 of the 26 sprites shines naturally!)
     const cavernPool = [
-      'cc_automaton', 'zain_statue', 'otomo_statue', 'otomo_stack',
+      'cc_automaton', 'cc_ballet', 'cc_curtsy',
+      'zain_statue', 'otomo_statue', 'otomo_stack',
       'giant_gear_wheel', 'marionette_stage', 'ringmaster_podium', 'clockwork_violin_stand',
       'circus_cannon', 'marquee_lamp', 'juggling_rack', 'striped_drum',
       'jack_in_box', 'circus_banner', 'ticket_booth', 'wire_winch',
@@ -1006,7 +1007,8 @@ const ClockworkSpider = (() => {
     // Prioritize missing sprite kinds first (so every floor feels rich and varied), then fill up to targetTotal!
     const missing = shuffle(rng, cavernPool.filter(k => !placedKinds.has(k)));
     const extra = shuffle(rng, [
-      'zain_statue', 'otomo_statue', 'otomo_stack', 'cc_automaton',
+      'cc_ballet', 'cc_curtsy', 'cc_automaton',
+      'zain_statue', 'otomo_statue', 'otomo_stack',
       'marquee_lamp', 'brass_brazier', 'wire_winch', 'broken_automaton', 'striped_drum',
       'circus_banner', 'doll_crate', 'circus_barrier',
       'juggling_rack', 'pendulum_pillar', 'clockwork_violin_stand', 'jack_in_box',
@@ -1024,7 +1026,7 @@ const ClockworkSpider = (() => {
       if (tooClose) continue;
       const kind = queue[qi];
       const solid = kind !== 'polka_tent_arch';
-      if (addProp(kind, sp.x, sp.y, { solid, flipX: (kind === 'cc_automaton' || kind === 'zain_statue' || kind === 'circus_cannon') && rng() < 0.45 })) {
+      if (addProp(kind, sp.x, sp.y, { solid, flipX: (kind === 'cc_automaton' || kind === 'cc_ballet' || kind === 'cc_curtsy' || kind === 'zain_statue' || kind === 'circus_cannon') && rng() < 0.45 })) {
         qi++;
       }
     }

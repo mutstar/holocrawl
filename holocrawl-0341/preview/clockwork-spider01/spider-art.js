@@ -427,6 +427,8 @@
   const PROP_SPECS = {
     rune_altar:              { key: 'cw_rune_altar',              by: 29, shadowW: 36, runeAura: true },
     cc_automaton:            { key: 'cw_cc_automaton',            by: 29, shadowW: 28 },
+    cc_ballet:               { key: 'cw_cc_ballet',               by: 29, shadowW: 28 },
+    cc_curtsy:               { key: 'cw_cc_curtsy',               by: 29, shadowW: 28 },
     polka_tent_arch:         { key: 'cw_polka_tent_arch',         by: 31, shadowW: 54, glow: 'rgba(255, 214, 128, 0.24)', glowY: -42, glowR: 28 },
     zain_statue:             { key: 'cw_zain_statue',             by: 29, shadowW: 24 },
     otomo_statue:            { key: 'cw_otomo_statue',            by: 29, shadowW: 24 },
@@ -469,7 +471,8 @@
       return;
     }
     const colorMap = {
-      cc_automaton: '#88d8b2', polka_tent_arch: '#a82c40', zain_statue: '#efe2a8',
+      cc_automaton: '#88d8b2', cc_ballet: '#88d8b2', cc_curtsy: '#88d8b2',
+      polka_tent_arch: '#a82c40', zain_statue: '#efe2a8',
       otomo_statue: '#4ea86d', otomo_stack: '#4ea86d',
       giant_gear_wheel: '#c79a44', marionette_stage: '#6e4c36', ringmaster_podium: '#a0263a',
       marquee_lamp: '#f2c464', brass_brazier: '#66e0a2',

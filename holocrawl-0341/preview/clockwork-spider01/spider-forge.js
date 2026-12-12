@@ -10,9 +10,11 @@
   const ENABLED = PARAMS.get('art') !== 'code';
 
   const NAMES = [
-    // Wave 1: CC & Polka Landmarks and Official Mascots (10)
+    // Wave 1: CC (3 Poses!) & Polka Landmarks and Official Mascots (12)
     'cw_rune_altar',
     'cw_cc_automaton',
+    'cw_cc_ballet',
+    'cw_cc_curtsy',
     'cw_polka_tent_arch',
     'cw_zain_statue',
     'cw_otomo_statue',
@@ -47,7 +49,7 @@
       const im = new Image();
       im.onload = () => { CACHE[name] = im; resolve(im); };
       im.onerror = () => resolve(null);
-      im.src = `${ASSET_BASE}${name}.png?v=3`;
+      im.src = `${ASSET_BASE}${name}.png?v=4`;
     });
   }
 

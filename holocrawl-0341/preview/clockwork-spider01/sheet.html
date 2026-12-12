@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<title>태엽 서커스 (돌죽 거미굴 / Spider Nest 대응) 순정 1× 스프라이트 시트 (24종)</title>
+<title>태엽 서커스 (돌죽 거미굴 / Spider Nest 대응) 순정 1× 스프라이트 시트 (26종)</title>
 <style>
   *{box-sizing:border-box}
   body{margin:0;background:#161317;color:#f1ece4;font:14px/1.5 system-ui,sans-serif;padding:20px}
@@ -17,15 +17,17 @@
   .name{font-family:ui-monospace,monospace;font-size:12px;color:#f4ede3}
   .meta{font-size:12px;color:#cbbec2}
 </style>
-<h1>태엽 서커스 (CC × 오마루 폴카 · 돌죽 거미굴 / Spider Nest 대응) 순정 1× 스프라이트 시트 (24종)</h1>
+<h1>태엽 서커스 (CC × 오마루 폴카 · 돌죽 거미굴 / Spider Nest 대응) 순정 1× 스프라이트 시트 (26종)</h1>
 <p><a href="index.html">← 태엽 서커스 1–3층 지도로 돌아가기</a></p>
 <div class="grid" id="grid"></div>
-<script src="spider-forge.js?v=3"></script>
+<script src="spider-forge.js?v=4"></script>
 <script>
 (async () => {
   const LABELS = {
     cw_rune_altar: '3층 태엽의 룬 제단 (초안)',
-    cw_cc_automaton: '세실리아(CC) 태엽 오토마타 석상',
+    cw_cc_automaton: '세실리아(CC) 오토마타 석상 (바이올린 연주)',
+    cw_cc_ballet: '세실리아(CC) 오토마타 석상 (오르골 발레)',
+    cw_cc_curtsy: '세실리아(CC) 오토마타 석상 (티컵 커트시)',
     cw_polka_tent_arch: '오마루 서커스 입구 아치 (통과형)',
     cw_zain_statue: '폴카 자잉군(座員くん) 공식 마스코트 석상',
     cw_otomo_statue: 'CC 오토모(オトモ) 공식 마스코트 석상',
@@ -59,7 +61,7 @@
     stage.className = 'stage';
     const img = document.createElement('img');
     img.alt = name;
-    img.src = `assets/forge/${name}.png?v=3`;
+    img.src = `assets/forge/${name}.png?v=4`;
     const meta = document.createElement('div');
     meta.className = 'meta';
     proms.push(new Promise(res => {

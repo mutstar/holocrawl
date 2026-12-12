@@ -63,7 +63,7 @@
 - [x] **JP 위험 분기 ① 호쇼 난파 해변 1–3층** (`hosho-shoals01` · 호쇼 마린 · `Shoals` · 순정 1× 22종 + `dgn-shoals.cc` 높이맵·조수 엔진 · 커밋 `0eae4407`)
 - [x] **JP 위험 분기 ② 수몰 신사 1–3층** (`miko-swamp01` · 사쿠라 미코 · `Swamp` · 순정 1× 24종 + `dgn-swamp.cc` 높이맵·`Swamp:$` 볼트 3종 · 커밋 `14679800`)
 - [x] **JP 위험 분기 ③ 페코랜드 지하 요새 1–3층** (`pekoland-snake01` · 우사다 페코라 · `Snake Pit` · 순정 1× 22종 + `Snake:$` 볼트 3종 · 커밋 `ff435c6d`)
-- [x] **JP 위험 분기 ④ 태엽 서커스 1–3층** (`clockwork-spider01` · CC × 폴카 · `Spider Nest` · 전원 `gpt-6.3-astra` 순정 1× 24종[공식 자잉군·오토모 포함] + `dgn-delve.cc` 굴착 미로·`Spider:$` 볼트 3종)
+- [x] **JP 위험 분기 ④ 태엽 서커스 1–3층** (`clockwork-spider01` · CC × 폴카 · `Spider Nest` · 전원 `gpt-6.3-astra` 순정 1× 26종[공식 CC 3포즈·자잉군·오토모 포함] + `dgn-delve.cc` 굴착 미로·`Spider:$` 볼트 3종)
 - [ ] **파밍 분기 (3층 · 0룬)**: `홀로그라 상점가` (오크 광산 + 엘프 전당 통합 대응)
 - [ ] **특수 3대 분기 (각 3층 · 각 1룬)**: `홀로 금고` (Vaults) · `홀로 심연` (Abyss) · `홀로 무덤` (Tomb/Crypt)
 - [ ] **ID 지옥 2분기 (5층 · 2룬)**: 1–3기 테마 축 A / B
