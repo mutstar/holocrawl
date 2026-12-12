@@ -8,7 +8,7 @@
 
 도트 작업을 재개할 때는 아래 **2개 스킬 / 도구 조합**을 기본으로 사용한다.
 
-1. **`codex-astra` 스킬 · 6–8병렬 배치 러너 (`astra_batch.mjs`)** — *원본 3:2 16비트 도트 이미지 생성 (Astra, `gpt-6.2-astra`)*
+1. **`codex-astra` 스킬 · 6–8병렬 배치 러너 (`astra_batch.mjs`)** — *원본 3:2 16비트 도트 이미지 생성 (Astra, `gpt-6.3-astra` · Codex CLI `>= 0.177.3`)*
    - Antigravity(Neon)는 설계·추리·프롬프트 작성·`ask-cast`/`cast` 후보정·타일 핏·Canvas 연동·Playwright 검증·육안 QA를 담당한다.
    - 다수 스프라이트 일괄 생성 시 단일 MCP 서버 직렬화 병목을 피하기 위해 **`node holocrawl-0341/scripts/sprite-forge/astra_batch.mjs <jobs.json> --concurrency 7`** (`--ignore-user-config`, `-c service_tier="priority"`, `sandbox: "read-only"`, `reasoning_effort: "low"`) 또는 `codex-astra` MCP의 `codex_exec_batch`를 사용한다(실측 13장 72.7초 · 장당 5.6초).
    - **다른 PC에서 작업 시**: `codex-astra` 플러그인이나 로컬 Codex CLI(`codex.exe`) 로그인 상태면 동일하게 `astra_batch.mjs` / `codex_exec_batch` 사용 가능.
@@ -33,9 +33,9 @@
    - **비반복 마모 2종**: 맵 전역 360° 독립 랜덤워커 외벽·바닥 균열(`Wear110` 방식) + 노후/폐허층 `preview/floor-overgrowth.js`(`FloorOvergrowth`).
    - **외벽·문**: 22px 8방향 코핑 외벽, D-1 `28×32px` 아치형 양개문.
 2. **Astra + `pixel_look.py cast` — 모든 건물·입구·동상·차량·포장마차·가구·소품·외벽 장식·캐릭터**
-   - **프롬프트 및 레퍼런스 규칙 (2026-12-04 A/B 검증 확정 · 제약 없이 작성)**:
-     - **일반 소품·상점가·포장마차·차량·구조물**: `ask_<name>/reference.png`(왼쪽에 `statue_angel.png` 자가 놓인 크로마키 보드) **단 1장만 첨부**한다. **기존 코드 도트 PNG를 2번 레퍼런스로 넣지 않는다**(코드 도트의 투박한 사각형을 모델이 그대로 복제함). 대신 풍부하고 구체적인 16비트 다크 판타지 로그라이크 픽셀 아트 텍스트 묘사를 제약 없이 전달한다.
-     - **홀로도리(hololive DREAMS) 원작 캐릭터 얼굴·마스코트·건물(고정지형)**: `ask_<name>/reference.png`와 함께 고해상도 원작 스크린샷 크롭을 첨부한다.
+   - **프롬프트 및 레퍼런스 규칙 (2026-12-12 `gpt-6.3-astra` 확정 · 제약 없이 작성)**:
+     - **일반 소품·상점가·포장마차·차량·구조물**: `ask_<name>/reference.png`(왼쪽에 `statue_angel.png` 자가 놓인 크로마키 보드) **단 1장만 첨부**한다. **기존 코드 도트 PNG나 기존 6.2 완성 도트를 2번 레퍼런스로 넣지 않는다**(기존 도트를 넣으면 6.3이 창의적 개선 없이 그대로 복사함). 대신 풍부하고 구체적인 16비트 다크 판타지 로그라이크 픽셀 아트 텍스트 묘사를 제약 없이 전달한다.
+     - **홀로라이브 캐릭터·마스코트·특수 의상·홀로도리(hololive DREAMS) 원작 건물 (영구 필수 규칙)**: 생성 전 **반드시 에이전트(브라우저 등) 또는 사용자가 공식 원작 이미지를 직접 확보·육안 확인·크롭해 해당 구역 `<zone>/references/`에 영구 저장**한 뒤, `ask_<name>/reference.png`와 함께 `-i` 2번 레퍼런스로 첨부해 `gpt-6.3-astra`를 실행한다(텍스트 추측만으로 캐릭터 복장·마스코트 생성 금지).
      - 배경에는 절대 그림자·발광 헤일로·텍스트·테두리를 그리지 말고 순수 단색 크로마키만 쓰도록 명시한다.
 
 ---

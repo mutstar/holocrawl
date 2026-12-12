@@ -470,8 +470,8 @@
           "name": "태엽 서커스",
           "motif": "세실리아 이머그린(CC) 태엽 오토마타 + 오마루 폴카 서커스 합작",
           "palette": "에메랄드·황동 거대 기어(CC) + 크림슨·크림 서커스 천막(폴카) + 은빛 꼭두각시 와이어",
-          "gimmick": "좁고 불규칙한 서커스 백룸·기계실 미로 + 바닥 꼭두각시 실(거미줄 속박 함정) + 3층 중앙 태엽 서커스 링(태엽의 룬)",
-          "browserPreview": "planned"
+          "gimmick": "DCSS 0.34.1 거미굴 정통 레이아웃(layout_spider_delve 굴착 미로·layout_cave_pods·layout_chambers) + 바닥 은빛 꼭두각시 와이어 함정(거미줄 '^')·냉각수 웅덩이 + 3층 정통 Spider:$ 엔딩 볼트 3종(6알코브 태엽 서커스 링·4실 백스테이지 볼트·냉각수 해자 천막 성소 · 태엽의 룬 초안)",
+          "browserPreview": "preview/clockwork-spider01/index.html"
         }
       ]
     },

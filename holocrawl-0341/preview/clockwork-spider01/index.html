@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>태엽 서커스 1–3층 (CC × 오마루 폴카 · 돌죽 거미굴 / Spider Nest 대응)</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#141215;color:#efeae2;font:15px/1.5 system-ui,sans-serif}
+  main{max-width:1180px;margin:auto;padding:18px}
+  h1{font-size:1.35rem;margin:0 0 10px;color:#7ee6b2}
+  nav,form{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+  button,input,a{font:inherit;color:inherit;background:#241c20;border:1px solid #6b4b52;border-radius:4px;padding:5px 10px;text-decoration:none}
+  button{cursor:pointer}
+  button[aria-pressed=true]{color:#fff;background:#7e2537;border-color:#f0b868}
+  #status{color:#d3c7bc;margin:6px 0 10px}
+  canvas{display:block;max-width:100%;max-height:78vh;width:auto;height:auto;image-rendering:pixelated;cursor:zoom-in;border:1px solid #594448}
+  canvas[data-zoom=detail]{cursor:zoom-out}
+</style>
+<main>
+  <h1>태엽 서커스 1–3층 (세실리아 이머그린 × 오마루 폴카 · 돌죽 거미굴 / Spider Nest 대응 · JP 위험 분기 D)</h1>
+  <nav aria-label="층 선택">
+    <button type="button" data-floor="1">1층 꼭두각시 백스테이지 미로 (Spider:1–2)</button>
+    <button type="button" data-floor="2">2층 태엽 기계실과 서커스 회랑 (Spider:3)</button>
+    <button type="button" data-floor="3">3층 태엽 서커스 대무대 · 룬 초안 (Spider:$)</button>
+  </nav>
+  <form>
+    <label>시드 <input id="seed" value="circus-01" maxlength="64"></label>
+    <button>시드 적용</button>
+    <button type="button" id="random">랜덤 시드</button>
+    <button type="button" id="overview">전체 보기</button>
+    <button type="button" id="vault" hidden>3층 대무대 볼트 보기</button>
+    <button type="button" id="rune" hidden>3층 룬 위치 보기</button>
+    <a href="sheet.html">순정 1× 시트 (24종)</a>
+    <a href="../pekoland-snake01/">페코랜드 (뱀굴)으로</a>
+    <a href="../miko-swamp01/">수몰 신사 (늪지대)으로</a>
+    <a href="../hosho-shoals01/">호쇼 난파 해변 (여울)으로</a>
+    <a href="../broadcast-stage01/?floor=2">방송 지하무대 2층 (짐굴)으로</a>
+  </form>
+  <p id="status" role="status">태엽 서커스 지도를 불러오는 중…</p>
+  <canvas aria-label="태엽 서커스 지도"></canvas>
+</main>
+<script src="../water-16bit.js?v=1"></script>
+<script src="../pixel-light-16bit.js?v=1"></script>
+<script src="spider-forge.js?v=3"></script>
+<script src="spider-gen.js?v=3"></script>
+<script src="spider-art.js?v=3"></script>
+</html>

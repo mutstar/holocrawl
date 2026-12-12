@@ -10,7 +10,7 @@
 // jobs.json format:
 // {
 //   "cwd": "c:\\Users\\IN\\Documents\\ChatGPT\\Game\\HoloCrawl",
-//   "model": "gpt-6.2-astra",
+//   "model": "gpt-6.3-astra",
 //   "reasoning_effort": "low",
 //   "sandbox": "read-only",
 //   "service_tier": "priority",
@@ -31,13 +31,46 @@ import os from 'node:os';
 import path from 'node:path';
 
 let cachedBin = null;
+function parseCodexVersion(bin) {
+  try {
+    const out = execFileSync(bin, ['--version'], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+      timeout: 4000,
+    }).trim();
+    const m = out.match(/(\d+)\.(\d+)\.(\d+)(?:-(.+))?/);
+    if (!m) return [0, 0, 0, 0, ''];
+    return [Number(m[1]), Number(m[2]), Number(m[3]), m[4] ? 0 : 1, m[4] || ''];
+  } catch {
+    return [-1, 0, 0, 0, ''];
+  }
+}
+
+function compareCodexVersion(a, b) {
+  for (let i = 0; i < 4; i++) {
+    if (a[i] !== b[i]) return a[i] - b[i];
+  }
+  return String(a[4]).localeCompare(String(b[4]));
+}
+
 function resolveCodexBinary() {
   if (cachedBin && fs.existsSync(cachedBin)) return cachedBin;
   if (process.env.CODEX_BIN && fs.existsSync(process.env.CODEX_BIN)) {
     cachedBin = process.env.CODEX_BIN;
     return cachedBin;
   }
+
+  const candidates = new Set();
   if (process.platform === 'win32') {
+    // 1. npm global native codex.exe (often newer than MSIX desktop app!)
+    const appData = process.env.APPDATA || path.join(os.homedir(), 'AppData', 'Roaming');
+    const npmNative = [
+      path.join(appData, 'npm', 'node_modules', '@openai', 'codex', 'node_modules', '@openai', 'codex-win32-x64', 'vendor', 'x86_64-pc-windows-msvc', 'bin', 'codex.exe'),
+      path.join(appData, 'npm', 'node_modules', '@openai', 'codex', 'node_modules', '@openai', 'codex-win32-arm64', 'vendor', 'aarch64-pc-windows-msvc', 'bin', 'codex.exe'),
+    ];
+    for (const p of npmNative) if (fs.existsSync(p)) candidates.add(p);
+
+    // 2. OpenAI.Codex MSIX desktop app bundle
     try {
       const installLoc = execFileSync(
         'powershell.exe',
@@ -46,21 +79,36 @@ function resolveCodexBinary() {
       ).trim();
       if (installLoc) {
         const cand = path.join(installLoc, 'app', 'resources', 'codex.exe');
-        if (fs.existsSync(cand)) {
-          cachedBin = cand;
-          return cachedBin;
-        }
+        if (fs.existsSync(cand)) candidates.add(cand);
       }
     } catch { /* fall through */ }
   }
-  const out = execFileSync(process.platform === 'win32' ? 'where.exe' : 'which', ['codex'], {
-    encoding: 'utf8',
-    stdio: ['ignore', 'pipe', 'ignore'],
-    timeout: 5000,
-  }).trim();
-  const first = out.split(/\r?\n/).map(s => s.trim()).find(p => p && fs.existsSync(p));
-  if (first) {
-    cachedBin = first;
+
+  // 3. PATH executables (prefer native .exe on Windows)
+  try {
+    const out = execFileSync(process.platform === 'win32' ? 'where.exe' : 'which', ['codex'], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+      timeout: 5000,
+    }).trim();
+    for (const raw of out.split(/\r?\n/).map(s => s.trim()).filter(Boolean)) {
+      if (fs.existsSync(raw) && (process.platform !== 'win32' || /\.exe$/i.test(raw))) {
+        candidates.add(raw);
+      }
+    }
+  } catch { /* ignore */ }
+
+  let bestBin = null;
+  let bestVer = [-1, 0, 0, 0, ''];
+  for (const cand of candidates) {
+    const ver = parseCodexVersion(cand);
+    if (compareCodexVersion(ver, bestVer) > 0) {
+      bestVer = ver;
+      bestBin = cand;
+    }
+  }
+  if (bestBin) {
+    cachedBin = bestBin;
     return cachedBin;
   }
   throw new Error('codex.exe not found');
@@ -113,7 +161,7 @@ function parseJsonl(stdout) {
 
 function runOne(bin, cfg, job) {
   const t0 = Date.now();
-  const model = job.model || cfg.model || 'gpt-6.2-astra';
+  const model = job.model || cfg.model || 'gpt-6.3-astra';
   const effort = job.reasoning_effort || cfg.reasoning_effort || 'low';
   const sandbox = job.sandbox || cfg.sandbox || 'read-only';
   const cwd = job.cwd || cfg.cwd;

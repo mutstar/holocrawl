@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>태엽 서커스 (돌죽 거미굴 / Spider Nest 대응) 순정 1× 스프라이트 시트 (24종)</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#161317;color:#f1ece4;font:14px/1.5 system-ui,sans-serif;padding:20px}
+  h1{margin:0 0 8px;color:#7ee6b2;font-size:1.3rem}
+  p{margin:0 0 16px;color:#cbbec2}
+  a{color:#f5c26b;text-decoration:none;border:1px solid #6b4b52;padding:4px 10px;border-radius:4px;background:#241c20}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+  .card{background:#211a1e;border:1px solid #594448;border-radius:6px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px}
+  .stage{width:196px;height:148px;background:#443b3e;border:1px solid #6b5459;border-radius:4px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .stage img{image-rendering:pixelated;transform:scale(2);transform-origin:center}
+  .name{font-family:ui-monospace,monospace;font-size:12px;color:#f4ede3}
+  .meta{font-size:12px;color:#cbbec2}
+</style>
+<h1>태엽 서커스 (CC × 오마루 폴카 · 돌죽 거미굴 / Spider Nest 대응) 순정 1× 스프라이트 시트 (24종)</h1>
+<p><a href="index.html">← 태엽 서커스 1–3층 지도로 돌아가기</a></p>
+<div class="grid" id="grid"></div>
+<script src="spider-forge.js?v=3"></script>
+<script>
+(async () => {
+  const LABELS = {
+    cw_rune_altar: '3층 태엽의 룬 제단 (초안)',
+    cw_cc_automaton: '세실리아(CC) 태엽 오토마타 석상',
+    cw_polka_tent_arch: '오마루 서커스 입구 아치 (통과형)',
+    cw_zain_statue: '폴카 자잉군(座員くん) 공식 마스코트 석상',
+    cw_otomo_statue: 'CC 오토모(オトモ) 공식 마스코트 석상',
+    cw_otomo_stack: 'CC 오토모 2단 쌓기 마스코트 석상',
+    cw_giant_gear_wheel: '거대 에메랄드·황동 태엽 기어 장치',
+    cw_marionette_stage: '꼭두각시 조종 프레임 (은빛 실)',
+    cw_ringmaster_podium: '폴카 단장 서커스 지휘대',
+    cw_clockwork_violin_stand: 'CC 바이올린·티 테이블',
+    cw_circus_cannon: '서커스 별빛 대포',
+    cw_marquee_lamp: '서커스 마키 가로등',
+    cw_juggling_rack: '저글링 곤봉·링·외발자전거 랙',
+    cw_striped_drum: '서커스 줄무늬 받침대 드럼',
+    cw_jack_in_box: '태엽 오르골 보물함',
+    cw_circus_banner: '서커스 트럼프 문양 군기',
+    cw_ticket_booth: '폐쇄된 서커스 매표소',
+    cw_wire_winch: '꼭두각시 은빛 와이어 권취기',
+    cw_gear_workbench: '오토마타 정비 작업대',
+    cw_pendulum_pillar: '태엽 시계탑 추 기둥',
+    cw_doll_crate: '인형극 투어 트렁크',
+    cw_brass_brazier: '에메랄드 불꽃 태엽 화로',
+    cw_broken_automaton: '부서진 태엽 인형·기어 잔해',
+    cw_circus_barrier: '서커스 벨벳 차단봉',
+  };
+  const grid = document.querySelector('#grid');
+  await loadClockworkForgeSprites();
+  const proms = [];
+  for (const name of window.CLOCKWORK_FORGE_NAMES) {
+    const card = document.createElement('div');
+    card.className = 'card';
+    const stage = document.createElement('div');
+    stage.className = 'stage';
+    const img = document.createElement('img');
+    img.alt = name;
+    img.src = `assets/forge/${name}.png?v=3`;
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    proms.push(new Promise(res => {
+      img.onload = () => { meta.textContent = `${LABELS[name] || name} · ${img.naturalWidth}×${img.naturalHeight}px (순정 1×)`; res(); };
+      img.onerror = () => { meta.textContent = '로드 실패'; res(); };
+    }));
+    stage.appendChild(img);
+    const lbl = document.createElement('div');
+    lbl.className = 'name';
+    lbl.textContent = name;
+    card.append(stage, lbl, meta);
+    grid.appendChild(card);
+  }
+  await Promise.all(proms);
+  window.CLOCKWORK_SHEET_READY = true;
+})();
+</script>
+</html>
