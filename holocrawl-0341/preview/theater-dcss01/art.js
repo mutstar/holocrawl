@@ -19,6 +19,7 @@ const TH_SCRIPT_BASE = (() => {
 const TH_ASSET_FILES = {
   macho_duck: 'assets/macho-subarudo-duck.png',
   cinema_arch_door: 'assets/forge/cinema_arch_door.png',
+  cinema_arch_door_open: 'assets/forge/cinema_arch_door_open.png',
   banner_choco: 'assets/forge/banner_choco.png',
   banner_ayame: 'assets/forge/banner_ayame.png',
   curtain_drape: 'assets/forge/curtain_drape.png',
@@ -32,6 +33,15 @@ const TH_ASSET_FILES = {
   seat_teal_popcorn: 'assets/forge/seat_teal_popcorn.png',
   duck_railing: 'assets/forge/duck_railing.png',
   projector_booth: 'assets/forge/projector_booth.png',
+  wall_ext_0: 'assets/forge/wall_ext_0.png',
+  wall_ext_1: 'assets/forge/wall_ext_1.png',
+  wall_ext_2: 'assets/forge/wall_ext_2.png',
+  wall_int_0: 'assets/forge/wall_int_0.png',
+  wall_int_1: 'assets/forge/wall_int_1.png',
+  wall_int_2: 'assets/forge/wall_int_2.png',
+  wall_vert_0: 'assets/forge/wall_vert_0.png',
+  wall_vert_1: 'assets/forge/wall_vert_1.png',
+  wall_vert_2: 'assets/forge/wall_vert_2.png',
 };
 
 const TH_SPRITES = {};
@@ -78,7 +88,7 @@ if (TH_USE_FORGE && typeof Image !== 'undefined') {
       thDebugState.failed.push(key);
       onOne();
     };
-    img.src = TH_SCRIPT_BASE + rel + '?v=5';
+    img.src = TH_SCRIPT_BASE + rel + '?v=6';
   }
 }
 
@@ -413,6 +423,17 @@ function drawTheaterWallFront(ctx, gx, gy, lx, ly, isInterior, edges) {
     p('#7d5e2f', 29, 5, 2, 1);
   }
 
+  // FULL SPRITE-FORGE MODE: seamless 3-tile gpt-6.3-astra pure-1x cinema wall faces (32x22 at y=10..31)!
+  const wfKey = (isInterior ? 'wall_int_' : 'wall_ext_') + (((gx % 3) + 3) % 3);
+  const wfImg = thForgeImg(wfKey);
+  if (wfImg) {
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(wfImg, left, top + 10);
+    if (openW) p('#0b0e14', 0, 10, 1, 22);
+    if (openE) p('#0b0e14', 31, 10, 1, 22);
+    return;
+  }
+
   // Molded Antique-Gold Art-Deco Dentil Cornice (y=10..12)
   p('#0b0e14', 0, 10, 32, 1);
   p('#e3c178', 0, 11, 32, 1);
@@ -499,6 +520,37 @@ function drawTheaterWallRoofBitmask(ctx, gx, gy, edges) {
     p(r() < 0.5 ? '#2d374a' : '#141922', 4 + Math.floor(r() * 24), 4 + Math.floor(r() * 24), 2, 1);
   }
 
+  // FULL SPRITE-FORGE MODE: HOLO Cinemas charcoal-navy standing-seam roof + segmented gold coping vertical wall!
+  const wvImg = thForgeImg('wall_vert_' + (((gy % 3) + 3) % 3));
+  if (wvImg && (openW || openE)) {
+    ctx.imageSmoothingEnabled = false;
+    if (openW && openE) {
+      ctx.drawImage(wvImg, left, top);
+    } else {
+      if (openW) {
+        ctx.drawImage(wvImg, 0, 0, 10, 32, left, top, 10, 32);
+        p('#0b0e14', 10, openN ? 4 : 0, 1, 32 - (openN ? 4 : 0) - (openS ? 4 : 0));
+      }
+      if (openE) {
+        ctx.drawImage(wvImg, 22, 0, 10, 32, left + 22, top, 10, 32);
+        p('#0b0e14', 21, openN ? 4 : 0, 1, 32 - (openN ? 4 : 0) - (openS ? 4 : 0));
+      }
+    }
+    if (openN) {
+      p('#0b0e14', 0, 0, 32, 1); p('#dbb872', 0, 1, 32, 2); p('#b8934d', 0, 2, 32, 1); p('#6e5128', 0, 3, 32, 1);
+      for (let j = 8; j < 32; j += 8) p('#7d5e2f', j, 1, 1, 2);
+    }
+    if (openS) {
+      p('#6e5128', 0, 28, 32, 1); p('#d6b36e', 0, 29, 32, 2); p('#b08a46', 0, 30, 32, 1); p('#0b0e14', 0, 31, 32, 1);
+      for (let j = 8; j < 32; j += 8) p('#7d5e2f', j, 29, 1, 2);
+    }
+    if (!openN && !openW && diagNW) { p('#d6b36e', 0, 0, 3, 3); p('#0b0e14', 0, 0, 1, 1); }
+    if (!openN && !openE && diagNE) { p('#d6b36e', 29, 0, 3, 3); p('#0b0e14', 31, 0, 1, 1); }
+    if (!openS && !openW && diagSW) { p('#d6b36e', 0, 29, 3, 3); p('#0b0e14', 0, 31, 1, 1); }
+    if (!openS && !openE && diagSE) { p('#d6b36e', 29, 29, 3, 3); p('#0b0e14', 31, 31, 1, 1); }
+    return;
+  }
+
   // 8px Segmented Antique-Gold Art-Deco Parapet Coping
   if (openN) {
     p('#0b0e14', 0, 0, 32, 1); p('#dbb872', 0, 1, 32, 2); p('#b8934d', 0, 2, 32, 1); p('#6e5128', 0, 3, 32, 1);
@@ -575,18 +627,20 @@ function drawHoloCinemasFacade(ctx, gx, gy, open) {
   const p = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(left + x, top + y, w, h); };
 
   const cx = 112;
-  const duckX = 54;   // 116px wide -> x=54..170 (left fist x=54..71, right fist x=152..169)
-  const duckY = -67;  // 72px tall  -> y=-67..+4
+  const duckImg = thForgeImg('macho_duck');
+  const duckW = duckImg ? duckImg.naturalWidth : 137;
+  const duckH = duckImg ? duckImg.naturalHeight : 77;
+  const duckX = Math.round((224 - duckW) / 2); // 137px wide -> x=44..181
+  const duckY = -4 - duckH;                     // 77px tall  -> y=-81..-4 (curved pec arch hugs cinema_arch_door!)
 
   // --- A1. BLUE BANNER GRIP DOWEL RODS behind Macho Duck fists ---
-  for (const [rx, rw] of [[40, 34], [150, 34]]) {
-    p('#0c1016', rx - 1, -25, rw + 2, 5);
-    p('#2b5ca8', rx, -24, rw, 3);
-    p('#5694e8', rx + 1, -24, rw - 2, 1);
+  for (const [rx, rw] of [[34, 34], [156, 34]]) {
+    p('#0c1016', rx - 1, -31, rw + 2, 5);
+    p('#2b5ca8', rx, -30, rw, 3);
+    p('#5694e8', rx + 1, -30, rw - 2, 1);
   }
 
-  // --- A2. GIANT MACHO WHITE SUBARUDO DUCK STATUE (existing 116x72 pure-1x) ---
-  const duckImg = thForgeImg('macho_duck');
+  // --- A2. GIANT MACHO WHITE SUBARUDO DUCK STATUE (pure-1x 6.3 137x77) ---
   if (duckImg) {
     ctx.drawImage(duckImg, left + duckX, top + duckY);
   } else {
@@ -594,49 +648,32 @@ function drawHoloCinemasFacade(ctx, gx, gy, open) {
     drawTheaterEllipse(p, '#eef2f7', cx, -16, 25, 13);
   }
 
-  // --- B. PURE-1X RIBBED CINEMA ARCH & RED MARQUEE DOUBLE DOORS (86x52) ---
-  const archImg = thForgeImg('cinema_arch_door');
+  // --- B. PURE-1X RIBBED CINEMA ARCH & RED MARQUEE DOUBLE DOORS (99x60 pixel-locked open/closed!) ---
+  const archOpenImg = open ? thForgeImg('cinema_arch_door_open') : null;
+  const archImg = archOpenImg || thForgeImg('cinema_arch_door');
   if (archImg) {
-    const ax = left + Math.round((224 - archImg.naturalWidth) / 2); // left + 69
-    const ay = top + 32 - archImg.naturalHeight;                    // top - 20
+    const ax = left + Math.round((224 - archImg.naturalWidth) / 2); // left + 62 (x=62..161)
+    const ay = top + 32 - archImg.naturalHeight;                    // top - 28
+    if (open && archOpenImg) {
+      // Paint open crimson velvet cinema foyer + twin gold carpet runner borders behind transparent doorway (x=27..71, y=33..59)!
+      const ox = ax + 27;
+      const oy = ay + 33;
+      const ow = 45;
+      const oh = 27;
+      const dp = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(ox + x, oy + y, w, h); };
+      dp('#6e1926', 0, 0, ow, oh);
+      dp('#852132', 4, 3, ow - 8, oh - 3);
+      dp('#d6a842', 8, 3, 2, oh - 3);
+      dp('#d6a842', ow - 10, 3, 2, oh - 3);
+      dp('#0c1016', 0, 0, ow, 2);
+      dp('rgba(10, 12, 18, 0.58)', 0, 2, ow, 3);
+      dp('rgba(10, 12, 18, 0.24)', 0, 5, ow, 2);
+      dp('#5e6778', 3, oh - 1, ow - 6, 1);
+    }
     ctx.drawImage(archImg, ax, ay);
 
     // Subtle warm marquee bulb glow along the crimson canopy valance
-    drawTheaterRadialGlow(ctx, ax + 43, ay + 25, 28, 'rgba(255, 224, 145, 0.14)', 'rgba(255, 195, 100, 0.05)');
-
-    if (open) {
-      // Pixel-exact doorway opening inside cinema_arch_door.png (86x52):
-      // x=[28..57] (w=30), y=[28..49] (h=22) cleanly inside the steel jambs!
-      const ox = ax + 28;
-      const oy = ay + 28;
-      const ow = 30;
-      const oh = 22;
-      const dp = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(ox + x, oy + y, w, h); };
-
-      // Open crimson velvet cinema foyer + twin gold carpet runner borders
-      dp('#6e1926', 0, 0, ow, oh);
-      dp('#852132', 5, 3, ow - 10, oh - 3);
-      dp('#d6a842', 7, 3, 2, oh - 3);
-      dp('#d6a842', ow - 9, 3, 2, oh - 3);
-      // Recessed lintel shade
-      dp('#0c1016', 0, 0, ow, 2);
-      dp('rgba(10, 12, 18, 0.55)', 0, 2, ow, 3);
-      // Threshold metal plate
-      dp('#5e6778', 5, oh - 1, ow - 10, 1);
-
-      // Folded burgundy double door leaves tucked neatly inside jambs (5px each)
-      dp('#0c0e14', 0, 0, 6, oh);
-      dp('#6e1b26', 0, 1, 5, oh - 2);
-      dp('#8f2734', 1, 2, 3, oh - 4);
-      dp('#332028', 1, 4, 2, 11); // dark glass sliver
-      dp('#f2cb57', 4, 9, 1, 5);  // gold handle
-
-      dp('#0c0e14', ow - 6, 0, 6, oh);
-      dp('#6e1b26', ow - 5, 1, 5, oh - 2);
-      dp('#8f2734', ow - 4, 2, 3, oh - 4);
-      dp('#332028', ow - 3, 4, 2, 11);
-      dp('#f2cb57', ow - 5, 9, 1, 5);
-    }
+    drawTheaterRadialGlow(ctx, ax + Math.round(archImg.naturalWidth / 2), ay + 30, 30, 'rgba(255, 224, 145, 0.14)', 'rgba(255, 195, 100, 0.05)');
   } else {
     // Code fallback (?art=code)
     p('#0c1016', 68, 5, 88, 27); p('#2a3140', 69, 6, 86, 25);
@@ -665,12 +702,12 @@ function drawHoloCinemasFacade(ctx, gx, gy, open) {
 
   const bChoco = thForgeImg('banner_choco');
   if (bChoco) {
-    const bx = 35; // x=35..68 (1px clear left of arch x=69!)
-    const by = 31 - bChoco.naturalHeight; // -20
-    drawCord(42, -22, bx + 4, by + 3);
-    drawCord(72, -22, bx + bChoco.naturalWidth - 5, by + 3);
+    const bx = 23; // x=23..60 (2px clear left of arch x=62!)
+    const by = 30 - bChoco.naturalHeight; // -27 (exact top-bar match with banner_ayame!)
+    drawCord(37, -28, bx + 4, by + 2);
+    drawCord(64, -28, bx + bChoco.naturalWidth - 5, by + 2);
     ctx.drawImage(bChoco, left + bx, top + by);
-    drawBollard(bx + Math.floor((bChoco.naturalWidth - 6) / 2), 22);
+    drawBollard(bx + Math.floor((bChoco.naturalWidth - 6) / 2), 23);
   } else {
     p('#1c3347', 44, -13, 32, 44);
     drawBollard(57, 22);
@@ -678,12 +715,12 @@ function drawHoloCinemasFacade(ctx, gx, gy, open) {
 
   const bAyame = thForgeImg('banner_ayame');
   if (bAyame) {
-    const bx = 157; // x=157..186 (2px clear right of arch end x=155!)
-    const by = 31 - bAyame.naturalHeight; // -20
-    drawCord(152, -22, bx + 4, by + 3);
-    drawCord(182, -22, bx + bAyame.naturalWidth - 5, by + 3);
+    const bx = 163; // x=163..202 (2px clear right of arch end x=161!)
+    const by = 34 - bAyame.naturalHeight; // -27 (exact top-bar match with banner_choco!)
+    drawCord(160, -28, bx + 4, by + 2);
+    drawCord(187, -28, bx + bAyame.naturalWidth - 5, by + 2);
     ctx.drawImage(bAyame, left + bx, top + by);
-    drawBollard(bx + Math.floor((bAyame.naturalWidth - 6) / 2), 22);
+    drawBollard(bx + Math.floor((bAyame.naturalWidth - 6) / 2), 23);
   } else {
     p('#cf7c78', 149, -13, 32, 44);
     drawBollard(162, 22);
@@ -749,7 +786,7 @@ function drawTheaterProp(ctx, kind, gx, gy, span = 1) {
     const img = thForgeImg('curtain_drape');
     if (img) {
       const dx = Math.round(ox + (wPx - img.naturalWidth) / 2);
-      const dy = Math.round(oy + 35 - img.naturalHeight); // tucks golden valance flush below north coping!
+      const dy = Math.round(oy + 38 - img.naturalHeight); // tucks golden valance cleanly below north coping!
       if (kind === 'curtain-right') {
         ctx.save();
         ctx.translate(dx + img.naturalWidth, dy);

@@ -40,7 +40,12 @@
     },
     "dining-dcss01": {
       "sprites": 37,
-      "status": "DONE_6.3_FULL_3HWALL_VWALL_LOCKED_PORTAL_PROPS"
+      "status": "DONE_6.3_FULL_3HWALL_VWALL_LOCKED_PORTAL_PROPS",
+      "commit": "a9d6de9c"
+    },
+    "theater-dcss01": {
+      "sprites": 25,
+      "status": "DONE_6.3_FULL_2HWALL_VWALL_LOCKED_ARCH_MACHO_PROPS"
     }
   },
   "waves": [
