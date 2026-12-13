@@ -8,6 +8,8 @@
   const wallArt = createCityStreetWallArt();
 
   const query = new URLSearchParams(location.search);
+  const artMode = query.get('art') || '';
+  const lightMode = query.get('light') || '';
   seedInput.value = (query.get('seed') || seedInput.value).slice(0, seedInput.maxLength);
   let view = query.get('view') || 'station';
   let doorsOpen = query.get('open') === '1';
@@ -25,13 +27,14 @@
     if (!rendered || !lastBuilt) return;
     const { station } = lastBuilt;
     const overview = view === 'overview';
-    const scale = overview ? 0.28125 : view === 'facade' || view === 'platform' ? 2.15 : 1.5;
+    // Exact integer pixel-art zoom: 2x full 17x13 station (1088x832 inside 1152x864), 3x closeups!
+    const scale = overview ? 0.3125 : view === 'facade' || view === 'platform' ? 3 : 2;
     const wPx = rendered.width * scale;
     const hPx = rendered.height * scale;
 
     const focus =
       view === 'facade'
-        ? { x: station.x + 8, y: station.y + 9.1 }
+        ? { x: station.x + 8, y: station.y + 8.6 }
         : view === 'platform'
           ? { x: station.x + 8, y: station.y + 3.0 }
           : { x: station.x + (station.w - 1) / 2, y: station.y + (station.h - 1) / 2 };
@@ -51,7 +54,10 @@
       toggleDoorBtn.setAttribute('aria-pressed', String(doorsOpen));
       toggleDoorBtn.textContent = doorsOpen ? '입구 닫기' : '입구 열기';
     }
-    history.replaceState(null, '', '?' + new URLSearchParams({ seed: currentSeed, view, open: doorsOpen ? '1' : '0' }));
+    const nextParams = { seed: currentSeed, view, open: doorsOpen ? '1' : '0' };
+    if (artMode) nextParams.art = artMode;
+    if (lightMode) nextParams.light = lightMode;
+    history.replaceState(null, '', '?' + new URLSearchParams(nextParams));
   }
 
   function renderFullMap() {
@@ -82,13 +88,24 @@
       lastDecos = wallPlan.decorations;
       currentSeed = seedInput.value = seed;
       renderFullMap();
+      const dbg = window._GM_DEBUG;
+      const artTag = dbg && dbg.useForge ? `Astra 순수 1× ${dbg.loaded}/${dbg.total}` : '코드 폴백';
       statusEl.textContent =
-        `게이머즈 폐역 · ゲーマーズステーション (${station.w}×${station.h}칸, 위치 ${station.x},${station.y}) · 실내 통행 ${check.interiorWalkable}칸 + 야외 광장 ${check.plazaWalkable}칸 100% 연결 · 닫힘 차단 검증 완료`;
+        `게이머즈 폐역 · ゲーマーズステーション (${station.w}×${station.h}칸, 위치 ${station.x},${station.y}) · 실내 통행 ${check.interiorWalkable}칸 + 야외 광장 ${check.plazaWalkable}칸 100% 연결 · 닫힘 차단 검증 완료 · ${artTag}`;
     } catch (err) {
       statusEl.textContent = '이 시드에서 게이머즈 폐역을 배치하지 못했습니다.';
       console.error(err);
     }
   }
+
+  window._GM_PREVIEW = {
+    generate,
+    renderFullMap,
+    drawView,
+    setView(v) { view = v; drawView(); },
+    setDoors(open) { doorsOpen = Boolean(open); renderFullMap(); },
+    getState: () => ({ seed: currentSeed, view, doorsOpen, ready: Boolean(rendered), built: lastBuilt }),
+  };
 
   document.querySelector('form').onsubmit = e => {
     e.preventDefault();

@@ -24,8 +24,13 @@
     <a href="index.html">← 던전 배치 지도로 돌아가기</a>
   </header>
 
+  <section id="sec-walls">
+    <h2>0. Astra 6.3 심리스 벽 타일 9종 (외벽 크림 플라스터 · 내벽 역세라믹/청록 웨인스코팅 · 세로 코발트 지붕벽)</h2>
+    <div class="grid" id="wall-grid"></div>
+  </section>
+
   <section id="sec-facade">
-    <h2>1. 외관 시그니처 · 하토타우로스 &amp; 죄수 오니기랴 매표소 · 유리 버스정류장 (스콘부·오카유 고양이·코로네스키)</h2>
+    <h2>1. 외관 시그니처 · 하토타우로스 &amp; 죄수 오니기랴 매표소(닫힘/열림 픽셀 고정) · 유리 버스정류장</h2>
     <div class="grid" id="fac-grid"></div>
   </section>
 
@@ -39,9 +44,11 @@
     <div class="grid" id="prp-grid"></div>
   </section>
 </main>
-<script src="art.js?v=3"></script>
+<script src="../pixel-light-16bit.js?v=1"></script>
+<script src="art.js?v=4"></script>
 <script>
 whenGamersAssetsReady(() => {
+  const wGrid = document.getElementById('wall-grid');
   const fGrid = document.getElementById('fac-grid');
   const tGrid = document.getElementById('trk-grid');
   const pGrid = document.getElementById('prp-grid');
@@ -67,18 +74,60 @@ whenGamersAssetsReady(() => {
     parent.append(card);
   }
 
+  // Section 0: Seamless 6.3 Horizontal & Vertical Station Walls
+  makeCard(
+    wGrid,
+    '외벽 · 크림 플라스터 & 석재 기단 (3× 심리스)',
+    'wall_ext_0..2 (32×22) + 코발트 다이아 지붕 코핑',
+    192, 64, 2,
+    ctx => {
+      for (let tx = 0; tx < 6; tx++) {
+        drawGamersWallFront(ctx, tx, 0, tx, 7, false, { openN: true, openW: tx === 0, openE: tx === 5 });
+        drawGamersBrickTile(ctx, tx, 1);
+      }
+    }
+  );
+  makeCard(
+    wGrid,
+    '내벽 · 전철역 크림 타일 & 청록 목재 (3× 심리스)',
+    'wall_int_0..2 (32×22) + 코발트 지붕 코핑',
+    192, 64, 2,
+    ctx => {
+      for (let tx = 0; tx < 6; tx++) {
+        drawGamersWallFront(ctx, tx, 0, tx, 0, true, { openN: true, openW: tx === 0, openE: tx === 5 });
+        drawGamersFloorTile(ctx, tx, 1, tx + 2, 4, 'I', null);
+      }
+    }
+  );
+  makeCard(
+    wGrid,
+    '세로벽 · 코발트 다이아 지붕 데크 (3× 심리스)',
+    'wall_vert_0..2 (32×32) · 스카이블루 릿지 코핑',
+    96, 96, 2,
+    ctx => {
+      for (let ty = 0; ty < 3; ty++) {
+        drawGamersFloorTile(ctx, 0, ty, 3, ty + 4, 'I', null);
+        drawGamersWallRoofBitmask(ctx, 1, ty, { openN: false, openS: false, openW: true, openE: true });
+        drawGamersFloorTile(ctx, 2, ty, 12, ty + 2, 'O', null);
+      }
+    }
+  );
+
   for (const open of [false, true]) {
     makeCard(
       fGrid,
-      open ? '게이머즈 매표소 입구 (열림 · 5칸)' : '게이머즈 매표소 입구 (닫힘 · 5칸)',
-      'agent-sprite-forge 1x 하토타우로스 & 죄수 오니기랴 + 코발트 매표소 건물',
-      192, 136, 2,
+      open ? '게이머즈 매표소 입구 (열림 · 외곽 픽셀 고정)' : '게이머즈 매표소 입구 (닫힘 · 5칸)',
+      'Astra 6.3 순수 1× 하토타우로스(131×76) + 매표소(147×99, outerDiffs=0)',
+      192, 176, 2,
       ctx => {
-        for (let ty = 0; ty < 5; ty++) {
-          for (let tx = 0; tx < 6; tx++) drawGamersBrickTile(ctx, tx, ty);
+        for (let ty = 0; ty < 6; ty++) {
+          for (let tx = 0; tx < 6; tx++) {
+            if (open && tx >= 2 && tx <= 3 && ty >= 3 && ty <= 4) drawGamersFloorTile(ctx, tx, ty, tx + 6, ty + 5, 'I', null);
+            else drawGamersBrickTile(ctx, tx, ty);
+          }
         }
         ctx.save();
-        ctx.translate(16, 94);
+        ctx.translate(16, 134);
         drawGamersKioskFacade(ctx, 0, 0, open);
         ctx.restore();
       }
@@ -88,14 +137,14 @@ whenGamersAssetsReady(() => {
   makeCard(
     fGrid,
     '유리 정류장 셸터 & 스콘부·오카유 고양이 (4칸)',
-    'agent-sprite-forge 1x 스콘부+고양이 + 코로네스키 벤치 4좌석 + ▶ 표지판',
-    192, 128, 2,
+    'Astra 6.3 순수 1× 스콘부+오카유 고양이(90×67) + 코로네스키 4석(28×32) + ▶ 표지판(20×47)',
+    192, 136, 2,
     ctx => {
-      for (let ty = 0; ty < 4; ty++) {
+      for (let ty = 0; ty < 5; ty++) {
         for (let tx = 0; tx < 6; tx++) drawGamersBrickTile(ctx, tx, ty);
       }
       ctx.save();
-      ctx.translate(16, 76);
+      ctx.translate(16, 86);
       drawGamersProp(ctx, 'blue-signpost', 0, 0, 1);
       drawGamersProp(ctx, 'glass-shelter', 1, 0, 4);
       ctx.restore();
@@ -106,40 +155,40 @@ whenGamersAssetsReady(() => {
   makeCard(
     tGrid,
     '폐선로 구형 전동차 전면 & 후부키 흰여우 신호등',
-    'agent-sprite-forge 1x 구형 전동차(116×53) · 흰여우 신호등(28×53) · 자갈/침목/잡초',
+    'Astra 6.3 순수 1× 구형 전동차(137×55) · 흰여우 신호등(33×53) · 자갈/침목/잡초',
     224, 96, 2,
     ctx => {
       for (let ty = 0; ty < 2; ty++) for (let tx = 0; tx < 7; tx++) drawGamersTrackTile(ctx, tx, ty, tx + 2, ty + 1);
       for (let tx = 0; tx < 7; tx++) drawGamersFloorTile(ctx, tx, 2, tx + 2, 3, 'I', null);
-      drawGamersProp(ctx, 'abandoned-train', 0.2, 0.25, 4);
-      drawGamersProp(ctx, 'fubuki-signal', 5.6, 1.05, 1);
+      drawGamersProp(ctx, 'abandoned-train', 0.1, 0.25, 4);
+      drawGamersProp(ctx, 'fubuki-signal', 5.7, 1.05, 1);
     }
   );
 
   const officeItems = [
-    { kind: 'mio-tarot-desk', title: '미오 · 붉은 타로 데스크 (2칸)', meta: 'agent-sprite-forge 1x 미오파 늑대·타로 3장·램프·수정구 (60×40)', span: 2, tw: 3, th: 2.25 },
-    { kind: 'holowork-cabinet', title: '홀로워크 서류함 (1칸)', meta: 'agent-sprite-forge 1x 베이지 서류장 & 출장 파일 (27×50)', span: 1, tw: 2, th: 2.25 },
-    { kind: 'lime-office-chair', title: '라임그린 회전 의자 (1칸)', meta: 'agent-sprite-forge 1x 연두색 사무용 회전의자 (24×38)', span: 1, tw: 2, th: 2.25 },
+    { kind: 'mio-tarot-desk', title: '미오 · 붉은 타로 데스크 (2칸)', meta: 'Astra 6.3 순수 1× 미오파 늑대·타로 3장·램프·수정구 (64×41)', span: 2, tw: 3, th: 2.25 },
+    { kind: 'holowork-cabinet', title: '홀로워크 서류함 (1칸)', meta: 'Astra 6.3 순수 1× 베이지 서류장 & 출장 파일 (29×57)', span: 1, tw: 2, th: 2.5 },
+    { kind: 'lime-office-chair', title: '라임그린 회전 의자 (1칸)', meta: 'Astra 6.3 순수 1× 연두색 사무용 회전의자 (28×38)', span: 1, tw: 2, th: 2.25 },
   ];
   for (const it of officeItems) {
     makeCard(
       tGrid, it.title, it.meta, Math.round(it.tw * 32), Math.round(it.th * 32), 2,
       ctx => {
         for (let ty = 0; ty < 3; ty++) for (let tx = 0; tx < 3; tx++) drawGamersFloorTile(ctx, tx, ty, tx + 12, ty + 1, 'O', null);
-        drawGamersProp(ctx, it.kind, 0.5, 1.05, it.span);
+        drawGamersProp(ctx, it.kind, 0.5, it.th - 1.1, it.span);
       }
     );
   }
 
   const propItems = [
-    { kind: 'okayu-vending', title: '오카유 · 주먹밥 자판기 (1칸)', meta: 'agent-sprite-forge 1x 보라 오니기리 자판기 (20×34)', span: 1, tw: 2, th: 2.25, floor: 'I' },
-    { kind: 'korone-arcade', title: '코로네 · 레트로 아케이드 & 코로네빵 (2칸)', meta: 'agent-sprite-forge 1x 게임기 & 초코 코로네빵 진열대 (69×50)', span: 2, tw: 3, th: 2.25, floor: 'I' },
-    { kind: 'sukonbu-counter', title: '후부키 · 스콘부 분실물 안내대 (2칸)', meta: 'agent-sprite-forge 1x 민트 안내대 & 미니 스콘부 (50×36)', span: 2, tw: 3, th: 2.25, floor: 'I' },
-    { kind: 'indoor-koronesuki-bench', title: '실내 코로네스키 벤치 (2칸)', meta: 'agent-sprite-forge 1x 코로네스키 벤치 2석 (30×32 ×2)', span: 2, tw: 3, th: 2.25, floor: 'I' },
-    { kind: 'ticket-gate', title: '게이머즈 IC 개찰기 (1칸)', meta: 'agent-sprite-forge 1x 청록 스틸 IC 개찰기 (33×31)', span: 1, tw: 2, th: 2.25, floor: 'I' },
-    { kind: 'gamers-notice-board', title: '게이머즈 4인 게시판 & 화단 (2칸)', meta: 'agent-sprite-forge 1x 4인 인형 게시판 & 붉은 꽃화단 (48×45)', span: 2, tw: 3, th: 2.25, floor: 'P' },
-    { kind: 'treasure-chest-16', title: '하모니 가든 보물상자 16번 (1칸)', meta: 'agent-sprite-forge 1x 파란·금색 보물상자 #16 (29×24)', span: 1, tw: 2, th: 2.25, floor: 'P' },
-    { kind: 'park-bench', title: '해안 광장 목재 벤치 (2칸)', meta: 'agent-sprite-forge 1x 붉은 벽돌 광장 휴식 벤치 (55×25)', span: 2, tw: 3, th: 2.25, floor: 'P' },
+    { kind: 'okayu-vending', title: '오카유 · 주먹밥 자판기 (1칸)', meta: 'Astra 6.3 순수 1× 보라 오니기리 자판기 (27×42)', span: 1, tw: 2, th: 2.25, floor: 'I' },
+    { kind: 'korone-arcade', title: '코로네 · 레트로 아케이드 & 코로네빵 (2칸)', meta: 'Astra 6.3 순수 1× 게임기 & 초코 코로네빵 진열대 (67×48)', span: 2, tw: 3, th: 2.25, floor: 'I' },
+    { kind: 'sukonbu-counter', title: '후부키 · 스콘부 분실물 안내대 (2칸)', meta: 'Astra 6.3 순수 1× 민트 안내대 & 미니 스콘부 (49×40)', span: 2, tw: 3, th: 2.25, floor: 'I' },
+    { kind: 'indoor-koronesuki-bench', title: '실내 코로네스키 벤치 (2칸)', meta: 'Astra 6.3 순수 1× 코로네스키 벤치 2석 (28×32 ×2)', span: 2, tw: 3, th: 2.25, floor: 'I' },
+    { kind: 'ticket-gate', title: '게이머즈 IC 개찰기 (1칸)', meta: 'Astra 6.3 순수 1× 청록 스틸 IC 개찰기 (33×29)', span: 1, tw: 2, th: 2.25, floor: 'I' },
+    { kind: 'gamers-notice-board', title: '게이머즈 4인 게시판 & 화단 (2칸)', meta: 'Astra 6.3 순수 1× 4인 인형 게시판 & 붉은 꽃화단 (55×48)', span: 2, tw: 3, th: 2.25, floor: 'P' },
+    { kind: 'treasure-chest-16', title: '하모니 가든 보물상자 16번 (1칸)', meta: 'Astra 6.3 순수 1× 파란·금색 보물상자 #16 (30×27)', span: 1, tw: 2, th: 2.25, floor: 'P' },
+    { kind: 'park-bench', title: '해안 광장 목재 벤치 (2칸)', meta: 'Astra 6.3 순수 1× 붉은 벽돌 광장 휴식 벤치 (47×23)', span: 2, tw: 3, th: 2.25, floor: 'P' },
   ];
   for (const it of propItems) {
     makeCard(

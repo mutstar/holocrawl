@@ -45,7 +45,12 @@
     },
     "theater-dcss01": {
       "sprites": 25,
-      "status": "DONE_6.3_FULL_2HWALL_VWALL_LOCKED_ARCH_MACHO_PROPS"
+      "status": "DONE_6.3_FULL_2HWALL_VWALL_LOCKED_ARCH_MACHO_PROPS",
+      "commit": "a2fa54d7"
+    },
+    "gamers-dcss01": {
+      "sprites": 27,
+      "status": "DONE_6.3_FULL_2HWALL_VWALL_LOCKED_KIOSK_HERO_PROPS"
     }
   },
   "waves": [

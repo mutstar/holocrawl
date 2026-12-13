@@ -27,18 +27,28 @@ function drawGamersEllipse(p, col, cx, cy, rx, ry) {
 // =========================================================================
 // 0. AGENT-SPRITE-FORGE 1x DCSS PIXEL-GRID HERO SPRITES (Cache-Safe Loader)
 // =========================================================================
+const GM_ASSET_BASE = (() => {
+  try {
+    const s = document.currentScript && document.currentScript.src;
+    if (s) return new URL('.', s).href;
+  } catch (_) {}
+  return '';
+})();
 const GM_HATOTAURUS_SPRITE = new Image();
 const GM_MASCOTS_SPRITE = new Image();
 let GM_ASSETS_READY = false;
 const GM_ASSET_LISTENERS = [];
 const GM_ART_MODE = new URLSearchParams(location.search).get('art') || 'forge';
 window.GM_FORCE_CODE_ART = GM_ART_MODE === 'code';
-window.GM_FULL_FORGE = GM_ART_MODE === 'forge';
+window.GM_FULL_FORGE = GM_ART_MODE !== 'code';
 
 const GM_FORGE_NAMES = [
-  'kiosk', 'koronesuki', 'notice_board', 'train', 'signal', 'mio_desk',
+  'kiosk', 'kiosk_open', 'koronesuki', 'notice_board', 'train', 'signal', 'mio_desk',
   'okayu_vending', 'korone_arcade', 'sukonbu_counter', 'ticket_gate',
   'chest16', 'signpost', 'cabinet', 'chair', 'park_bench',
+  'wall_ext_0', 'wall_ext_1', 'wall_ext_2',
+  'wall_int_0', 'wall_int_1', 'wall_int_2',
+  'wall_vert_0', 'wall_vert_1', 'wall_vert_2',
 ];
 const GM_FORGE_SPRITES = {};
 
@@ -49,7 +59,7 @@ function isGamersMascotsReady() {
   return !window.GM_FORCE_CODE_ART && GM_MASCOTS_SPRITE.complete && GM_MASCOTS_SPRITE.naturalWidth > 0;
 }
 function isForgeSpriteReady(name) {
-  if (!window.GM_FULL_FORGE) return false;
+  if (!window.GM_FULL_FORGE || window.GM_FORCE_CODE_ART) return false;
   const img = GM_FORGE_SPRITES[name];
   return Boolean(img && img.complete && img.naturalWidth > 0);
 }
@@ -62,7 +72,29 @@ function allGamersSpritesComplete() {
   }
   return true;
 }
+function updateGamersDebug() {
+  const missing = [];
+  let loaded = 0;
+  if (isGamersHatotaurusReady()) loaded++; else missing.push('hatotaurus-onigirya');
+  if (isGamersMascotsReady()) loaded++; else missing.push('sukonbu-okayu-mascots');
+  for (const n of GM_FORGE_NAMES) {
+    const img = GM_FORGE_SPRITES[n];
+    if (img && img.complete && img.naturalWidth > 0) loaded++;
+    else missing.push(n);
+  }
+  window._GM_DEBUG = {
+    useForge: !window.GM_FORCE_CODE_ART && window.GM_FULL_FORGE,
+    loaded,
+    total: GM_FORGE_NAMES.length + 2,
+    missing,
+    names: ['hatotaurus-onigirya', 'sukonbu-okayu-mascots', ...GM_FORGE_NAMES],
+    sprites: GM_FORGE_SPRITES,
+    hatotaurus: GM_HATOTAURUS_SPRITE,
+    mascots: GM_MASCOTS_SPRITE,
+  };
+}
 function checkAllGamersAssets() {
+  updateGamersDebug();
   if (allGamersSpritesComplete()) {
     GM_ASSETS_READY = isGamersHatotaurusReady() && isGamersMascotsReady();
     for (const fn of GM_ASSET_LISTENERS.splice(0)) fn();
@@ -70,16 +102,17 @@ function checkAllGamersAssets() {
 }
 GM_HATOTAURUS_SPRITE.onload = GM_HATOTAURUS_SPRITE.onerror = checkAllGamersAssets;
 GM_MASCOTS_SPRITE.onload = GM_MASCOTS_SPRITE.onerror = checkAllGamersAssets;
-GM_HATOTAURUS_SPRITE.src = 'assets/hatotaurus-onigirya.png?v=1';
-GM_MASCOTS_SPRITE.src = 'assets/sukonbu-okayu-mascots.png?v=1';
+GM_HATOTAURUS_SPRITE.src = `${GM_ASSET_BASE}assets/hatotaurus-onigirya.png?v=2`;
+GM_MASCOTS_SPRITE.src = `${GM_ASSET_BASE}assets/sukonbu-okayu-mascots.png?v=2`;
 if (window.GM_FULL_FORGE) {
   for (const n of GM_FORGE_NAMES) {
     const img = new Image();
     img.onload = img.onerror = checkAllGamersAssets;
-    img.src = `assets/forge/${n}.png?v=1`;
+    img.src = `${GM_ASSET_BASE}assets/forge/${n}.png?v=2`;
     GM_FORGE_SPRITES[n] = img;
   }
 }
+updateGamersDebug();
 
 function whenGamersAssetsReady(fn) {
   if (allGamersSpritesComplete()) {
@@ -360,8 +393,20 @@ function drawGamersFloorOverlays(ctx, sx, sy) {
 }
 
 // =========================================================================
-// 3. 8-DIRECTION AUTO-BITMASK STATION WALLS (Cobalt-Blue Roof + Cream Plaster + Ivy)
+// 3. 8-DIRECTION AUTO-BITMASK STATION WALLS (Astra 6.3 Seamless Walls + Code Fallback)
 // =========================================================================
+function drawGamersRoofDiamondDeck(ctx, left, top, h, seedIdx) {
+  const vKey = `wall_vert_${((seedIdx % 3) + 3) % 3}`;
+  if (isForgeSpriteReady(vKey)) {
+    ctx.imageSmoothingEnabled = false;
+    const vImg = GM_FORGE_SPRITES[vKey];
+    ctx.drawImage(vImg, 4, 0, 24, h, left, top, 24, h);
+    ctx.drawImage(vImg, 4, 0, 8, h, left + 24, top, 8, h);
+    return true;
+  }
+  return false;
+}
+
 function drawGamersWallFront(ctx, gx, gy, lx, ly, isInterior, edges) {
   const left = gx * 32;
   const top = gy * 32;
@@ -370,13 +415,14 @@ function drawGamersWallFront(ctx, gx, gy, lx, ly, isInterior, edges) {
   const openW = Boolean(edges && edges.openW);
   const openE = Boolean(edges && edges.openE);
 
-  // Top 10px: Signature Hololive DREAMS Cobalt-Blue Tiled Station Roof Coping!
-  p('#1b3c78', 0, 0, 32, 10);
-  p('#2655a8', 0, 0, 32, 10);
-  // Subtle roof tile shingles
-  for (let rx = 2; rx < 32; rx += 8) {
-    p('#336cd1', rx, 3, 6, 4);
-    p('#1c4285', rx, 7, 6, 1);
+  // Top 10px: Signature Hololive DREAMS Cobalt-Blue Diamond-Tiled Station Roof Coping!
+  if (!drawGamersRoofDiamondDeck(ctx, left, top, 10, lx + ly)) {
+    p('#1b3c78', 0, 0, 32, 10);
+    p('#2655a8', 0, 0, 32, 10);
+    for (let rx = 2; rx < 32; rx += 8) {
+      p('#336cd1', rx, 3, 6, 4);
+      p('#1c4285', rx, 7, 6, 1);
+    }
   }
   if (openN) {
     p('#0c1016', 0, 0, 32, 1);
@@ -392,40 +438,40 @@ function drawGamersWallFront(ctx, gx, gy, lx, ly, isInterior, edges) {
     p('#0c1016', 31, 0, 1, 10);
   }
 
-  // Roof eave trim (y=10..12)
-  p('#0c1016', 0, 10, 32, 1);
-  p('#a8c8f5', 0, 11, 32, 1);
-  p('#4c607a', 0, 12, 32, 1);
-
-  if (isInterior) {
-    // Classic Japanese Commuter Station Cream Tile Upper Wall + Teal-Green Railway Wainscoting
-    p('#cfc8b8', 0, 13, 32, 10);
-    p('#dfd9ca', 0, 13, 32, 2);
-    for (let tx = 8; tx < 32; tx += 8) p('#b5ae9e', tx, 13, 1, 10);
-    p('#2c4d4a', 0, 23, 32, 1);
-    p('#3c6b66', 0, 24, 32, 6);
-    p('#528c85', 0, 24, 32, 1);
-    p('#213634', 0, 30, 32, 1);
-    p('#0c1016', 0, 31, 32, 1);
+  // Bottom 22px (y=10..31): Astra 6.3 Seamless Station Interior/Exterior Wall Tiles!
+  const wallVariant = ((lx % 3) + 3) % 3;
+  const wallKey = `${isInterior ? 'wall_int' : 'wall_ext'}_${wallVariant}`;
+  if (isForgeSpriteReady(wallKey)) {
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(GM_FORGE_SPRITES[wallKey], left, top + 10);
   } else {
-    // Exterior Authentic Hololive DREAMS Off-White / Cream Plaster Station Wall + Stone Plinth + Green Ivy!
-    p('#dbd4c3', 0, 13, 32, 13);
-    p('#ede7d8', 0, 13, 32, 2);
-    // Subtle plaster texture blocks
-    p('#ccc4b2', 6, 17, 10, 4);
-    p('#ccc4b2', 20, 20, 8, 4);
-    // Warm grey-teal station base plinth
-    p('#6e8280', 0, 26, 32, 4);
-    p('#8aa19e', 0, 26, 32, 1);
-    p('#0c1016', 0, 30, 32, 2);
-
-    // Creeping green ivy vines on weathered corner exterior walls (avoid window tile lx=11!)
-    if (lx === 1 || lx === 5 || lx === 15) {
-      const ix = lx === 1 ? 3 : 21;
-      p('#244d29', ix, 13, 6, 14);
-      p('#3f7d43', ix + 1, 14, 4, 12);
-      p('#62ad64', ix + 2, 15, 2, 4);
-      p('#62ad64', ix + 1, 21, 3, 3);
+    p('#0c1016', 0, 10, 32, 1);
+    p('#a8c8f5', 0, 11, 32, 1);
+    p('#4c607a', 0, 12, 32, 1);
+    if (isInterior) {
+      p('#cfc8b8', 0, 13, 32, 10);
+      p('#dfd9ca', 0, 13, 32, 2);
+      for (let tx = 8; tx < 32; tx += 8) p('#b5ae9e', tx, 13, 1, 10);
+      p('#2c4d4a', 0, 23, 32, 1);
+      p('#3c6b66', 0, 24, 32, 6);
+      p('#528c85', 0, 24, 32, 1);
+      p('#213634', 0, 30, 32, 1);
+      p('#0c1016', 0, 31, 32, 1);
+    } else {
+      p('#dbd4c3', 0, 13, 32, 13);
+      p('#ede7d8', 0, 13, 32, 2);
+      p('#ccc4b2', 6, 17, 10, 4);
+      p('#ccc4b2', 20, 20, 8, 4);
+      p('#6e8280', 0, 26, 32, 4);
+      p('#8aa19e', 0, 26, 32, 1);
+      p('#0c1016', 0, 30, 32, 2);
+      if (lx === 1 || lx === 5 || lx === 15) {
+        const ix = lx === 1 ? 3 : 21;
+        p('#244d29', ix, 13, 6, 14);
+        p('#3f7d43', ix + 1, 14, 4, 12);
+        p('#62ad64', ix + 2, 15, 2, 4);
+        p('#62ad64', ix + 1, 21, 3, 3);
+      }
     }
   }
 
@@ -438,13 +484,21 @@ function drawGamersWallRoofBitmask(ctx, gx, gy, edges) {
   const top = gy * 32;
   const p = (c, x, y, ww, hh) => { ctx.fillStyle = c; ctx.fillRect(left + x, top + y, ww, hh); };
   const { openN, openS, openW, openE, diagNW, diagNE, diagSW, diagSE } = edges;
+  const vKey = `wall_vert_${((gy % 3) + 3) % 3}`;
 
-  p('#1b3c78', 0, 0, 32, 32);
-  p('#2655a8', 2, 2, 28, 28);
-  p('#214a94', 6, 6, 20, 20);
-  // Subtle cobalt shingle bands
-  for (let sy = 4; sy < 28; sy += 8) {
-    p('#3267c4', 4, sy, 24, 2);
+  if (!openN && !openS && openW && openE && isForgeSpriteReady(vKey)) {
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(GM_FORGE_SPRITES[vKey], left, top);
+    return;
+  }
+
+  if (!drawGamersRoofDiamondDeck(ctx, left, top, 32, gx + gy)) {
+    p('#1b3c78', 0, 0, 32, 32);
+    p('#2655a8', 2, 2, 28, 28);
+    p('#214a94', 6, 6, 20, 20);
+    for (let sy = 4; sy < 28; sy += 8) {
+      p('#3267c4', 4, sy, 24, 2);
+    }
   }
 
   if (openN) { p('#0c1016', 0, 0, 32, 1); p('#75b0ff', 0, 1, 32, 2); p('#1a3b75', 0, 3, 32, 1); }
@@ -698,34 +752,31 @@ function drawGamersKioskFacade(ctx, gx, gy, open) {
 
   const cx = 80; // center of 5-tile (160px) kiosk facade
 
-  // FULL-FORGE MODE (?art=forge): Forged Hatotaurus + Forged 125x74 Kiosk Building Sprite!
+  // FULL-FORGE MODE (?art=forge): Pure 1x Astra 6.3 Hatotaurus (131x76) + Pixel-Locked Kiosk Closed/Open (147x99)!
   if (isForgeSpriteReady('kiosk')) {
     ctx.imageSmoothingEnabled = false;
-    // Ground outer kiosk wall tiles (lx=6 & lx=10) with matching station cream-plaster & cobalt roof buttresses (no grey street leak!)
     drawGamersWallFront(ctx, gx, gy, 6, 9, false, { openN: false, openW: true, openE: false });
     drawGamersWallFront(ctx, gx + 4, gy, 10, 9, false, { openN: false, openW: false, openE: true });
+    const kioskImg = (open && isForgeSpriteReady('kiosk_open'))
+      ? GM_FORGE_SPRITES.kiosk_open
+      : GM_FORGE_SPRITES.kiosk;
+    const kw = kioskImg.naturalWidth || 147;
+    const kh = kioskImg.naturalHeight || 99;
+    const kx = Math.floor((160 - kw) / 2);
+    const ky = 32 - kh;
     if (isGamersHatotaurusReady()) {
-      ctx.drawImage(GM_HATOTAURUS_SPRITE, left + 29, top - 88);
+      const hw = GM_HATOTAURUS_SPRITE.naturalWidth || 131;
+      const hh = GM_HATOTAURUS_SPRITE.naturalHeight || 76;
+      const hx = Math.floor((160 - hw) / 2);
+      const hy = ky + 28 - hh;
+      ctx.drawImage(GM_HATOTAURUS_SPRITE, left + hx, top + hy);
     }
-    const kx = 17;  // (160 - 125) / 2
-    const ky = -42; // 32 - 74 -> flush with bottom of ly=9
-    p('#0c101655', kx + 4, 29, 117, 4);
-    ctx.drawImage(GM_FORGE_SPRITES.kiosk, left + kx, top + ky);
+    p('#0c101655', kx + 4, 29, kw - 8, 4);
     if (open) {
-      // Exact 28x29 center door opening inside kiosk.png (x=49..76, y=44..72)
-      const dx0 = kx + 49;
-      const dy0 = ky + 44;
-      const dw = 28;
-      const dh = 29;
-      p('#6b6962', dx0, dy0, dw, dh);
-      p('#0c101666', dx0, dy0, dw, 4);
-      p('#0c1016', dx0, dy0, 5, dh);
-      p('#427370', dx0 + 1, dy0 + 1, 3, dh - 2);
-      p('#8cc7e0', dx0 + 2, dy0 + 3, 1, 14);
-      p('#0c1016', dx0 + dw - 5, dy0, 5, dh);
-      p('#427370', dx0 + dw - 4, dy0 + 1, 3, dh - 2);
-      p('#8cc7e0', dx0 + dw - 3, dy0 + 3, 1, 14);
+      // Subtle recessed interior threshold shadow over real station stone floor visible through transparent aperture
+      p('#0c101666', kx + 59, ky + 64, 29, 5);
     }
+    ctx.drawImage(kioskImg, left + kx, top + ky);
     return;
   }
 
@@ -897,29 +948,29 @@ function drawGamersProp(ctx, kind, gx, gy, span = 1) {
   const wPx = span * 32;
   const p = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(ox + x, oy + y, w, h); };
 
-  // FULL-FORGE MODE (?art=forge): Render 100% agent-sprite-forge 1x DCSS sprites for every prop!
-  if (window.GM_FULL_FORGE && kind !== 'glass-shelter') {
+  // FULL-FORGE MODE (?art=forge): Render 100% Astra 6.3 Pure 1x DCSS sprites for every prop!
+  if (window.GM_FULL_FORGE && !window.GM_FORCE_CODE_ART && kind !== 'glass-shelter') {
     const mapKind = {
-      'blue-signpost': ['signpost', 9, -12, 16],
-      'gamers-notice-board': ['notice_board', 8, -15, 50],
-      'treasure-chest-16': ['chest16', 1, 5, 26],
-      'park-bench': ['park_bench', 4, 4, 54],
-      'abandoned-train': ['train', 6, 4, 0],
-      'fubuki-signal': ['signal', 2, -23, 24],
-      'mio-tarot-desk': ['mio_desk', 2, -10, 56],
-      'holowork-cabinet': ['cabinet', 2, -20, 26],
-      'lime-office-chair': ['chair', 4, -8, 22],
-      'okayu-vending': ['okayu_vending', 6, -4, 22],
-      'korone-arcade': ['korone_arcade', -2, -20, 62],
-      'sukonbu-counter': ['sukonbu_counter', 7, -6, 52],
-      'ticket-gate': ['ticket_gate', -1, -1, 26],
+      'blue-signpost': ['signpost', 6, -17, 18],
+      'gamers-notice-board': ['notice_board', 4, -18, 52],
+      'treasure-chest-16': ['chest16', 1, 3, 28],
+      'park-bench': ['park_bench', 8, 7, 46],
+      'abandoned-train': ['train', 2, 4, 0],
+      'fubuki-signal': ['signal', -1, -23, 26],
+      'mio-tarot-desk': ['mio_desk', 0, -11, 60],
+      'holowork-cabinet': ['cabinet', 1, -27, 26],
+      'lime-office-chair': ['chair', 2, -8, 22],
+      'okayu-vending': ['okayu_vending', 2, -12, 24],
+      'korone-arcade': ['korone_arcade', -1, -18, 62],
+      'sukonbu-counter': ['sukonbu_counter', 7, -10, 48],
+      'ticket-gate': ['ticket_gate', -1, 1, 26],
     };
     if (kind === 'indoor-koronesuki-bench' && isForgeSpriteReady('koronesuki')) {
       ctx.imageSmoothingEnabled = false;
-      p('#0c101644', 4, 27, 24, 4);
-      p('#0c101644', 36, 27, 24, 4);
-      ctx.drawImage(GM_FORGE_SPRITES.koronesuki, ox + 1, oy - 2);
-      ctx.drawImage(GM_FORGE_SPRITES.koronesuki, ox + 33, oy - 2);
+      p('#0c101644', 5, 27, 22, 4);
+      p('#0c101644', 37, 27, 22, 4);
+      ctx.drawImage(GM_FORGE_SPRITES.koronesuki, ox + 2, oy - 2);
+      ctx.drawImage(GM_FORGE_SPRITES.koronesuki, ox + 34, oy - 2);
       return;
     }
     const spec = mapKind[kind];
@@ -945,12 +996,12 @@ function drawGamersProp(ctx, kind, gx, gy, span = 1) {
     ctx.fillRect(ox + 10, oy + 2, 112, 20);
     ctx.restore();
 
-    // 4 Iconic Light-Tan Koronesuki Single-Seat Benches lined up under the shelter!
+    // 4 Iconic Warm-Bronze Koronesuki Single-Seat Benches lined up under the shelter!
     if (isForgeSpriteReady('koronesuki')) {
       ctx.imageSmoothingEnabled = false;
       for (let i = 0; i < 4; i++) {
-        p('#0c101644', 6 + i * 30, 28, 22, 3);
-        ctx.drawImage(GM_FORGE_SPRITES.koronesuki, ox + 3 + i * 30, oy - 1);
+        p('#0c101644', 7 + i * 31, 28, 20, 3);
+        ctx.drawImage(GM_FORGE_SPRITES.koronesuki, ox + 4 + i * 31, oy - 1);
       }
     } else {
       for (let i = 0; i < 4; i++) {
@@ -974,7 +1025,9 @@ function drawGamersProp(ctx, kind, gx, gy, span = 1) {
     // SUKONBU (FUBUKI) & OKAYU-CAT MASCOTS perched atop glass canopy!
     if (isGamersMascotsReady()) {
       ctx.imageSmoothingEnabled = false;
-      ctx.drawImage(GM_MASCOTS_SPRITE, ox + 18, oy - 62);
+      const mw = GM_MASCOTS_SPRITE.naturalWidth || 90;
+      const mh = GM_MASCOTS_SPRITE.naturalHeight || 67;
+      ctx.drawImage(GM_MASCOTS_SPRITE, ox + Math.floor((wPx - mw) / 2), oy - 6 - mh);
     } else {
       drawCodeSukonbuOkayu(p);
     }
