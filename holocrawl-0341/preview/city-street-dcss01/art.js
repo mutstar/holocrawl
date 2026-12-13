@@ -16,6 +16,7 @@ const CS_FORGE_NAMES = [
   'wall_ac_unit', 'wall_vent', 'wall_power_box',
   'wall_face_1f_0', 'wall_face_1f_1', 'wall_face_1f_2',
   'wall_face_3f_0', 'wall_face_3f_1', 'wall_face_3f_2',
+  'wall_vert_0', 'wall_vert_1', 'wall_vert_2',
   'door_glass_closed', 'door_glass_open',
 ];
 const CS_FORGE_SPRITES = {};
@@ -390,6 +391,53 @@ function drawCityWallRoof(p, left, top, openN, openW, openE, diagNW, diagNE, cap
   // Architectural carved concrete roof parapet with 8px segmented coping stone joints & crisp outlines
   const nearEdge = openN || openW || openE || capSouth || diagNW || diagNE;
   if (!nearEdge) return;
+
+  // FULL SPRITE-FORGE MODE: zone-authentic 6.3 seamless precast concrete vertical wall & roof edges!
+  const gy = top >> 5;
+  const vKey = 'wall_vert_' + (((gy % 3) + 3) % 3);
+  if (CS_FORGE_ENABLED && p && p.ctx && isCityStreetForgeReady(vKey)) {
+    const vimg = CS_FORGE_SPRITES[vKey];
+    p.ctx.imageSmoothingEnabled = false;
+    if ((openW && openE) || capSouth) {
+      p.ctx.drawImage(vimg, left, top);
+    } else {
+      if (openW) {
+        p.ctx.drawImage(vimg, 0, 0, 7, 32, left, top, 7, 32);
+        p('#11161c', left + 7, top + (openN ? 4 : 0), 1, 32 - (openN ? 4 : 0));
+      }
+      if (openE) {
+        p.ctx.drawImage(vimg, 25, 0, 7, 32, left + 25, top, 7, 32);
+        p('#11161c', left + 24, top + (openN ? 4 : 0), 1, 32 - (openN ? 4 : 0));
+      }
+    }
+    if (openN) {
+      p('#0d1218', left, top, 32, 1);
+      p('#8ea2af', left, top + 1, 32, 1);
+      p('#5e707c', left, top + 2, 32, 1);
+      p('#3b4852', left, top + 3, 32, 1);
+      p('#11161c', left, top + 4, 32, 1);
+      for (let sx = 7; sx < 32; sx += 8) p('#2c3740', left + sx, top + 1, 1, 2);
+    }
+    if (capSouth) {
+      p('#11161c', left, top + 27, 32, 1);
+      p('#7b8e9a', left, top + 28, 32, 1);
+      p('#52626e', left, top + 29, 32, 1);
+      p('#323e47', left, top + 30, 32, 1);
+      p('#0d1218', left, top + 31, 32, 1);
+      for (let sx = 7; sx < 32; sx += 8) p('#2c3740', left + sx, top + 28, 1, 2);
+    }
+    if (!openN && !openW && diagNW) {
+      p('#3b4852', left, top, 5, 5);
+      p('#8ea2af', left + 1, top + 1, 3, 3);
+      p('#0d1218', left, top, 1, 1);
+    }
+    if (!openN && !openE && diagNE) {
+      p('#36424b', left + 27, top, 5, 5);
+      p('#7b8e9a', left + 28, top + 1, 3, 3);
+      p('#0d1218', left + 31, top, 1, 1);
+    }
+    return;
+  }
 
   // Narrow 1-tile concrete roof pillars & D-1 door caps get subtle concrete roof slab joints (never a flat void!)
   if ((openW && openE) || capSouth) {
@@ -985,12 +1033,101 @@ function drawCityGlassDoor(p, left, top, open) {
   }
 }
 
+const _cityDoorSilCache = new WeakMap();
+function getCityDoorSilhouette(img) {
+  if (_cityDoorSilCache.has(img)) return _cityDoorSilCache.get(img);
+  const w = img.naturalWidth, h = img.naturalHeight;
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const g = c.getContext('2d');
+  g.drawImage(img, 0, 0);
+  const d = g.getImageData(0, 0, w, h).data;
+  const topY = new Int16Array(w);
+  for (let x = 0; x < w; x++) {
+    let ty = h;
+    for (let y = 0; y < h; y++) {
+      if (d[(y * w + x) * 4 + 3] > 128) { ty = y; break; }
+    }
+    topY[x] = ty;
+  }
+  const res = { w, h, topY };
+  _cityDoorSilCache.set(img, res);
+  return res;
+}
+
 function drawFittedCityDoor(ctx, baseCanvas, map, door, open) {
   const x = door.x * 32;
   const y = door.y * 32;
   const dir = door.dir || 'horizontal';
+  const doorKey = open ? 'door_glass_open' : 'door_glass_closed';
+  const useForgeDoor = CS_FORGE_ENABLED && isCityStreetForgeReady(doorKey);
   ctx.save();
   ctx.imageSmoothingEnabled = false;
+
+  if (useForgeDoor) {
+    const img = CS_FORGE_SPRITES[doorKey];
+    const sil = getCityDoorSilhouette(img);
+    const dx = Math.floor((32 - sil.w) / 2);
+    const dy = 32 - sil.h;
+    const rightStart = dx + sil.w;
+
+    if (dir === 'horizontal') {
+      const srcLeftX = Math.max(0, x - 4);
+      const srcRightX = Math.min(baseCanvas.width - 1, x + 32 + 3);
+      for (let cx = 0; cx < dx; cx++) ctx.drawImage(baseCanvas, srcLeftX, y, 1, 32, x + cx, y, 1, 32);
+      for (let cx = rightStart; cx < 32; cx++) ctx.drawImage(baseCanvas, srcRightX, y, 1, 32, x + cx, y, 1, 32);
+      const mid = sil.w >> 1;
+      for (let col = 0; col < sil.w; col++) {
+        const sh = Math.min(32, dy + sil.topY[col] + 1);
+        if (sh > 0) ctx.drawImage(baseCanvas, col < mid ? srcLeftX : srcRightX, y, 1, sh, x + dx + col, y, 1, sh);
+      }
+      if (dx >= 1) {
+        ctx.fillStyle = 'rgba(10, 14, 20, 0.35)';
+        ctx.fillRect(x + dx - 1, y + 6, 1, 26);
+      }
+      if (rightStart < 32) {
+        ctx.fillStyle = 'rgba(10, 14, 20, 0.35)';
+        ctx.fillRect(x + rightStart, y + 6, 1, 26);
+      }
+    } else {
+      ctx.fillStyle = 'rgba(8, 12, 18, 0.28)';
+      ctx.fillRect(x - 2, y, 2, 32);
+      ctx.fillStyle = 'rgba(8, 12, 18, 0.38)';
+      ctx.fillRect(x + 32, y, 3, 32);
+      const vKey = 'wall_vert_' + (((door.y % 3) + 3) % 3);
+      if (isCityStreetForgeReady(vKey)) {
+        const vimg = CS_FORGE_SPRITES[vKey];
+        if (dx > 0) ctx.drawImage(vimg, 0, 0, dx + 1, 32, x, y, dx + 1, 32);
+        if (rightStart < 32) ctx.drawImage(vimg, rightStart - 1, 0, 32 - rightStart + 1, 32, x + rightStart - 1, y, 32 - rightStart + 1, 32);
+        for (let col = 0; col < sil.w; col++) {
+          const sh = Math.min(32, dy + sil.topY[col] + 1);
+          if (sh > 0) ctx.drawImage(vimg, dx + col, 0, 1, sh, x + dx + col, y, 1, sh);
+        }
+      } else {
+        ctx.fillStyle = '#3b4852';
+        if (dx > 0) ctx.fillRect(x, y, dx, 32);
+        if (rightStart < 32) ctx.fillRect(x + rightStart, y, 32 - rightStart, 32);
+        for (let col = 0; col < sil.w; col++) {
+          const sh = Math.min(32, dy + sil.topY[col] + 1);
+          if (sh > 0) ctx.fillRect(x + dx + col, y, 1, sh);
+        }
+      }
+    }
+    if (open) {
+      for (let col = 4; col < sil.w - 4; col++) {
+        const op = dy + sil.topY[col] + 3;
+        if (op < 30) {
+          ctx.fillStyle = 'rgba(8, 12, 18, 0.45)';
+          ctx.fillRect(x + dx + col, y + op, 1, 2);
+          ctx.fillStyle = 'rgba(8, 12, 18, 0.20)';
+          ctx.fillRect(x + dx + col, y + op + 2, 1, 2);
+        }
+      }
+    }
+    ctx.drawImage(img, x + dx, y + dy);
+    ctx.restore();
+    return;
+  }
 
   if (dir === 'horizontal') {
     // Protruding concrete wall cheeks (2px on left & right + curved arch shoulders) sampled cleanly from adjacent walls!

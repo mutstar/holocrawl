@@ -1041,6 +1041,7 @@ function drawCityFestival(context, map, zones, wallDecorations, extras, stairsUp
     bctx.fillStyle = color;
     bctx.fillRect(x, y, width, height);
   };
+  bpaint.ctx = bctx;
   bpaint('#181512', 0, 0, w * size, h * size);
 
   for (let y = 0; y < h; y++) {

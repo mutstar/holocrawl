@@ -1,10 +1,10 @@
-// Residual City 8-10F (Endless Festival / 끝나지 않는 축제) — DCSS 32x32 Astra + Full Sprite-Forge Renderer.
+// Residual City 8-10F (Endless Festival / 끝나지 않는 축제) — DCSS 32x32 gpt-6.3-astra Full Sprite-Forge Renderer.
 // Follows all permanent Residual City art standards:
-// - 22px faded cream-ochre Japanese plaster facade + weathered terracotta brick dado plinth + 4px stone parapet roof borders
+// - Seamless 3-tile gpt-6.3-astra pure-1x shikkui plaster + terracotta brick walls (8-9F / 10F ruined) + 4px stone parapet roofs
 // - Calm large-slab 32x32 / 64x32 warm weathered shrine-plaza flagstones (16 non-repeating low-contrast washes, zero noisy sub-tile grid)
 // - 360-deg independent random-walker plaster wall cracks & stone floor cracks (Wear110 style) + FloorOvergrowth (stone, 9-10F)
-// - Approved D-1 identical 28x32px aged timber arched double doors (horizontal 2px wall returns / vertical 4px parapet caps + 2px cheeks)
-// - All 51 sprites (2 Yaguras, 10 intact + 10 broken Hololive member stalls, 19 festival floor props, 10 wall fixtures) as 1x Astra+sprite-forge PNGs!
+// - Approved D-1 slim-arch aged cedar timber double doors (closed/open) as matched pure-1x gpt-6.3-astra PNGs
+// - All 59 sprites (6 seamless wall tiles, 2 cedar doors, 2 Yaguras, 10 intact + 10 broken Hololive member stalls, 19 floor props, 10 wall fixtures) as pure-1x gpt-6.3-astra PNGs!
 
 const CF_ASSET_BASE = (() => {
   const s = document.currentScript && document.currentScript.src;
@@ -31,6 +31,10 @@ const CF_FORGE_NAMES = [
   'wall_lattice_lit', 'wall_lattice_broken',
   'wall_poster_intact', 'wall_poster_torn',
   'wall_eaves_lantern_lit', 'wall_eaves_lantern_unlit',
+  'wall_face_8f_0', 'wall_face_8f_1', 'wall_face_8f_2',
+  'wall_face_10f_0', 'wall_face_10f_1', 'wall_face_10f_2',
+  'wall_vert_0', 'wall_vert_1', 'wall_vert_2',
+  'door_festival_closed', 'door_festival_open',
 ];
 const CF_FORGE_SPRITES = {};
 const CF_ASSET_LISTENERS = [];
@@ -56,7 +60,7 @@ if (CF_FORGE_ENABLED) {
   for (const n of CF_FORGE_NAMES) {
     const img = new Image();
     img.onload = img.onerror = checkCityFestivalAssets;
-    img.src = `${CF_ASSET_BASE}${n}.png?v=1`;
+    img.src = `${CF_ASSET_BASE}${n}.png?v=2`;
     CF_FORGE_SPRITES[n] = img;
   }
 }
@@ -109,12 +113,12 @@ function drawFestivalWallTile(p, left, top, level, seedHash, edges) {
   p('#181512', left, top, 32, 32);
 
   if (openN) {
-    p('#120f0d', left, top, 32, 1);
-    p('#a89b87', left, top + 1, 32, 1);
-    p('#7a6f5f', left, top + 2, 32, 1);
-    p('#4c443a', left, top + 3, 32, 1);
-    p('#120f0d', left, top + 4, 32, 1);
-    for (let sx = 7; sx < 32; sx += 8) p('#3b342c', left + sx, top + 1, 1, 2);
+    p('#140f0c', left, top, 32, 1);
+    p('#9c8a73', left, top + 1, 32, 1);
+    p('#63554c', left, top + 2, 32, 1);
+    p('#3d322b', left, top + 3, 32, 1);
+    p('#140f0c', left, top + 4, 32, 1);
+    for (let sx = 3; sx < 32; sx += 4) p('#2b231e', left + sx, top + 1, 1, 2);
   }
   if (openW) {
     p('#120f0d', left, top, 1, 6);
@@ -127,6 +131,23 @@ function drawFestivalWallTile(p, left, top, level, seedHash, edges) {
     p('#6b6154', left + 29, top, 1, 6);
     p('#948877', left + 30, top, 1, 6);
     p('#120f0d', left + 31, top, 1, 6);
+  }
+
+  // FULL SPRITE-FORGE MODE: seamless 3-tile gpt-6.3-astra pure-1x shikkui plaster & terracotta brick wall (rows 6-31)!
+  const wallKey = (level >= 10 ? 'wall_face_10f_' : 'wall_face_8f_') + (((gx % 3) + 3) % 3);
+  if (CF_FORGE_ENABLED && p && p.ctx && isCityFestivalForgeReady(wallKey)) {
+    const wimg = CF_FORGE_SPRITES[wallKey];
+    p.ctx.imageSmoothingEnabled = false;
+    p.ctx.drawImage(wimg, left, top + 6);
+    if (openW) {
+      p('#140f0c', left, top + 6, 1, 26);
+      p('#baa990', left + 1, top + 7, 1, 23);
+    }
+    if (openE) {
+      p('#261d17', left + 30, top + 7, 1, 23);
+      p('#140f0c', left + 31, top + 6, 1, 26);
+    }
+    return;
   }
 
   // Carved Shrine Sandstone & Cedar Rafter Eaves Coping Lip (rows 6-9)
@@ -240,6 +261,53 @@ function drawFestivalWallTile(p, left, top, level, seedHash, edges) {
 function drawFestivalWallRoof(p, left, top, openN, openW, openE, diagNW, diagNE, capSouth) {
   const nearEdge = openN || openW || openE || capSouth || diagNW || diagNE;
   if (!nearEdge) return;
+
+  // FULL SPRITE-FORGE MODE: zone-authentic 6.3 seamless Japanese kawara-tiled festival vertical wall!
+  const gy = top >> 5;
+  const vKey = 'wall_vert_' + (((gy % 3) + 3) % 3);
+  if (CF_FORGE_ENABLED && p && p.ctx && isCityFestivalForgeReady(vKey)) {
+    const vimg = CF_FORGE_SPRITES[vKey];
+    p.ctx.imageSmoothingEnabled = false;
+    if ((openW && openE) || capSouth) {
+      p.ctx.drawImage(vimg, left, top);
+    } else {
+      if (openW) {
+        p.ctx.drawImage(vimg, 0, 0, 10, 32, left, top, 10, 32);
+        p('#140f0c', left + 10, top + (openN ? 4 : 0), 1, 32 - (openN ? 4 : 0));
+      }
+      if (openE) {
+        p.ctx.drawImage(vimg, 22, 0, 10, 32, left + 22, top, 10, 32);
+        p('#140f0c', left + 21, top + (openN ? 4 : 0), 1, 32 - (openN ? 4 : 0));
+      }
+    }
+    if (openN) {
+      p('#140f0c', left, top, 32, 1);
+      p('#9c8a73', left, top + 1, 32, 1);
+      p('#63554c', left, top + 2, 32, 1);
+      p('#3d322b', left, top + 3, 32, 1);
+      p('#140f0c', left, top + 4, 32, 1);
+      for (let sx = 3; sx < 32; sx += 4) p('#2b231e', left + sx, top + 1, 1, 2);
+    }
+    if (capSouth) {
+      p('#140f0c', left, top + 27, 32, 1);
+      p('#8f7d68', left, top + 28, 32, 1);
+      p('#5c4e45', left, top + 29, 32, 1);
+      p('#382e28', left, top + 30, 32, 1);
+      p('#140f0c', left, top + 31, 32, 1);
+      for (let sx = 3; sx < 32; sx += 4) p('#261e1a', left + sx, top + 28, 1, 2);
+    }
+    if (!openN && !openW && diagNW) {
+      p('#3d322b', left, top, 5, 5);
+      p('#9c8a73', left + 1, top + 1, 3, 3);
+      p('#140f0c', left, top, 1, 1);
+    }
+    if (!openN && !openE && diagNE) {
+      p('#382e28', left + 27, top, 5, 5);
+      p('#8f7d68', left + 28, top + 1, 3, 3);
+      p('#140f0c', left + 31, top, 1, 1);
+    }
+    return;
+  }
 
   // Narrow 1-tile stone roof pillars & D-1 vertical door caps get warm carved stone-slab roof joints
   if ((openW && openE) || capSouth) {
@@ -789,13 +857,115 @@ function getFestivalDoorSprite(open) {
   return c;
 }
 
+function drawFestivalDoorCore(ctx, x, y, open) {
+  const key = open ? 'door_festival_open' : 'door_festival_closed';
+  if (CF_FORGE_ENABLED && isCityFestivalForgeReady(key)) {
+    const img = CF_FORGE_SPRITES[key];
+    ctx.imageSmoothingEnabled = false;
+    const dx = Math.floor((32 - img.naturalWidth) / 2);
+    const dy = 32 - img.naturalHeight;
+    ctx.drawImage(img, x + dx, y + dy);
+    return;
+  }
+  const sp = getFestivalDoorSprite(open);
+  ctx.drawImage(sp, x + 2, y);
+}
+
+const _festDoorSilCache = new WeakMap();
+function getFestivalDoorSilhouette(img) {
+  if (_festDoorSilCache.has(img)) return _festDoorSilCache.get(img);
+  const w = img.naturalWidth, h = img.naturalHeight;
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const g = c.getContext('2d');
+  g.drawImage(img, 0, 0);
+  const d = g.getImageData(0, 0, w, h).data;
+  const topY = new Int16Array(w);
+  for (let x = 0; x < w; x++) {
+    let ty = h;
+    for (let y = 0; y < h; y++) {
+      if (d[(y * w + x) * 4 + 3] > 128) { ty = y; break; }
+    }
+    topY[x] = ty;
+  }
+  const res = { w, h, topY };
+  _festDoorSilCache.set(img, res);
+  return res;
+}
+
 function drawFittedFestivalDoor(ctx, baseCanvas, door, open) {
   const x = door.x * 32;
   const y = door.y * 32;
-  const sp = getFestivalDoorSprite(open);
   const dir = door.dir || 'horizontal';
+  const doorKey = open ? 'door_festival_open' : 'door_festival_closed';
+  const useForgeDoor = CF_FORGE_ENABLED && isCityFestivalForgeReady(doorKey);
   ctx.save();
   ctx.imageSmoothingEnabled = false;
+
+  if (useForgeDoor) {
+    const img = CF_FORGE_SPRITES[doorKey];
+    const sil = getFestivalDoorSilhouette(img);
+    const dx = Math.floor((32 - sil.w) / 2);
+    const dy = 32 - sil.h;
+    const rightStart = dx + sil.w;
+
+    if (dir === 'horizontal') {
+      const srcLeftX = Math.max(0, x - 4);
+      const srcRightX = Math.min(baseCanvas.width - 1, x + 32 + 3);
+      for (let cx = 0; cx < dx; cx++) ctx.drawImage(baseCanvas, srcLeftX, y, 1, 32, x + cx, y, 1, 32);
+      for (let cx = rightStart; cx < 32; cx++) ctx.drawImage(baseCanvas, srcRightX, y, 1, 32, x + cx, y, 1, 32);
+      const mid = sil.w >> 1;
+      for (let col = 0; col < sil.w; col++) {
+        const sh = Math.min(32, dy + sil.topY[col] + 1);
+        if (sh > 0) ctx.drawImage(baseCanvas, col < mid ? srcLeftX : srcRightX, y, 1, sh, x + dx + col, y, 1, sh);
+      }
+      if (dx >= 1) {
+        ctx.fillStyle = 'rgba(18, 12, 9, 0.35)';
+        ctx.fillRect(x + dx - 1, y + 6, 1, 26);
+      }
+      if (rightStart < 32) {
+        ctx.fillStyle = 'rgba(18, 12, 9, 0.35)';
+        ctx.fillRect(x + rightStart, y + 6, 1, 26);
+      }
+    } else {
+      ctx.fillStyle = 'rgba(12, 9, 7, 0.28)';
+      ctx.fillRect(x - 2, y, 2, 32);
+      ctx.fillStyle = 'rgba(12, 9, 7, 0.38)';
+      ctx.fillRect(x + 32, y, 3, 32);
+      const vKey = 'wall_vert_' + (((door.y % 3) + 3) % 3);
+      if (isCityFestivalForgeReady(vKey)) {
+        const vimg = CF_FORGE_SPRITES[vKey];
+        if (dx > 0) ctx.drawImage(vimg, 0, 0, dx + 1, 32, x, y, dx + 1, 32);
+        if (rightStart < 32) ctx.drawImage(vimg, rightStart - 1, 0, 32 - rightStart + 1, 32, x + rightStart - 1, y, 32 - rightStart + 1, 32);
+        for (let col = 0; col < sil.w; col++) {
+          const sh = Math.min(32, dy + sil.topY[col] + 1);
+          if (sh > 0) ctx.drawImage(vimg, dx + col, 0, 1, sh, x + dx + col, y, 1, sh);
+        }
+      } else {
+        ctx.fillStyle = '#50483e';
+        if (dx > 0) ctx.fillRect(x, y, dx, 32);
+        if (rightStart < 32) ctx.fillRect(x + rightStart, y, 32 - rightStart, 32);
+        for (let col = 0; col < sil.w; col++) {
+          const sh = Math.min(32, dy + sil.topY[col] + 1);
+          if (sh > 0) ctx.fillRect(x + dx + col, y, 1, sh);
+        }
+      }
+    }
+    if (open) {
+      for (let col = 4; col < sil.w - 4; col++) {
+        const op = dy + sil.topY[col] + 3;
+        if (op < 30) {
+          ctx.fillStyle = 'rgba(12, 9, 7, 0.48)';
+          ctx.fillRect(x + dx + col, y + op, 1, 2);
+          ctx.fillStyle = 'rgba(12, 9, 7, 0.22)';
+          ctx.fillRect(x + dx + col, y + op + 2, 1, 2);
+        }
+      }
+    }
+    ctx.drawImage(img, x + dx, y + dy);
+    ctx.restore();
+    return;
+  }
 
   if (dir === 'horizontal') {
     const srcLeftX = Math.max(0, x - 4);
@@ -824,7 +994,7 @@ function drawFittedFestivalDoor(ctx, baseCanvas, door, open) {
         ctx.fillRect(x + 2 + col, y + op + 2, 1, 2);
       }
     }
-    ctx.drawImage(sp, x + 2, y);
+    drawFestivalDoorCore(ctx, x, y, open);
   } else {
     // Approved D-1 Vertical Door (100% identical 28x32px timber arch + 2px stone parapet cheeks!)
     const p = (col, rx, ry, rw, rh) => { ctx.fillStyle = col; ctx.fillRect(x + rx, y + ry, rw, rh); };
@@ -852,7 +1022,7 @@ function drawFittedFestivalDoor(ctx, baseCanvas, door, open) {
         p('rgba(12, 9, 7, 0.24)', 2 + col, op + 2, 1, 2);
       }
     }
-    ctx.drawImage(sp, x + 2, y);
+    drawFestivalDoorCore(ctx, x, y, open);
   }
   ctx.restore();
 }

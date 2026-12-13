@@ -9,13 +9,18 @@
       "commit": "593ecb1f"
     },
     "city-street-dcss01": {
-      "sprites": 26,
-      "status": "DONE_6.3_FULL_WALLS_DOORS_PROPS",
+      "sprites": 29,
+      "status": "DONE_6.3_FULL_HWALL_VWALL_LOCKED_DOORS_PROPS",
       "commit": "7fa40c72"
     },
     "city-market-dcss01": {
-      "sprites": 35,
-      "status": "DONE_6.3_FULL_WALLS_DOORS_PROPS"
+      "sprites": 38,
+      "status": "DONE_6.3_FULL_HWALL_VWALL_LOCKED_DOORS_PROPS",
+      "commit": "0ed2d017"
+    },
+    "city-festival-dcss01": {
+      "sprites": 62,
+      "status": "DONE_6.3_FULL_HWALL_VWALL_LOCKED_DOORS_PROPS"
     }
   },
   "waves": [

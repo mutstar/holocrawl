@@ -21,7 +21,7 @@
   function draw() {
     if (!rendered) return;
     const overview = view === 'overview';
-    const scale = overview ? 0.28125 : 1.5;
+    const scale = overview ? 0.28125 : 2;
     const width = rendered.width * scale;
     const height = rendered.height * scale;
     const { x, y } = points[view] || points.arrival;
