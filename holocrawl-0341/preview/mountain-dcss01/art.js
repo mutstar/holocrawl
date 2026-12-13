@@ -11,8 +11,10 @@ const MTN_ASSET_BASE = (() => {
 })();
 const MTN_FORGE_ENABLED = new URLSearchParams(location.search).get('art') !== 'code';
 const MTN_FORGE_NAMES = [
-  'park_gate', 'retaining_ledge', 'canyon_stair', 'saguaro_cactus',
+  'gen0_monument', 'park_gate', 'park_gate_open', 'retaining_ledge', 'canyon_stair', 'saguaro_cactus',
   'golden_torch', 'lantern_post', 'trail_sign', 'park_bench', 'canyon_boulder',
+  'wall_face_0', 'wall_face_1', 'wall_face_2',
+  'wall_vert_0', 'wall_vert_1', 'wall_vert_2',
 ];
 const MTN_FORGE_SPRITES = {};
 const MTN_ASSET_LISTENERS = [];
@@ -38,7 +40,7 @@ if (MTN_FORGE_ENABLED) {
   for (const n of MTN_FORGE_NAMES) {
     const img = new Image();
     img.onload = img.onerror = checkMountainAssets;
-    img.src = `${MTN_ASSET_BASE}${n}.png?v=1`;
+    img.src = `${MTN_ASSET_BASE}${n}.png?v=4`;
     MTN_FORGE_SPRITES[n] = img;
   }
 }
@@ -391,6 +393,23 @@ function drawMountainCliffFront(ctx, gx, gy, lx, ly, isInterior, edges) {
     p('#170a08', 31, 0, 1, 10);
   }
 
+  // FULL SPRITE-FORGE MODE: seamless 3-tile gpt-6.3-astra pure-1x stratified red-rock canyon cliff wall (rows 8..31)!
+  const wfKey = 'wall_face_' + (((gx % 3) + 3) % 3);
+  if (MTN_FORGE_ENABLED && isMountainForgeReady(wfKey)) {
+    const wimg = MTN_FORGE_SPRITES[wfKey];
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(wimg, left, top + 8);
+    if (openW) {
+      p('#170a08', 0, 8, 1, 24);
+      p('#d6977e', 1, 9, 1, 21);
+    }
+    if (openE) {
+      p('#4a1f14', 30, 9, 1, 21);
+      p('#170a08', 31, 8, 1, 24);
+    }
+    return;
+  }
+
   // Sunlit Eroded Sandstone Cliff Rim Overhang Cap (y=8..13)
   p('#170a08', 0, 8, 32, 1);
   p('#dba088', 0, 9, 32, 1);
@@ -478,6 +497,46 @@ function drawMountainCliffRoofBitmask(ctx, gx, gy, edges) {
   p('#361c17', 15, 5, 1, 22);
   if ((rh & 3) === 0) p('#42231c', 7 + (rh % 12), 7 + ((rh >> 4) % 12), 5, 2);
 
+  // FULL SPRITE-FORGE MODE: Face Mountain red-rock canyon mesa ridge 6.3 seamless vertical wall!
+  const wvKey = 'wall_vert_' + (((gy % 3) + 3) % 3);
+  if (MTN_FORGE_ENABLED && isMountainForgeReady(wvKey) && (openW || openE)) {
+    const vimg = MTN_FORGE_SPRITES[wvKey];
+    ctx.imageSmoothingEnabled = false;
+    if (openW && openE) {
+      ctx.drawImage(vimg, left, top);
+    } else {
+      if (openW) {
+        ctx.drawImage(vimg, 0, 0, 10, 32, left, top, 10, 32);
+        p('#170a08', 10, openN ? 4 : 0, 1, 32 - (openN ? 4 : 0) - (openS ? 4 : 0));
+      }
+      if (openE) {
+        ctx.drawImage(vimg, 22, 0, 10, 32, left + 22, top, 10, 32);
+        p('#170a08', 21, openN ? 4 : 0, 1, 32 - (openN ? 4 : 0) - (openS ? 4 : 0));
+      }
+    }
+    if (openN) {
+      p('#170a08', 0, 0, 32, 1);
+      p('#d6977e', 0, 1, 32, 1);
+      p('#a85b44', 0, 2, 32, 1);
+      p('#5e2b1d', 0, 3, 32, 1);
+      p('#170a08', 0, 4, 32, 1);
+      for (let sx = 7; sx < 32; sx += 8) p('#471f15', sx, 1, 1, 2);
+    }
+    if (openS) {
+      p('#170a08', 0, 27, 32, 1);
+      p('#5e2b1d', 0, 28, 32, 1);
+      p('#a85b44', 0, 29, 32, 1);
+      p('#8f4934', 0, 30, 32, 1);
+      p('#170a08', 0, 31, 32, 1);
+      for (let sx = 7; sx < 32; sx += 8) p('#471f15', sx, 29, 1, 2);
+    }
+    if (!openN && !openW && diagNW) { p('#5e2b1d', 0, 0, 4, 4); p('#cf8a72', 1, 1, 2, 2); p('#170a08', 0, 0, 1, 1); }
+    if (!openN && !openE && diagNE) { p('#5e2b1d', 28, 0, 4, 4); p('#b56b52', 29, 1, 2, 2); p('#170a08', 31, 0, 1, 1); }
+    if (!openS && !openW && diagSW) { p('#5e2b1d', 0, 28, 4, 4); p('#cf8a72', 1, 29, 2, 2); p('#170a08', 0, 31, 1, 1); }
+    if (!openS && !openE && diagSE) { p('#5e2b1d', 28, 28, 4, 4); p('#b56b52', 29, 29, 2, 2); p('#170a08', 31, 31, 1, 1); }
+    return;
+  }
+
   if (openN) {
     p('#170a08', 0, 0, 32, 1);
     p('#d6977e', 0, 1, 32, 1);
@@ -530,15 +589,20 @@ function drawGen0FaceMonument(ctx, gx, gy) {
   p('#3b1a1266', 1, 31, 222, 6);
   p('#3b1a1238', 5, 36, 214, 3);
 
-  // 1. Subtle Clifftop Wooden Observation Railing peeking behind the rock ridge valleys
-  for (const [rx, ry, rw] of [[76, -32, 16], [122, -32, 15]]) {
-    p('#1c0e0b', rx, ry, rw, 7);
-    p('#7a4e36', rx + 1, ry + 1, rw - 2, 1);
-    p('#5c3824', rx + 1, ry + 4, rw - 2, 1);
-  }
-
-  // 2. Monolithic 222x86 Craggy Stratified Canyon Sandstone Face Mountain (5 Gen 0 + natural boulders & flanks!)
-  if (typeof drawFaceMountainMonumentMatrix === 'function') {
+  // 1. Monolithic 7-tile Stratified Canyon Sandstone Face Mountain (Pure-1x gpt-6.3-astra OR ?art=code matrix fallback!)
+  if (isMountainForgeReady('gen0_monument')) {
+    const mImg = MTN_FORGE_SPRITES.gen0_monument;
+    const mdx = left + Math.round((7 * 32 - mImg.naturalWidth) / 2);
+    const mdy = top + 32 - mImg.naturalHeight;
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(mImg, mdx, mdy);
+  } else if (typeof drawFaceMountainMonumentMatrix === 'function') {
+    // Subtle Clifftop Wooden Observation Railing peeking behind code-matrix rock ridge valleys
+    for (const [rx, ry, rw] of [[76, -32, 16], [122, -32, 15]]) {
+      p('#1c0e0b', rx, ry, rw, 7);
+      p('#7a4e36', rx + 1, ry + 1, rw - 2, 1);
+      p('#5c3824', rx + 1, ry + 4, rw - 2, 1);
+    }
     drawFaceMountainMonumentMatrix(ctx, left + 1, top - 52, 1);
   }
 
@@ -615,16 +679,30 @@ function drawMountainParkGate(ctx, gx, gy, doorsOpen) {
   const left = gx * 32;
   const top = gy * 32;
   if (isMountainForgeReady('park_gate')) {
-    const img = MTN_FORGE_SPRITES.park_gate;
+    const useOpenSprite = doorsOpen && isMountainForgeReady('park_gate_open');
+    const img = useOpenSprite ? MTN_FORGE_SPRITES.park_gate_open : MTN_FORGE_SPRITES.park_gate;
     const dx = left + Math.round((96 - img.naturalWidth) / 2);
     const dy = top + 32 - img.naturalHeight;
     // Soft exterior canyon stone threshold shadow
     ctx.fillStyle = 'rgba(23, 10, 8, 0.42)';
     ctx.fillRect(dx + 2, top + 31, img.naturalWidth - 4, 3);
+    if (useOpenSprite) {
+      // Paint warm sandy canyon trail floor & top lintel shadow behind pixel-locked transparent gateway!
+      const ow = 36;
+      const ox = left + Math.round((96 - ow) / 2);
+      const oy = top + 2;
+      const oh = 30;
+      const p = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
+      p('#b88f7e', ox, oy, ow, oh);
+      p('#cca695', ox + 4, oy + 3, ow - 8, oh - 4);
+      p('#9c7565', ox + 4, oy + oh - 3, ow - 8, 2);
+      p('rgba(23, 10, 8, 0.72)', ox, oy, ow, 3);
+      p('rgba(23, 10, 8, 0.34)', ox, oy + 3, ow, 2);
+    }
     ctx.drawImage(img, dx, dy);
-    // Soft warm amber radial glows on the twin iron pier lanterns (x=21, y=42 and x=89, y=42 inside 110x61)
-    for (const lx of [dx + 21, dx + img.naturalWidth - 21]) {
-      const ly = dy + 41;
+    // Soft warm amber radial glows on the twin iron pier lanterns
+    for (const lx of [dx + Math.round(img.naturalWidth * 0.19), dx + Math.round(img.naturalWidth * 0.81)]) {
+      const ly = dy + Math.round(img.naturalHeight * 0.68);
       if (typeof HoloPixelLight !== 'undefined') {
         HoloPixelLight.drawGlow(ctx, lx, ly, 13, 13, ['rgba(255, 210, 118, 0.34)', 'rgba(255, 185, 92, 0.10)']);
       } else {
@@ -636,7 +714,7 @@ function drawMountainParkGate(ctx, gx, gy, doorsOpen) {
         ctx.fillRect(lx - 13, ly - 13, 26, 26);
       }
     }
-    if (doorsOpen) {
+    if (doorsOpen && !useOpenSprite) {
       // Pixel-exact recessed open park gate aligned to pure-1x park_gate.png (110x61) doorway x=35..74, y=28..59
       const ox = dx + 35;
       const oy = dy + 28;

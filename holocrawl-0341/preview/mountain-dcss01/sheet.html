@@ -30,7 +30,7 @@
   </section>
 
   <section id="sec-monument">
-    <h2>2. 0기생 페이스 마운틴 일체형 붉은 사암 암벽 (218×86px · 7칸) &amp; 협곡 공원 입구</h2>
+    <h2>2. 0기생 페이스 마운틴 일체형 붉은 사암 암벽 (230×53px · 7칸) &amp; 협곡 공원 입구</h2>
     <div class="grid" id="monument-grid"></div>
   </section>
 
@@ -40,7 +40,7 @@
   </section>
 </main>
 <script src="gen0-busts.js?v=18"></script>
-<script src="art.js?v=10"></script>
+<script src="art.js?v=14"></script>
 <script>
 whenMountainAssetsReady(() => {
   const gGrid = document.getElementById('gen0-grid');
@@ -69,10 +69,19 @@ whenMountainAssetsReady(() => {
   }
 
   // 3x Zoomed Gen 0 5-Member Monochrome Terracotta Face Rock Sculptures
+  const v3Slices = [
+    { x: 6, w: 48 },
+    { x: 52, w: 45 },
+    { x: 94, w: 43 },
+    { x: 134, w: 46 },
+    { x: 175, w: 48 },
+  ];
   for (let i = 0; i < GEN0_BUSTS.length; i++) {
     const b = GEN0_BUSTS[i];
-    const cw = b.w + 8;
-    const ch = 88;
+    const useForge = isMountainForgeReady('gen0_monument');
+    const sl = v3Slices[i];
+    const cw = (useForge ? sl.w : b.w) + 8;
+    const ch = useForge ? 64 : 88;
     makeCard(
       gGrid,
       b.name,
@@ -85,7 +94,12 @@ whenMountainAssetsReady(() => {
         ctx.fillRect(2, 2, cw - 4, ch - 14);
         ctx.fillStyle = '#6e3a2c';
         ctx.fillRect(2, ch - 12, cw - 4, 10);
-        drawGen0Bust(ctx, i, 4, ch - 2 - b.h, 1);
+        if (useForge) {
+          const mImg = MTN_FORGE_SPRITES.gen0_monument;
+          ctx.drawImage(mImg, sl.x, 0, sl.w, mImg.naturalHeight, 4, ch - 3 - mImg.naturalHeight, sl.w, mImg.naturalHeight);
+        } else {
+          drawGen0Bust(ctx, i, 4, ch - 2 - b.h, 1);
+        }
       }
     );
   }
@@ -94,7 +108,7 @@ whenMountainAssetsReady(() => {
   makeCard(
     mGrid,
     '0기생 페이스 마운틴 붉은 사암 암벽 (소라 · 로보코 · AZKi · 미코 · 스이세이)',
-    '7칸 폭(218×86px) 일체형 사암 조각 · 정상 목재 난간 · 바닥 스포트라이트 7기 · 분홍 모래 광장',
+    '7칸 폭(230×53px · 6.3 정면 수평 정렬) 일체형 사암 조각 · 바닥 스포트라이트 7기 · 분홍 모래 광장',
     288, 128, 2,
     ctx => {
       ctx.fillStyle = '#1f262e';

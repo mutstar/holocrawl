@@ -30,7 +30,12 @@
     },
     "holohome-dcss01": {
       "sprites": 25,
-      "status": "DONE_6.3_FULL_HWALL_VWALL_LOCKED_PORTICO_PROPS"
+      "status": "DONE_6.3_FULL_HWALL_VWALL_LOCKED_PORTICO_PROPS",
+      "commit": "59498b83"
+    },
+    "mountain-dcss01": {
+      "sprites": 17,
+      "status": "DONE_6.3_FULL_HWALL_VWALL_LOCKED_GATE_MONUMENT_PROPS"
     }
   },
   "waves": [
