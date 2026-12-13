@@ -25,7 +25,12 @@
     },
     "broadcast-street01": {
       "sprites": 40,
-      "status": "DONE_6.3_FULL_HWALL_VWALL_LOCKED_DOORS_PROPS"
+      "status": "DONE_6.3_FULL_HWALL_VWALL_LOCKED_DOORS_PROPS",
+      "commit": "447f3468"
+    },
+    "holohome-dcss01": {
+      "sprites": 25,
+      "status": "DONE_6.3_FULL_HWALL_VWALL_LOCKED_PORTICO_PROPS"
     }
   },
   "waves": [

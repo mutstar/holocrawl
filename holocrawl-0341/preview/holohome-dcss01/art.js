@@ -10,11 +10,13 @@ const HH_ASSET_BASE = (() => {
 })();
 const HH_FORGE_ENABLED = new URLSearchParams(location.search).get('art') !== 'code';
 const HH_FORGE_NAMES = [
-  'portico', 'nakayoku_plaque', 'grand_stair_left', 'downstair',
+  'portico', 'portico_open', 'nakayoku_plaque', 'grand_stair_left', 'downstair',
   'bookcase', 'blackboard', 'tv_corner', 'sofa_south',
   'sofa_north', 'tv_sofa', 'coffee_table', 'cafe_table',
   'kotatsu', 'planter', 'umbrella_stand', 'floor_lamp',
   'wall_window', 'wall_sconce',
+  'wall_face_0', 'wall_face_1', 'wall_face_2',
+  'wall_vert_0', 'wall_vert_1', 'wall_vert_2',
 ];
 const HH_FORGE_SPRITES = {};
 const HH_ASSET_LISTENERS = [];
@@ -40,7 +42,7 @@ if (HH_FORGE_ENABLED) {
   for (const n of HH_FORGE_NAMES) {
     const img = new Image();
     img.onload = img.onerror = checkHoloHomeAssets;
-    img.src = `${HH_ASSET_BASE}${n}.png?v=4`;
+    img.src = `${HH_ASSET_BASE}${n}.png?v=5`;
     HH_FORGE_SPRITES[n] = img;
   }
 }
@@ -474,6 +476,27 @@ function drawHoloHomeWallFront(ctx, gx, gy, lx, ly, isInterior, edges) {
     p('#141413', 31, 0, 1, 10);
   }
 
+  // FULL SPRITE-FORGE MODE: seamless 3-tile gpt-6.3-astra pure-1x classical ivory limestone wall (rows 8..31)!
+  const wfKey = 'wall_face_' + (((gx % 3) + 3) % 3);
+  if (HH_FORGE_ENABLED && isHoloHomeForgeReady(wfKey)) {
+    const wimg = HH_FORGE_SPRITES[wfKey];
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(wimg, left, top + 8);
+    if (openW) {
+      p('#141413', 0, 8, 1, 24);
+      p('#eedbb3', 1, 9, 1, 21);
+    }
+    if (openE) {
+      p('#70664e', 30, 9, 1, 21);
+      p('#141413', 31, 8, 1, 24);
+    }
+    const rF = hhRng(hhHash(gx, gy, 311));
+    if (rF() < 0.24) {
+      drawHoloHomeCrack(p, rF, 4 + Math.floor(rF() * 24), 15 + Math.floor(rF() * 9), 4 + Math.floor(rF() * 4), 1, 13, 30, 13, '#57544280', '#eedbb366');
+    }
+    return;
+  }
+
   // Carved Classical Dentil Cornice Molding matching portico.png (y=8..13)
   p('#141413', 0, 8, 32, 1);
   p('#eedbb3', 0, 9, 32, 1);
@@ -566,6 +589,46 @@ function drawHoloHomeWallRoofBitmask(ctx, gx, gy, edges) {
   p('#2b2721', 4, 15, 24, 1);
   p('#29251f', 15, 4, 1, 24);
   if ((rh & 3) === 0) p('#2e2a23', 8 + (rh % 12), 8 + ((rh >> 4) % 12), 4, 2);
+
+  // FULL SPRITE-FORGE MODE: HoloHome-themed 6.3 seamless scalloped royal-slate & ivory parapet vertical wall!
+  const wvKey = 'wall_vert_' + (((gy % 3) + 3) % 3);
+  if (HH_FORGE_ENABLED && isHoloHomeForgeReady(wvKey) && (openW || openE)) {
+    const vimg = HH_FORGE_SPRITES[wvKey];
+    ctx.imageSmoothingEnabled = false;
+    if (openW && openE) {
+      ctx.drawImage(vimg, left, top);
+    } else {
+      if (openW) {
+        ctx.drawImage(vimg, 0, 0, 10, 32, left, top, 10, 32);
+        p('#141413', 10, openN ? 4 : 0, 1, 32 - (openN ? 4 : 0) - (openS ? 4 : 0));
+      }
+      if (openE) {
+        ctx.drawImage(vimg, 22, 0, 10, 32, left + 22, top, 10, 32);
+        p('#141413', 21, openN ? 4 : 0, 1, 32 - (openN ? 4 : 0) - (openS ? 4 : 0));
+      }
+    }
+    if (openN) {
+      p('#141413', 0, 0, 32, 1);
+      p('#eedbb3', 0, 1, 32, 1);
+      p('#cdb489', 0, 2, 32, 1);
+      p('#70664e', 0, 3, 32, 1);
+      p('#141413', 0, 4, 32, 1);
+      for (let sx = 7; sx < 32; sx += 8) p('#867b5c', sx, 1, 1, 2);
+    }
+    if (openS) {
+      p('#141413', 0, 27, 32, 1);
+      p('#70664e', 0, 28, 32, 1);
+      p('#cdb489', 0, 29, 32, 1);
+      p('#b69f78', 0, 30, 32, 1);
+      p('#141413', 0, 31, 32, 1);
+      for (let sx = 7; sx < 32; sx += 8) p('#70664e', sx, 29, 1, 2);
+    }
+    if (!openN && !openW && diagNW) { p('#70664e', 0, 0, 4, 4); p('#dec89d', 1, 1, 2, 2); p('#141413', 0, 0, 1, 1); }
+    if (!openN && !openE && diagNE) { p('#70664e', 28, 0, 4, 4); p('#cdb489', 29, 1, 2, 2); p('#141413', 31, 0, 1, 1); }
+    if (!openS && !openW && diagSW) { p('#70664e', 0, 28, 4, 4); p('#dec89d', 1, 29, 2, 2); p('#141413', 0, 31, 1, 1); }
+    if (!openS && !openE && diagSE) { p('#70664e', 28, 28, 4, 4); p('#cdb489', 29, 29, 2, 2); p('#141413', 31, 31, 1, 1); }
+    return;
+  }
 
   if (openN) {
     p('#141413', 0, 0, 32, 1);
@@ -739,7 +802,8 @@ function drawHoloHomePortico(ctx, gx, gy, doorsOpen) {
   const left = gx * 32;
   const top = gy * 32;
   if (isHoloHomeForgeReady('portico')) {
-    const img = HH_FORGE_SPRITES.portico;
+    const useOpenSprite = doorsOpen && isHoloHomeForgeReady('portico_open');
+    const img = useOpenSprite ? HH_FORGE_SPRITES.portico_open : HH_FORGE_SPRITES.portico;
     const dx = left + Math.round((96 - img.naturalWidth) / 2);
     const dy = top + 32 - img.naturalHeight;
     // Soft exterior threshold shadow
@@ -747,7 +811,7 @@ function drawHoloHomePortico(ctx, gx, gy, doorsOpen) {
     ctx.fillRect(dx + 2, top + 31, img.naturalWidth - 4, 3);
     // Subtle cyan glow behind Hololive play-triangle emblem at top crown
     const cx = dx + Math.round(img.naturalWidth / 2);
-    const cy = dy + 4;
+    const cy = dy + 11;
     if (typeof HoloPixelLight !== 'undefined') {
       HoloPixelLight.drawGlow(ctx, cx, cy, 10, 10, ['rgba(92, 230, 245, 0.28)']);
     } else {
@@ -757,9 +821,25 @@ function drawHoloHomePortico(ctx, gx, gy, doorsOpen) {
       ctx.fillStyle = g;
       ctx.fillRect(cx - 10, cy - 10, 20, 20);
     }
+    if (useOpenSprite) {
+      // Paint warm crimson welcome carpet & gold trim directly behind the pixel-locked transparent doorway opening!
+      const ow = 26;
+      const ox = left + 35;
+      const oy = top + 7;
+      const oh = 25;
+      const p = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
+      p('#8c2231', ox, oy, ow, oh - 3);
+      p('#a82e3f', ox + 2, oy + 4, ow - 4, oh - 7);
+      p('#cfa953', ox, oy + oh - 3, ow, 2);
+      p('#beb8aa', ox, oy + oh - 1, ow, 2);
+      p('rgba(12, 17, 23, 0.72)', ox, oy, ow, 3);
+      p('rgba(12, 17, 23, 0.36)', ox, oy + 3, ow, 2);
+      ctx.drawImage(img, dx, dy);
+      return;
+    }
     ctx.drawImage(img, dx, dy);
     if (doorsOpen) {
-      // Pixel-exact recessed open doorway aligned to pure 1x portico.png (96x45) door opening x=37..58, y=20..41
+      // Legacy fallback if portico_open not loaded
       const ox = dx + 37;
       const oy = dy + 20;
       const ow = 22;
@@ -769,10 +849,8 @@ function drawHoloHomePortico(ctx, gx, gy, doorsOpen) {
       p('#a82e3f', ox + 2, oy + 4, ow - 4, oh - 7);
       p('#cfa953', ox, oy + oh - 3, ow, 2);
       p('#beb8aa', ox, oy + oh - 1, ow, 2);
-      // D-1 top lintel shadow inside opened vestibule
       p('rgba(12, 17, 23, 0.85)', ox, oy, ow, 3);
       p('rgba(12, 17, 23, 0.45)', ox, oy + 3, ow, 2);
-      // Folded aged-oak door leaves tucked inside left/right jambs
       p('#0c1117', ox, oy, 4, oh);
       p('#784e2c', ox + 1, oy + 1, 2, oh - 2);
       p('#9e6c40', ox + 1, oy + 1, 1, oh - 2);
