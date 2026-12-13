@@ -35,7 +35,12 @@
     },
     "mountain-dcss01": {
       "sprites": 17,
-      "status": "DONE_6.3_FULL_HWALL_VWALL_LOCKED_GATE_MONUMENT_PROPS"
+      "status": "DONE_6.3_FULL_HWALL_VWALL_LOCKED_GATE_MONUMENT_PROPS",
+      "commit": "00cba92b"
+    },
+    "dining-dcss01": {
+      "sprites": 37,
+      "status": "DONE_6.3_FULL_3HWALL_VWALL_LOCKED_PORTAL_PROPS"
     }
   },
   "waves": [

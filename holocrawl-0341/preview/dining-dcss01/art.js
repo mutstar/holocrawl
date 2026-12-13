@@ -20,6 +20,7 @@ const DN_ASSET_BASE = (() => {
 
 const DN_FORGE_FILES = {
   entry_portal: 'entry_portal.png',
+  entry_portal_open: 'entry_portal_open.png',
   blue_awning_mascots: 'blue_awning_mascots.png',
   bistro_window: 'bistro_window.png',
   display_fubuki: 'display_fubuki.png',
@@ -43,6 +44,18 @@ const DN_FORGE_FILES = {
   bistro_table: 'bistro_table.png',
   chalkboard: 'chalkboard.png',
   cactus_planter: 'cactus_planter.png',
+  wall_ext_0: 'wall_ext_0.png',
+  wall_ext_1: 'wall_ext_1.png',
+  wall_ext_2: 'wall_ext_2.png',
+  wall_kitchen_0: 'wall_kitchen_0.png',
+  wall_kitchen_1: 'wall_kitchen_1.png',
+  wall_kitchen_2: 'wall_kitchen_2.png',
+  wall_red_0: 'wall_red_0.png',
+  wall_red_1: 'wall_red_1.png',
+  wall_red_2: 'wall_red_2.png',
+  wall_vert_0: 'wall_vert_0.png',
+  wall_vert_1: 'wall_vert_1.png',
+  wall_vert_2: 'wall_vert_2.png',
 };
 
 const DN_SPRITES = {};
@@ -92,7 +105,7 @@ if (DN_USE_FORGE && typeof Image !== 'undefined') {
       dnDebugState.failed.push(key);
       onOne();
     };
-    img.src = DN_ASSET_BASE + file + '?v=4';
+    img.src = DN_ASSET_BASE + file + '?v=5';
   }
 }
 
@@ -501,7 +514,7 @@ function drawDiningFloorOverlays(ctx, dx, dy) {
   // --- CRIMSON & CREAM WOVEN FOYER WELCOME MAT (lx=9..11, tucked clear above Sukonbu portal!) ---
   {
     const wx = (dx + 9) * 32 + 12;
-    const wy = (dy + 10) * 32 - 14;
+    const wy = (dy + 10) * 32 - 28;
     const ww = 72;
     const wh = 18;
     drawWovenRect(ctx, wx, wy, ww, wh, '#a32832', '#b8353f', '#8c1f28', '#3d1015');
@@ -557,6 +570,17 @@ function drawDiningWallFront(ctx, gx, gy, lx, ly, wallStyle, edges) {
     p('#ebe4d4', 29, 0, 2, 10);
     p('#0e131a', 31, 0, 1, 10);
     p('#9c9484', 29, 5, 2, 1);
+  }
+
+  // FULL SPRITE-FORGE MODE: seamless 3-tile gpt-6.3-astra pure-1x wall faces (32x22 at y=10..31)!
+  const wfPrefix = wallStyle === 'interior-red' ? 'wall_red_' : wallStyle === 'interior-kitchen' ? 'wall_kitchen_' : 'wall_ext_';
+  const wfImg = dnForgeImg(wfPrefix + (((gx % 3) + 3) % 3));
+  if (wfImg) {
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(wfImg, left, top + 10);
+    if (openW) p('#11161e', 0, 10, 1, 22);
+    if (openE) p('#11161e', 31, 10, 1, 22);
+    return;
   }
 
   // Molded Dentil Cornice (y=10..12)
@@ -692,6 +716,43 @@ function drawDiningWallRoofBitmask(ctx, gx, gy, edges) {
     p(r() < 0.5 ? '#2f3e52' : '#18202b', 4 + Math.floor(r() * 24), 4 + Math.floor(r() * 24), 2, 1);
   }
 
+  // FULL SPRITE-FORGE MODE: Tarafuku Bistro standing-seam navy roof + cream Sukonbu coping vertical wall!
+  const wvImg = dnForgeImg('wall_vert_' + (((gy % 3) + 3) % 3));
+  if (wvImg && (openW || openE)) {
+    ctx.imageSmoothingEnabled = false;
+    if (openW && openE) {
+      ctx.drawImage(wvImg, left, top);
+    } else {
+      if (openW) {
+        ctx.drawImage(wvImg, 0, 0, 10, 32, left, top, 10, 32);
+        p('#0e131a', 10, openN ? 4 : 0, 1, 32 - (openN ? 4 : 0) - (openS ? 4 : 0));
+      }
+      if (openE) {
+        ctx.drawImage(wvImg, 22, 0, 10, 32, left + 22, top, 10, 32);
+        p('#0e131a', 21, openN ? 4 : 0, 1, 32 - (openN ? 4 : 0) - (openS ? 4 : 0));
+      }
+    }
+    if (openN) {
+      p('#0e131a', 0, 0, 32, 1);
+      p('#efe8d9', 0, 1, 32, 2);
+      p('#d8ceb8', 0, 2, 32, 1);
+      p('#8e99a6', 0, 3, 32, 1);
+      for (let j = 8; j < 32; j += 8) p('#9c9484', j, 1, 1, 2);
+    }
+    if (openS) {
+      p('#8e99a6', 0, 28, 32, 1);
+      p('#ebe4d4', 0, 29, 32, 2);
+      p('#d1c7b2', 0, 30, 32, 1);
+      p('#0e131a', 0, 31, 32, 1);
+      for (let j = 8; j < 32; j += 8) p('#9c9484', j, 29, 1, 2);
+    }
+    if (!openN && !openW && diagNW) { p('#ebe4d4', 0, 0, 3, 3); p('#0e131a', 0, 0, 1, 1); }
+    if (!openN && !openE && diagNE) { p('#ebe4d4', 29, 0, 3, 3); p('#0e131a', 31, 0, 1, 1); }
+    if (!openS && !openW && diagSW) { p('#ebe4d4', 0, 29, 3, 3); p('#0e131a', 0, 31, 1, 1); }
+    if (!openS && !openE && diagSE) { p('#ebe4d4', 29, 29, 3, 3); p('#0e131a', 31, 31, 1, 1); }
+    return;
+  }
+
   // Segmented 8px cream-limestone Sukonbu parapet coping along open sides
   if (openN) {
     p('#0e131a', 0, 0, 32, 1);
@@ -824,63 +885,49 @@ function drawBlueAwningAndMascots(ctx, gx, gy) {
   p('#0e141a', bx - 10, 26, 20, 9); p('#d63e52', bx - 9, 27, 7, 7); p('#d63e52', bx + 2, 27, 7, 7); p('#9e2232', bx - 2, 28, 4, 5);
 }
 
-// Pure-1x Sukonbu & Pouring Beer Mug Red Double Doors Entry Portal (86x58px, pixel-exact open/closed!)
+// Pure-1x Sukonbu & Pouring Beer Mug Red Double Doors Entry Portal (114x69px, pixel-locked closed/open!)
 function drawTarafukuEntryPortal(ctx, gx, gy, open) {
   const left = gx * 32;
   const top = gy * 32;
-  const img = dnForgeImg('entry_portal');
+  const openImg = open ? dnForgeImg('entry_portal_open') : null;
+  const img = openImg || dnForgeImg('entry_portal');
   if (img) {
     const dx = Math.round(left + (96 - img.naturalWidth) / 2);
     const dy = Math.round(top + 32 - img.naturalHeight);
+    if (open && openImg) {
+      // Paint recessed open bistro checkerboard foyer floor & top lintel shadow behind transparent doorway (x=45..68, y=36..68)!
+      const ox = dx + 45;
+      const oy = dy + 36;
+      const ow = 24;
+      const oh = 33;
+      const p = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(ox + x, oy + y, w, h); };
+      p('#26303d', 0, 0, ow, oh);
+      p('#344052', 0, 4, ow, oh - 4);
+      p('#aba291', 6, 4, 12, 13);
+      p('#b8af9e', 6, 17, 12, 14);
+      p('#424f63', 0, 17, 6, 14);
+      p('#424f63', 18, 17, 6, 14);
+      p('#11161f', 0, 0, ow, 2);
+      p('rgba(12, 16, 24, 0.58)', 0, 2, ow, 4);
+      p('rgba(12, 16, 24, 0.24)', 0, 6, ow, 3);
+      p('#8f8270', 0, oh - 2, ow, 1);
+      p('#544a3e', 0, oh - 1, ow, 1);
+    }
     ctx.drawImage(img, dx, dy);
 
-    // Subtle warm lantern sconce halos on left (x=11, y=36) & right (x=74, y=36)
-    drawDiningWarmGlow(ctx, dx + 11, dy + 36, 13, 'rgba(255, 212, 118, 0.22)', 'rgba(255, 190, 82, 0.08)');
-    drawDiningWarmGlow(ctx, dx + 74, dy + 36, 13, 'rgba(255, 212, 118, 0.22)', 'rgba(255, 190, 82, 0.08)');
+    // Subtle warm lantern sconce halos on left & right cream stucco walls (aligned to 114x69 lanterns!)
+    drawDiningWarmGlow(ctx, dx + 19, dy + 47, 14, 'rgba(255, 212, 118, 0.22)', 'rgba(255, 190, 82, 0.08)');
+    drawDiningWarmGlow(ctx, dx + 95, dy + 47, 14, 'rgba(255, 212, 118, 0.22)', 'rgba(255, 190, 82, 0.08)');
 
-    if (open) {
-      // Pixel-exact inner doorway opening sampled from entry_portal.png (86x58):
-      // x=[26..59] (w=34), y=[26..56] (h=31) cleanly between the oak pilasters!
-      const ox = dx + 26;
-      const oy = dy + 26;
-      const ow = 34;
-      const oh = 31;
+    if (open && !openImg) {
+      // Legacy fallback if only entry_portal exists
+      const ox = dx + 41;
+      const oy = dy + 36;
+      const ow = 32;
+      const oh = 32;
       const p = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(ox + x, oy + y, w, h); };
-
-      // Recessed open bistro interior floor visible through doorway
-      p('#26303d', 0, 0, ow, oh);
-      p('#344052', 5, 4, ow - 10, oh - 4);
-      // Warm antique-cream tile center runner + subtle interior light spill
-      p('#aba291', 11, 5, 12, 12);
-      p('#b8af9e', 12, 17, 10, 14);
-      p('#424f63', 5, 17, 7, 14);
-      p('#424f63', 22, 17, 7, 14);
-      // Top recessed lintel shadow
-      p('#11161f', 0, 0, ow, 2);
-      p('rgba(12, 16, 24, 0.55)', 0, 2, ow, 4);
-      p('rgba(12, 16, 24, 0.24)', 0, 6, ow, 3);
-      // Warm stone threshold bevel at bottom
-      p('#8f8270', 5, oh - 2, ow - 10, 1);
-      p('#544a3e', 5, oh - 1, ow - 10, 1);
-
-      // Folded crimson bistro double door leaves tucked neatly against left & right jambs (5px each)
-      // Left folded door leaf (x=0..4)
-      p('#1a0b0d', 0, 0, 6, oh);
-      p('#8f232b', 0, 1, 5, oh - 2);
-      p('#b5333d', 1, 2, 3, oh - 4);
-      p('#d49942', 1, 4, 2, 8);   // foreshortened amber glass pane sliver
-      p('#ffe08c', 2, 5, 1, 6);
-      p('#701a20', 1, 16, 3, 10); // lower recessed wood panel
-      p('#f2cb57', 4, 14, 1, 4);  // brass push handle
-
-      // Right folded door leaf (x=29..33)
-      p('#1a0b0d', ow - 6, 0, 6, oh);
-      p('#8f232b', ow - 5, 1, 5, oh - 2);
-      p('#b5333d', ow - 4, 2, 3, oh - 4);
-      p('#d49942', ow - 3, 4, 2, 8);
-      p('#ffe08c', ow - 3, 5, 1, 6);
-      p('#701a20', ow - 4, 16, 3, 10);
-      p('#f2cb57', ow - 5, 14, 1, 4);
+      p('#344052', 0, 0, ow, oh);
+      p('#b8af9e', 10, 4, 12, oh - 6);
     }
     return;
   }
@@ -977,10 +1024,10 @@ function drawDiningProp(ctx, kind, gx, gy, span = 1) {
     drawOliveCounterBase(ctx, ox, oy, wPx, false, true);
     const img = dnForgeImg('display_fubuki');
     if (img) {
-      // 69x30 resting neatly on the oak counter surface (x=1..70 across 224px counter)
+      // 53x33 resting neatly on the oak counter surface (x=5..58 across 224px counter)
       ctx.fillStyle = 'rgba(20, 14, 10, 0.28)';
-      ctx.fillRect(ox + 3, oy + 10, img.naturalWidth - 4, 2);
-      ctx.drawImage(img, Math.round(ox + 1), Math.round(oy + 11 - img.naturalHeight));
+      ctx.fillRect(ox + 7, oy + 10, img.naturalWidth - 4, 2);
+      ctx.drawImage(img, Math.round(ox + 5), Math.round(oy + 11 - img.naturalHeight));
       return;
     }
     p('#0e141a', 4, -7, 32, 18); p('#8fb2cc', 7, -4, 26, 12); p('#f7f5f0', 43, -5, 14, 14);
@@ -991,10 +1038,10 @@ function drawDiningProp(ctx, kind, gx, gy, span = 1) {
     drawOliveCounterBase(ctx, ox, oy, wPx, true, true);
     const img = dnForgeImg('display_haachama');
     if (img) {
-      // 43x22 centered slightly right (x=77..120 across 224px counter -> 7px clear of fubuki!)
+      // 52x25 resting cleanly (x=66..118 across 224px counter -> 8px clear of fubuki!)
       ctx.fillStyle = 'rgba(20, 14, 10, 0.28)';
-      ctx.fillRect(ox + 15, oy + 10, img.naturalWidth - 4, 2);
-      ctx.drawImage(img, Math.round(ox + 13), Math.round(oy + 11 - img.naturalHeight));
+      ctx.fillRect(ox + 4, oy + 10, img.naturalWidth - 4, 2);
+      ctx.drawImage(img, Math.round(ox + 2), Math.round(oy + 11 - img.naturalHeight));
       return;
     }
     p('#c7323c', 7, 3, 22, 7); p('#f5cf45', 42, -6, 14, 15);
@@ -1005,10 +1052,10 @@ function drawDiningProp(ctx, kind, gx, gy, span = 1) {
     drawOliveCounterBase(ctx, ox, oy, wPx, true, true);
     const img = dnForgeImg('display_matsuri');
     if (img) {
-      // 29x20 tucked cleanly on 1-tile slot (x=125..154 across 224px counter -> 5px clear of haachama, 3px clear of aki!)
+      // 32x18 tucked cleanly on 1-tile slot (x=124..156 across 224px counter -> 6px clear of haachama!)
       ctx.fillStyle = 'rgba(20, 14, 10, 0.26)';
-      ctx.fillRect(ox - 1, oy + 10, img.naturalWidth - 4, 2);
-      ctx.drawImage(img, Math.round(ox - 3), Math.round(oy + 11 - img.naturalHeight));
+      ctx.fillRect(ox - 2, oy + 10, img.naturalWidth - 4, 2);
+      ctx.drawImage(img, Math.round(ox - 4), Math.round(oy + 11 - img.naturalHeight));
       return;
     }
     p('#f2eee6', 4, 2, 24, 8); p('#d99a45', 7, -5, 16, 12);
@@ -1019,10 +1066,10 @@ function drawDiningProp(ctx, kind, gx, gy, span = 1) {
     drawOliveCounterBase(ctx, ox, oy, wPx, true, false);
     const img = dnForgeImg('display_aki');
     if (img) {
-      // 66x26 right-aligned on 2-tile slot (x=157..223 across 224px counter -> zero overlap!)
+      // 66x27 right-aligned on 2-tile slot (x=158..224 across 224px counter -> zero overlap!)
       ctx.fillStyle = 'rgba(20, 14, 10, 0.28)';
-      ctx.fillRect(ox - 1, oy + 10, img.naturalWidth - 4, 2);
-      ctx.drawImage(img, Math.round(ox - 3), Math.round(oy + 11 - img.naturalHeight));
+      ctx.fillRect(ox, oy + 10, img.naturalWidth - 4, 2);
+      ctx.drawImage(img, Math.round(ox - 2), Math.round(oy + 11 - img.naturalHeight));
       return;
     }
     p('#cf3245', 7, -6, 15, 15); p('#e69d32', 29, -4, 10, 13); p('#c79258', 48, 3, 11, 6);
