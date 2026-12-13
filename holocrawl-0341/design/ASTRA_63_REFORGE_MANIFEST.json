@@ -20,6 +20,11 @@
     },
     "city-festival-dcss01": {
       "sprites": 62,
+      "status": "DONE_6.3_FULL_HWALL_VWALL_LOCKED_DOORS_PROPS",
+      "commit": "142f2593"
+    },
+    "broadcast-street01": {
+      "sprites": 40,
       "status": "DONE_6.3_FULL_HWALL_VWALL_LOCKED_DOORS_PROPS"
     }
   },

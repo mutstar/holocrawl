@@ -13,6 +13,10 @@ const BS_FORGE_NAMES = [
   'wall_station_emblem', 'wall_schedule_lit', 'wall_schedule_glitch',
   'wall_program_poster', 'wall_conduit',
   'wall_noise_screen_13f', 'wall_noise_screen_14f',
+  'wall_face_11f_0', 'wall_face_11f_1', 'wall_face_11f_2',
+  'wall_face_14f_0', 'wall_face_14f_1', 'wall_face_14f_2',
+  'wall_vert_0', 'wall_vert_1', 'wall_vert_2',
+  'door_studio_closed', 'door_studio_open',
 ];
 
 async function loadBroadcastForgeSprites() {
@@ -21,7 +25,7 @@ async function loadBroadcastForgeSprites() {
     const img = new Image();
     img.onload = () => resolve([name, img.naturalWidth > 0 ? img : null]);
     img.onerror = () => resolve([name, null]);
-    img.src = `${BS_ASSET_BASE}${name}.png?v=4`;
+    img.src = `${BS_ASSET_BASE}${name}.png?v=5`;
   })));
   const map = {};
   for (const [k, v] of entries) if (v) map[k] = v;
@@ -46,7 +50,36 @@ function createBroadcastArt(atlas, rects, planes, forgeMap) {
   const size = 32;
   const walls = new Map();
   const floors = new Map();
+  const forgePixelCache = new Map();
+  const forgeDoorCache = new Map();
+  const doorSilCache = new WeakMap();
   let slabBases = null;
+
+  const hasForgeWalls = Boolean(
+    forgeMap &&
+    forgeMap.wall_face_11f_0 && forgeMap.wall_face_11f_1 && forgeMap.wall_face_11f_2 &&
+    forgeMap.wall_face_14f_0 && forgeMap.wall_face_14f_1 && forgeMap.wall_face_14f_2 &&
+    forgeMap.wall_vert_0 && forgeMap.wall_vert_1 && forgeMap.wall_vert_2
+  );
+  const hasForgeDoors = Boolean(
+    forgeMap && forgeMap.door_studio_closed && forgeMap.door_studio_open
+  );
+
+  function getForgePixels(name) {
+    if (!forgeMap || !forgeMap[name]) return null;
+    if (forgePixelCache.has(name)) return forgePixelCache.get(name);
+    const img = forgeMap[name];
+    const w = img.naturalWidth, h = img.naturalHeight;
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    const g = c.getContext('2d');
+    g.imageSmoothingEnabled = false;
+    g.drawImage(img, 0, 0);
+    const data = g.getImageData(0, 0, w, h).data;
+    const res = { w, h, data };
+    forgePixelCache.set(name, res);
+    return res;
+  }
 
   function sprite(width, height, paint) {
     const canvas = document.createElement('canvas');
@@ -144,15 +177,21 @@ function createBroadcastArt(atlas, rects, planes, forgeMap) {
     return floors.get(key);
   }
 
-  function wallTile(mask, x, y) {
+  function wallTile(mask, x, y, age = 0, capSouth = false) {
+    const openN = (mask & 1) === 0;
+    const openW = (mask & 64) === 0;
+    const openE = (mask & 4) === 0;
+    const aged = age >= 2 ? 1 : 0;
+    const tx = ((x % 3) + 3) % 3;
+    const ty = ((y % 3) + 3) % 3;
     const variant = (x * 7 + y * 11) & 7;
-    const key = mask * 8 + variant;
+    const key = hasForgeWalls
+      ? `f:${mask}:${tx}:${(openW || openE || capSouth) ? ty : 0}:${aged}:${capSouth ? 1 : 0}`
+      : `c:${mask * 8 + variant}`;
     if (!walls.has(key)) walls.set(key, sprite(size, size, ctx => {
       ctx.drawImage(atlas, ...rects[`${mask}:0`], 0, 0, size, size);
       const image = ctx.getImageData(0, 0, size, size);
       const front = planes[String(mask)];
-      const openW = (mask & 64) === 0;
-      const openE = (mask & 4) === 0;
       const v = variant & 3;
       const setRGB = (i, r, g, b) => {
         image.data[i] = r;
@@ -174,29 +213,93 @@ function createBroadcastArt(atlas, rects, planes, forgeMap) {
           const lum = image.data[i] * 0.21 + image.data[i + 1] * 0.72 + image.data[i + 2] * 0.07;
           const isEdgeJoint = ((px & 7) === 7 && (py <= 3 || py >= 6)) || ((py & 7) === 7 && (px <= 3 || px >= 28));
           if (lum > 135) {
-            // Crisp top coping highlight lip with 8px expansion joint ticks
             if (isEdgeJoint) setRGB(i, 52, 65, 76);
             else setRGB(i, 138, 158, 171);
           } else if (lum > 95) {
-            // Mid-upper coping cap bevel
             if (isEdgeJoint) setRGB(i, 44, 55, 65);
             else setRGB(i, 96, 114, 128);
           } else if (lum > 62) {
-            // Lower coping bevel body
             if (isEdgeJoint) setRGB(i, 34, 43, 52);
             else setRGB(i, 66, 80, 92);
           } else if (lum > 30) {
-            // Inner coping shadow crease
             setRGB(i, 24, 31, 38);
           } else {
-            // Calm dark broadcast studio roof deck
             const seam = (py === 15 || px === 15) && px >= 5 && px <= 26 && py >= 5 && py <= 26;
             setRGB(i, seam ? 32 : 22, seam ? 39 : 28, seam ? 47 : 34);
           }
         }
       }
 
-      // 2) 16-bit DCSS Broadcast Station Acoustic-Concrete Cladding & Reinforced Basalt Plinth on front plane (y=10..31)
+      // 1b) FULL SPRITE-FORGE MODE: Zone-themed 6.3 Broadcast Studio Cable-Tray Vertical Wall & Parapet!
+      if (hasForgeWalls && (openW || openE || capSouth)) {
+        const vp = getForgePixels(`wall_vert_${ty}`);
+        if (vp) {
+          const fullVert = (openW && openE) || capSouth;
+          const minY = openN ? 5 : 0;
+          const maxY = capSouth ? 27 : size;
+          for (let py = minY; py < maxY; py++) {
+            for (let px = 0; px < size; px++) {
+              if (front[py * size + px] === '1') continue;
+              const i = (py * size + px) * 4;
+              if (!image.data[i + 3]) continue;
+              const takeVert = fullVert || (openW && px < 10) || (openE && px >= 22);
+              if (takeVert) {
+                const vi = (py * vp.w + px) * 4;
+                setRGB(i, vp.data[vi], vp.data[vi + 1], vp.data[vi + 2]);
+              } else if ((openW && !openE && px === 10) || (openE && !openW && px === 21)) {
+                setRGB(i, 13, 18, 24);
+              }
+            }
+          }
+          if (capSouth) {
+            // Crisp 5px brushed-steel south parapet cap directly above a vertical studio door!
+            for (let py = 27; py < 32; py++) {
+              for (let px = 0; px < size; px++) {
+                if (front[py * size + px] === '1') continue;
+                const i = (py * size + px) * 4;
+                if (!image.data[i + 3]) continue;
+                const joint = (px & 7) === 7;
+                if (py === 27 || py === 31) setRGB(i, 13, 18, 24);
+                else if (py === 28) setRGB(i, joint ? 52 : 142, joint ? 65 : 164, joint ? 76 : 178);
+                else if (py === 29) setRGB(i, joint ? 42 : 94, joint ? 53 : 112, joint ? 63 : 126);
+                else setRGB(i, joint ? 32 : 58, joint ? 41 : 72, joint ? 50 : 84);
+              }
+            }
+          }
+        }
+      }
+
+      // 2) Front Wall Plane (y=10..31, exact 22px): FULL SPRITE-FORGE 6.3 seamless acoustic-concrete wall OR code fallback!
+      if (hasForgeWalls) {
+        const fp = getForgePixels((aged ? 'wall_face_14f_' : 'wall_face_11f_') + tx);
+        if (fp) {
+          for (let py = 10; py < size; py++) {
+            const fy = Math.min(fp.h - 1, py - 10);
+            for (let px = 0; px < size; px++) {
+              if (front[py * size + px] !== '1') continue;
+              const i = (py * size + px) * 4;
+              const leftEdge = (px === 0 && openW) || (px > 0 && front[py * size + px - 1] !== '1');
+              const rightEdge = (px === 31 && openE) || (px < 31 && front[py * size + px + 1] !== '1');
+              const leftBevel = (px === 1 && openW) || (px > 1 && front[py * size + px - 1] === '1' && front[py * size + px - 2] !== '1');
+              const rightBevel = (px === 30 && openE) || (px < 30 && front[py * size + px + 1] === '1' && front[py * size + px + 2] !== '1');
+              if (py === 31 || leftEdge || rightEdge) {
+                setRGB(i, 16, 22, 28);
+              } else if (leftBevel && py > 10 && py < 30) {
+                setRGB(i, aged ? 114 : 132, aged ? 132 : 152, aged ? 145 : 166);
+              } else if (rightBevel && py > 10 && py < 30) {
+                setRGB(i, 32, 42, 51);
+              } else {
+                const fi = (fy * fp.w + px) * 4;
+                setRGB(i, fp.data[fi], fp.data[fi + 1], fp.data[fi + 2]);
+              }
+            }
+          }
+          ctx.putImageData(image, 0, 0);
+          return;
+        }
+      }
+
+      // 2b) Code fallback: procedural 16-bit Broadcast Station Acoustic-Concrete Cladding & Basalt Plinth
       const panelTones = [
         [68, 83, 95], [63, 77, 89], [73, 89, 102], [60, 74, 85],
       ];
@@ -507,9 +610,129 @@ function createBroadcastArt(atlas, rects, planes, forgeMap) {
     });
   }
 
+  function getStudioDoorSilhouette(img) {
+    if (doorSilCache.has(img)) return doorSilCache.get(img);
+    const w = img.naturalWidth, h = img.naturalHeight;
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    const g = c.getContext('2d');
+    g.drawImage(img, 0, 0);
+    const d = g.getImageData(0, 0, w, h).data;
+    const topY = new Int16Array(w);
+    for (let x = 0; x < w; x++) {
+      let ty = h;
+      for (let y = 0; y < h; y++) {
+        if (d[(y * w + x) * 4 + 3] > 128) { ty = y; break; }
+      }
+      topY[x] = ty;
+    }
+    const res = { w, h, topY };
+    doorSilCache.set(img, res);
+    return res;
+  }
+
+  function getForgeDoorSprite(open, age = 0) {
+    const key = `${open ? 'o' : 'c'}:${age}`;
+    if (forgeDoorCache.has(key)) return forgeDoorCache.get(key);
+    const img = open ? forgeMap.door_studio_open : forgeMap.door_studio_closed;
+    const out = sprite(img.naturalWidth, img.naturalHeight, ctx => {
+      ctx.drawImage(img, 0, 0);
+      if (age > 0) {
+        ctx.globalCompositeOperation = 'source-atop';
+        ctx.fillStyle = `rgba(18, 22, 26, ${age * 0.045})`;
+        ctx.fillRect(0, 0, img.naturalWidth, img.naturalHeight);
+      }
+    });
+    forgeDoorCache.set(key, out);
+    return out;
+  }
+
+  function wrapDoorForgeSample(img) {
+    return sprite(size, size, ctx => {
+      const dx = Math.floor((size - img.naturalWidth) / 2);
+      const dy = size - img.naturalHeight;
+      ctx.drawImage(img, dx, dy);
+    });
+  }
+
+  function drawFittedDoor(ctx, baseCanvas, door, open, age = 0) {
+    if (!hasForgeDoors) return false;
+    const x = door.x * size;
+    const y = door.y * size;
+    const img = open ? forgeMap.door_studio_open : forgeMap.door_studio_closed;
+    const sil = getStudioDoorSilhouette(img);
+    const dx = Math.floor((size - sil.w) / 2);
+    const dy = size - sil.h;
+    const rightStart = dx + sil.w;
+
+    ctx.save();
+    ctx.imageSmoothingEnabled = false;
+    if (door.horizontal) {
+      const srcLeftX = Math.max(0, x - 4);
+      const srcRightX = Math.min(baseCanvas.width - 1, x + size + 3);
+      for (let cx = 0; cx < dx; cx++) ctx.drawImage(baseCanvas, srcLeftX, y, 1, size, x + cx, y, 1, size);
+      for (let cx = rightStart; cx < size; cx++) ctx.drawImage(baseCanvas, srcRightX, y, 1, size, x + cx, y, 1, size);
+      const mid = sil.w >> 1;
+      for (let col = 0; col < sil.w; col++) {
+        const sh = Math.min(size, dy + sil.topY[col] + 1);
+        if (sh > 0) ctx.drawImage(baseCanvas, col < mid ? srcLeftX : srcRightX, y, 1, sh, x + dx + col, y, 1, sh);
+      }
+      if (dx >= 1) {
+        ctx.fillStyle = 'rgba(13, 18, 24, 0.35)';
+        ctx.fillRect(x + dx - 1, y + 10, 1, 22);
+      }
+      if (rightStart < size) {
+        ctx.fillStyle = 'rgba(13, 18, 24, 0.35)';
+        ctx.fillRect(x + rightStart, y + 10, 1, 22);
+      }
+    } else {
+      ctx.fillStyle = 'rgba(13, 18, 24, 0.28)';
+      ctx.fillRect(x - 2, y, 2, size);
+      ctx.fillStyle = 'rgba(13, 18, 24, 0.38)';
+      ctx.fillRect(x + size, y, 3, size);
+      const vKey = `wall_vert_${((door.y % 3) + 3) % 3}`;
+      const vimg = forgeMap && forgeMap[vKey];
+      if (vimg) {
+        if (dx > 0) ctx.drawImage(vimg, 0, 0, dx + 1, size, x, y, dx + 1, size);
+        if (rightStart < size) ctx.drawImage(vimg, rightStart - 1, 0, size - rightStart + 1, size, x + rightStart - 1, y, size - rightStart + 1, size);
+        for (let col = 0; col < sil.w; col++) {
+          const sh = Math.min(size, dy + sil.topY[col] + 1);
+          if (sh > 0) ctx.drawImage(vimg, dx + col, 0, 1, sh, x + dx + col, y, 1, sh);
+        }
+      } else {
+        ctx.fillStyle = '#3b4a56';
+        if (dx > 0) ctx.fillRect(x, y, dx, size);
+        if (rightStart < size) ctx.fillRect(x + rightStart, y, size - rightStart, size);
+        for (let col = 0; col < sil.w; col++) {
+          const sh = Math.min(size, dy + sil.topY[col] + 1);
+          if (sh > 0) ctx.fillRect(x + dx + col, y, 1, sh);
+        }
+      }
+    }
+
+    if (open) {
+      for (let col = 4; col < sil.w - 4; col++) {
+        const op = dy + sil.topY[col] + 3;
+        if (op < 30) {
+          ctx.fillStyle = 'rgba(10, 14, 19, 0.46)';
+          ctx.fillRect(x + dx + col, y + op, 1, 2);
+          ctx.fillStyle = 'rgba(10, 14, 19, 0.22)';
+          ctx.fillRect(x + dx + col, y + op + 2, 1, 2);
+        }
+      }
+    }
+
+    const sp = getForgeDoorSprite(open, age);
+    ctx.drawImage(sp, x + dx, y + dy);
+    ctx.restore();
+    return true;
+  }
+
   return {
-    floorTile, wallTile, sprite,
-    doors: [door(false), door(true)],
+    floorTile, wallTile, sprite, drawFittedDoor, hasForgeWalls, hasForgeDoors,
+    doors: hasForgeDoors
+      ? [wrapDoorForgeSample(forgeMap.door_studio_closed), wrapDoorForgeSample(forgeMap.door_studio_open)]
+      : [door(false), door(true)],
     fixtures: {onAir: fixture('onAir'), window: fixture('window'), vent: fixture('vent')},
     fixturesAlt: forgeMap ? {
       onAirOff: forgeMap.wall_on_air_off ? fixture('onAirOff') : null,

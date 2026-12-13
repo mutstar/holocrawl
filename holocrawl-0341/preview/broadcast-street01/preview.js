@@ -41,10 +41,13 @@
   const ctx = field.getContext('2d');
   ctx.imageSmoothingEnabled = false;
   const doorFocus = byId('door-focus');
+  const doorOpenBtn = byId('door-open');
   const curtainFocus = byId('curtain-focus');
   const stageFocus = byId('stage-focus');
-  let map, rendered, front, nearestDoor, stage, overview, view;
+  let map, rendered, front, nearestDoor, stage, overview, view, placedDoorsRef = [];
   const query = new URLSearchParams(location.search);
+  let doorsOpen = query.get('open') === '1';
+  if (doorOpenBtn) doorOpenBtn.setAttribute('aria-pressed', String(doorsOpen));
   seedInput.value = (query.get('seed') || seedInput.value).slice(0, seedInput.maxLength);
   if (['11', '12', '13', '14'].includes(query.get('floor'))) floorSelect.value = query.get('floor');
 
@@ -119,11 +122,12 @@
     }
     const layout = placeBroadcastProps(next, center, wallSites, placedDoors, inCurtain, stageSite);
     const doorMap = {...next, doors: placedDoors};
+    const aboveVertDoor = new Set(placedDoors.filter(d => !d.horizontal).map(d => (d.y - 1) * w + d.x));
     const sprite = art.sprite(w * tileSize, h * tileSize, layer => {
       layer.fillStyle = '#171c20';
       layer.fillRect(0, 0, w * tileSize, h * tileSize);
       function stamp(tile, x, y) {
-        layer.drawImage(tile, x * tileSize, y * tileSize - (tile.overhangY || 0));
+        layer.drawImage(tile, x * tileSize - (tile.overhangX || 0), y * tileSize - (tile.overhangY || 0));
       }
       for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
         if (wall(x, y)) {
@@ -133,7 +137,7 @@
             const solid = nx >= 0 && ny >= 0 && nx < w && ny < h && walls[ny * w + nx] === 0;
             return solid ? value | (1 << bit) : value;
           }, 0);
-          stamp(art.wallTile(mask, x, y), x, y);
+          stamp(art.wallTile(mask, x, y, age, aboveVertDoor.has(y * w + x)), x, y);
           if (age && paving(x, y + 1)) {
             const random = StreetGen.random(`${seed}:${floor}:wall-wear:${x},${y}`);
             if (random() < age * .25) {
@@ -159,10 +163,20 @@
           }
         }
       }
+      const baseCanvas = document.createElement('canvas');
+      baseCanvas.width = w * tileSize;
+      baseCanvas.height = h * tileSize;
+      const bctx = baseCanvas.getContext('2d');
+      bctx.imageSmoothingEnabled = false;
+      bctx.drawImage(layer.canvas, 0, 0);
       const {canvasW, w: doorWidth} = DoorFit159.frame;
       const inset = (canvasW - doorWidth) / 2;
       for (const door of placedDoors) {
-        DoorFit159.drawFitted(layer,doorMap,door,equipment.door,layer.canvas,inset);
+        if (hasForge && art.hasForgeDoors && art.drawFittedDoor) {
+          art.drawFittedDoor(layer, baseCanvas, door, doorsOpen, age);
+        } else {
+          DoorFit159.drawFitted(layer, doorMap, door, doorsOpen ? art.doors[1] : equipment.door, baseCanvas, inset);
+        }
       }
       for (const {x, y, type} of layout.wallProps) {
         let sprite = equipment.walls[type];
@@ -184,12 +198,12 @@
     });
     const nearestDoor = placedDoors.reduce((nearest, door) =>
       !nearest || distance(door, layout.front) < distance(nearest, layout.front) ? door : nearest, null);
-    return {sprite, front: layout.front, nearestDoor, stage: stageSite};
+    return {sprite, front: layout.front, nearestDoor, stage: stageSite, placedDoors};
   }
 
   function draw(at) {
     overview = !at;
-    const scale = overview ? .25 : 1.5;
+    const scale = overview ? .25 : 2;
     const width = map.w * tileSize * scale;
     const height = map.h * tileSize * scale;
     const offset = (coordinate, screen, extent) => overview
@@ -219,6 +233,7 @@
     front = layout.front;
     nearestDoor = layout.nearestDoor;
     stage = layout.stage;
+    placedDoorsRef = layout.placedDoors || [];
     doorFocus.disabled = !nearestDoor;
     curtainFocus.hidden = !map.exitDoor;
     stageFocus.hidden = !stage;
@@ -229,6 +244,7 @@
     const qs = new URLSearchParams({seed, floor});
     const artMode = query.get('art');
     if (artMode) qs.set('art', artMode);
+    if (doorsOpen) qs.set('open', '1');
     const focus = (showStage && stage) || (showCurtain && map.exitDoor && map.exit) || front;
     const hash = focus === stage ? '#stage' : focus === map.exit ? '#curtain' : '';
     history.replaceState(null, '', '?' + qs + hash);
@@ -236,7 +252,12 @@
   }
 
   const samples = [
-    ['회청색 패널 외벽', q => { for (let x = 0; x < 2; x++) q.drawImage(art.wallTile(68,x,0),x*32,0); }],
+    ['회청색 방음 패널 외벽', q => { for (let x = 0; x < 2; x++) q.drawImage(art.wallTile(68,x,0,0),x*32,0); }],
+    ['방송국 케이블트레이 세로벽', q => {
+      q.drawImage(art.floorTile('sample',0,0),0,0);
+      q.drawImage(art.floorTile('sample',1,0),32,0);
+      q.drawImage(art.wallTile(17,0,0,0),16,0);
+    }],
     ['콘크리트 보도', q => { for (let x = 0; x < 2; x++) q.drawImage(art.floorTile('sample',x,0),x*32,0); }],
     ['아치형 방음문 · 닫힘과 열림', q => {
       art.doors.forEach((door, i) => {
@@ -245,8 +266,8 @@
       });
     }],
     ['방송 표시등과 방음창', q => {
-      q.drawImage(art.wallTile(68,0,0),0,0);
-      q.drawImage(art.wallTile(68,1,0),32,0);
+      q.drawImage(art.wallTile(68,0,0,0),0,0);
+      q.drawImage(art.wallTile(68,1,0,0),32,0);
       q.drawImage(art.fixtures.onAir,0,0);
       q.drawImage(art.fixtures.window,32,0);
     }],
@@ -328,6 +349,18 @@
   byId('random').onclick = () => { seedInput.value = 'studio-' + Math.floor(Math.random() * 1e9); generate(); };
   byId('front').onclick = () => draw(front);
   doorFocus.onclick = () => draw(nearestDoor);
+  if (doorOpenBtn) doorOpenBtn.onclick = () => {
+    doorsOpen = !doorsOpen;
+    doorOpenBtn.setAttribute('aria-pressed', String(doorsOpen));
+    const curAt = overview ? null : {
+      x: Math.floor((field.width / 2 - view.x) / (tileSize * view.scale)),
+      y: Math.floor((field.height / 2 - view.y) / (tileSize * view.scale)),
+    };
+    const layout = renderMap(map);
+    rendered = layout.sprite;
+    placedDoorsRef = layout.placedDoors || [];
+    draw(curAt);
+  };
   stageFocus.onclick = () => {
     history.replaceState(null, '', '#stage');
     draw(stage);
@@ -350,6 +383,17 @@
     hasForge,
     forgeLoadedCount: forgeMap ? Object.keys(forgeMap).length : 0,
     forgeTotalCount: typeof BS_FORGE_NAMES !== 'undefined' ? BS_FORGE_NAMES.length : 0,
+    getDoors: () => placedDoorsRef,
+    getMap: () => map,
+    getRendered: () => rendered,
+    drawAt: pt => draw(pt),
+    setDoorsOpen: v => {
+      doorsOpen = Boolean(v);
+      if (doorOpenBtn) doorOpenBtn.setAttribute('aria-pressed', String(doorsOpen));
+      const layout = renderMap(map);
+      rendered = layout.sprite;
+      placedDoorsRef = layout.placedDoors || [];
+    },
   };
   generate();
 })().catch(error => {

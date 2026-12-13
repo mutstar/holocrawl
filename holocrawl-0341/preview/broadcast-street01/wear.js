@@ -113,6 +113,7 @@ function createBroadcastWear(art, wallArt, groundArt, forgeVariants) {
         ctx.fillRect(11, 9, 9, 6);
       }
     });
+    if (base.overhangX) out.overhangX = base.overhangX;
     if (base.overhangY) out.overhangY = base.overhangY;
     return out;
   }

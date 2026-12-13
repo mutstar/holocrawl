@@ -28,8 +28,9 @@ function createBroadcastPropArt(sprite, forgeMap) {
     }
 
     function groundWrap(img, footW, footH, glowSpec) {
-      const w = footW * 32;
+      const baseW = footW * 32;
       const baseH = footH * 32;
+      const w = Math.max(baseW, img.naturalWidth + 2);
       const h = Math.max(baseH, img.naturalHeight + 4);
       const out = sprite(w, h, ctx => {
         const dx = Math.round((w - img.naturalWidth) / 2);
@@ -54,6 +55,7 @@ function createBroadcastPropArt(sprite, forgeMap) {
         }
         ctx.drawImage(img, dx, dy);
       });
+      out.overhangX = Math.floor((w - baseW) / 2);
       out.overhangY = h - baseH;
       return out;
     }
