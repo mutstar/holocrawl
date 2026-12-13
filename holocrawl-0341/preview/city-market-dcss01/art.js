@@ -1,7 +1,7 @@
-// Residual City 4-7F (Goods Shopping Arcade) — DCSS 32x32 Astra + Full Sprite-Forge Renderer.
-// Repeating 22px commercial arcade walls, calm large-slab 32x32/64x32 terrazzo floor, 360-deg random-walker wear,
-// FloorOvergrowth, and D-1 28x32 arched glass doors in Canvas code;
-// all 17 merch/logistics prop variants and 10 storefront/shutter/sign wall fixtures as 1x Astra+sprite-forge PNGs!
+// Residual City 4-7F (Goods Shopping Arcade) — DCSS 32x32 gpt-6.3-astra Full Sprite-Forge Renderer.
+// Calm large-slab 32x32/64x32 terrazzo floor, 360-deg random-walker wear, and FloorOvergrowth in Canvas code;
+// seamless 3-tile glazed ceramic arcade walls (4-5F / 6-7F), champagne-steel arched glass double doors (closed/open),
+// all 17 merch/logistics prop variants and 10 storefront/shutter/sign wall fixtures as pure-1x gpt-6.3-astra PNGs (35 total)!
 
 const CM_ASSET_BASE = (() => {
   const s = document.currentScript && document.currentScript.src;
@@ -20,6 +20,9 @@ const CM_FORGE_NAMES = [
   'wall_poster_wall', 'wall_half_shutter',
   'wall_closed_shutter', 'wall_closed_shutter_aged',
   'wall_arcade_sign', 'wall_shutter_box',
+  'wall_face_4f_0', 'wall_face_4f_1', 'wall_face_4f_2',
+  'wall_face_7f_0', 'wall_face_7f_1', 'wall_face_7f_2',
+  'door_market_closed', 'door_market_open',
 ];
 const CM_FORGE_SPRITES = {};
 const CM_ASSET_LISTENERS = [];
@@ -45,7 +48,7 @@ if (CM_FORGE_ENABLED) {
   for (const n of CM_FORGE_NAMES) {
     const img = new Image();
     img.onload = img.onerror = checkCityMarketAssets;
-    img.src = `${CM_ASSET_BASE}${n}.png?v=1`;
+    img.src = `${CM_ASSET_BASE}${n}.png?v=2`;
     CM_FORGE_SPRITES[n] = img;
   }
 }
@@ -374,6 +377,23 @@ function drawMarketWallTile(p, left, top, level, seedHash, edges) {
     p('#5b6873', left + 29, top, 1, 6);
     p('#818f9c', left + 30, top, 1, 6);
     p('#0d1218', left + 31, top, 1, 6);
+  }
+
+  // FULL SPRITE-FORGE MODE: seamless 3-tile gpt-6.3-astra pure-1x glazed ceramic arcade wall (rows 6-31)!
+  const wallKey = (level >= 6 ? 'wall_face_7f_' : 'wall_face_4f_') + (((gx % 3) + 3) % 3);
+  if (CM_FORGE_ENABLED && p && p.ctx && isCityMarketForgeReady(wallKey)) {
+    const wimg = CM_FORGE_SPRITES[wallKey];
+    p.ctx.imageSmoothingEnabled = false;
+    p.ctx.drawImage(wimg, left, top + 6);
+    if (openW) {
+      p('#0f141a', left, top + 6, 1, 26);
+      p('#95a3b0', left + 1, top + 7, 1, 23);
+    }
+    if (openE) {
+      p('#20262e', left + 30, top + 7, 1, 23);
+      p('#0f141a', left + 31, top + 6, 1, 26);
+    }
+    return;
   }
 
   // Commercial Arcade Parapet Cap & Champagne-Slate Cornice (rows 6-9)
@@ -1049,10 +1069,23 @@ function getMarketDoorSprite(open) {
   return c;
 }
 
+function drawMarketDoorCore(ctx, x, y, open) {
+  const key = open ? 'door_market_open' : 'door_market_closed';
+  if (CM_FORGE_ENABLED && isCityMarketForgeReady(key)) {
+    const img = CM_FORGE_SPRITES[key];
+    ctx.imageSmoothingEnabled = false;
+    const dx = Math.floor((32 - img.naturalWidth) / 2);
+    const dy = 32 - img.naturalHeight;
+    ctx.drawImage(img, x + dx, y + dy);
+    return;
+  }
+  const sp = getMarketDoorSprite(open);
+  ctx.drawImage(sp, x + 2, y);
+}
+
 function drawFittedMarketDoor(ctx, baseCanvas, door, open) {
   const x = door.x * 32;
   const y = door.y * 32;
-  const sp = getMarketDoorSprite(open);
   const dir = door.dir || 'horizontal';
   ctx.save();
   ctx.imageSmoothingEnabled = false;
@@ -1084,7 +1117,7 @@ function drawFittedMarketDoor(ctx, baseCanvas, door, open) {
         ctx.fillRect(x + 2 + col, y + op + 2, 1, 2);
       }
     }
-    ctx.drawImage(sp, x + 2, y);
+    drawMarketDoorCore(ctx, x, y, open);
   } else {
     // Approved D-1 Vertical Door (100% identical 28x32px door size + 2px protruding parapet cheeks!)
     const p = (col, rx, ry, rw, rh) => { ctx.fillStyle = col; ctx.fillRect(x + rx, y + ry, rw, rh); };
@@ -1112,7 +1145,7 @@ function drawFittedMarketDoor(ctx, baseCanvas, door, open) {
         p('rgba(8, 12, 18, 0.22)', 2 + col, op + 2, 1, 2);
       }
     }
-    ctx.drawImage(sp, x + 2, y);
+    drawMarketDoorCore(ctx, x, y, open);
   }
   ctx.restore();
 }
@@ -1625,6 +1658,7 @@ function drawCityMarket(context, map, zones, wallDecorations, extras, stairsUp, 
     bctx.fillStyle = color;
     bctx.fillRect(x, y, width, height);
   };
+  bpaint.ctx = bctx;
   bpaint('#14191f', 0, 0, w * size, h * size);
 
   for (let y = 0; y < h; y++) {

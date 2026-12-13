@@ -30,6 +30,7 @@
 - [x] **아트·지형 영구 품질 기준(Vertical Slice) 확립** (`CITY_DISTRICT_ART_PROGRESS.md`, `scripts/sprite-forge/README.md`):
   - `statue_angel.png` 단일 DCSS 픽셀 자 + `pixel_look.py cast --colors 32` 무보정 순정 1× 원칙 (반투명 테두리 0px)
   - 정면 직교 투영(기울기 금지), 빈 가구 원칙(`no-portraits`), 홀로도리 원작 사전 레퍼런스 확보, 업스트림 DCSS `0.34.1` 원본 지형 생성 코드(`dgn-*.cc`, `dat/des/branches/*.des`) 우선 분석
+  - **홀로라이브 즉각 인지성 & 1× 가시성 영구 규칙 (2026-12-13 확정)**: 벽면 포스터·간판·전광판·쇼윈도·지형 장식에 추상 별/하트/광선 패턴 금지; 공식 홀로라이브 로고(▶)·마스코트(노우사기·35P·스바루도 오리 등)를 단색 바탕 + 굵은 고대비 실루엣으로 1×에서도 한눈에 알아볼 수 있게 제작
   - D-1 `28×32px` 아치형 양개문, 16종 대형 판석 비반복 바닥, 360° 균열, `FloorOvergrowth`, 전역 인공 구역 네모 박스 금지, 정수 배율(`2×`/`3×`)
   - 공용 16비트 심리스 수면(`preview/water-16bit.js` · `HoloWater`) & **공용 16비트 3단계 + 4×4 베이어 픽셀 디더링 광원**(`preview/pixel-light-16bit.js` · `HoloPixelLight`, `?light=smooth` 비교 토글)
 - [ ] **플레이어 종족·배경(직업) 매핑표 확정**: DCSS 종족/배경 대응 홀로라이브 세계관 설정 및 초기 스탯·장비 표
