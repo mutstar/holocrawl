@@ -36,8 +36,8 @@
 const ITEMS = [
   ['core', 'stair_up', '공용 상행 계단 (<) · N3 슬레이트'],
   ['core', 'stair_down', '공용 하행 계단 (>) · N3 슬레이트'],
-  ['core', 'hatch_up', '비상 해치 상행 (Escape Hatch Up)'],
-  ['core', 'hatch_down', '비상 해치 하행 (Escape Hatch Down)'],
+  ['core', 'hatch_up', '비상 해치 상행 · U3 스프링 점프패드'],
+  ['core', 'hatch_down', '비상 해치 하행 · G1 열린 트랩도어'],
   ['branch', 'enter_lair_holo', '방송 지하무대 입구 (Lair)'],
   ['branch', 'enter_slime_holo', '코요리 비밀 연구소 입구 (Slime)'],
   ['branch', 'enter_shoals_holo', '호쇼 난파 해변 입구 (Shoals)'],
@@ -52,7 +52,7 @@ Promise.all(ITEMS.map(([sec, key, label]) => new Promise(res => {
   const im = new Image();
   im.onload = () => res({ sec, key, label, im });
   im.onerror = () => res({ sec, key, label, im: null });
-  im.src = `${key}.png?v=63v1`;
+  im.src = `${key}.png?v=63v2`;
 }))).then(list => {
   let ok = 0;
   for (const it of list) {
