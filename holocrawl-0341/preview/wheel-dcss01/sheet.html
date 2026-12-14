@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,">
-<title>4기생 기적의 바퀴 (Wheel of KISEKI) · 홀로도리 원작 고증 Astra 도트 시트</title>
+<title>4기생 기적의 바퀴 (Wheel of KISEKI) · 홀로도리 원작 고증 gpt-6.3-astra 도트 시트 (21종)</title>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: #10151b; color: #e8f0f4; font: 14px/1.5 system-ui, sans-serif; padding: 20px; }
@@ -20,12 +20,17 @@
 </style>
 <main>
   <header>
-    <h1>4기생 기적의 바퀴 (Wheel of KISEKI) · Astra 순수 1× 도트 시트 (14종)</h1>
+    <h1>4기생 기적의 바퀴 (Wheel of KISEKI) · gpt-6.3-astra 순수 1× 도트 시트 (21종)</h1>
     <a href="index.html">← 던전 배치 지도로 돌아가기</a>
   </header>
 
+  <section id="sec-walls">
+    <h2>0. gpt-6.3-astra 심리스 네오클래식 공원벽 6종 (크림 대리석·민트 코니스 가로벽 3종 · 슬레이트 데크 세로벽 3종)</h2>
+    <div class="grid" id="wall-grid"></div>
+  </section>
+
   <section id="sec-landmarks">
-    <h2>1. 원작 대형 랜드마크 · 기적의 바퀴 대관람차 · KISEKI 정문 아치 (닫힘 / 열림) · 민트 줄무늬 매표소</h2>
+    <h2>1. 원작 대형 랜드마크 · 기적의 바퀴 대관람차 · KISEKI 정문 아치 (닫힘/열림 외곽 픽셀 고정) · 민트 매표소</h2>
     <div class="grid" id="lm-grid"></div>
   </section>
 
@@ -34,9 +39,11 @@
     <div class="grid" id="pr-grid"></div>
   </section>
 </main>
-<script src="art.js?v=2"></script>
+<script src="../pixel-light-16bit.js?v=1"></script>
+<script src="art.js?v=5"></script>
 <script>
 whenWheelAssetsReady(() => {
+  const wGrid = document.getElementById('wall-grid');
   const lGrid = document.getElementById('lm-grid');
   const pGrid = document.getElementById('pr-grid');
 
@@ -61,25 +68,53 @@ whenWheelAssetsReady(() => {
     parent.append(card);
   }
 
+  // Section 0: Seamless 6.3 Neoclassical Walls
+  makeCard(
+    wGrid,
+    '가로 테라스벽 · 민트 코니스 & 크림 대리석 (3× 심리스)',
+    'wall_face_0..2 (32×22, wrap L1=4.83/px) + 6.3 슬레이트 지붕',
+    192, 64, 2,
+    ctx => {
+      for (let tx = 0; tx < 6; tx++) {
+        drawWheelWallFront(ctx, tx, 0, tx, 0, { openN: true, openW: tx === 0, openE: tx === 5 });
+        drawWheelFloorTile(ctx, tx, 1);
+      }
+    }
+  );
+  makeCard(
+    wGrid,
+    '세로 테라스벽 · 슬레이트 데크 & 크림 코핑 (3× 심리스)',
+    'wall_vert_0..2 (32×32, wrap L1=2.07/px) · 민트 트림 파라펫',
+    96, 96, 2,
+    ctx => {
+      for (let ty = 0; ty < 3; ty++) {
+        ctx.fillStyle = ((ty & 1) ? '#3a424a' : '#353d45');
+        ctx.fillRect(0, ty * 32, 32, 32);
+        drawWheelWallRoofBitmask(ctx, 1, ty, { openN: false, openS: false, openW: true, openE: true });
+        drawWheelFloorTile(ctx, 2, ty);
+      }
+    }
+  );
+
   // Hero Giant Ferris Wheel Card
   makeCard(
     lGrid,
     '기적의 바퀴 대관람차 (Wheel of KISEKI)',
-    '121×106 순수 1× · 중앙 4인 마스코트(루나이트·우파오·비비·와타메이트) + 4인 테마 곤돌라 · 핑크 A프레임',
-    152, 128, 2,
+    '125×109 순수 1× · 중앙 4인 마스코트(루나이트·우파오·비비·와타메이트) + 6인 테마 곤돌라 · 핑크 A프레임',
+    176, 136, 2,
     ctx => {
-      for (let ty = 0; ty < 4; ty++) for (let tx = 0; tx < 5; tx++) drawWheelFloorTile(ctx, tx, ty);
-      drawWheelProp(ctx, 'wheel-monument', 0.88, 2.75, 3);
+      for (let ty = 0; ty < 5; ty++) for (let tx = 0; tx < 6; tx++) drawWheelFloorTile(ctx, tx, ty);
+      drawWheelProp(ctx, 'wheel-monument', 1.25, 2.95, 3);
     }
   );
 
-  // KISEKI Arch Gate Closed & Open Cards
+  // KISEKI Arch Gate Closed & Open Cards (Pixel-Locked!)
   for (const open of [false, true]) {
     makeCard(
       lGrid,
-      open ? 'Wheel of KISEKI 정문 아치 (열림 · 3칸)' : 'Wheel of KISEKI 정문 아치 (닫힘 · 3칸)',
-      '98×81 순수 1× · 에메랄드 철제 스크롤워크 아치 · 데이지 꽃장식 · 흰 대리석 기둥·계단',
-      160, 112, 2,
+      open ? 'Wheel of KISEKI 정문 아치 (열림 · 외곽 픽셀 고정)' : 'Wheel of KISEKI 정문 아치 (닫힘 · 3칸)',
+      '101×96 순수 1× · 에메랄드 철제 스크롤워크 아치 · 데이지 꽃장식 · 흰 대리석 계단 (outerDiffs=0)',
+      160, 128, 2,
       ctx => {
         for (let ty = 0; ty < 4; ty++) {
           for (let tx = 0; tx < 5; tx++) {
@@ -91,9 +126,9 @@ whenWheelAssetsReady(() => {
           }
         }
         ctx.save();
-        ctx.translate(0, 38);
+        ctx.translate(0, 50);
         for (let tx = 0; tx < 5; tx++) {
-          if (tx !== 2) drawWheelWallFront(ctx, tx, 1, tx, 11, { openN: true });
+          if (tx !== 2) drawWheelWallFront(ctx, tx, 1, tx, 14, { openN: true });
         }
         drawWheelGateArch(ctx, 2, 1, open);
         ctx.restore();
@@ -105,7 +140,7 @@ whenWheelAssetsReady(() => {
   makeCard(
     lGrid,
     '민트 줄무늬 매표소 키오스크 (2칸)',
-    '59×56 순수 1× · 원작 정문 우측 크림 벽체 + 민트-화이트 둥근 어닝',
+    '61×54 순수 1× · 원작 정문 우측 크림 벽체 + 민트-화이트 둥근 어닝',
     96, 84, 2,
     ctx => {
       for (let ty = 0; ty < 3; ty++) for (let tx = 0; tx < 3; tx++) drawWheelFloorTile(ctx, tx, ty);
@@ -114,17 +149,17 @@ whenWheelAssetsReady(() => {
   );
 
   const items = [
-    { kind: 'luna-gondola-display', title: '루나 · 프린세스 왕관 곤돌라 (2칸)', meta: '53×56 순수 1× · 진홍 금왕관·줄무늬 리본·핑크 캐빈', span: 2, tw: 3, th: 2.6, py: 1.38 },
-    { kind: 'mascot-photo-board', title: '4기생 마스코트 포토 안내판 (2칸)', meta: '65×72 순수 1× · 루나이트·우파오·비비·와타메이트 4인 보드', span: 2, tw: 3, th: 2.9, py: 1.72 },
-    { kind: 'deck-railing-seg', title: '탑승 데크 안전 난간 (2칸)', meta: '77×29 순수 1× · 하늘 기둥·흰 구체·핑크 핸드레일·금 다이아', span: 2, tw: 3, th: 1.8, py: 0.65 },
-    { kind: 'park-lantern-tree', title: '하모니 가든 랜턴 공원 나무 (1칸)', meta: '60×67 순수 1× · 잎 사이 작은 철제 랜턴이 달린 공원 나무', span: 1, tw: 2.5, th: 2.8, py: 1.65 },
-    { kind: 'tulip-flowerbed', title: '하모니 가든 튤립 화단 (2칸)', meta: '73×26 순수 1× · 빨강·노랑·흰 튤립 석재 화단', span: 2, tw: 3, th: 1.8, py: 0.65 },
-    { kind: 'control-console', title: '관람차 운행 조작대 (1칸)', meta: '35×39 순수 1× · 민트-크림 제어반·표시등·황동 레버', span: 1, tw: 2, th: 2, py: 0.85 },
-    { kind: 'boarding-turnstile', title: '탑승구 회전문 게이트 (1칸)', meta: '34×41 순수 1× · 민트 스틸 바디·황동 3발 회전문', span: 1, tw: 2, th: 2, py: 0.88 },
-    { kind: 'plaza-bench', title: '광장 관람 벤치 (2칸)', meta: '59×22 순수 1× · 에메랄드 주철 프레임 & 아담한 원목 벤치', span: 2, tw: 3, th: 1.8, py: 0.65 },
-    { kind: 'plaza-lamp', title: '에메랄드 주철 공원 가로등 (1칸)', meta: '24×56 순수 1× · 스크롤워크 주철등 + 난광 글로우', span: 1, tw: 2, th: 2.5, py: 1.38 },
-    { kind: 'balloon-cart', title: '파스텔 풍선 장식 스탠드 (1칸)', meta: '30×54 순수 1× · 하늘·핑크·노랑·라벤더 별풍선 스탠드', span: 1, tw: 2, th: 2.5, py: 1.32 },
-    { kind: 'gondola-sign-post', title: '탑승 동선 안내 표지판 (1칸)', meta: '31×54 순수 1× · 별 피니얼 & 양방향 목제 이정표', span: 1, tw: 2, th: 2.5, py: 1.32 },
+    { kind: 'luna-gondola-display', title: '루나 · 프린세스 왕관 곤돌라 (2칸)', meta: '46×53 순수 1× · 진홍 금왕관·줄무늬 리본·핑크 캐빈', span: 2, tw: 3, th: 2.6, py: 1.38 },
+    { kind: 'mascot-photo-board', title: '4기생 마스코트 포토 안내판 (2칸)', meta: '69×76 순수 1× · 루나이트·우파오·비비·와타메이트 4인 보드', span: 2, tw: 3, th: 3.0, py: 1.82 },
+    { kind: 'deck-railing-seg', title: '탑승 데크 안전 난간 (2칸)', meta: '83×29 순수 1× · 하늘 기둥·흰 구체·핑크 핸드레일·금 다이아', span: 2, tw: 3.2, th: 1.8, py: 0.65 },
+    { kind: 'park-lantern-tree', title: '하모니 가든 랜턴 공원 나무 (1칸)', meta: '62×65 순수 1× · 잎 사이 작은 철제 랜턴 3개가 달린 공원 나무', span: 1, tw: 2.5, th: 2.8, py: 1.65 },
+    { kind: 'tulip-flowerbed', title: '하모니 가든 튤립 화단 (2칸)', meta: '86×29 순수 1× · 빨강·노랑·흰 튤립 석재 화단', span: 2, tw: 3.2, th: 1.8, py: 0.65 },
+    { kind: 'control-console', title: '관람차 운행 조작대 (1칸)', meta: '38×34 순수 1× · 민트-크림 제어반·표시등·황동 레버', span: 1, tw: 2, th: 2, py: 0.85 },
+    { kind: 'boarding-turnstile', title: '탑승구 회전문 게이트 (1칸)', meta: '39×34 순수 1× · 민트 스틸 바디·황동 3발 회전문', span: 1, tw: 2, th: 2, py: 0.88 },
+    { kind: 'plaza-bench', title: '광장 관람 벤치 (2칸)', meta: '55×24 순수 1× · 에메랄드 주철 프레임 & 원목 벤치', span: 2, tw: 3, th: 1.8, py: 0.65 },
+    { kind: 'plaza-lamp', title: '에메랄드 주철 공원 가로등 (1칸)', meta: '19×55 순수 1× · 스크롤워크 주철등 + 베이어 난광', span: 1, tw: 2, th: 2.5, py: 1.38 },
+    { kind: 'balloon-cart', title: '파스텔 풍선 장식 스탠드 (1칸)', meta: '25×43 순수 1× · 하늘·핑크·노랑·라벤더 별풍선 스탠드', span: 1, tw: 2, th: 2.3, py: 1.15 },
+    { kind: 'gondola-sign-post', title: '탑승 동선 안내 표지판 (1칸)', meta: '36×60 순수 1× · 별 피니얼 & 양방향 목제 이정표', span: 1, tw: 2, th: 2.6, py: 1.48 },
   ];
 
   for (const it of items) {

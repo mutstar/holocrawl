@@ -9,6 +9,7 @@
 
   const query = new URLSearchParams(location.search);
   const artMode = query.get('art') || '';
+  const lightMode = query.get('light') || '';
   seedInput.value = (query.get('seed') || seedInput.value).slice(0, seedInput.maxLength);
   let view = query.get('view') || 'wheel';
   let doorsOpen = query.get('open') === '1';
@@ -55,6 +56,7 @@
     }
     const nextParams = { seed: currentSeed, view, open: doorsOpen ? '1' : '0' };
     if (artMode) nextParams.art = artMode;
+    if (lightMode) nextParams.light = lightMode;
     history.replaceState(null, '', '?' + new URLSearchParams(nextParams));
   }
 
@@ -87,7 +89,7 @@
       currentSeed = seedInput.value = seed;
       renderFullMap();
       const dbg = window._WH_DEBUG;
-      const artTag = dbg && dbg.useForge ? `Astra 순수 1× ${dbg.loaded}/${dbg.total}` : '코드 폴백';
+      const artTag = dbg && dbg.useForge ? `gpt-6.3-astra 순수 1× ${dbg.loaded}/${dbg.total}` : '코드 폴백';
       statusEl.textContent =
         `4기생 기적의 바퀴 (Wheel of KISEKI) · 홀로도리 원작 고증 관람차 광장 (${wheel.w}×${wheel.h}칸, 위치 ${wheel.x},${wheel.y}) · 실내 통행 ${check.interiorWalkable}칸 100% 연결 · 닫힘 차단 검증 완료 · ${artTag}`;
     } catch (err) {

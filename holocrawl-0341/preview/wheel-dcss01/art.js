@@ -1,11 +1,10 @@
 // Gen 4 Wheel of KISEKI (4기생 기적의 바퀴 · HOLOLIVE GEN 4) — Authentic hololive DREAMS 16-Bit Renderer
-// Faithfully modeled after official hololive DREAMS (Harmony Garden) Wheel of KISEKI screenshots:
-// - 14 untouched pure-1x Astra 16-bit sprites (32 colors, zero non-integer scaling)
-// - Neoclassical cream-ivory marble & mint-teal trim amusement-park terrace walls (sampled from kiseki_gate_arch & ticket_kiosk!)
-// - Warm 16-bit sandy-cream promenade flagstones w/ soft peach-terracotta inlaid deck border (from official-park10.png!)
-//   + central inlaid star-compass boarding deck medallion + wide cream-white marble entry walkway
-// - Hero 3-tile ornate dark-emerald wrought-iron "Wheel of KISEKI" entrance arch + white stone steps (pixel-exact open/closed gate!)
-// - Towering 121x106 pure-1x Wheel of KISEKI Ferris Wheel with all 4 Gen 4 mascots (Luknight, Upao, Bibi, Watamate) & 4 themed gondolas!
+// Faithfully rebuilt on gpt-6.3-astra from official hololive DREAMS (Harmony Garden) Wheel of KISEKI screenshots:
+// - 21 untouched pure-1x gpt-6.3-astra 16-bit sprites (<=32 colors, 0 semi, 0 fringe, zero non-integer scaling)
+// - Seamless 6.3 Neoclassical Cream-Marble & Mint-Teal Walls (wall_face_0..2 32x22, wall_vert_0..2 32x32)
+// - Pixel-Locked Closed/Open 3-Tile "Wheel of KISEKI" Wrought-Iron Arch Pair (kiseki_gate_arch / _open, 101x96, outerDiffs=0)
+// - Towering 125x109 pure-1x Wheel of KISEKI Ferris Wheel with all 4 Gen 4 mascots (Luknight, Upao, Bibi, Watamate) & 6 themed gondolas
+// - Pixel-measured multi-segment contact shadows + 16-bit Bayer lighting (HoloPixelLight)
 
 const WH_USE_FORGE = !(typeof location !== 'undefined' && new URLSearchParams(location.search).get('art') === 'code');
 
@@ -17,8 +16,15 @@ const WH_ASSET_BASE = (() => {
 })();
 
 const WH_FORGE_FILES = {
+  wall_face_0: 'wall_face_0.png',
+  wall_face_1: 'wall_face_1.png',
+  wall_face_2: 'wall_face_2.png',
+  wall_vert_0: 'wall_vert_0.png',
+  wall_vert_1: 'wall_vert_1.png',
+  wall_vert_2: 'wall_vert_2.png',
   wheel_monument: 'wheel_monument.png',
   kiseki_gate_arch: 'kiseki_gate_arch.png',
+  kiseki_gate_arch_open: 'kiseki_gate_arch_open.png',
   ticket_kiosk: 'ticket_kiosk.png',
   luna_gondola_display: 'luna_gondola_display.png',
   deck_railing_seg: 'deck_railing_seg.png',
@@ -77,7 +83,7 @@ if (WH_USE_FORGE && typeof Image !== 'undefined') {
       whDebugState.failed.push(key);
       onOne();
     };
-    img.src = WH_ASSET_BASE + file + '?v=2';
+    img.src = WH_ASSET_BASE + file + '?v=3';
   }
 }
 
@@ -278,8 +284,46 @@ function getWheelPlazaOverlayCanvas() {
 
 // =========================================================================
 // 2. 16-BIT NEOCLASSICAL CREAM-MARBLE & MINT-TEAL TRIM TERRACE WALLS
-//    (Sampled directly from kiseki_gate_arch.png & ticket_kiosk.png!)
+//    (Astra 6.3 Seamless wall_face_0..2 & wall_vert_0..2 + Code Fallback)
 // =========================================================================
+const WH_HORIZ_DECK_CACHE = [];
+function getWheelHorizDeckStrip(variantIdx) {
+  const idx = ((variantIdx % 3) + 3) % 3;
+  if (WH_HORIZ_DECK_CACHE[idx]) return WH_HORIZ_DECK_CACHE[idx];
+  const vImg = whForgeImg(`wall_vert_${idx}`);
+  if (!vImg) return null;
+  const c = document.createElement('canvas');
+  c.width = 32;
+  c.height = 22;
+  const ictx = c.getContext('2d');
+  ictx.imageSmoothingEnabled = false;
+  ictx.translate(0, 22);
+  ictx.rotate(-Math.PI / 2);
+  ictx.drawImage(vImg, 5, 0, 22, 32, 0, 0, 22, 32);
+  WH_HORIZ_DECK_CACHE[idx] = c;
+  return c;
+}
+
+function drawWheelTerraceDeck(ctx, left, top, w, h, gx, gy) {
+  if (h <= 12) {
+    const hStrip = getWheelHorizDeckStrip(gx);
+    if (hStrip) {
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(hStrip, 0, 6, Math.min(32, w), h, left, top, Math.min(32, w), h);
+      return true;
+    }
+  } else {
+    const vImg = whForgeImg(`wall_vert_${((gy % 3) + 3) % 3}`);
+    if (vImg) {
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(vImg, 5, 0, 22, Math.min(32, h), left, top, 22, Math.min(32, h));
+      if (w > 22) ctx.drawImage(vImg, 5, 0, Math.min(22, w - 22), Math.min(32, h), left + 22, top, Math.min(22, w - 22), Math.min(32, h));
+      return true;
+    }
+  }
+  return false;
+}
+
 function drawWheelWallFront(ctx, gx, gy, lx, ly, edges) {
   const left = gx * 32;
   const top = gy * 32;
@@ -287,37 +331,48 @@ function drawWheelWallFront(ctx, gx, gy, lx, ly, edges) {
   const openN = !edges || edges.openN !== false;
   const openW = Boolean(edges && edges.openW);
   const openE = Boolean(edges && edges.openE);
-  const r = whRng(whHash(gx, gy, 613));
 
-  // Top 10px: Neoclassical Slate-Teal Terrace Cap + 8px Segmented Cream-Ivory Marble Coping
-  p('#2d3f44', 0, 0, 32, 10);
-  p('#3b5156', 0, 1, 32, 8);
-  for (let rx = 0; rx < 32; rx += 8) {
-    p('#486266', rx + 1, 2, 6, 6);
-    p('#243338', rx, 2, 1, 7);
+  // Top 10px: Neoclassical Slate-Teal Terrace Cap + Segmented Cream-Ivory Marble Coping
+  if (!drawWheelTerraceDeck(ctx, left, top, 32, 10, gx, gy)) {
+    p('#2d3f44', 0, 0, 32, 10);
+    p('#3b5156', 0, 1, 32, 8);
+    for (let rx = 0; rx < 32; rx += 8) {
+      p('#486266', rx + 1, 2, 6, 6);
+      p('#243338', rx, 2, 1, 7);
+    }
   }
   if (openN) {
     p('#1b2328', 0, 0, 32, 1);
     p('#f5ead0', 0, 1, 32, 2);
     p('#cdc3ab', 0, 2, 32, 1);
-    p('#6e6b62', 0, 3, 32, 1);
+    p('#438d81', 0, 3, 32, 1);
     for (let j = 8; j < 32; j += 8) p('#918d80', j, 1, 1, 2);
   }
   if (openW) {
-    p('#1b2328', 0, 0, 1, 10); p('#f5ead0', 1, 0, 2, 10); p('#6e6b62', 3, 0, 1, 10);
+    p('#1b2328', 0, 0, 1, 10); p('#f5ead0', 1, 0, 2, 10); p('#438d81', 3, 0, 1, 10);
   }
   if (openE) {
-    p('#6e6b62', 28, 0, 1, 10); p('#f5ead0', 29, 0, 2, 10); p('#1b2328', 31, 0, 1, 10);
+    p('#438d81', 28, 0, 1, 10); p('#f5ead0', 29, 0, 2, 10); p('#1b2328', 31, 0, 1, 10);
   }
 
-  // Signature Harmony Garden Mint-Teal Painted Cornice Band (y=10..14, straight from official-park02.png!)
+  // Bottom 22px (y=10..31): Astra 6.3 Seamless Cream-Marble & Mint-Teal Terrace Wall (wall_face_0..2)
+  const faceImg = whForgeImg(`wall_face_${((lx % 3) + 3) % 3}`);
+  if (faceImg) {
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(faceImg, left, top + 10);
+    if (openW) p('#12181c', 0, 10, 1, 22);
+    if (openE) p('#12181c', 31, 10, 1, 22);
+    return;
+  }
+
+  // Code fallback (?art=code)
+  const r = whRng(whHash(gx, gy, 613));
   p('#1b2328', 0, 10, 32, 1);
   p('#60afa0', 0, 11, 32, 1);
   p('#438d81', 0, 12, 32, 2);
   p('#1d6a64', 0, 14, 32, 1);
   for (let d = 4; d < 32; d += 8) p('#267c73', d, 12, 1, 2);
 
-  // 2-Course Neoclassical Cream-Ivory Marble Ashlar Terrace Wall (y=15..25)
   const blocks = ['#cdc3ab', '#d6ccb4', '#bfb59e', '#ddd3bc'];
   const hiBlk = ['#ecdcbe', '#f2e5cb', '#dfd3b9', '#f5ead0'];
   p('#7c7669', 0, 15, 32, 11);
@@ -337,12 +392,9 @@ function drawWheelWallFront(ctx, gx, gy, lx, ly, edges) {
       p('#9c9382', sx, y + h - 1, ex - sx, 1);
     }
   }
-  // Subtle cream-stone texture flecks
   for (let m = 0; m < 3; m++) {
     p(r() < 0.5 ? '#ece0c5' : '#a89f8d', 2 + Math.floor(r() * 28), 16 + Math.floor(r() * 8), 2, 1);
   }
-
-  // Grounded Dark Slate-Teal Street Plinth (y=26..31)
   p('#1b2328', 0, 26, 32, 5);
   for (let sx = 0; sx < 32; sx += 16) {
     p('#3c4d52', sx, 27, 15, 3);
@@ -351,7 +403,6 @@ function drawWheelWallFront(ctx, gx, gy, lx, ly, edges) {
     p('#161d21', sx + 15, 27, 1, 3);
   }
   p('#12181c', 0, 31, 32, 1);
-
   if (openW) p('#12181c', 0, 10, 1, 22);
   if (openE) p('#12181c', 31, 10, 1, 22);
 }
@@ -361,21 +412,30 @@ function drawWheelWallRoofBitmask(ctx, gx, gy, edges) {
   const top = gy * 32;
   const p = (c, x, y, ww, hh) => { ctx.fillStyle = c; ctx.fillRect(left + x, top + y, ww, hh); };
   const { openN, openS, openW, openE, diagNW, diagNE, diagSW, diagSE } = edges;
-  const r = whRng(whHash(gx, gy, 823));
+  const vImg = whForgeImg(`wall_vert_${((gy % 3) + 3) % 3}`);
 
-  // Neoclassical slate-teal terrace parapet deck
-  p('#2d3f44', 0, 0, 32, 32);
-  p('#3b5156', 2, 2, 28, 28);
-  for (let sy = 4; sy < 28; sy += 12) {
-    p('#243338', 2, sy, 28, 1);
-    p('#4c676b', 2, sy + 1, 28, 1);
-  }
-  for (let sx = 8; sx < 28; sx += 12) p('#243338', sx, 2, 1, 28);
-  for (let m = 0; m < 4; m++) {
-    p(r() < 0.5 ? '#526e73' : '#26363b', 4 + Math.floor(r() * 24), 4 + Math.floor(r() * 24), 2, 1);
+  // Direct 1-tile vertical neoclassical terrace wall segment: draw full seamless 6.3 wall_vert_0..2!
+  if (!openN && !openS && openW && openE && vImg) {
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(vImg, left, top);
+    return;
   }
 
-  // 8px Segmented Cream-Ivory Marble Parapet Coping + Mint-Teal Inner Accent
+  // Thick corners / L-junctions: sculpted 6.3 slate-teal parapet deck + cream coping on exposed edges
+  if (!drawWheelTerraceDeck(ctx, left, top, 32, 32, gx, gy)) {
+    const r = whRng(whHash(gx, gy, 823));
+    p('#2d3f44', 0, 0, 32, 32);
+    p('#3b5156', 2, 2, 28, 28);
+    for (let sy = 4; sy < 28; sy += 12) {
+      p('#243338', 2, sy, 28, 1);
+      p('#4c676b', 2, sy + 1, 28, 1);
+    }
+    for (let sx = 8; sx < 28; sx += 12) p('#243338', sx, 2, 1, 28);
+    for (let m = 0; m < 4; m++) {
+      p(r() < 0.5 ? '#526e73' : '#26363b', 4 + Math.floor(r() * 24), 4 + Math.floor(r() * 24), 2, 1);
+    }
+  }
+
   if (openN) {
     p('#1b2328', 0, 0, 32, 1); p('#f5ead0', 0, 1, 32, 2); p('#cdc3ab', 0, 2, 32, 1); p('#438d81', 0, 3, 32, 1);
     for (let j = 8; j < 32; j += 8) p('#918d80', j, 1, 1, 2);
@@ -400,67 +460,20 @@ function drawWheelWallRoofBitmask(ctx, gx, gy, edges) {
 
 // =========================================================================
 // 3. HERO 3-TILE "Wheel of KISEKI" WROUGHT-IRON ARCH GATE & WHITE MARBLE STEPS
-//    (98x81 pure 1x + Pixel-Exact Open/Closed Emerald Wrought-Iron Double Gate!)
+//    (Pixel-Locked Closed/Open Pair: kiseki_gate_arch / _open, 101x96, outerDiffs=0!)
 // =========================================================================
 function drawWheelGateArch(ctx, doorGx, doorGy, open) {
-  const left = (doorGx - 1) * 32; // lx=6
-  const top = doorGy * 32;        // ly=11
-  const img = whForgeImg('kiseki_gate_arch');
+  const left = (doorGx - 1) * 32; // lx=8
+  const top = doorGy * 32;        // ly=14
+  const img = whForgeImg(open ? 'kiseki_gate_arch_open' : 'kiseki_gate_arch') || whForgeImg('kiseki_gate_arch');
   if (img) {
-    const dx = Math.round(left + (96 - img.naturalWidth) / 2); // left - 1
-    const dy = Math.round(top + 32 - img.naturalHeight);       // top - 49
-    const p = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(dx + x, dy + y, w, h); };
-
-    // Seamless cream-marble stairway landing bridging the 60px walkway cleanly across the archway span (x=18..79, y=48..66)
-    p('#dfd7c5', 19, 49, 60, 17);
-    p('#a89e8c', 19, 55, 60, 1);
-    p('#ede6d5', 19, 56, 60, 1);
-    p('#a89e8c', 33, 49, 1, 7);
-    p('#a89e8c', 63, 49, 1, 7);
-    p('#a89e8c', 48, 56, 1, 10);
-    // Subtle mint-teal inner curb continuation
-    p('#4ca190', 17, 49, 2, 16);
-    p('#4ca190', 79, 49, 2, 16);
-
+    const dx = Math.round(left + (96 - img.naturalWidth) / 2); // left - 2
+    const dy = Math.round(top + 32 - img.naturalHeight);       // top - 64
     ctx.drawImage(img, dx, dy);
 
-    // Subtle warm lantern glow under the two tiny green hanging arch lamps (x=34 & x=64, y=20)
-    drawWheelWarmGlow(ctx, dx + 34, dy + 22, 13, 'rgba(255, 240, 170, 0.22)', 'rgba(255, 218, 120, 0.07)');
-    drawWheelWarmGlow(ctx, dx + 64, dy + 22, 13, 'rgba(255, 240, 170, 0.22)', 'rgba(255, 218, 120, 0.07)');
-
-    if (!open) {
-      // CLOSED: Ornate dark-emerald-teal wrought-iron & gold amusement-park double gate (x=17..80, y=49..67)
-      // spanning pixel-exact between the twin marble pillars right across the top of the white stone stairs!
-      p('rgba(20, 26, 30, 0.34)', 17, 67, 64, 3);
-      // Top & bottom wrought-iron crossrails
-      p('#0c2926', 17, 50, 64, 3);
-      p('#267c73', 17, 51, 64, 1);
-      p('#0c2926', 17, 63, 64, 4);
-      p('#1d6a64', 17, 64, 64, 2);
-      p('#60afa0', 17, 64, 64, 1);
-      // Crisp spear-tipped vertical wrought-iron pickets
-      for (let bx = 20; bx <= 76; bx += 4) {
-        p('#0c2926', bx, 47, 3, 19);
-        p('#1d6a64', bx + 1, 49, 1, 15);
-        p('#d9b85c', bx + 1, 47, 1, 2); // golden spear finials!
-      }
-      // Center double-gate meeting stiles & golden Kiseki star medallion clasp
-      p('#0c2926', 46, 47, 6, 20);
-      p('#267c73', 47, 48, 4, 18);
-      p('#0c2926', 49, 48, 1, 18);
-      p('#0c2926', 44, 54, 10, 8);
-      p('#d9b85c', 45, 55, 8, 6);
-      p('#fff0a8', 46, 56, 6, 2);
-      p('#1d6a64', 47, 57, 4, 2);
-    } else {
-      // OPEN: Folded emerald wrought-iron gate leaves tucked cleanly inside left & right marble pillars (5px each)
-      for (const gx of [15, 78]) {
-        p('#0c2926', gx, 48, 5, 19);
-        p('#267c73', gx + 1, 49, 3, 17);
-        p('#60afa0', gx + 1, 50, 1, 15);
-        p('#d9b85c', gx + 2, 48, 1, 2);
-      }
-    }
+    // 16-bit Bayer warm lantern glow under the two tiny emerald hanging arch lamps
+    drawWheelWarmGlow(ctx, dx + 36, dy + 22, 13, 'rgba(255, 240, 170, 0.22)', 'rgba(255, 218, 120, 0.07)');
+    drawWheelWarmGlow(ctx, dx + 65, dy + 22, 13, 'rgba(255, 240, 170, 0.22)', 'rgba(255, 218, 120, 0.07)');
     return;
   }
 
@@ -473,7 +486,21 @@ function drawWheelGateArch(ctx, doorGx, doorGy, open) {
 
 // =========================================================================
 // 4. ALL 13 PURE-1X WHEEL OF KISEKI LANDMARK & PLAZA PROPS
+//    (Pixel-Measured 2-Tier Multi-Segment Grounded Contact Shadows!)
 // =========================================================================
+function drawWheelFootShadows(ctx, dx, baseY, segments, alpha = 0.30) {
+  ctx.save();
+  for (const [s0, s1] of segments) {
+    const sw = Math.max(2, s1 - s0 + 1);
+    const sx = Math.round(dx + s0);
+    ctx.fillStyle = `rgba(22, 28, 34, ${(alpha * 0.55).toFixed(2)})`;
+    ctx.fillRect(sx - 1, baseY - 1, sw + 2, 4);
+    ctx.fillStyle = `rgba(18, 23, 28, ${alpha.toFixed(2)})`;
+    ctx.fillRect(sx, baseY, sw, 2);
+  }
+  ctx.restore();
+}
+
 function drawWheelProp(ctx, kind, gx, gy, span = 1, dxExtra = 0) {
   const ox = gx * 32;
   const oy = gy * 32;
@@ -481,19 +508,19 @@ function drawWheelProp(ctx, kind, gx, gy, span = 1, dxExtra = 0) {
   const p = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(ox + x, oy + y, w, h); };
 
   const MAP = {
-    'wheel-monument':       { key: 'wheel_monument',       baseOff: 31, dxOff: 0,  shadow: { rx: 52, ry: 8 }, wheelGlow: true },
-    'ticket-kiosk':         { key: 'ticket_kiosk',         baseOff: 30, dxOff: 2,  shadow: { rx: 28, ry: 4 } },
-    'luna-gondola-display': { key: 'luna_gondola_display', baseOff: 30, dxOff: -2, shadow: { rx: 25, ry: 4 } },
-    'deck-railing-seg':     { key: 'deck_railing_seg',     baseOff: 29, dxOff: 0,  shadow: { rx: 36, ry: 3 } },
-    'mascot-photo-board':   { key: 'mascot_photo_board',   baseOff: 31, dxOff: 1,  shadow: { rx: 28, ry: 4 } },
-    'park-lantern-tree':    { key: 'park_lantern_tree',    baseOff: 30, dxOff: 0,  shadow: { rx: 22, ry: 5 }, treeGlow: true },
-    'tulip-flowerbed':      { key: 'tulip_flowerbed',      baseOff: 30, dxOff: 0,  shadow: { rx: 34, ry: 4 } },
-    'control-console':      { key: 'control_console',      baseOff: 25, dxOff: -1, shadow: { rx: 16, ry: 4 } },
-    'boarding-turnstile':   { key: 'boarding_turnstile',   baseOff: 30, dxOff: 4,  shadow: { rx: 14, ry: 3 } },
-    'plaza-bench':          { key: 'plaza_bench',          baseOff: 28, dxOff: 0,  shadow: { rx: 28, ry: 3 } },
-    'plaza-lamp':           { key: 'plaza_lamp',           baseOff: 30, dxOff: 0,  shadow: { rx: 9,  ry: 3 }, lampGlow: true },
-    'balloon-cart':         { key: 'balloon_cart',         baseOff: 30, dxOff: 2,  shadow: { rx: 14, ry: 3 } },
-    'gondola-sign-post':    { key: 'gondola_sign_post',    baseOff: 30, dxOff: -3, shadow: { rx: 12, ry: 3 } },
+    'wheel-monument':       { key: 'wheel_monument',       baseOff: 31, dxOff: 0,  foot: [[20, 39], [54, 69], [83, 102]], wheelGlow: true },
+    'ticket-kiosk':         { key: 'ticket_kiosk',         baseOff: 30, dxOff: 2,  foot: [[1, 59]] },
+    'luna-gondola-display': { key: 'luna_gondola_display', baseOff: 30, dxOff: -2, foot: [[3, 40]] },
+    'deck-railing-seg':     { key: 'deck_railing_seg',     baseOff: 29, dxOff: 0,  foot: [[0, 82]] },
+    'mascot-photo-board':   { key: 'mascot_photo_board',   baseOff: 31, dxOff: 1,  foot: [[5, 17], [51, 63]] },
+    'park-lantern-tree':    { key: 'park_lantern_tree',    baseOff: 30, dxOff: 0,  foot: [[18, 42]], treeGlow: true },
+    'tulip-flowerbed':      { key: 'tulip_flowerbed',      baseOff: 30, dxOff: 0,  foot: [[0, 84]] },
+    'control-console':      { key: 'control_console',      baseOff: 27, dxOff: -1, foot: [[1, 36]] },
+    'boarding-turnstile':   { key: 'boarding_turnstile',   baseOff: 30, dxOff: 2,  foot: [[17, 38]] },
+    'plaza-bench':          { key: 'plaza_bench',          baseOff: 28, dxOff: 0,  foot: [[1, 6], [48, 53]] },
+    'plaza-lamp':           { key: 'plaza_lamp',           baseOff: 30, dxOff: 0,  foot: [[2, 16]], lampGlow: true },
+    'balloon-cart':         { key: 'balloon_cart',         baseOff: 30, dxOff: 2,  foot: [[6, 19]] },
+    'gondola-sign-post':    { key: 'gondola_sign_post',    baseOff: 30, dxOff: -3, foot: [[6, 30]] },
   };
 
   const spec = MAP[kind];
@@ -504,19 +531,19 @@ function drawWheelProp(ctx, kind, gx, gy, span = 1, dxExtra = 0) {
     const dy = Math.round(oy + spec.baseOff - img.naturalHeight);
     const shCx = ox + wPx / 2 + (spec.dxOff || 0) + dxExtra;
 
-    if (spec.shadow) {
-      drawWheelShadowEllipse(ctx, shCx, oy + 29, spec.shadow.rx, spec.shadow.ry, kind === 'wheel-monument' ? 0.30 : 0.24);
+    if (spec.foot) {
+      drawWheelFootShadows(ctx, dx, oy + spec.baseOff, spec.foot, kind === 'wheel-monument' ? 0.34 : 0.28);
     }
     if (spec.wheelGlow) {
-      // Soft luminous sky-gold aura behind the central 4-mascot Wheel of KISEKI hub
-      drawWheelWarmGlow(ctx, shCx, dy + 44, 48, 'rgba(180, 232, 255, 0.18)', 'rgba(255, 224, 150, 0.07)');
+      drawWheelWarmGlow(ctx, shCx, dy + 46, 50, 'rgba(180, 232, 255, 0.18)', 'rgba(255, 224, 150, 0.07)');
     }
     if (spec.lampGlow) {
       drawWheelWarmGlow(ctx, shCx, dy + 11, 22, 'rgba(255, 240, 175, 0.32)', 'rgba(255, 215, 115, 0.10)');
     }
     if (spec.treeGlow) {
-      drawWheelWarmGlow(ctx, dx + 22, dy + 30, 11, 'rgba(255, 226, 130, 0.24)', 'rgba(255, 200, 90, 0.06)');
-      drawWheelWarmGlow(ctx, dx + 38, dy + 34, 11, 'rgba(255, 226, 130, 0.24)', 'rgba(255, 200, 90, 0.06)');
+      drawWheelWarmGlow(ctx, dx + 38, dy + 19, 10, 'rgba(255, 226, 130, 0.24)', 'rgba(255, 200, 90, 0.06)');
+      drawWheelWarmGlow(ctx, dx + 14, dy + 28, 10, 'rgba(255, 226, 130, 0.24)', 'rgba(255, 200, 90, 0.06)');
+      drawWheelWarmGlow(ctx, dx + 45, dy + 35, 10, 'rgba(255, 226, 130, 0.24)', 'rgba(255, 200, 90, 0.06)');
     }
 
     ctx.drawImage(img, dx, dy);
@@ -599,10 +626,10 @@ function drawWheelPlazaFacility(ctx, wheel, doorsOpen = false) {
   for (const prop of props) {
     let dxExtra = 0;
     const lx = prop.x - wx;
-    if (prop.kind === 'deck-railing-seg') dxExtra = (lx < 9) ? -2 : 2;
+    if (prop.kind === 'deck-railing-seg') dxExtra = (lx < 9) ? -6 : 6;
     if (prop.kind === 'plaza-bench') dxExtra = (lx < 9) ? -2 : 2;
     if (prop.kind === 'park-lantern-tree') dxExtra = (lx < 9) ? -2 : 2;
-    if (prop.kind === 'tulip-flowerbed') dxExtra = (lx < 9) ? 2 : -2;
+    if (prop.kind === 'tulip-flowerbed') dxExtra = (prop.y - wy === 11) ? 12 : ((lx < 9) ? 2 : -2);
     renderQueue.push({ sortY: prop.y, order: 1, draw: () => drawWheelProp(ctx, prop.kind, prop.x, prop.y, prop.span, dxExtra) });
   }
   renderQueue.push({
