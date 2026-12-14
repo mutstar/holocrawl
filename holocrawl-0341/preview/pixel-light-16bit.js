@@ -468,6 +468,7 @@ const HoloPixelLight = (() => {
     const tileSize = opts.tileSize || 32;
     const wallLightGain = opts.wallLightGain !== undefined ? opts.wallLightGain : 0.6;
     const maxAdd = opts.maxAdd !== undefined ? opts.maxAdd : 1.75;
+    const interiorRects = opts.interiorRects || null;
 
     // Precompute directional spotlight cones
     const spots = (opts.spotlights || []).map(s => {
@@ -526,6 +527,15 @@ const HoloPixelLight = (() => {
           const tx = Math.floor(x / tileSize);
           if (tx < 0 || tx >= tileCols || ty < 0 || ty >= tileRows) continue;
           maskVal = tileMask[rowOff + tx];
+          if (interiorRects && maskVal === 1) {
+            for (let ri = 0; ri < interiorRects.length; ri++) {
+              const rc = interiorRects[ri];
+              if (x >= rc.x0 && x < rc.x1 && y >= rc.y0 && y < rc.y1) {
+                maskVal = 2;
+                break;
+              }
+            }
+          }
           if (maskVal === 0) continue;
         }
 

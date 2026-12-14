@@ -424,11 +424,12 @@
               "references/crop_thruster.png"
             ]
           },
-          "fresh_only_count": 6
+          "fresh_only_count": 6,
+          "status": "done_63_pushed_162f166c"
         },
         {
           "zone": "dev-dcss01",
-          "forge_count": 15,
+          "forge_count": 22,
           "standalone_count": 0,
           "ref_map": {
             "choberiba_livehouse": [
@@ -453,7 +454,8 @@
               "references/crop_signal_aframe.png"
             ]
           },
-          "fresh_only_count": 8
+          "fresh_only_count": 8,
+          "status": "done_63_v2_pending_review"
         }
       ]
     },
