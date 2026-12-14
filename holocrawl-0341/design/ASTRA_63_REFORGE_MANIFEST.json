@@ -60,7 +60,12 @@
     },
     "wheel-dcss01": {
       "sprites": 21,
-      "status": "DONE_6.3_FULL_HWALL_VWALL_LOCKED_KISEKI_FERRIS_PROPS"
+      "status": "DONE_6.3_FULL_HWALL_VWALL_LOCKED_KISEKI_FERRIS_PROPS",
+      "commit": "d8c587aa"
+    },
+    "market-dcss01": {
+      "sprites": 22,
+      "status": "DONE_6.3_FULL_HWALL_VWALL_LOCKED_CARNIVAL_ARCH_SSRB_DOME_PROPS"
     }
   },
   "waves": [

@@ -1,10 +1,11 @@
-// Gen 5 NePoLaBo Mart (5기생 네포라보 마트 · HOLOLIVE GEN 5) — Authentic hololive DREAMS 16-Bit Renderer
+// Gen 5 NePoLaBo Mart (5기생 네포라보 마트 · HOLOLIVE GEN 5) — Authentic hololive DREAMS gpt-6.3-astra 16-Bit Renderer
 // Faithfully modeled after real hololive DREAMS (Harmony Garden) 「ねぽらぼマート」 official screenshots:
-// - 15 untouched pure-1x Astra 16-bit sprites (32 colors, zero non-integer scaling)
+// - 22 untouched pure-1x gpt-6.3-astra 16-bit sprites (<=32 colors, zero semi-transparent edges, zero non-integer scaling):
+//   6 seamless walls (wall_face_0..2, wall_vert_0..2) + pixel-locked closed/open carnival entrance arch (114x97, outerDiffs=0)
+//   + 14 landmark, mascot & Gen 5 merch props with pixel-measured 2-tier multi-segment grounded contact shadows
 // - Asymmetric 20x15 bazaar layout: West-Center Harmony Garden Lawn + Circular Red-and-Gold Carnival Stage Deck
 //   with cute brown paw-print stepping stones + East Retail Goods Arcade warm checkered market stone paving
-// - Warm Biscuit-Cream Stone & SSRB Charcoal-Slate Bazaar Walls with Polka Crimson Trim (sampled from mart_entrance_arch.png!)
-// - Hero Centerpiece: Giant Sleeping SSRB Dome Shop (116x105) + Zahouin Paw Monument + White & Orange Nekko Statues
+// - Hero Centerpiece: Giant Sleeping SSRB Dome Shop (130x110) + Zahouin Paw Monument + White & Orange Nekko Statues
 //   + All 4 Gen 5 Member Merch Stations (Lamy Snow-Sake Chiller, Nene Beetle Shelf, Botan Ramen Stand, Polka Popcorn Cart)
 //   + Glowing Rainbow Penlight & 5th Gen Headband Rack + Wooden Sword Barrels + Checkout Counter + Crown Banner Lamps
 
@@ -18,8 +19,15 @@ const MK_ASSET_BASE = (() => {
 })();
 
 const MK_FORGE_FILES = {
-  ssrb_dome_shop: 'ssrb_dome_shop.png',
+  wall_face_0: 'wall_face_0.png',
+  wall_face_1: 'wall_face_1.png',
+  wall_face_2: 'wall_face_2.png',
+  wall_vert_0: 'wall_vert_0.png',
+  wall_vert_1: 'wall_vert_1.png',
+  wall_vert_2: 'wall_vert_2.png',
   mart_entrance_arch: 'mart_entrance_arch.png',
+  mart_entrance_arch_open: 'mart_entrance_arch_open.png',
+  ssrb_dome_shop: 'ssrb_dome_shop.png',
   zahouin_paw_statue: 'zahouin_paw_statue.png',
   nekko_white: 'nekko_white.png',
   nekko_orange: 'nekko_orange.png',
@@ -79,7 +87,7 @@ if (MK_USE_FORGE && typeof Image !== 'undefined') {
       mkDebugState.failed.push(key);
       onOne();
     };
-    img.src = MK_ASSET_BASE + file + '?v=1';
+    img.src = MK_ASSET_BASE + file + '?v=2';
   }
 }
 
@@ -242,15 +250,15 @@ function getMarketBazaarOverlayCanvas() {
       p('#ece1cc', x0, sy + 1, ww, 1);
     }
   };
-  // Main vertical sunny bazaar avenue from South Arch (lx=6..8 -> x=212..268, w=56) up to circular SSRB stage (y=224..480)
-  drawWalkwayRect(212, 232, 56, 248);
+  // Main vertical sunny bazaar avenue from South Arch (lx=6..8 -> x=206..274, w=68) aligned pixel-exact to arch pillar aperture!
+  drawWalkwayRect(206, 232, 68, 248);
   // Crisp sunny-gold & terracotta walkway curbs (straight from official-park03.png foreground!)
   for (let y = 232; y < 480; y++) {
     const seg = ((y >> 4) & 1) ? '#e8c47a' : '#d68c65';
-    p('#594c42', 208, y, 1, 1);
-    p(seg, 209, y, 3, 1);
-    p(seg, 268, y, 3, 1);
-    p('#594c42', 271, y, 1, 1);
+    p('#594c42', 202, y, 1, 1);
+    p(seg, 203, y, 3, 1);
+    p(seg, 274, y, 3, 1);
+    p('#594c42', 277, y, 1, 1);
   }
   // Horizontal connecting plaza strip linking SSRB Dome Front & Polka Cart across to the East Goods Arcade (y=234..262, x=126..382)
   drawWalkwayRect(126, 234, 256, 28);
@@ -262,7 +270,7 @@ function getMarketBazaarOverlayCanvas() {
   }
   for (let x = 124; x < 382; x++) {
     const seg = ((x >> 4) & 1) ? '#e8c47a' : '#d68c65';
-    if (x < 208 || x > 271) {
+    if (x < 202 || x > 277) {
       p('#594c42', x, 231, 1, 1);
       p(seg, x, 232, 1, 2);
       p(seg, x, 262, 1, 2);
@@ -337,8 +345,46 @@ function getMarketBazaarOverlayCanvas() {
 
 // =========================================================================
 // 2. 16-BIT NEPOLABO CARNIVAL BAZAAR STONE & CHARCOAL-SLATE WALLS
-//    (Sampled directly from mart_entrance_arch.png: #e8cea8 cream stone + #bd3d40 crimson trim + #4e484d charcoal roof!)
+//    (Astra 6.3 Seamless wall_face_0..2 & wall_vert_0..2 + Code Fallback)
 // =========================================================================
+const MK_HORIZ_DECK_CACHE = [];
+function getMarketHorizDeckStrip(variantIdx) {
+  const idx = ((variantIdx % 3) + 3) % 3;
+  if (MK_HORIZ_DECK_CACHE[idx]) return MK_HORIZ_DECK_CACHE[idx];
+  const vImg = mkForgeImg(`wall_vert_${idx}`);
+  if (!vImg) return null;
+  const c = document.createElement('canvas');
+  c.width = 32;
+  c.height = 22;
+  const ictx = c.getContext('2d');
+  ictx.imageSmoothingEnabled = false;
+  ictx.translate(0, 22);
+  ictx.rotate(-Math.PI / 2);
+  ictx.drawImage(vImg, 5, 0, 22, 32, 0, 0, 22, 32);
+  MK_HORIZ_DECK_CACHE[idx] = c;
+  return c;
+}
+
+function drawMarketParapetDeck(ctx, left, top, w, h, gx, gy) {
+  if (h <= 12) {
+    const hStrip = getMarketHorizDeckStrip(gx);
+    if (hStrip) {
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(hStrip, 0, 6, Math.min(32, w), h, left, top, Math.min(32, w), h);
+      return true;
+    }
+  } else {
+    const vImg = mkForgeImg(`wall_vert_${((gy % 3) + 3) % 3}`);
+    if (vImg) {
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(vImg, 5, 0, 22, Math.min(32, h), left, top, 22, Math.min(32, h));
+      if (w > 22) ctx.drawImage(vImg, 5, 0, Math.min(22, w - 22), Math.min(32, h), left + 22, top, Math.min(22, w - 22), Math.min(32, h));
+      return true;
+    }
+  }
+  return false;
+}
+
 function drawMarketWallFront(ctx, gx, gy, lx, ly, edges) {
   const left = gx * 32;
   const top = gy * 32;
@@ -346,26 +392,38 @@ function drawMarketWallFront(ctx, gx, gy, lx, ly, edges) {
   const openN = !edges || edges.openN !== false;
   const openW = Boolean(edges && edges.openW);
   const openE = Boolean(edges && edges.openE);
-  const r = mkRng(mkHash(gx, gy, 577));
 
-  // Top 10px: SSRB Charcoal-Slate Bazaar Parapet Deck + 8px Segmented Biscuit-Cream Coping
-  p('#352c33', 0, 0, 32, 10);
-  p('#4e484d', 0, 1, 32, 8);
-  for (let rx = 0; rx < 32; rx += 8) {
-    p('#5f5554', rx + 1, 2, 6, 6);
-    p('#262126', rx, 2, 1, 7);
+  // Top 10px: SSRB Charcoal-Slate Bazaar Parapet Deck (6.3 90-deg seamless roof cap + biscuit-cream coping)
+  if (!drawMarketParapetDeck(ctx, left, top, 32, 10, gx, gy)) {
+    p('#352c33', 0, 0, 32, 10);
+    p('#4e484d', 0, 1, 32, 8);
+    for (let rx = 0; rx < 32; rx += 8) {
+      p('#5f5554', rx + 1, 2, 6, 6);
+      p('#262126', rx, 2, 1, 7);
+    }
   }
   if (openN) {
     p('#1c1419', 0, 0, 32, 1);
     p('#fbe4be', 0, 1, 32, 2);
     p('#dcc09b', 0, 2, 32, 1);
-    p('#736c62', 0, 3, 32, 1);
+    p('#bd3d40', 0, 3, 32, 1);
     for (let j = 8; j < 32; j += 8) p('#8c7b6a', j, 1, 1, 2);
   }
-  if (openW) { p('#1c1419', 0, 0, 1, 10); p('#fbe4be', 1, 0, 2, 10); p('#736c62', 3, 0, 1, 10); }
-  if (openE) { p('#736c62', 28, 0, 1, 10); p('#fbe4be', 29, 0, 2, 10); p('#1c1419', 31, 0, 1, 10); }
+  if (openW) { p('#1c1419', 0, 0, 1, 10); p('#fbe4be', 1, 0, 2, 10); p('#bd3d40', 3, 0, 1, 10); }
+  if (openE) { p('#bd3d40', 28, 0, 1, 10); p('#fbe4be', 29, 0, 2, 10); p('#1c1419', 31, 0, 1, 10); }
 
-  // Polka Crimson-and-Cream Striped Carnival Cornice Molding (y=10..13)
+  // Bottom 22px (y=10..31): Astra 6.3 Seamless NePoLaBo Carnival Stone Wall (wall_face_0..2)
+  const faceImg = mkForgeImg(`wall_face_${((lx % 3) + 3) % 3}`);
+  if (faceImg) {
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(faceImg, left, top + 10);
+    if (openW) p('#141014', 0, 10, 1, 22);
+    if (openE) p('#141014', 31, 10, 1, 22);
+    return;
+  }
+
+  // Code fallback (?art=code)
+  const r = mkRng(mkHash(gx, gy, 577));
   p('#1c1419', 0, 10, 32, 1);
   for (let sx = 0; sx < 32; sx += 8) {
     const isRed = ((sx / 8) & 1) === 0;
@@ -373,8 +431,6 @@ function drawMarketWallFront(ctx, gx, gy, lx, ly, edges) {
     p(isRed ? '#d95759' : '#fbe4be', sx, 11, 8, 1);
     p(isRed ? '#8c2e37' : '#a5907e', sx, 13, 8, 1);
   }
-
-  // 2-Course Warm Biscuit-Cream Bazaar Stone Masonry (y=14..25)
   const blocks = ['#dcc09b', '#e8cea8', '#ccb08d', '#e0c59f'];
   const hiBlk = ['#f2dbb6', '#fbe4be', '#e6cca7', '#f5dfb9'];
   p('#736c62', 0, 14, 32, 12);
@@ -397,8 +453,6 @@ function drawMarketWallFront(ctx, gx, gy, lx, ly, edges) {
   for (let m = 0; m < 3; m++) {
     p(r() < 0.5 ? '#f5dfb9' : '#b59d82', 2 + Math.floor(r() * 28), 15 + Math.floor(r() * 9), 2, 1);
   }
-
-  // Grounded SSRB Dark Charcoal-Plum Bazaar Plinth (y=26..31)
   p('#262126', 0, 26, 32, 5);
   for (let sx = 0; sx < 32; sx += 16) {
     p('#4e484d', sx, 27, 15, 3);
@@ -407,7 +461,6 @@ function drawMarketWallFront(ctx, gx, gy, lx, ly, edges) {
     p('#1c1419', sx + 15, 27, 1, 3);
   }
   p('#141014', 0, 31, 32, 1);
-
   if (openW) p('#141014', 0, 10, 1, 22);
   if (openE) p('#141014', 31, 10, 1, 22);
 }
@@ -417,21 +470,30 @@ function drawMarketWallRoofBitmask(ctx, gx, gy, edges) {
   const top = gy * 32;
   const p = (c, x, y, ww, hh) => { ctx.fillStyle = c; ctx.fillRect(left + x, top + y, ww, hh); };
   const { openN, openS, openW, openE, diagNW, diagNE, diagSW, diagSE } = edges;
-  const r = mkRng(mkHash(gx, gy, 827));
+  const vImg = mkForgeImg(`wall_vert_${((gy % 3) + 3) % 3}`);
 
-  // SSRB Charcoal-Slate Bazaar Parapet Deck
-  p('#352c33', 0, 0, 32, 32);
-  p('#473a3c', 2, 2, 28, 28);
-  for (let sy = 4; sy < 28; sy += 12) {
-    p('#262126', 2, sy, 28, 1);
-    p('#5f5554', 2, sy + 1, 28, 1);
-  }
-  for (let sx = 8; sx < 28; sx += 12) p('#262126', sx, 2, 1, 28);
-  for (let m = 0; m < 4; m++) {
-    p(r() < 0.5 ? '#6b605f' : '#2e262c', 4 + Math.floor(r() * 24), 4 + Math.floor(r() * 24), 2, 1);
+  // Direct 1-tile vertical bazaar parapet wall: draw full seamless 6.3 wall_vert_0..2!
+  if (!openN && !openS && openW && openE && vImg) {
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(vImg, left, top);
+    return;
   }
 
-  // 8px Segmented Biscuit-Cream Parapet Coping + Crimson Inner Accent
+  // Thick corners / L-junctions: sculpted 6.3 charcoal-slate parapet deck + cream coping & crimson accent
+  if (!drawMarketParapetDeck(ctx, left, top, 32, 32, gx, gy)) {
+    const r = mkRng(mkHash(gx, gy, 827));
+    p('#352c33', 0, 0, 32, 32);
+    p('#473a3c', 2, 2, 28, 28);
+    for (let sy = 4; sy < 28; sy += 12) {
+      p('#262126', 2, sy, 28, 1);
+      p('#5f5554', 2, sy + 1, 28, 1);
+    }
+    for (let sx = 8; sx < 28; sx += 12) p('#262126', sx, 2, 1, 28);
+    for (let m = 0; m < 4; m++) {
+      p(r() < 0.5 ? '#6b605f' : '#2e262c', 4 + Math.floor(r() * 24), 4 + Math.floor(r() * 24), 2, 1);
+    }
+  }
+
   if (openN) {
     p('#1c1419', 0, 0, 32, 1); p('#fbe4be', 0, 1, 32, 2); p('#dcc09b', 0, 2, 32, 1); p('#bd3d40', 0, 3, 32, 1);
     for (let j = 8; j < 32; j += 8) p('#8c7b6a', j, 1, 1, 2);
@@ -455,85 +517,68 @@ function drawMarketWallRoofBitmask(ctx, gx, gy, edges) {
 }
 
 // =========================================================================
-// 3. HERO 3-TILE NEPOLABO MART CARNIVAL ENTRANCE ARCH (102x68 pure 1x)
-//    + Seamless Sunny Promenade Walkway & Pixel-Exact Open/Closed Bazaar Gate!
+// 3. HERO 3-TILE NEPOLABO MART CARNIVAL ENTRANCE ARCH (114x97 pure 1x)
+//    Pixel-Locked Closed/Open Pair (outerDiffs=0, centerA(open)=0, ZERO fake JS doors!)
 // =========================================================================
 function drawMarketEntranceArch(ctx, doorGx, doorGy, open) {
   const left = (doorGx - 1) * 32; // lx=6
   const top = doorGy * 32;        // ly=14
-  const img = mkForgeImg('mart_entrance_arch');
+  const img = mkForgeImg(open ? 'mart_entrance_arch_open' : 'mart_entrance_arch');
   if (img) {
-    const dx = Math.round(left + (96 - img.naturalWidth) / 2); // left - 3
-    const dy = Math.round(top + 32 - img.naturalHeight);       // top - 36
+    const dx = Math.round(left + (96 - img.naturalWidth) / 2); // left - 9 (x=183)
+    const dy = Math.round(top + 32 - img.naturalHeight);       // top - 65
     const p = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(dx + x, dy + y, w, h); };
 
-    // Seamless sunny-cream bazaar promenade stone threshold inside the exact 56px arch opening (x=23..78, y=37..67)
-    p('#dfd3bc', 23, 37, 56, 31);
-    for (let sy = 44; sy <= 64; sy += 10) {
-      p('#b0a18c', 23, sy, 56, 1);
-      p('#ece1cc', 23, sy + 1, 56, 1);
+    // Seamless mottled sunny-cream bazaar promenade stone threshold matching getMarketBazaarOverlayCanvas()!
+    for (let y = 65; y < 97; y++) {
+      const localY = 448 + (dy + y - top);
+      for (let x = 23; x < 91; x++) {
+        const localX = 183 + x;
+        const h = mkHash(localX >> 1, localY >> 1, 223);
+        p(['#dfd3bc', '#d8ccb5', '#e4d8c1', '#d2c5ae'][h & 3], x, y, 1, 1);
+      }
+      if ((localY - 232) % 12 === 0) {
+        p('#b0a18c', 23, y, 68, 1);
+      } else if ((localY - 232) % 12 === 1) {
+        p('#ece1cc', 23, y, 68, 1);
+      }
+      const seg = ((localY >> 4) & 1) ? '#e8c47a' : '#d68c65';
+      p(seg, 20, y, 3, 1);
+      p(seg, 91, y, 3, 1);
     }
-    p('#b0a18c', 41, 37, 1, 31);
-    p('#b0a18c', 60, 37, 1, 31);
-    p('#e8c47a', 23, 37, 2, 31);
-    p('#e8c47a', 77, 37, 2, 31);
 
     ctx.drawImage(img, dx, dy);
 
-    // Subtle warm lantern glow halos around left (x=29, y=37) & right (x=73, y=37) hanging globe lanterns
-    drawMarketWarmGlow(ctx, dx + 29, dy + 37, 13, 'rgba(255, 232, 150, 0.26)', 'rgba(255, 200, 95, 0.08)');
-    drawMarketWarmGlow(ctx, dx + 73, dy + 37, 13, 'rgba(255, 232, 150, 0.26)', 'rgba(255, 200, 95, 0.08)');
-
-    if (!open) {
-      // CLOSED: Crisp 16-bit crimson-and-cream striped bazaar shutter double-gate spanning x=23..78, y=41..66!
-      p('rgba(20, 14, 16, 0.36)', 23, 66, 56, 2);
-      // Top & bottom timber gate beams
-      p('#1c1419', 23, 41, 56, 4);
-      p('#8f5c38', 23, 42, 56, 2);
-      p('#c48958', 23, 42, 56, 1);
-      p('#1c1419', 23, 62, 56, 4);
-      p('#754a2b', 23, 63, 56, 2);
-      // Vertical carnival striped timber gate panels (red & cream)
-      for (let gx = 24; gx < 78; gx += 6) {
-        const isRed = ((gx - 24) / 6) % 2 === 0;
-        const sw = Math.min(6, 78 - gx);
-        p(isRed ? '#bd3d40' : '#e8cea8', gx, 45, sw, 17);
-        p(isRed ? '#d95759' : '#fbe4be', gx, 45, Math.max(1, sw - 2), 17);
-        p('#262126', gx + sw - 1, 45, 1, 17);
-      }
-      // Mid iron crossbar + center double-door seam + golden paw padlock
-      p('#1c1419', 23, 52, 56, 3);
-      p('#4e484d', 23, 53, 56, 1);
-      p('#1c1419', 49, 41, 4, 25);
-      p('#e8c45a', 47, 50, 8, 7);
-      p('#1c1419', 47, 50, 8, 1);
-      p('#1c1419', 47, 56, 8, 1);
-      p('#1c1419', 47, 50, 1, 7);
-      p('#1c1419', 54, 50, 1, 7);
-      p('#d97d8a', 49, 52, 4, 3); // cute pink paw emblem clasp!
-    } else {
-      // OPEN: Folded crimson-and-timber bazaar doors tucked cleanly 5px inside left & right stone pillars!
-      for (const fx of [22, 74]) {
-        p('#1c1419', fx, 42, 5, 24);
-        p('#bd3d40', fx + 1, 43, 3, 22);
-        p('#e8cea8', fx + 2, 44, 1, 20);
-        p('#8f5c38', fx + 1, 43, 3, 2);
-        p('#8f5c38', fx + 1, 63, 3, 2);
-      }
-    }
+    // Subtle 16-bit Bayer warm lantern glow halos centered pixel-exact on left (26,44) & right (84,44) hanging globe lanterns
+    drawMarketWarmGlow(ctx, dx + 26, dy + 44, 14, 'rgba(255, 232, 150, 0.28)', 'rgba(255, 200, 95, 0.09)');
+    drawMarketWarmGlow(ctx, dx + 84, dy + 44, 14, 'rgba(255, 232, 150, 0.28)', 'rgba(255, 200, 95, 0.09)');
     return;
   }
 
   // Minimal clean code fallback (?art=code)
   const p = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(left + x, top + y, w, h); };
   p('#bd3d40', 6, -12, 84, 16);
-  p('#dfd3bc', 20, 4, 56, 28);
-  if (!open) p('#8f5c38', 22, 10, 52, 18);
+  p('#dfd3bc', 14, 4, 68, 28);
+  if (!open) p('#8f5c38', 16, 10, 64, 18);
 }
 
 // =========================================================================
 // 4. ALL 14 PURE-1X NEPOLABO MART LANDMARK, MASCOT & MERCH PROPS
+//    (Pixel-Measured 2-Tier Multi-Segment Grounded Contact Shadows!)
 // =========================================================================
+function drawMarketFootShadows(ctx, dx, baseY, segments) {
+  ctx.save();
+  for (const [s0, s1] of segments) {
+    const sw = Math.max(2, s1 - s0 + 1);
+    const sx = Math.round(dx + s0);
+    ctx.fillStyle = 'rgba(18, 16, 20, 0.20)';
+    ctx.fillRect(sx - 1, baseY - 1, sw + 2, 4);
+    ctx.fillStyle = 'rgba(14, 12, 16, 0.36)';
+    ctx.fillRect(sx, baseY, sw, 2);
+  }
+  ctx.restore();
+}
+
 function drawMarketProp(ctx, kind, gx, gy, span = 1, dxExtra = 0) {
   const ox = gx * 32;
   const oy = gy * 32;
@@ -541,20 +586,20 @@ function drawMarketProp(ctx, kind, gx, gy, span = 1, dxExtra = 0) {
   const p = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(ox + x, oy + y, w, h); };
 
   const MAP = {
-    'ssrb-dome-shop':        { key: 'ssrb_dome_shop',        baseOff: 31, dxOff: 0,  shadow: { rx: 56, ry: 8 }, domeGlow: true },
-    'zahouin-paw-statue':    { key: 'zahouin_paw_statue',    baseOff: 30, dxOff: -2, shadow: { rx: 20, ry: 5 } },
-    'nekko-white':           { key: 'nekko_white',           baseOff: 30, dxOff: -6, shadow: { rx: 16, ry: 4 }, cyanGlow: true },
-    'nekko-orange':          { key: 'nekko_orange',          baseOff: 30, dxOff: 4,  shadow: { rx: 16, ry: 4 }, yellowGlow: true },
-    'penlight-happi-rack':   { key: 'penlight_happi_rack',   baseOff: 30, dxOff: 0,  shadow: { rx: 30, ry: 4 }, rainbowGlow: true },
-    'nene-beetle-shelf':     { key: 'nene_beetle_shelf',     baseOff: 30, dxOff: 0,  shadow: { rx: 26, ry: 4 } },
-    'lamy-sake-chiller':     { key: 'lamy_sake_chiller',     baseOff: 30, dxOff: 0,  shadow: { rx: 28, ry: 4 }, iceGlow: true },
-    'botan-ramen-stand':     { key: 'botan_ramen_stand',     baseOff: 30, dxOff: 0,  shadow: { rx: 30, ry: 4 } },
-    'polka-popcorn-cart':    { key: 'polka_popcorn_cart',    baseOff: 30, dxOff: -6, shadow: { rx: 28, ry: 5 } },
-    'wooden-sword-barrel':   { key: 'wooden_sword_barrel',   baseOff: 28, dxOff: 5,  shadow: { rx: 13, ry: 4 } },
-    'mart-checkout-counter': { key: 'mart_checkout_counter', baseOff: 30, dxOff: 0,  shadow: { rx: 28, ry: 4 } },
-    'crown-banner-lamp':     { key: 'crown_banner_lamp',     baseOff: 30, dxOff: 0,  shadow: { rx: 9,  ry: 3 }, lampGlow: true },
-    'mart-park-bench':       { key: 'mart_park_bench',       baseOff: 28, dxOff: 0,  shadow: { rx: 29, ry: 3 } },
-    'mart-park-tree':        { key: 'mart_park_tree',        baseOff: 30, dxOff: 0,  shadow: { rx: 24, ry: 5 } },
+    'ssrb-dome-shop':        { key: 'ssrb_dome_shop',        baseOff: 31, dxOff: 0,  foot: [[3, 126]],            domeGlow: true },
+    'zahouin-paw-statue':    { key: 'zahouin_paw_statue',    baseOff: 30, dxOff: -2, foot: [[2, 31]] },
+    'nekko-white':           { key: 'nekko_white',           baseOff: 30, dxOff: -6, foot: [[10, 32]],            cyanGlow: true },
+    'nekko-orange':          { key: 'nekko_orange',          baseOff: 30, dxOff: 6,  foot: [[12, 18], [23, 29]],  yellowGlow: true },
+    'penlight-happi-rack':   { key: 'penlight_happi_rack',   baseOff: 30, dxOff: 0,  foot: [[0, 62]],             rainbowGlow: true },
+    'nene-beetle-shelf':     { key: 'nene_beetle_shelf',     baseOff: 30, dxOff: 0,  foot: [[0, 64]] },
+    'lamy-sake-chiller':     { key: 'lamy_sake_chiller',     baseOff: 30, dxOff: 0,  foot: [[3, 59]],             iceGlow: true },
+    'botan-ramen-stand':     { key: 'botan_ramen_stand',     baseOff: 30, dxOff: 0,  foot: [[3, 59], [62, 73]] },
+    'polka-popcorn-cart':    { key: 'polka_popcorn_cart',    baseOff: 30, dxOff: -4, foot: [[4, 16], [38, 50]] },
+    'wooden-sword-barrel':   { key: 'wooden_sword_barrel',   baseOff: 29, dxOff: 4,  foot: [[2, 23]] },
+    'mart-checkout-counter': { key: 'mart_checkout_counter', baseOff: 30, dxOff: 0,  foot: [[0, 8], [54, 62]] },
+    'crown-banner-lamp':     { key: 'crown_banner_lamp',     baseOff: 30, dxOff: 2,  foot: [[1, 12]],             lampGlow: true },
+    'mart-park-bench':       { key: 'mart_park_bench',       baseOff: 29, dxOff: 0,  foot: [[2, 12], [57, 67]] },
+    'mart-park-tree':        { key: 'mart_park_tree',        baseOff: 30, dxOff: 0,  foot: [[13, 55]] },
   };
 
   const spec = MAP[kind];
@@ -565,26 +610,28 @@ function drawMarketProp(ctx, kind, gx, gy, span = 1, dxExtra = 0) {
     const dy = Math.round(oy + spec.baseOff - img.naturalHeight);
     const shCx = ox + wPx / 2 + (spec.dxOff || 0) + dxExtra;
 
-    if (spec.shadow) {
-      drawMarketShadowEllipse(ctx, shCx, oy + 29, spec.shadow.rx, spec.shadow.ry, kind === 'ssrb-dome-shop' ? 0.34 : 0.25);
+    if (spec.foot) {
+      drawMarketFootShadows(ctx, dx, oy + spec.baseOff, spec.foot);
     }
     if (spec.domeGlow) {
-      drawMarketWarmGlow(ctx, shCx, dy + 72, 42, 'rgba(255, 232, 165, 0.22)', 'rgba(255, 204, 120, 0.07)');
+      drawMarketWarmGlow(ctx, shCx, dy + 76, 44, 'rgba(255, 232, 165, 0.22)', 'rgba(255, 204, 120, 0.07)');
     }
     if (spec.lampGlow) {
-      drawMarketWarmGlow(ctx, shCx - 3, dy + 10, 22, 'rgba(255, 238, 170, 0.32)', 'rgba(255, 210, 110, 0.10)');
+      drawMarketWarmGlow(ctx, dx + 6, dy + 10, 22, 'rgba(255, 238, 170, 0.32)', 'rgba(255, 210, 110, 0.10)');
     }
     if (spec.iceGlow) {
-      drawMarketWarmGlow(ctx, shCx, dy + 42, 28, 'rgba(135, 218, 255, 0.22)', 'rgba(95, 185, 255, 0.06)');
+      drawMarketWarmGlow(ctx, shCx, dy + 46, 28, 'rgba(135, 218, 255, 0.22)', 'rgba(95, 185, 255, 0.06)');
     }
     if (spec.rainbowGlow) {
       drawMarketWarmGlow(ctx, shCx, dy + 24, 28, 'rgba(255, 232, 150, 0.18)', 'rgba(155, 225, 255, 0.06)');
     }
     if (spec.cyanGlow) {
-      drawMarketWarmGlow(ctx, dx + img.naturalWidth - 6, dy + 26, 13, 'rgba(120, 235, 255, 0.26)', 'rgba(90, 210, 255, 0.06)');
+      drawMarketWarmGlow(ctx, dx + 8, dy + 24, 12, 'rgba(120, 235, 255, 0.24)', 'rgba(90, 210, 255, 0.06)');
+      drawMarketWarmGlow(ctx, dx + 34, dy + 22, 12, 'rgba(120, 235, 255, 0.24)', 'rgba(90, 210, 255, 0.06)');
     }
     if (spec.yellowGlow) {
-      drawMarketWarmGlow(ctx, dx + img.naturalWidth - 5, dy + 22, 13, 'rgba(255, 236, 115, 0.26)', 'rgba(255, 210, 80, 0.06)');
+      drawMarketWarmGlow(ctx, dx + 4, dy + 19, 12, 'rgba(255, 236, 115, 0.24)', 'rgba(255, 210, 80, 0.06)');
+      drawMarketWarmGlow(ctx, dx + 37, dy + 18, 12, 'rgba(255, 236, 115, 0.24)', 'rgba(255, 210, 80, 0.06)');
     }
 
     ctx.drawImage(img, dx, dy);
@@ -669,9 +716,9 @@ function drawNepolaboMartFacility(ctx, market, doorsOpen = false) {
   for (const prop of props) {
     let dxExtra = 0;
     const lx = prop.x - mx;
-    if (prop.kind === 'mart-park-tree') dxExtra = (lx > 10) ? -4 : 0;
+    if (prop.kind === 'mart-park-tree') dxExtra = (lx > 10) ? 6 : 6;
     if (prop.kind === 'wooden-sword-barrel') dxExtra = (lx > 10) ? 0 : 2;
-    if (prop.kind === 'mart-park-bench') dxExtra = (lx < 7) ? 2 : 0;
+    if (prop.kind === 'mart-park-bench') dxExtra = 4;
     renderQueue.push({ sortY: prop.y, order: 1, draw: () => drawMarketProp(ctx, prop.kind, prop.x, prop.y, prop.span, dxExtra) });
   }
   renderQueue.push({

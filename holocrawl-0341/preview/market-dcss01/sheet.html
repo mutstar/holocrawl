@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,">
-<title>5기생 네포라보 마트 (NePoLaBo Mart) · 홀로도리 원작 고증 Astra 도트 시트</title>
+<title>5기생 네포라보 마트 (NePoLaBo Mart) · 홀로도리 원작 고증 gpt-6.3-astra 도트 시트 (22종)</title>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: #10151b; color: #e8f0f4; font: 14px/1.5 system-ui, sans-serif; padding: 20px; }
@@ -20,12 +20,17 @@
 </style>
 <main>
   <header>
-    <h1>5기생 네포라보 마트 (NePoLaBo Mart) · Astra 순수 1× 도트 시트 (15종)</h1>
+    <h1>5기생 네포라보 마트 (NePoLaBo Mart) · gpt-6.3-astra 순수 1× 도트 시트 (22종)</h1>
     <a href="index.html">← 던전 배치 지도로 돌아가기</a>
   </header>
 
+  <section id="sec-walls">
+    <h2>0. gpt-6.3-astra 심리스 카니발 바자르 벽면 6종 (적백 코니스·크림 석조 가로벽 3종 · 차콜 데크 세로벽 3종)</h2>
+    <div class="grid" id="wall-grid"></div>
+  </section>
+
   <section id="sec-landmarks">
-    <h2>1. 원작 대형 랜드마크 · 거대 SSRB 돔 매장 · 카니발 정문 아치 (닫힘 / 열림) · 자인 발바닥 동상</h2>
+    <h2>1. 원작 대형 랜드마크 · 거대 SSRB 돔 매장 · 카니발 정문 아치 (닫힘 / 열림 외곽 픽셀 고정) · 자인 발바닥 동상</h2>
     <div class="grid" id="lm-grid"></div>
   </section>
 
@@ -34,9 +39,11 @@
     <div class="grid" id="pr-grid"></div>
   </section>
 </main>
-<script src="art.js?v=1"></script>
+<script src="../pixel-light-16bit.js?v=1"></script>
+<script src="art.js?v=4"></script>
 <script>
 whenMarketAssetsReady(() => {
+  const wGrid = document.getElementById('wall-grid');
   const lGrid = document.getElementById('lm-grid');
   const pGrid = document.getElementById('pr-grid');
 
@@ -61,29 +68,57 @@ whenMarketAssetsReady(() => {
     parent.append(card);
   }
 
+  // Section 0: Seamless 6.3 Carnival Bazaar Walls
+  makeCard(
+    wGrid,
+    '가로 바자르벽 · 적백 코니스 & 크림 석조 (3× 심리스)',
+    'wall_face_0..2 (32×22, 16px 주기 적백 코니스) + 6.3 차콜 데크 지붕',
+    192, 64, 2,
+    ctx => {
+      for (let tx = 0; tx < 6; tx++) {
+        drawMarketWallFront(ctx, tx, 0, tx, 0, { openN: true, openW: tx === 0, openE: tx === 5 });
+        drawMarketArcadeTile(ctx, tx, 1);
+      }
+    }
+  );
+  makeCard(
+    wGrid,
+    '세로 바자르벽 · 차콜 슬레이트 & 크림 코핑 (3× 심리스)',
+    'wall_vert_0..2 (32×32, wrap L1=0.98/px) · 폴카 적색 포인트 파라펫',
+    96, 96, 2,
+    ctx => {
+      for (let ty = 0; ty < 3; ty++) {
+        ctx.fillStyle = ((ty & 1) ? '#3a424a' : '#353d45');
+        ctx.fillRect(0, ty * 32, 32, 32);
+        drawMarketWallRoofBitmask(ctx, 1, ty, { openN: false, openS: false, openW: true, openE: true });
+        drawMarketGrassTile(ctx, 2, ty);
+      }
+    }
+  );
+
   // Giant Sleeping SSRB Dome Shop Card
   makeCard(
     lGrid,
     '거대 잠자는 SSRB 돔 매장 (네포라보 마트)',
-    '116×105 순수 1× · 보탄 SSRB 돔 + 라미 목도리·유키민 + 폴카 서커스 천장 + 내부 펜라이트·풍뎅이 티셔츠',
-    148, 126, 2,
+    '130×110 순수 1× · 보탄 SSRB 돔 + 라미 목도리·유키민 + 폴카 서커스 천장 + 내부 펜라이트·풍뎅이 티셔츠',
+    160, 132, 2,
     ctx => {
-      for (let ty = 0; ty < 4; ty++) for (let tx = 0; tx < 5; tx++) drawMarketGrassTile(ctx, tx, ty);
-      drawMarketProp(ctx, 'ssrb-dome-shop', 0.82, 2.75, 3);
+      for (let ty = 0; ty < 5; ty++) for (let tx = 0; tx < 5; tx++) drawMarketGrassTile(ctx, tx, ty);
+      drawMarketProp(ctx, 'ssrb-dome-shop', 1.0, 2.95, 3);
     }
   );
 
-  // Carnival Mart Entrance Arch Closed & Open Cards
+  // Carnival Mart Entrance Arch Closed & Open Cards (Pixel-Locked!)
   for (const open of [false, true]) {
     makeCard(
       lGrid,
-      open ? '네포라보 카니발 정문 아치 (열림 · 3칸)' : '네포라보 카니발 정문 아치 (닫힘 · 3칸)',
-      '102×68 순수 1× · 붉은-크림 서커스 어닝 · 핑크 발바닥 문장 · 4색 페넌트 · 쌍등',
-      160, 100, 2,
+      open ? '네포라보 카니발 정문 아치 (열림 · 외곽 픽셀 고정)' : '네포라보 카니발 정문 아치 (닫힘 · 3칸)',
+      '114×97 순수 1× · 붉은-크림 서커스 어닝 · 핑크 발바닥 문장 · 4색 페넌트 · 쌍등 (outerDiffs=0)',
+      160, 124, 2,
       ctx => {
         for (let ty = 0; ty < 4; ty++) {
           for (let tx = 0; tx < 5; tx++) {
-            if (ty <= 1) drawMarketGrassTile(ctx, tx, ty);
+            if (ty <= 2) drawMarketGrassTile(ctx, tx, ty);
             else {
               ctx.fillStyle = ((tx + ty) & 1) ? '#3a424a' : '#353d45';
               ctx.fillRect(tx * 32, ty * 32, 32, 32);
@@ -91,11 +126,11 @@ whenMarketAssetsReady(() => {
           }
         }
         ctx.save();
-        ctx.translate(0, 26);
+        ctx.translate(0, 20);
         for (let tx = 0; tx < 5; tx++) {
-          if (tx !== 2) drawMarketWallFront(ctx, tx, 1, tx, 14, { openN: true });
+          if (tx !== 2) drawMarketWallFront(ctx, tx, 2, tx, 14, { openN: true });
         }
-        drawMarketEntranceArch(ctx, 2, 1, open);
+        drawMarketEntranceArch(ctx, 2, 2, open);
         ctx.restore();
       }
     );
@@ -105,27 +140,27 @@ whenMarketAssetsReady(() => {
   makeCard(
     lGrid,
     '폴카 · 자인 & 거대 발바닥 동상 (1칸)',
-    '45×76 순수 1× · 원작 돔 좌측 스페이드 실크햇 자인 & 핑크 발바닥 조형물',
-    80, 100, 2,
+    '34×62 순수 1× · 원작 돔 좌측 스페이드 실크햇 자인 & 핑크 발바닥 조형물',
+    80, 96, 2,
     ctx => {
-      for (let ty = 0; ty < 4; ty++) for (let tx = 0; tx < 3; tx++) drawMarketGrassTile(ctx, tx, ty);
-      drawMarketProp(ctx, 'zahouin-paw-statue', 0.78, 1.95, 1);
+      for (let ty = 0; ty < 3; ty++) for (let tx = 0; tx < 3; tx++) drawMarketGrassTile(ctx, tx, ty);
+      drawMarketProp(ctx, 'zahouin-paw-statue', 0.80, 1.85, 1);
     }
   );
 
   const items = [
-    { kind: 'nekko-white', title: '네네 · 흰 넥코 동상 (1칸)', meta: '44×48 순수 1× · 하늘색 펜라이트를 흔드는 흰 무 넥코', span: 1, tw: 2.2, th: 2.3, py: 1.15, arcade: false },
-    { kind: 'nekko-orange', title: '네네 · 주황 넥코 동상 (1칸)', meta: '43×47 순수 1× · 노란 펜라이트 양손 주황 넥코', span: 1, tw: 2.2, th: 2.3, py: 1.15, arcade: false },
-    { kind: 'penlight-happi-rack', title: '무지개 펜라이트 & 5기생 머리띠 진열대 (2칸)', meta: '67×65 순수 1× · 원작 내부 2단 발광 펜라이트 & 4인 머리띠', span: 2, tw: 3, th: 2.8, py: 1.65, arcade: true },
-    { kind: 'nene-beetle-shelf', title: '네네 · 풍뎅이 티셔츠 & 버터샌드 선반 (2칸)', meta: '54×59 순수 1× · 원작 풍뎅이 티셔츠·!!! 간판·복숭아 젤리', span: 2, tw: 3, th: 2.6, py: 1.48, arcade: true },
-    { kind: 'lamy-sake-chiller', title: '라미 · 설야월 사케 냉장고 & 유키민 (2칸)', meta: '59×72 순수 1× · 눈꽃 라벨 파란 사케병 + 상단 유키민 인형', span: 2, tw: 3, th: 3.0, py: 1.85, arcade: true },
-    { kind: 'botan-ramen-stand', title: '보탄 · 흰 사자 컵라면 & 바구니대 (2칸)', meta: '65×40 순수 1× · 흰 사자 엠블럼 컵라면 탑·전기포트·장바구니', span: 2, tw: 3, th: 2.2, py: 1.05, arcade: true },
-    { kind: 'polka-popcorn-cart', title: '폴카 · 서커스 팝콘 수레 (2칸)', meta: '61×60 순수 1× · 붉은-크림 서커스 캐노피 & 황금 팝콘 마차', span: 2, tw: 3, th: 2.6, py: 1.50, arcade: false },
-    { kind: 'wooden-sword-barrel', title: '목도(木刀) & 포스터 오크통 (1칸)', meta: '31×48 순수 1× · 원작 입구 좌측 목검·라이브 포스터 통', span: 1, tw: 2, th: 2.3, py: 1.15, arcade: true },
-    { kind: 'mart-checkout-counter', title: '네포라보 계산대 & 메달 교환 카운터 (2칸)', meta: '58×51 순수 1× · 레트로 계산기·선물백·장바구니 카운터', span: 2, tw: 3, th: 2.4, py: 1.25, arcade: true },
-    { kind: 'crown-banner-lamp', title: '왕관 배너 공원 가로등 (1칸)', meta: '24×55 순수 1× · 원작 우측 파란 왕관 깃발 가로등 + 난광', span: 1, tw: 2, th: 2.5, py: 1.38, arcade: false },
-    { kind: 'mart-park-bench', title: '하모니 가든 공원 벤치 (2칸)', meta: '64×23 순수 1× · 컴팩트한 원목·주철 휴식 벤치', span: 2, tw: 3, th: 1.8, py: 0.65, arcade: false },
-    { kind: 'mart-park-tree', title: '하모니 가든 공원 그늘 나무 (1칸)', meta: '65×66 순수 1× · 풍성한 초록 수관 & 꽃 화단 나무', span: 1, tw: 2.6, th: 2.8, py: 1.65, arcade: false },
+    { kind: 'nekko-white', title: '네네 · 흰 넥코 동상 (1칸)', meta: '42×44 순수 1× · 양손 하늘색 펜라이트를 흔드는 흰 무 넥코', span: 1, tw: 2.2, th: 2.3, py: 1.15, arcade: false },
+    { kind: 'nekko-orange', title: '네네 · 주황 넥코 동상 (1칸)', meta: '42×45 순수 1× · 양손 노란 펜라이트 주황 넥코', span: 1, tw: 2.2, th: 2.3, py: 1.15, arcade: false },
+    { kind: 'penlight-happi-rack', title: '무지개 펜라이트 & 5기생 머리띠 진열대 (2칸)', meta: '63×67 순수 1× · 원작 내부 2단 발광 펜라이트 & 4인 머리띠', span: 2, tw: 3, th: 2.8, py: 1.68, arcade: true },
+    { kind: 'nene-beetle-shelf', title: '네네 · 풍뎅이 티셔츠 & 버터샌드 선반 (2칸)', meta: '65×72 순수 1× · 원작 풍뎅이 티셔츠·!!! 간판·버터샌드·복숭아 젤리', span: 2, tw: 3, th: 3.0, py: 1.85, arcade: true },
+    { kind: 'lamy-sake-chiller', title: '라미 · 설야월 사케 냉장고 & 유키민 (2칸)', meta: '63×77 순수 1× · 공식 유키민 인형 + 눈꽃 파란 사케병 냉장고', span: 2, tw: 3, th: 3.1, py: 1.98, arcade: true },
+    { kind: 'botan-ramen-stand', title: '보탄 · 흰 사자 컵라면 & 바구니대 (2칸)', meta: '75×32 순수 1× · 발바닥 엠블럼 컵라면 탑·전기포트·장바구니', span: 2, tw: 3, th: 2.0, py: 0.90, arcade: true },
+    { kind: 'polka-popcorn-cart', title: '폴카 · 서커스 팝콘 수레 (2칸)', meta: '56×57 순수 1× · 붉은-크림 서커스 캐노피 & 황금 팝콘 마차', span: 2, tw: 3, th: 2.6, py: 1.48, arcade: false },
+    { kind: 'wooden-sword-barrel', title: '목도(木刀) & 포스터 오크통 (1칸)', meta: '26×34 순수 1× · 원작 입구 좌측 목검·라이브 포스터 통', span: 1, tw: 2, th: 2.0, py: 0.92, arcade: true },
+    { kind: 'mart-checkout-counter', title: '네포라보 계산대 & 메달 교환 카운터 (2칸)', meta: '63×59 순수 1× · 민트 레트로 계산기·선물백·장바구니 카운터', span: 2, tw: 3, th: 2.6, py: 1.50, arcade: true },
+    { kind: 'crown-banner-lamp', title: '왕관 배너 공원 가로등 (1칸)', meta: '20×60 순수 1× · 원작 파란 왕관 깃발 가로등 + 16비트 베이어 난광', span: 1, tw: 2, th: 2.6, py: 1.50, arcade: false },
+    { kind: 'mart-park-bench', title: '하모니 가든 공원 벤치 (2칸)', meta: '70×29 순수 1× · 컴팩트한 원목·주철 휴식 벤치', span: 2, tw: 3, th: 1.8, py: 0.72, arcade: false },
+    { kind: 'mart-park-tree', title: '하모니 가든 공원 그늘 나무 (1칸)', meta: '74×65 순수 1× · 풍성한 초록 수관 & 사암 꽃 화단 나무', span: 1, tw: 3, th: 2.8, py: 1.65, arcade: false },
   ];
 
   for (const it of items) {
