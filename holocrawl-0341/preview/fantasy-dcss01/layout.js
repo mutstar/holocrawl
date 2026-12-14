@@ -1,35 +1,41 @@
-// Gen 3 Dotabata Ground (3기생 도타바타 그라운드 · HOLOLIVE FANTASY) — Authentic hololive DREAMS Layout (15x12)
-// Faithfully modeled after real hololive DREAMS (Harmony Garden) ドタバタグラウンド & ホッピン・ロープ official screenshots:
-// - Non-rectangular chamfered octagonal 15x12 Harmony Garden park hedge & light-stone curb enclosure
-// - Hero 7-Tile South Park Entrance Facade (ly=11):
-//   * Left Wing (lx=4..5): Usada Pekora & Shirogane Noel chibi cutout panels + 6-bulb stadium floodlight tower
-//   * Center Arch (lx=6..8, door=7): Wide terracotta brick stairs + giant royal-blue climbing arch + huge golden flexing bicep emblem + green bollards
-//   * Right Wing (lx=9..10): Houshou Marine & Shiranui Flare chibi cutout panels + 6-bulb stadium floodlight tower
-// - Interior Arena (ly=1..10):
-//   * Lush green Hoppin' Rope jump-rope grass field + 3-lane reddish-terracotta oval running track w/ crisp white lane lines
+// Gen 3 Dotabata Ground (3기생 도타바타 그라운드 · HOLOLIVE FANTASY) — Grand Large 23x17 hololive DREAMS Stadium Layout
+// Faithfully modeled after official hololive DREAMS (Harmony Garden) ドタバタグラウンド & ホッピン・ロープ screenshots,
+// upgraded to Large-tier stadium scale (23x17, 367 tiles = 6.6% of 80x70) for clear size variety across main dungeon vaults:
+// - Non-rectangular chamfered octagonal 23x17 Harmony Garden park hedge & light-stone curb enclosure
+// - Hero 7-Tile South Park Entrance Facade (ly=16, lx=8..14, D=11):
+//   * Left Wing (lx=8..9): Usada Pekora & Shirogane Noel chibi cutout panels + 6-bulb stadium floodlight tower
+//   * Center Arch (lx=10..12, door=11): Wide terracotta brick stairs + royal-blue climbing arch + golden flexing bicep + locked gate
+//   * Right Wing (lx=13..14): Houshou Marine & Shiranui Flare chibi cutout panels + 6-bulb stadium floodlight tower
+// - Grand Interior Stadium (ly=1..15):
+//   * Expansive mowed emerald Hoppin' Rope grass stadium field + grand 3-lane terracotta oval running track w/ start/finish line
 //   * Center walkable Hoppin' Rope stretched glowing jump rope & 5 white player jump spots
-//   * North park promenade behind wooden post-and-rail fence: Vaulting Box (3..4,1), Red Climbing-Net Jungle Gym (6..8,1), Blue Athletic Bar (10..11,1)
-//   * East/West park margins: Symmetrical Curved Blue Bouldering Walls (1,4 & 13,4), Giant Striped Gym Ball (1,6), Noel's Giant Gyudon Bowl (13,6), Stacked Rubber Tires (1,8 & 13,8)
-//   * Inner turf training corners: Ground Spotlights (4,4 & 10,4), Cones & Hula Hoop (4,7), Nousagi Mascot & Gym Balls w/ wood plaque (10,7)
-//   * South park promenade: Wooden Park Benches (2..3,9 & 11..12,9) & Classic Park Streetlamps (2,2 / 12,2 / 5,9 / 9,9)
+//   * North athletic promenade behind wooden park fences: Vaulting Box (5..6,1), Red Jungle Gym (10..12,1), Blue Athletic Bar (16..17,1)
+//   * Wide West/East athletic sidelines: Curved Blue Bouldering Walls (1,5 & 21,5), Giant Striped Gym Ball (1,7), Noel's Giant Gyudon (21,7), Stacked Tires (1,9 & 21,9)
+//   * Inner turf training corners: Ground Spotlights (6,5 & 16,5), Cones & Hoop (6,10), Armless Mochi Nousagi & '無' Sign (16,10)
+//   * Grand South Spectator Promenade: 4 Wooden Park Benches (3..4, 7..8, 14..15, 18..19 at ly=13) & 6 Classic Park Streetlamps
 
 const FANTASY_SHAPE = [
-  '..WWWWWWWWWWW..', // 0  North Park Hedge & Stone Curb Wall
-  '.WWGGGGGGGGGWW.', // 1  North Athletic Equipment Lawn: Vaulting Box(3..4), Red Jungle Gym(6..8), Blue Athletic Bar(10..11)
-  'WWGGGGGGGGGGGWW', // 2  North 3-Lane Terracotta Track Curve + NW/NE Park Lamps(2, 12)
-  'WGGGGGGGGGGGGGW', // 3  Upper Oval Track & Open Green Lawn
-  'WGGGGGGGGGGGGGW', // 4  West Bouldering Wall(1) | Ground Spotlights(4, 10) | East Bouldering Wall(13)
-  'WGGGGGGGGGGGGGW', // 5  Wide Open Central Hoppin' Rope Jump-Rope Field (5 player jump spots + stretched rope!)
-  'WGGGGGGGGGGGGGW', // 6  West Giant Striped Gym Ball(1) | East Noel Giant Gyudon Bowl(13)
-  'WGGGGGGGGGGGGGW', // 7  Inner Turf Corners: Cones & Hula Hoop(4) | Nousagi Mascot & Balls(10)
-  'WGGGGGGGGGGGGGW', // 8  South Track Curve + Stacked Black Rubber Tires(1, 13)
-  'WWGGGGGGGGGGGWW', // 9  South Promenade: Park Benches(2..3, 11..12) | Park Lamps(5, 9) flanking brick walkway(7)
-  '.WWGGGGGGGGGWW.', // 10 Wide Open South Entrance Apron inside the Climbing Arch
-  '..WWWWWDWWWWW..', // 11 HERO SOUTH ENTRANCE: Pekora/Noel Panels(4..5) + Blue Climbing Arch(6..8, D=7) + Marine/Flare Panels(9..10)
+  '...WWWWWWWWWWWWWWWWW...', // 0  Grand North Park Hedge & Stone Curb Wall (lx=3..19)
+  '..WWGGGGGGGGGGGGGGGWW..', // 1  North Athletic Equipment Lawn: Vaulting Box(5..6), Red Jungle Gym(10..12), Blue Athletic Bar(16..17)
+  '.WWGGGGGGGGGGGGGGGGGWW.', // 2  Upper Park Promenade + NW/NE Park Lamps(3, 19)
+  'WWGGGGGGGGGGGGGGGGGGGWW', // 3  North 3-Lane Terracotta Oval Track Straightaway
+  'WGGGGGGGGGGGGGGGGGGGGGW', // 4  Upper Oval Track Curve & Open Stadium Turf
+  'WGGGGGGGGGGGGGGGGGGGGGW', // 5  West Bouldering Wall(1) | North Turf Spotlights(6, 16) | East Bouldering Wall(21)
+  'WGGGGGGGGGGGGGGGGGGGGGW', // 6  Expansive Inner Hoppin' Rope Turf Field
+  'WGGGGGGGGGGGGGGGGGGGGGW', // 7  West Giant Striped Gym Ball(1) | Central Hoppin' Rope Stadium | East Noel Giant Gyudon(21)
+  'WGGGGGGGGGGGGGGGGGGGGGW', // 8  Wide Open Central Hoppin' Rope Action Line (5 jump spots + stretched golden rope!)
+  'WGGGGGGGGGGGGGGGGGGGGGW', // 9  West Stacked Rubber Tires(1) | Inner Grass Practice Field | East Stacked Rubber Tires(21)
+  'WGGGGGGGGGGGGGGGGGGGGGW', // 10 Inner Turf Training Corners: Cones & Hoop(6) | Armless Mochi Nousagi & Balls(16)
+  'WGGGGGGGGGGGGGGGGGGGGGW', // 11 South 3-Lane Terracotta Track Curve + Side Park Lamps(2, 20)
+  'WGGGGGGGGGGGGGGGGGGGGGW', // 12 South Track Straightaway & Start/Finish Sprint Line
+  'WWGGGGGGGGGGGGGGGGGGGWW', // 13 Grand South Spectator Promenade: 4 Park Benches (3..4, 7..8, 14..15, 18..19)
+  '.WWGGGGGGGGGGGGGGGGGWW.', // 14 South Entry Forecourt + Avenue Park Lamps(9, 13) flanking Brick Walkway(11)
+  '..WWGGGGGGGGGGGGGGGWW..', // 15 Wide Open South Entrance Apron directly inside the 7-Tile Climbing Arch
+  '...WWWWWWWWDWWWWWWWW...', // 16 HERO SOUTH ENTRANCE: Pekora/Noel(8..9) + Blue Climbing Arch(10..12, D=11) + Marine/Flare(13..14)
 ];
 
-const FANTASY_W = FANTASY_SHAPE[0].length; // 15
-const FANTASY_H = FANTASY_SHAPE.length;    // 12
+const FANTASY_W = FANTASY_SHAPE[0].length; // 23
+const FANTASY_H = FANTASY_SHAPE.length;    // 17
 
 function fantasyCell(lx, ly) {
   if (lx < 0 || ly < 0 || lx >= FANTASY_W || ly >= FANTASY_H) return '.';
@@ -43,40 +49,48 @@ function createFantasySpec(fx, fy) {
     w: FANTASY_W,
     h: FANTASY_H,
     shape: FANTASY_SHAPE,
-    entrance: { x: fx + 7, y: fy + 11 },
+    entrance: { x: fx + 11, y: fy + 16 },
     props: [
-      // North Park Athletic Equipment Promenade (ly=1, behind the brown wooden park fence!)
-      { kind: 'vaulting-box', x: fx + 3, y: fy + 1, span: 2 },
-      { kind: 'red-jungle-gym', x: fx + 6, y: fy + 1, span: 3 },
-      { kind: 'blue-athletic-bar', x: fx + 10, y: fy + 1, span: 2 },
+      // North Park Athletic Equipment Promenade (ly=1, behind the brown wooden park fences!)
+      { kind: 'vaulting-box', x: fx + 5, y: fy + 1, span: 2 },
+      { kind: 'red-jungle-gym', x: fx + 10, y: fy + 1, span: 3 },
+      { kind: 'blue-athletic-bar', x: fx + 16, y: fy + 1, span: 2 },
 
       // North-West & North-East Park Streetlamps (ly=2)
-      { kind: 'park-lamp', x: fx + 2, y: fy + 2, span: 1 },
-      { kind: 'park-lamp', x: fx + 12, y: fy + 2, span: 1 },
+      { kind: 'park-lamp', x: fx + 3, y: fy + 2, span: 1 },
+      { kind: 'park-lamp', x: fx + 19, y: fy + 2, span: 1 },
 
-      // Curved Blue Bouldering Walls & Turf Ground Spotlights (ly=4)
-      { kind: 'bouldering-wall-l', x: fx + 1, y: fy + 4, span: 1 },
-      { kind: 'ground-spotlight', x: fx + 4, y: fy + 4, span: 1 },
-      { kind: 'ground-spotlight', x: fx + 10, y: fy + 4, span: 1 },
-      { kind: 'bouldering-wall-r', x: fx + 13, y: fy + 4, span: 1 },
+      // Curved Blue Bouldering Walls & North Turf Ground Spotlights (ly=5)
+      { kind: 'bouldering-wall-l', x: fx + 1, y: fy + 5, span: 1 },
+      { kind: 'ground-spotlight', x: fx + 6, y: fy + 5, span: 1 },
+      { kind: 'ground-spotlight', x: fx + 16, y: fy + 5, span: 1 },
+      { kind: 'bouldering-wall-r', x: fx + 21, y: fy + 5, span: 1 },
 
-      // West Striped Gym Ball & East Noel Giant Gyudon Bowl Gimmick (ly=6)
-      { kind: 'striped-gym-ball', x: fx + 1, y: fy + 6, span: 1 },
-      { kind: 'giant-gyudon', x: fx + 13, y: fy + 6, span: 1 },
+      // West Giant Striped Gym Ball & East Noel Giant Gyudon Bowl Gimmick (ly=7)
+      { kind: 'striped-gym-ball', x: fx + 1, y: fy + 7, span: 1 },
+      { kind: 'giant-gyudon', x: fx + 21, y: fy + 7, span: 1 },
 
-      // Inner Turf Hoppin' Rope Props: Cones+Hula Hoop & Nousagi+Gym Balls (ly=7)
-      { kind: 'cones-hoop', x: fx + 4, y: fy + 7, span: 1 },
-      { kind: 'nousagi-props', x: fx + 10, y: fy + 7, span: 1 },
+      // West & East Stacked Black Rubber Athletic Tires (ly=9)
+      { kind: 'tire-stack', x: fx + 1, y: fy + 9, span: 1 },
+      { kind: 'tire-stack', x: fx + 21, y: fy + 9, span: 1 },
 
-      // South-West & South-East Stacked Black Rubber Athletic Tires (ly=8)
-      { kind: 'tire-stack', x: fx + 1, y: fy + 8, span: 1 },
-      { kind: 'tire-stack', x: fx + 13, y: fy + 8, span: 1 },
+      // Inner Turf Hoppin' Rope Props: Cones+Hula Hoop & Armless Mochi Nousagi+Balls (ly=10)
+      { kind: 'cones-hoop', x: fx + 6, y: fy + 10, span: 1 },
+      { kind: 'nousagi-props', x: fx + 16, y: fy + 10, span: 1 },
 
-      // South Park Promenade: Wooden Park Benches & Entry Park Lamps (ly=9)
-      { kind: 'park-bench', x: fx + 2, y: fy + 9, span: 2 },
-      { kind: 'park-lamp', x: fx + 5, y: fy + 9, span: 1 },
-      { kind: 'park-lamp', x: fx + 9, y: fy + 9, span: 1 },
-      { kind: 'park-bench', x: fx + 11, y: fy + 9, span: 2 },
+      // West & East Sideline Park Streetlamps (ly=11)
+      { kind: 'park-lamp', x: fx + 2, y: fy + 11, span: 1 },
+      { kind: 'park-lamp', x: fx + 20, y: fy + 11, span: 1 },
+
+      // Grand South Spectator Park Promenade: 4 Wooden Park Benches overlooking the Stadium Track (ly=13)
+      { kind: 'park-bench', x: fx + 3, y: fy + 13, span: 2 },
+      { kind: 'park-bench', x: fx + 7, y: fy + 13, span: 2 },
+      { kind: 'park-bench', x: fx + 14, y: fy + 13, span: 2 },
+      { kind: 'park-bench', x: fx + 18, y: fy + 13, span: 2 },
+
+      // South Forecourt Avenue Lamps flanking the Terracotta Brick Walkway (ly=14)
+      { kind: 'park-lamp', x: fx + 9, y: fy + 14, span: 1 },
+      { kind: 'park-lamp', x: fx + 13, y: fy + 14, span: 1 },
     ],
   };
 }
@@ -149,9 +163,9 @@ function validateFantasyMap(map, fantasy, looseProps) {
     return { ok: false, reason: `interior-isolated(${interiorReachable}/${interiorWalkable})` };
   }
 
-  // Verify Hoppin' Rope center (7,5) & north promenade walkway (5,1) are reachable when open
-  const ropeKey = (fantasy.y + 5) * w + (fantasy.x + 7);
-  const northWalkKey = (fantasy.y + 1) * w + (fantasy.x + 5);
+  // Verify Hoppin' Rope center (11,8) & north promenade walkway (8,1) are reachable when open
+  const ropeKey = (fantasy.y + 8) * w + (fantasy.x + 11);
+  const northWalkKey = (fantasy.y + 1) * w + (fantasy.x + 8);
   if (dOpen[ropeKey] < 0 || dOpen[northWalkKey] < 0) {
     return { ok: false, reason: 'arena-anchor-unreachable' };
   }
@@ -202,7 +216,7 @@ function buildCityWithFantasyGround(seed, floor = 2) {
         if (nearAnchor) continue;
         let frontOpen = 0;
         for (let oy = 0; oy < 2; oy++) {
-          for (let ox = 2; ox <= 12; ox++) {
+          for (let ox = 5; ox <= 17; ox++) {
             if (cells[(fy + FANTASY_H + oy) * w + (fx + ox)] === StreetGen.FLOOR) frontOpen++;
           }
         }
@@ -213,7 +227,7 @@ function buildCityWithFantasyGround(seed, floor = 2) {
             if (cells[(fy + oy) * w + (fx + ox)] === StreetGen.FLOOR) openScore++;
           }
         }
-        if (openScore < 44) continue;
+        if (openScore < 64) continue;
         const centerDist = Math.hypot(fx + FANTASY_W / 2 - w / 2, fy + FANTASY_H / 2 - h / 2);
         candidates.push({ fx, fy, score: openScore - centerDist * 1.4 + rng() * 18 });
       }

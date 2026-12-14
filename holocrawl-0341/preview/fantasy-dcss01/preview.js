@@ -27,16 +27,16 @@
     if (!rendered || !lastBuilt) return;
     const { fantasy } = lastBuilt;
     const overview = view === 'overview';
-    // Exact integer pixel-art zoom: 2x full 15x12 arena (960x768 inside 1088x800), 3x closeups!
-    const scale = overview ? 0.3125 : view === 'arena' || view === 'gate' ? 3 : 2;
+    // Exact integer pixel-art zoom: 2x full 23x17 stadium (1472x1088 inside 1536x1152), 3x closeups!
+    const scale = overview ? 0.5 : view === 'arena' || view === 'gate' ? 3 : 2;
     const wPx = rendered.width * scale;
     const hPx = rendered.height * scale;
 
     const focus =
       view === 'arena'
-        ? { x: fantasy.x + 7, y: fantasy.y + 3.55 }
+        ? { x: fantasy.x + 11, y: fantasy.y + 5.2 }
         : view === 'gate'
-          ? { x: fantasy.x + 7, y: fantasy.y + 8.95 }
+          ? { x: fantasy.x + 11, y: fantasy.y + 12.2 }
           : { x: fantasy.x + (fantasy.w - 1) / 2, y: fantasy.y + (fantasy.h - 1) / 2 };
 
     const offset = (coord, screen, extent) =>
@@ -91,7 +91,7 @@
       const dbg = window._FN_DEBUG;
       const artTag = dbg && dbg.useForge ? `gpt-6.3-astra 순수 1× ${dbg.loaded}/${dbg.total}` : '코드 폴백';
       statusEl.textContent =
-        `3기생 도타바타 그라운드 · 홀로도리 원작 고증 공원 운동장 (${fantasy.w}×${fantasy.h}칸, 위치 ${fantasy.x},${fantasy.y}) · 실내 통행 ${check.interiorWalkable}칸 100% 연결 · 닫힘 차단 검증 완료 · ${artTag}`;
+        `3기생 도타바타 그라운드 · 대형 홀로도리 공원 스타디움 (${fantasy.w}×${fantasy.h}칸, 위치 ${fantasy.x},${fantasy.y}) · 실내 통행 ${check.interiorWalkable}칸 100% 연결 · 닫힘 차단 검증 완료 · ${artTag}`;
     } catch (err) {
       statusEl.textContent = '이 시드에서 도타바타 그라운드를 배치하지 못했습니다.';
       console.error(err);

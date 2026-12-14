@@ -188,8 +188,8 @@ function drawFantasyTurfTile(ctx, gx, gy) {
 let cachedArenaOverlay = null;
 function getFantasyArenaTrackCanvas() {
   if (cachedArenaOverlay) return cachedArenaOverlay;
-  const W = 15 * 32; // 480
-  const H = 12 * 32; // 384
+  const W = 23 * 32; // 736
+  const H = 17 * 32; // 544
   const c = document.createElement('canvas');
   c.width = W;
   c.height = H;
@@ -197,14 +197,14 @@ function getFantasyArenaTrackCanvas() {
   ctx.imageSmoothingEnabled = false;
   const p = (col, x, y, w = 1, h = 1) => { ctx.fillStyle = col; ctx.fillRect(x, y, w, h); };
 
-  // 1. Real hololive DREAMS 3-Lane Reddish-Terracotta Oval Running Track (cx=240, cy=176)
-  //    Outer top=66, bottom=286, left=64 (lx=2), right=416 (lx=13) -> 36px wide = 3 crisp 12px lanes!
-  const cx = 240;
-  const cy = 176;
-  const rx0 = 100;
-  const ry0 = 34;
-  const rIn = 40;
-  const rOut = 76;
+  // 1. Grand 23x17 hololive DREAMS 3-Lane Reddish-Terracotta Oval Running Track (cx=368, cy=248)
+  //    Outer top=94 (ly=2.94), bottom=402 (ly=12.56), left=110 (lx=3.44), right=626 (lx=19.56) -> 40px wide = 3 crisp 13px lanes!
+  const cx = 368;
+  const cy = 248;
+  const rx0 = 160;
+  const ry0 = 56;
+  const rIn = 58;
+  const rOut = 98;
 
   const terra = ['#b36b4e', '#ab6448', '#bc7456', '#a45e43'];
   const terraDark = '#874b34';
@@ -213,36 +213,36 @@ function getFantasyArenaTrackCanvas() {
   const chalk = '#ede7d8';
   const chalkWorn = '#d4cbb8';
 
-  for (let y = 58; y < 296; y++) {
-    for (let x = 56; x < 424; x++) {
+  for (let y = 86; y < 410; y++) {
+    for (let x = 102; x < 634; x++) {
       const dx = Math.max(0, Math.abs(x - cx) - rx0);
       const dy = Math.max(0, Math.abs(y - cy) - ry0);
       const d = Math.hypot(dx, dy);
       const h = fnHash(x >> 1, y >> 1, 211);
 
-      if (d >= rIn - 1.4 && d <= rOut + 1.4) {
+      if (d >= rIn - 1.5 && d <= rOut + 1.5) {
         if (d < rIn - 0.2 || d > rOut + 0.2) {
           // Crisp light stone track curb border seen in official PV!
-          p(d > rOut + 0.8 || d < rIn - 0.8 ? curbShadow : curbCol, x, y);
+          p(d > rOut + 0.9 || d < rIn - 0.9 ? curbShadow : curbCol, x, y);
         } else {
           let col = terra[h & 3];
           if (d < rIn + 1.2 || d > rOut - 1.2) col = terraDark;
-          // 4 white athletic lane lines dividing the 36px track into 3 crisp lanes!
+          // 4 crisp white athletic lane lines dividing the 40px track into 3 wide lanes!
           else if (
             (d >= rIn + 1.8 && d < rIn + 3.0) ||
             (d > rOut - 3.0 && d <= rOut - 1.8) ||
-            (d >= rIn + 11.4 && d < rIn + 12.6) ||
-            (d >= rIn + 23.4 && d < rIn + 24.6)
+            (d >= rIn + 12.8 && d < rIn + 14.0) ||
+            (d >= rIn + 25.8 && d < rIn + 27.0)
           ) {
             col = (h % 11 === 0) ? terra[0] : ((h % 5 === 0) ? chalkWorn : chalk);
           }
           p(col, x, y);
         }
-      } else if (d < rIn - 1.4) {
-        // Subtle sunlit worn oval jump-rope practice zone in center grass (cx=240, cy=176)
-        const jDist = Math.hypot((x - 240) * 0.42, (y - 176) * 1.15);
-        if (jDist < 36 + (h % 5)) {
-          if (jDist < 22 + (h % 4)) {
+      } else if (d < rIn - 1.5) {
+        // Subtle sunlit worn oval jump-rope practice zone in center grass (cx=368, cy=248)
+        const jDist = Math.hypot((x - 368) * 0.34, (y - 248) * 0.95);
+        if (jDist < 48 + (h % 6)) {
+          if (jDist < 30 + (h % 5)) {
             p(['#5c7847', '#627f4b', '#567142', '#66834e'][h & 3], x, y);
           } else if ((h & 2) === 0) {
             p(['#557242', '#5b7846'][h & 1], x, y);
@@ -252,58 +252,64 @@ function getFantasyArenaTrackCanvas() {
     }
   }
 
-  // 2. Five Crisp White Player Jump-Spot Rings along the central Hoppin' Rope jump line (5-player minigame!)
-  for (const sx of [184, 212, 240, 268, 296]) {
-    const sy = 171;
-    p('rgba(235, 242, 224, 0.35)', sx - 5, sy - 2, 11, 5);
-    p('rgba(245, 248, 236, 0.58)', sx - 3, sy - 1, 7, 3);
+  // 1B. Crisp Chalk Start / Finish Sprint Line on the South Straightaway aligned with entrance center (cx=368)
+  for (let sy = 365; sy <= 398; sy++) {
+    const chk = ((sy >> 1) & 1) === 0;
+    p(chk ? '#ede7d8' : '#b8afa0', 367, sy, 2, 1);
+    p(chk ? '#b8afa0' : '#ede7d8', 369, sy, 2, 1);
   }
 
-  // 3. Walkable Hoppin' Rope Long Jump-Rope stretched across central green lawn (y=176..186)
-  //    Glowing warm golden-cyan magic rope arc + subtle shadow + left/right rope-turner glow rings!
-  for (const tx of [146, 334]) {
-    p('rgba(165, 235, 255, 0.22)', tx - 9, 173, 19, 7);
-    p('rgba(210, 248, 255, 0.42)', tx - 6, 174, 13, 5);
+  // 2. Five Crisp White Player Jump-Spot Rings along the central Hoppin' Rope jump line (5-player minigame!)
+  for (const sx of [284, 326, 368, 410, 452]) {
+    const sy = 240;
+    p('rgba(235, 242, 224, 0.35)', sx - 6, sy - 2, 13, 5);
+    p('rgba(245, 248, 236, 0.60)', sx - 4, sy - 1, 9, 3);
   }
-  for (let rx = 152; rx <= 328; rx++) {
-    const t = (rx - 240) / 88;
-    const sag = Math.round((1 - t * t) * 9);
-    const ry = 176 + sag;
+
+  // 3. Walkable Grand Hoppin' Rope Long Jump-Rope stretched across central green lawn (x=244..492, y=246..258)
+  for (const tx of [238, 498]) {
+    p('rgba(165, 235, 255, 0.22)', tx - 10, 243, 21, 7);
+    p('rgba(210, 248, 255, 0.42)', tx - 7, 244, 15, 5);
+  }
+  for (let rx = 244; rx <= 492; rx++) {
+    const t = (rx - 368) / 124;
+    const sag = Math.round((1 - t * t) * 11);
+    const ry = 246 + sag;
     p('rgba(14, 20, 12, 0.38)', rx, ry + 3, 1, 2);
     p('rgba(255, 232, 136, 0.35)', rx, ry - 2, 1, 5);
     p('#6e5528', rx, ry - 1, 1, 3);
     p(((rx >> 1) & 1) ? '#fff7d4' : '#f2d06b', rx, ry, 1, 1);
   }
-  for (const hx of [147, 328]) {
-    p('#23180e', hx, 174, 6, 4);
-    p('#c48446', hx + 1, 175, 4, 2);
-    p('#f2bd77', hx + 1, 175, 3, 1);
+  for (const hx of [239, 492]) {
+    p('#23180e', hx, 244, 6, 4);
+    p('#c48446', hx + 1, 245, 4, 2);
+    p('#f2bd77', hx + 1, 245, 3, 1);
   }
 
-  // 4. Terracotta Brick Entrance Walkway connecting South Climbing Arch Steps (lx=7, ly=9..11) to South Track
-  //    60px wide (+ 3px cream curbs) so curbs align pixel-exact with entrance_arch.png sloped stone curbs!
+  // 4. Grand Terracotta Brick Entrance Avenue connecting South Climbing Arch Steps (lx=11, ly=12..16) to South Track
+  //    60px wide (+ 3px cream curbs) so curbs align pixel-exact with entrance_arch.png sloped stone curbs (338..398)!
   {
-    const wx0 = 7 * 32 - 14; // 210
+    const wx0 = 11 * 32 - 14; // 338
     const ww = 60;
-    for (let y = 286; y < 384; y++) {
+    const wy0 = 402;
+    const wh = H - wy0; // 142px
+    for (let y = wy0; y < H; y++) {
       for (let x = wx0; x < wx0 + ww; x++) {
         const h = fnHash(x, y, 307);
         const col = ['#b36548', '#a85b3f', '#be6e50', '#9e5339'][h & 3];
         p(col, x, y);
       }
     }
-    // Crisp cream-white stone curb borders matching entrance_arch curbs!
-    p('#3b4046', wx0 - 4, 286, 1, 98);
-    p('#c9b9a1', wx0 - 3, 286, 3, 98);
-    p('#9b9082', wx0 - 1, 286, 1, 98);
-    p('#9b9082', wx0 + ww, 286, 1, 98);
-    p('#c9b9a1', wx0 + ww + 1, 286, 3, 98);
-    p('#3b4046', wx0 + ww + 4, 286, 1, 98);
-    // Neat staggered terracotta brick course lines
-    for (let sy = 290; sy < 384; sy += 6) {
+    p('#3b4046', wx0 - 4, wy0, 1, wh);
+    p('#c9b9a1', wx0 - 3, wy0, 3, wh);
+    p('#9b9082', wx0 - 1, wy0, 1, wh);
+    p('#9b9082', wx0 + ww, wy0, 1, wh);
+    p('#c9b9a1', wx0 + ww + 1, wy0, 3, wh);
+    p('#3b4046', wx0 + ww + 4, wy0, 1, wh);
+    for (let sy = wy0 + 4; sy < H; sy += 6) {
       p('#753d29', wx0, sy, ww, 1);
       p('#cf8263', wx0, sy + 1, ww, 1);
-      const off = ((sy / 6) & 1) ? 0 : 6;
+      const off = (((sy - wy0) / 6) & 1) ? 0 : 6;
       for (let bx = wx0 + off; bx < wx0 + ww; bx += 12) {
         p('#753d29', bx, sy, 1, 6);
       }
@@ -577,8 +583,8 @@ function drawFantasyProp(ctx, kind, gx, gy, span = 1, dxExtra = 0) {
     'vaulting-box':      { key: 'vaulting_box',      baseOff: 27, dxOff: 0,  foot: [[0, 80]] },
     'red-jungle-gym':    { key: 'red_jungle_gym',    baseOff: 27, dxOff: 0,  foot: [[0, 10], [70, 80]] },
     'blue-athletic-bar': { key: 'blue_athletic_bar', baseOff: 27, dxOff: 0,  foot: [[0, 12], [15, 26], [52, 63], [66, 78]] },
-    'bouldering-wall-l': { key: 'bouldering_wall',   baseOff: 36, dxOff: 0,  mirror: false, foot: [[0, 34]] },
-    'bouldering-wall-r': { key: 'bouldering_wall',   baseOff: 36, dxOff: 0,  mirror: true,  foot: [[0, 34]] },
+    'bouldering-wall-l': { key: 'bouldering_wall',   baseOff: 31, dxOff: 6,  mirror: false, foot: [[0, 34]] },
+    'bouldering-wall-r': { key: 'bouldering_wall',   baseOff: 31, dxOff: -6, mirror: true,  foot: [[0, 34]] },
     'striped-gym-ball':  { key: 'striped_gym_ball',  baseOff: 30, dxOff: 2,  foot: [[1, 28]] },
     'giant-gyudon':      { key: 'giant_gyudon',      baseOff: 30, dxOff: -2, foot: [[10, 24]] },
     'cones-hoop':        { key: 'cones_hoop',        baseOff: 30, dxOff: 0,  foot: [[0, 25], [29, 48]] },
@@ -629,9 +635,9 @@ function drawNorthWoodenParkFence(ctx, fx, fy) {
   const oy = fy * 32;
   const p = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(ox + x, oy + y, w, h); };
   const fenceSegs = [
-    [86, 170],   // lx=3..4 in front of vaulting box (81px)
-    [194, 286],  // lx=6..8 in front of red jungle gym (81px)
-    [310, 394],  // lx=10..11 in front of blue athletic bar (79px)
+    [148, 236],  // lx=5..6 in front of vaulting box (81px)
+    [322, 414],  // lx=10..12 in front of red jungle gym (81px)
+    [500, 588],  // lx=16..17 in front of blue athletic bar (79px)
   ];
   for (const [fx0, fx1] of fenceSegs) {
     p('rgba(14, 20, 12, 0.28)', fx0, 64, fx1 - fx0, 2);
@@ -720,7 +726,12 @@ function drawFantasyGroundFacility(ctx, fantasy, doorsOpen = false) {
   // PASS 4: Y-Sorted Interior Athletic Props + Low North Wooden Park Fence + Hero 7-Tile South Entrance Facade
   const renderQueue = [];
   for (const prop of props) {
-    const dxExtra = prop.kind === 'park-bench' ? (prop.x - fx < 7 ? 3 : -3) : 0;
+    const lx = prop.x - fx;
+    const dxExtra = prop.kind === 'park-bench'
+      ? (lx < 11 ? 2 : -2)
+      : prop.kind === 'tire-stack'
+        ? (lx <= 2 ? 7 : lx >= 20 ? -7 : 0)
+        : 0;
     renderQueue.push({ sortY: prop.y, order: 1, draw: () => drawFantasyProp(ctx, prop.kind, prop.x, prop.y, prop.span, dxExtra) });
   }
   renderQueue.push({
