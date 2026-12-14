@@ -1,39 +1,34 @@
-// Gen 6 Secret Society holoX Hideout (6기생 비밀결사 holoX 아지트) — Grand Asymmetric 21x15 Secret Fortress Compound
+// Gen 6 Secret Society holoX Hideout (6기생 비밀결사 holoX 아지트) — Grand Asymmetric 25x19 Secret Fortress HQ
 // Faithfully modeled after real hololive DREAMS (Harmony Garden) 「holoX アジト」 official screenshots:
-// - Grand asymmetric 21x15 fortress silhouette: Protruding North Dome Bastion + Asymmetric West Command Annex (Laplus/Lui/Chloe)
-//   + Asymmetric North-Shifted East Research & Guard Annex (Koyori/Iroha) + South Fortified Gatehouse Court
-// - Centerpiece Landmark: Giant holoX Hideout Dome Tower (130x110 pure 1x, centered at lx=9..11, ly=5, axis x=336)
-//   atop an octagonal obsidian & neon-violet X command deck, flanked in exact real-photo composition by:
-//   Koyori Pink Coyote Pup Neon Pedestal(7,6), Pokobee Tanuki(12,6), Plusmate X-Mask Neon Pedestal(13,6),
-//   Crimson Winged-Hawk War Flag(13,4), Heavy Dark Rocket Thruster Pod(5..6,3), and PA Megaphone Speaker Pole(15,3)!
-// - West Command & Operations Wing: Crimson Hawk Banner(2,3), Laplus Cyber-Gothic Throne(2..3,5),
-//   Takane Lui Triple-Hologram Tactical Desk(2..3,8), Sakamata Chloe Orca Equipment Locker(2..3,11)
-// - East Research & Guard Wing: Hakui Koyori Pink/Cyan Reagent Lab Bench(17..18,4),
-//   Kazama Iroha Samurai Katana Rack & Teal Guard Pennant(17..18,7)
-// - South Fortified Gatehouse & Harmony Garden Lawn Aprons: 4 Purple Fluted Bollard Lamps(8/12, 9/12),
-//   2 Compact Steel Plaza Benches(5..6,10 & 15..16,10), Hero 3-tile holoX Fortified Bunker Gate Arch(lx=9..11, ly=14, D=10)
-//   w/ pixel-exact open/closed corrugated steel CAUTION blast shutter!
+// - Grand expanded 25x19 fortress silhouette (center lx=12, door D at 12,18):
+//   Protruding North Dome Bastion + West Command Annex (Laplus/Lui/Chloe) + East Research & Guard Annex (Koyori/Iroha)
+//   + 4 Diagonal Heavy Armored Searchlight Pods converging in a dramatic glowing "X" onto Laplus's central holoX Dome!
+//   + South Fortified Gatehouse Court & Twin Harmony Garden Emerald Lawn Aprons
 
 const HOLOX_SHAPE = [
-  '.....WWWWWWWWWWW.....', // 0  Protruding North Dome Bastion (lx=5..15, centered on lx=10)
-  '....WWGGGGGGGGGWWWWW.', // 1  North Rear Stealth Patrol Terrace + Stepped East Lab Roof
-  '.WWWWGGGGGGGGGGGGGGWW', // 2  West Command Rampart Roof + Rear Bastion Loop + East Lab Roof
-  'WWGGGGGGGGGGGGGGGGGGW', // 3  Crimson Flag(2) | Steel Thruster Pod(5..6) | PA Speaker Pole(15)
-  'WGGGGGGGGGGGGGGGGGGGW', // 4  Dome Rear Footprint(9..11) | Crimson Flag(13) | Koyori Lab Bench(17..18)
-  'WGGGGGGGGGGGGGGGGGGGW', // 5  Laplus Throne(2..3) | GIANT HOLOX BASE DOME(9..11, 130x110!)
-  'WGGGGGGGGGGGGGGGGGGGW', // 6  Koyori Pup Pedestal(7) | Pokobee(12) | Plusmate Pedestal(13)
-  'WGGGGGGGGGGGGGGGGGGGW', // 7  Wide Open Central Command Crossway | Iroha Katana Rack(17..18)
-  'WGGGGGGGGGGGGGGGGGGGW', // 8  Lui Tactical Command Desk(2..3) | Open Center & East Approach
-  'WGGGGGGGGGGGGGGGGGGGW', // 9  Purple Bollard Lamps(8, 12) flanking Central Fortified Boulevard
-  'WGGGGGGGGGGGGGGGGGGWW', // 10 West Bench(5..6) | East Bench(15..16) | East Wing steps inward
-  'WGGGGGGGGGGGGGGGGGWW.', // 11 Chloe Orca Equipment Locker(2..3) | Open South Apron
-  'WWWWWWGGGGGGGGGGWWW..', // 12 West Wing closes | South Entry Court + Bollard Lamps(8, 12)
-  '.....WWGGGGGGGWW.....', // 13 South Fortified Gatehouse Vestibule (lx=7..13)
-  '......WWWWDWWWW......', // 14 HERO 3-TILE holoX Fortified Bunker Gate Arch (lx=9..11, D=10)
+  '.....WWWWWWWWWWWWWWW.....', // 0  Protruding North Dome Bastion (lx=5..19, centered on lx=12)
+  '....WWGGGGGGGGGGGGGWWWWW.', // 1  North Rear Stealth Patrol Terrace + Stepped East Lab Roof
+  '.WWWWGGGGGGGGGGGGGGGGGGWW', // 2  West Command Rampart Roof + Rear Bastion Loop + PA Pole(15)
+  'WWGGGGGGGGGGGGGGGGGGGGGGW', // 3  NW Searchlight Pod(6..7) | NE Searchlight Pod(17..18)
+  'WGGGGGGGGGGGGGGGGGGGGGGGW', // 4  West Crimson Flag(2) | Wide Rear Plaza around Dome
+  'WGGGGGGGGGGGGGGGGGGGGGGGW', // 5  Dome Rear Footprint(11..13) | Dome Right Flag(15) | Koyori Lab Bench(21..22)
+  'WGGGGGGGGGGGGGGGGGGGGGGGW', // 6  Laplus Throne(2..3) | GIANT HOLOX BASE DOME(11..13, 97x107!)
+  'WGGGGGGGGGGGGGGGGGGGGGGGW', // 7  Koyori Pup Pedestal(9) | Pokobee(14) | Plusmate Pedestal(15)
+  'WGGGGGGGGGGGGGGGGGGGGGGGW', // 8  Open Central Command Plaza
+  'WGGGGGGGGGGGGGGGGGGGGGGGW', // 9  SW Searchlight Pod(6..7) | SE Searchlight Pod(17..18) | Iroha Katana Rack(21..22)
+  'WGGGGGGGGGGGGGGGGGGGGGGGW', // 10 Lui Tactical Command Desk(2..3) | Wide Open Central Crossway
+  'WGGGGGGGGGGGGGGGGGGGGGGGW', // 11 Open Tactical Crossway Buffer
+  'WGGGGGGGGGGGGGGGGGGGGGGGW', // 12 North Bollard Lamps(10, 14) | East Flag(22) | Emerald Lawn Aprons Start
+  'WGGGGGGGGGGGGGGGGGGGGGGWW', // 13 West Bench(6..7) | East Bench(17..18) | East Wing steps inward
+  'WGGGGGGGGGGGGGGGGGGGGGWW.', // 14 Chloe Orca Equipment Locker(2..3) | South Emerald Lawn Aprons
+  'WWWWWWGGGGGGGGGGGGGWWW...', // 15 West Wing closes | South Bollard Lamps(10, 14)
+  '.....WWGGGGGGGGGGGWW.....', // 16 South Fortified Entry Forecourt (lx=7..17)
+  '......WWWGGGGGGGWWW......', // 17 South Fortified Gatehouse Vestibule (lx=9..15)
+  '........WWWWDWWWW........', // 18 HERO 3-TILE holoX Fortified Bunker Gate Arch (lx=11..13, D=12)
 ];
 
-const HOLOX_W = HOLOX_SHAPE[0].length; // 21
-const HOLOX_H = HOLOX_SHAPE.length;    // 15
+const HOLOX_W = HOLOX_SHAPE[0].length; // 25
+const HOLOX_H = HOLOX_SHAPE.length;    // 19
 
 function holoxCell(lx, ly) {
   if (lx < 0 || ly < 0 || lx >= HOLOX_W || ly >= HOLOX_H) return '.';
@@ -47,46 +42,54 @@ function createHoloxSpec(hx, hy) {
     w: HOLOX_W,
     h: HOLOX_H,
     shape: HOLOX_SHAPE,
-    entrance: { x: hx + 10, y: hy + 14 },
+    entrance: { x: hx + 12, y: hy + 18 },
     props: [
-      // North Bastion Industrial Hardware & West War Banner (ly=3)
-      { kind: 'crimson-hawk-flag', x: hx + 2, y: hy + 3, span: 1 },
-      { kind: 'steel-thruster-pod', x: hx + 5, y: hy + 3, span: 2 },
-      { kind: 'pa-speaker-pole', x: hx + 15, y: hy + 3, span: 1 },
+      // North Bastion PA Broadcast Pole (ly=2)
+      { kind: 'pa-speaker-pole', x: hx + 15, y: hy + 2, span: 1 },
 
-      // Right-Rear Dome War Flag & East Research Lab Bench (ly=4)
-      { kind: 'crimson-hawk-flag', x: hx + 13, y: hy + 4, span: 1 },
-      { kind: 'koyori-lab-bench', x: hx + 17, y: hy + 4, span: 2 },
+      // Top 2 Diagonal Heavy Armored Searchlight Pods (NW aiming SE, NE aiming SW -> converge on Dome!) (ly=3)
+      { kind: 'steel-thruster-nw', x: hx + 6, y: hy + 3, span: 2 },
+      { kind: 'steel-thruster-ne', x: hx + 17, y: hy + 3, span: 2 },
 
-      // West Command Sovereign Throne & Centerpiece Giant holoX Base Dome (ly=5, dome blocks 2 rows ly=4..5!)
-      { kind: 'laplus-throne', x: hx + 2, y: hy + 5, span: 2 },
-      { kind: 'holox-base-dome', x: hx + 9, y: hy + 5, span: 3, blockRows: 2 },
+      // West Command War Banner (ly=4)
+      { kind: 'crimson-hawk-flag', x: hx + 2, y: hy + 4, span: 1 },
 
-      // Real Exterior Dome Front Mascots: Koyori Pink Pup Pedestal, Pokobee, Plusmate Pedestal (ly=6)
-      { kind: 'koyori-pup-pedestal', x: hx + 7, y: hy + 6, span: 1 },
-      { kind: 'pokobee-statue', x: hx + 12, y: hy + 6, span: 1 },
-      { kind: 'plusmate-pedestal', x: hx + 13, y: hy + 6, span: 1 },
+      // Dome Right War Banner & East Research Lab Bench (ly=5)
+      { kind: 'crimson-hawk-flag', x: hx + 15, y: hy + 5, span: 1 },
+      { kind: 'koyori-lab-bench', x: hx + 21, y: hy + 5, span: 2 },
 
-      // East Bodyguard Station: Kazama Iroha Double Katana Rack & Teal Sashimono Pennant (ly=7)
-      { kind: 'iroha-katana-rack', x: hx + 17, y: hy + 7, span: 2 },
+      // West Sovereign Throne & Centerpiece Giant holoX Base Dome (ly=6, dome blocks 2 rows ly=5..6!)
+      { kind: 'laplus-throne', x: hx + 2, y: hy + 6, span: 2 },
+      { kind: 'holox-base-dome', x: hx + 11, y: hy + 6, span: 3, blockRows: 2 },
 
-      // West Executive Ops Station: Takane Lui Tactical Hologram Desk (ly=8)
-      { kind: 'lui-command-desk', x: hx + 2, y: hy + 8, span: 2 },
+      // Dome Front Mascots: Koyori Pink Pup Pedestal, Pokobee, Plusmate Pedestal (ly=7)
+      { kind: 'koyori-pup-pedestal', x: hx + 9, y: hy + 7, span: 1 },
+      { kind: 'pokobee-statue', x: hx + 14, y: hy + 7, span: 1 },
+      { kind: 'plusmate-pedestal', x: hx + 15, y: hy + 7, span: 1 },
 
-      // Central Boulevard Purple Fluted Bollard Lamps (ly=9)
-      { kind: 'holox-bollard-lamp', x: hx + 8, y: hy + 9, span: 1 },
-      { kind: 'holox-bollard-lamp', x: hx + 12, y: hy + 9, span: 1 },
+      // Bottom 2 Diagonal Heavy Armored Searchlight Pods (SW aiming NE, SE aiming NW -> converge on Dome!) + Iroha Katana Rack (ly=9)
+      { kind: 'steel-thruster-sw', x: hx + 6, y: hy + 9, span: 2 },
+      { kind: 'steel-thruster-se', x: hx + 17, y: hy + 9, span: 2 },
+      { kind: 'iroha-katana-rack', x: hx + 21, y: hy + 9, span: 2 },
 
-      // Compact Human-Scale Tactical Plaza Benches (ly=10)
-      { kind: 'holox-bench', x: hx + 5, y: hy + 10, span: 2 },
-      { kind: 'holox-bench', x: hx + 15, y: hy + 10, span: 2 },
+      // West Executive Ops Station: Takane Lui Tactical Hologram Desk (ly=10)
+      { kind: 'lui-command-desk', x: hx + 2, y: hy + 10, span: 2 },
 
-      // SW Cleaner Supply Alcove: Sakamata Chloe Orca Gear Locker (ly=11)
-      { kind: 'chloe-orca-locker', x: hx + 2, y: hy + 11, span: 2 },
+      // Central Boulevard Purple Fluted Bollard Lamps + East Wing Flag (ly=12)
+      { kind: 'holox-bollard-lamp', x: hx + 10, y: hy + 12, span: 1 },
+      { kind: 'holox-bollard-lamp', x: hx + 14, y: hy + 12, span: 1 },
+      { kind: 'crimson-hawk-flag', x: hx + 22, y: hy + 12, span: 1 },
 
-      // South Entry Forecourt Purple Fluted Bollard Lamps (ly=12)
-      { kind: 'holox-bollard-lamp', x: hx + 8, y: hy + 12, span: 1 },
-      { kind: 'holox-bollard-lamp', x: hx + 12, y: hy + 12, span: 1 },
+      // Compact Human-Scale Tactical Plaza Benches on Twin Emerald Turf Panels (ly=13)
+      { kind: 'holox-bench', x: hx + 6, y: hy + 13, span: 2 },
+      { kind: 'holox-bench', x: hx + 17, y: hy + 13, span: 2 },
+
+      // SW Cleaner Supply Alcove: Sakamata Chloe Orca Gear Locker (ly=14)
+      { kind: 'chloe-orca-locker', x: hx + 2, y: hy + 14, span: 2 },
+
+      // South Entry Forecourt Purple Fluted Bollard Lamps (ly=15)
+      { kind: 'holox-bollard-lamp', x: hx + 10, y: hy + 15, span: 1 },
+      { kind: 'holox-bollard-lamp', x: hx + 14, y: hy + 15, span: 1 },
     ],
   };
 }
@@ -161,9 +164,9 @@ function validateHoloxMap(map, holox, looseProps) {
     }
   }
 
-  const domeFrontKey = (holox.y + 7) * w + (holox.x + 10);
-  const westWingKey = (holox.y + 7) * w + (holox.x + 3);
-  const eastWingKey = (holox.y + 6) * w + (holox.x + 17);
+  const domeFrontKey = (holox.y + 8) * w + (holox.x + 12);
+  const westWingKey = (holox.y + 8) * w + (holox.x + 3);
+  const eastWingKey = (holox.y + 7) * w + (holox.x + 21);
   if (dOpen[domeFrontKey] < 0 || dOpen[westWingKey] < 0 || dOpen[eastWingKey] < 0) {
     return { ok: false, reason: 'holox-anchor-unreachable' };
   }
@@ -214,7 +217,7 @@ function buildCityWithHoloxHideout(seed, floor = 2) {
         if (nearAnchor) continue;
         let frontOpen = 0;
         for (let oy = 0; oy < 2; oy++) {
-          for (let ox = 6; ox <= 14; ox++) {
+          for (let ox = 8; ox <= 16; ox++) {
             if (cells[(hy + HOLOX_H + oy) * w + (hx + ox)] === StreetGen.FLOOR) frontOpen++;
           }
         }
@@ -225,7 +228,7 @@ function buildCityWithHoloxHideout(seed, floor = 2) {
             if (cells[(hy + oy) * w + (hx + ox)] === StreetGen.FLOOR) openScore++;
           }
         }
-        if (openScore < 54) continue;
+        if (openScore < 68) continue;
         const centerDist = Math.hypot(hx + HOLOX_W / 2 - w / 2, hy + HOLOX_H / 2 - h / 2);
         candidates.push({ hx, hy, score: openScore - centerDist * 1.4 + rng() * 18 });
       }

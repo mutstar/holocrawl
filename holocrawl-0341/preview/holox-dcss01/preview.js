@@ -9,6 +9,7 @@
 
   const query = new URLSearchParams(location.search);
   const artMode = query.get('art') || '';
+  const lightMode = query.get('light') || '';
   seedInput.value = (query.get('seed') || seedInput.value).slice(0, seedInput.maxLength);
   let view = query.get('view') || 'holox';
   let doorsOpen = query.get('open') === '1';
@@ -26,20 +27,20 @@
     if (!rendered || !lastBuilt) return;
     const { holox } = lastBuilt;
     const overview = view === 'overview';
-    // Exact integer pixel-art zoom: 2x full 21x15 fortress compound (1344x960 inside 1408x992), 3x closeups!
-    const scale = overview ? 0.375 : (view === 'dome' || view === 'west' || view === 'east' || view === 'gate') ? 3 : 2;
+    // Exact integer pixel-art zoom: 2x full 25x19 fortress HQ (1600x1216 inside 1664x1280), 3x closeups!
+    const scale = overview ? 0.5 : (view === 'dome' || view === 'west' || view === 'east' || view === 'gate') ? 3 : 2;
     const wPx = rendered.width * scale;
     const hPx = rendered.height * scale;
 
     const focus =
       view === 'dome'
-        ? { x: holox.x + 10.0, y: holox.y + 4.8 }
+        ? { x: holox.x + 12.0, y: holox.y + 6.0 }
         : view === 'west'
-          ? { x: holox.x + 4.8, y: holox.y + 7.2 }
+          ? { x: holox.x + 5.2, y: holox.y + 9.2 }
           : view === 'east'
-            ? { x: holox.x + 15.2, y: holox.y + 6.4 }
+            ? { x: holox.x + 18.8, y: holox.y + 8.0 }
             : view === 'gate'
-              ? { x: holox.x + 10.0, y: holox.y + 11.4 }
+              ? { x: holox.x + 12.0, y: holox.y + 14.5 }
               : { x: holox.x + (holox.w - 1) / 2, y: holox.y + (holox.h - 1) / 2 };
 
     const offset = (coord, screen, extent) =>
@@ -59,6 +60,7 @@
     }
     const nextParams = { seed: currentSeed, view, open: doorsOpen ? '1' : '0' };
     if (artMode) nextParams.art = artMode;
+    if (lightMode) nextParams.light = lightMode;
     history.replaceState(null, '', '?' + new URLSearchParams(nextParams));
   }
 
@@ -91,7 +93,7 @@
       currentSeed = seedInput.value = seed;
       renderFullMap();
       const dbg = window._HX_DEBUG;
-      const artTag = dbg && dbg.useForge ? `Astra 순수 1× ${dbg.loaded}/${dbg.total}` : '코드 폴백';
+      const artTag = dbg && dbg.useForge ? `gpt-6.3-astra 순정 1× ${dbg.loaded}/${dbg.total}` : '코드 폴백';
       statusEl.textContent =
         `6기생 비밀결사 holoX 아지트 (holoX Hideout) · 홀로도리 원작 고증 비정형 대형 비밀기지 (${holox.w}×${holox.h}칸, 위치 ${holox.x},${holox.y}) · 실내 통행 ${check.interiorWalkable}칸 100% 연결 · 닫힘 차단 검증 완료 · ${artTag}`;
     } catch (err) {

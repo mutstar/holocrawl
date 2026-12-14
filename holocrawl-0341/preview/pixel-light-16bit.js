@@ -209,7 +209,9 @@ const HoloPixelLight = (() => {
   function drawSmoothRadial(ctx, cx, cy, rx, ry, stops, opts) {
     const raw = (Array.isArray(stops) ? stops : [stops]).filter(Boolean).map(parseColor);
     const clip = opts && opts.clipRect;
+    const blend = opts && opts.blend;
     ctx.save();
+    if (blend) ctx.globalCompositeOperation = blend;
     if (clip) {
       ctx.beginPath();
       ctx.rect(clip[0], clip[1], clip[2], clip[3]);
@@ -264,12 +266,16 @@ const HoloPixelLight = (() => {
     const dx = Math.round(cx - Math.round(rX));
     const dy = Math.round(cy - Math.round(rY));
     const clip = opts && opts.clipRect;
+    const blend = opts && opts.blend;
 
-    if (clip) {
+    if (clip || blend) {
       ctx.save();
-      ctx.beginPath();
-      ctx.rect(clip[0], clip[1], clip[2], clip[3]);
-      ctx.clip();
+      if (blend) ctx.globalCompositeOperation = blend;
+      if (clip) {
+        ctx.beginPath();
+        ctx.rect(clip[0], clip[1], clip[2], clip[3]);
+        ctx.clip();
+      }
       ctx.imageSmoothingEnabled = false;
       ctx.drawImage(stamp, dx, dy);
       ctx.restore();
@@ -312,10 +318,12 @@ const HoloPixelLight = (() => {
   function drawBeam(ctx, pts, x0, y0, x1, y1, stops, opts) {
     if (!pts || pts.length < 3) return;
     const fadeToZero = !opts || opts.fadeToZero !== false;
+    const blend = opts && opts.blend;
 
     if (isSmoothMode()) {
       const raw = (Array.isArray(stops) ? stops : [stops]).filter(Boolean).map(parseColor);
       ctx.save();
+      if (blend) ctx.globalCompositeOperation = blend;
       const grad = ctx.createLinearGradient(x0, y0, x1, y1);
       if (raw.length === 1) {
         grad.addColorStop(0, toRgbaString(raw[0]));
@@ -421,16 +429,272 @@ const HoloPixelLight = (() => {
     }
 
     gctx.putImageData(img, 0, 0);
-    const prevSmooth = ctx.imageSmoothingEnabled;
-    ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(canvas, ix0, iy0);
-    ctx.imageSmoothingEnabled = prevSmooth;
+    if (blend) {
+      ctx.save();
+      ctx.globalCompositeOperation = blend;
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(canvas, ix0, iy0);
+      ctx.restore();
+    } else {
+      const prevSmooth = ctx.imageSmoothingEnabled;
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(canvas, ix0, iy0);
+      ctx.imageSmoothingEnabled = prevSmooth;
+    }
+  }
+
+  // PixelCore-inspired 2D computed surface lighting pass (lit = albedo * (ambient + sum lights) + bloom.land).
+  // Brightens illuminated surfaces and spotlight landing pools cleanly while preserving grout/outline contrast
+  // and protecting emissive neon/lamp pixels. Uses 4x4 Ordered Bayer step quantization unless ?light=smooth.
+  function applyComputedLightMap(ctx, bounds, opts) {
+    if (!bounds || !opts) return;
+    const bx = Math.max(0, Math.floor(bounds.x));
+    const by = Math.max(0, Math.floor(bounds.y));
+    const bw = Math.min(ctx.canvas.width - bx, Math.ceil(bounds.w));
+    const bh = Math.min(ctx.canvas.height - by, Math.ceil(bounds.h));
+    if (bw <= 0 || bh <= 0) return;
+
+    const smooth = isSmoothMode();
+    const amb = opts.ambient || [0.74, 0.72, 0.80];
+    const ambR = amb[0], ambG = amb[1], ambB = amb[2];
+    const bayerSteps = Math.max(2, opts.bayerSteps || 5);
+    const landBloom = opts.landBloom !== undefined ? opts.landBloom : 0.16;
+    const shoulderStart = opts.shoulderStart !== undefined ? opts.shoulderStart : 214;
+    const shoulderRange = 255 - shoulderStart;
+    const shoulderKnee = opts.shoulderKnee !== undefined ? opts.shoulderKnee : 96;
+    const tileMask = opts.tileMask || null; // optional Uint8Array(cols * rows): 0=skip, 1=wall(light-only), 2=interior(full ambient+light)
+    const tileCols = opts.tileCols || 0;
+    const tileRows = opts.tileRows || 0;
+    const tileSize = opts.tileSize || 32;
+    const wallLightGain = opts.wallLightGain !== undefined ? opts.wallLightGain : 0.6;
+    const maxAdd = opts.maxAdd !== undefined ? opts.maxAdd : 1.75;
+
+    // Precompute directional spotlight cones
+    const spots = (opts.spotlights || []).map(s => {
+      const dx = s.tx - s.sx;
+      const dy = s.ty - s.sy;
+      const len = Math.max(1, Math.hypot(dx, dy));
+      const ux = dx / len;
+      const uy = dy / len;
+      const overshoot = s.overshoot !== undefined ? s.overshoot : 24;
+      const maxDist = len + overshoot;
+      const rNear = s.rNear !== undefined ? s.rNear : 8;
+      const rFar = s.rFar !== undefined ? s.rFar : 38;
+      const col = s.color || [1.0, 0.82, 1.15];
+      const coreCol = s.coreColor || [1.15, 1.05, 1.25];
+      return {
+        sx: s.sx, sy: s.sy, ux, uy, len, maxDist, rNear, rFar,
+        cr: col[0], cg: col[1], cb: col[2],
+        intensity: s.intensity !== undefined ? s.intensity : 0.9,
+        coreR: coreCol[0], coreG: coreCol[1], coreB: coreCol[2],
+        coreIntensity: s.coreIntensity !== undefined ? s.coreIntensity : 0.45,
+        coreWidth: s.coreWidth !== undefined ? s.coreWidth : 0.42,
+        minX: Math.min(s.sx, s.sx + ux * maxDist) - rFar - 4,
+        maxX: Math.max(s.sx, s.sx + ux * maxDist) + rFar + 4,
+        minY: Math.min(s.sy, s.sy + uy * maxDist) - rFar - 4,
+        maxY: Math.max(s.sy, s.sy + uy * maxDist) + rFar + 4,
+      };
+    });
+
+    // Precompute point / elliptical landing lights
+    const points = (opts.points || []).map(pt => {
+      const rx = Math.max(4, pt.rx || pt.r || 48);
+      const ry = Math.max(4, pt.ry || pt.r || rx);
+      const col = pt.color || [1.0, 0.85, 1.1];
+      return {
+        x: pt.x, y: pt.y, invRx: 1 / rx, invRy: 1 / ry,
+        minX: pt.x - rx, maxX: pt.x + rx,
+        minY: pt.y - ry, maxY: pt.y + ry,
+        cr: col[0], cg: col[1], cb: col[2],
+        intensity: pt.intensity !== undefined ? pt.intensity : 0.8,
+        soft: Boolean(pt.soft), // soft coreless landing pool (PixelCore §7)
+      };
+    });
+
+    const img = ctx.getImageData(bx, by, bw, bh);
+    const data = img.data;
+
+    for (let y = 0; y < bh; y++) {
+      const wy = by + y + 0.5;
+      const byRow = ((by + y) & 3) << 2;
+      const ty = tileMask ? Math.floor(y / tileSize) : 0;
+      const rowOff = ty * tileCols;
+
+      for (let x = 0; x < bw; x++) {
+        let maskVal = 2;
+        if (tileMask) {
+          const tx = Math.floor(x / tileSize);
+          if (tx < 0 || tx >= tileCols || ty < 0 || ty >= tileRows) continue;
+          maskVal = tileMask[rowOff + tx];
+          if (maskVal === 0) continue;
+        }
+
+        const wx = bx + x + 0.5;
+        const bayer = (BAYER4[byRow | ((bx + x) & 3)] + 0.5) / 16;
+
+        let addR = 0, addG = 0, addB = 0;
+        let airBoost = 0;
+
+        // 1. Directional searchlight cones
+        for (let si = 0; si < spots.length; si++) {
+          const sp = spots[si];
+          if (wx < sp.minX || wx > sp.maxX || wy < sp.minY || wy > sp.maxY) continue;
+          const rx = wx - sp.sx;
+          const ry = wy - sp.sy;
+          const along = rx * sp.ux + ry * sp.uy;
+          if (along < -6 || along > sp.maxDist) continue;
+          const t = Math.max(0, Math.min(1, along / sp.maxDist));
+          const rad = sp.rNear + (sp.rFar - sp.rNear) * t;
+          const perp = Math.abs(-rx * sp.uy + ry * sp.ux);
+          if (perp >= rad) continue;
+
+          // Lateral soft cone profile + strong longitudinal carry right through the target
+          const lat = 1 - perp / rad;
+          const latCurve = lat * lat * (3 - 2 * lat);
+          let longCurve;
+          if (along < 0) {
+            longCurve = Math.max(0, 1 + along / 6);
+          } else if (along <= sp.len) {
+            longCurve = 1.0 - 0.16 * (along / sp.len);
+          } else {
+            const tail = (along - sp.len) / Math.max(1, sp.maxDist - sp.len);
+            longCurve = 0.84 * (1 - tail) * (1 - tail);
+          }
+          let w = latCurve * longCurve;
+          if (!smooth) {
+            const sc = w * bayerSteps;
+            const fl = Math.floor(sc);
+            w = (fl + ((sc - fl) > bayer ? 1 : 0)) / bayerSteps;
+          }
+          if (w > 0.001) {
+            const gain = w * sp.intensity;
+            addR += sp.cr * gain;
+            addG += sp.cg * gain;
+            addB += sp.cb * gain;
+            airBoost += gain * 0.55;
+          }
+
+          // Hot inner core ray inside cone
+          const coreRad = rad * sp.coreWidth;
+          if (perp < coreRad && sp.coreIntensity > 0) {
+            const clat = 1 - perp / coreRad;
+            let cw = clat * clat * longCurve;
+            if (!smooth) {
+              const sc = cw * 4;
+              const fl = Math.floor(sc);
+              cw = (fl + ((sc - fl) > bayer ? 1 : 0)) / 4;
+            }
+            if (cw > 0.001) {
+              const cgain = cw * sp.coreIntensity;
+              addR += sp.coreR * cgain;
+              addG += sp.coreG * cgain;
+              addB += sp.coreB * cgain;
+              airBoost += cgain * 0.75;
+            }
+          }
+        }
+
+        // 2. Point & coreless landing lights
+        for (let pi = 0; pi < points.length; pi++) {
+          const pt = points[pi];
+          if (wx < pt.minX || wx > pt.maxX || wy < pt.minY || wy > pt.maxY) continue;
+          const nx = (wx - pt.x) * pt.invRx;
+          const ny = (wy - pt.y) * pt.invRy;
+          const d2 = nx * nx + ny * ny;
+          if (d2 >= 1) continue;
+          const d = Math.sqrt(d2);
+          let w;
+          if (pt.soft) {
+            // Coreless flat-topped landing pool (PixelCore §7)
+            if (d < 0.36) w = 1.0;
+            else {
+              const u = (1 - d) / 0.64;
+              w = u * u * (3 - 2 * u);
+            }
+          } else {
+            const u = 1 - d;
+            w = u * u;
+          }
+          if (!smooth) {
+            const sc = w * bayerSteps;
+            const fl = Math.floor(sc);
+            w = (fl + ((sc - fl) > bayer ? 1 : 0)) / bayerSteps;
+          }
+          if (w > 0.001) {
+            const gain = w * pt.intensity;
+            addR += pt.cr * gain;
+            addG += pt.cg * gain;
+            addB += pt.cb * gain;
+          }
+        }
+
+        if (maskVal === 1 && addR <= 0.001 && addG <= 0.001 && addB <= 0.001) continue;
+
+        // Hue-preserving soft light cap (PixelCore litClamp): prevents 4-beam convergence from bleaching sprites white
+        const peakAdd = addR > addG ? (addR > addB ? addR : addB) : (addG > addB ? addG : addB);
+        if (peakAdd > 0.001 && maxAdd > 0) {
+          const softPeak = (peakAdd * maxAdd) / (peakAdd + maxAdd);
+          const scale = softPeak / peakAdd;
+          addR *= scale;
+          addG *= scale;
+          addB *= scale;
+        }
+        if (airBoost > 1.2) airBoost = 1.2 + (airBoost - 1.2) * 0.25;
+
+        const off = (y * bw + x) << 2;
+        const r = data[off];
+        const g = data[off + 1];
+        const b = data[off + 2];
+
+        // Auto-detect emissive pixels (neon strips, lamps, screens, white lens cores) so ambient never dims them
+        const maxC = (r > g ? (r > b ? r : b) : (g > b ? g : b)) * (1 / 255);
+        const minC = (r < g ? (r < b ? r : b) : (g < b ? g : b)) * (1 / 255);
+        const sat = maxC - minC;
+        let emis = Math.max((maxC - 0.58) * (sat * 2.1), (minC - 0.72) * 2.8);
+        if (emis < 0) emis = 0;
+        else if (emis > 1) emis = 1;
+
+        let lr, lg, lb;
+        if (maskVal === 1) {
+          // Outer/interior wall tiles: keep crisp wall base + catch bounce light cleanly
+          lr = 1.0 + addR * wallLightGain;
+          lg = 1.0 + addG * wallLightGain;
+          lb = 1.0 + addB * wallLightGain;
+        } else {
+          const baseR = ambR + (1 - ambR) * emis;
+          const baseG = ambG + (1 - ambG) * emis;
+          const baseB = ambB + (1 - ambB) * emis;
+          lr = baseR + addR;
+          lg = baseG + addG;
+          lb = baseB + addB;
+        }
+
+        // PixelCore bloom.land: surface-landing luminance lift scaled by albedo luminance (keeps grout/outlines crisp!)
+        const lum = (0.299 * r + 0.587 * g + 0.114 * b) * (1 / 255);
+        const lift = landBloom * lum * (0.65 + 0.35 * lum) * 255;
+        let nr = r * lr + addR * lift + airBoost * 7.5;
+        let ng = g * lg + addG * lift + airBoost * 5.2;
+        let nb = b * lb + addB * lift + airBoost * 10.5;
+
+        // Soft filmic shoulder to keep intense 4-beam convergence bright & colorful (never flat clipped white)
+        if (nr > shoulderStart) nr = shoulderStart + shoulderRange * ((nr - shoulderStart) / (nr - shoulderStart + shoulderKnee));
+        if (ng > shoulderStart) ng = shoulderStart + shoulderRange * ((ng - shoulderStart) / (ng - shoulderStart + shoulderKnee));
+        if (nb > shoulderStart) nb = shoulderStart + shoulderRange * ((nb - shoulderStart) / (nb - shoulderStart + shoulderKnee));
+
+        data[off] = nr > 255 ? 255 : (nr < 0 ? 0 : nr + 0.5 | 0);
+        data[off + 1] = ng > 255 ? 255 : (ng < 0 ? 0 : ng + 0.5 | 0);
+        data[off + 2] = nb > 255 ? 255 : (nb < 0 ? 0 : nb + 0.5 | 0);
+      }
+    }
+
+    ctx.putImageData(img, bx, by);
   }
 
   return {
     drawGlow,
     drawMist,
     drawBeam,
+    applyComputedLightMap,
     isSmoothMode,
     setMode,
   };
