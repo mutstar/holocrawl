@@ -9,6 +9,7 @@
 
   const query = new URLSearchParams(location.search);
   const artMode = query.get('art') || '';
+  const lightMode = query.get('light') || '';
   seedInput.value = (query.get('seed') || seedInput.value).slice(0, seedInput.maxLength);
   let view = query.get('view') || 'fantasy';
   let doorsOpen = query.get('open') === '1';
@@ -33,7 +34,7 @@
 
     const focus =
       view === 'arena'
-        ? { x: fantasy.x + 7, y: fantasy.y + 3.85 }
+        ? { x: fantasy.x + 7, y: fantasy.y + 3.55 }
         : view === 'gate'
           ? { x: fantasy.x + 7, y: fantasy.y + 8.95 }
           : { x: fantasy.x + (fantasy.w - 1) / 2, y: fantasy.y + (fantasy.h - 1) / 2 };
@@ -55,6 +56,7 @@
     }
     const nextParams = { seed: currentSeed, view, open: doorsOpen ? '1' : '0' };
     if (artMode) nextParams.art = artMode;
+    if (lightMode) nextParams.light = lightMode;
     history.replaceState(null, '', '?' + new URLSearchParams(nextParams));
   }
 
@@ -87,7 +89,7 @@
       currentSeed = seedInput.value = seed;
       renderFullMap();
       const dbg = window._FN_DEBUG;
-      const artTag = dbg && dbg.useForge ? `Astra 순수 1× ${dbg.loaded}/${dbg.total}` : '코드 폴백';
+      const artTag = dbg && dbg.useForge ? `gpt-6.3-astra 순수 1× ${dbg.loaded}/${dbg.total}` : '코드 폴백';
       statusEl.textContent =
         `3기생 도타바타 그라운드 · 홀로도리 원작 고증 공원 운동장 (${fantasy.w}×${fantasy.h}칸, 위치 ${fantasy.x},${fantasy.y}) · 실내 통행 ${check.interiorWalkable}칸 100% 연결 · 닫힘 차단 검증 완료 · ${artTag}`;
     } catch (err) {

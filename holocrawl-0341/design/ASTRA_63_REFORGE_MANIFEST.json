@@ -50,7 +50,12 @@
     },
     "gamers-dcss01": {
       "sprites": 27,
-      "status": "DONE_6.3_FULL_2HWALL_VWALL_LOCKED_KIOSK_HERO_PROPS"
+      "status": "DONE_6.3_FULL_2HWALL_VWALL_LOCKED_KIOSK_HERO_PROPS",
+      "commit": "1be58a94"
+    },
+    "fantasy-dcss01": {
+      "sprites": 22,
+      "status": "DONE_6.3_FULL_HWALL_VWALL_LOCKED_ARCH_PANELS_PROPS"
     }
   },
   "waves": [

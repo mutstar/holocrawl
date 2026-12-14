@@ -1,13 +1,12 @@
 // Gen 3 Dotabata Ground (3기생 도타바타 그라운드 · HOLOLIVE FANTASY) — Authentic hololive DREAMS 16-Bit Renderer
-// 100% faithfully rebuilt from official hololive DREAMS (Harmony Garden) ドタバタグラウンド & ホッピン・ロープ screenshots:
-// - 15 untouched pure-1x Astra 16-bit sprites (32 colors, zero non-integer scaling; bouldering_wall mirrored at 1x for east flank)
-// - Harmony Garden Park Hedge & Light-Stone Curb 8-direction bitmask walls (sampled directly from panel_pekora_noel & panel_marine_flare!)
-// - Hero 7-Tile South Entrance Facade: Left Pekora/Noel Panels + Center Royal-Blue Climbing Arch w/ Giant Golden Bicep & Brick Steps + Right Marine/Flare Panels
+// 100% faithfully rebuilt on gpt-6.3-astra from official hololive DREAMS (Harmony Garden) ドタバタグラウンド & ホッピン・ロープ screenshots:
+// - 22 untouched pure-1x gpt-6.3-astra 16-bit sprites (<=32 colors, 0 semi, 0 fringe, zero non-integer scaling)
+// - Seamless 6.3 Harmony Garden Park Retaining Walls (wall_face_0..2, 32x22) & Vertical Manicured Hedge Walls (wall_vert_0..2, 32x32)
+// - Pixel-Locked Closed/Open 3-Tile Climbing Arch Pair (entrance_arch / entrance_arch_open, 102x86, outerDiffs=0, centerA(open)=0)
+// - Hero 7-Tile South Entrance Facade: Left Pekora/Noel Panels + Center Climbing Arch w/ Golden Bicep & Brick Steps + Right Marine/Flare Panels
 // - Lush 16-bit mowed emerald grass turf + 3-lane reddish-terracotta oval running track w/ crisp white lines
 //   + inner brown 2-rail wooden park fence + walkable Hoppin' Rope stretched glowing jump rope & 5 white player jump markers
-// - Real PV interior equipment: Vaulting Box (뜀틀), Red Climbing-Net Jungle Gym, Blue Athletic Bar, Curved Blue Bouldering Walls,
-//   Stacked Rubber Tires, Ground Spotlights, Blue/Yellow Cones + Hula Hoop, Giant Striped Gym Ball, Noel's Giant Gyudon Bowl,
-//   Nousagi Mascot & Balls + wooden plaque, Harmony Garden Park Benches & Park Streetlamps
+// - Real PV interior equipment with pixel-measured multi-segment contact shadows + 16-bit Bayer lighting (HoloPixelLight)
 
 const FN_USE_FORGE = !(typeof location !== 'undefined' && new URLSearchParams(location.search).get('art') === 'code');
 
@@ -19,7 +18,14 @@ const FN_ASSET_BASE = (() => {
 })();
 
 const FN_FORGE_FILES = {
+  wall_face_0: 'wall_face_0.png',
+  wall_face_1: 'wall_face_1.png',
+  wall_face_2: 'wall_face_2.png',
+  wall_vert_0: 'wall_vert_0.png',
+  wall_vert_1: 'wall_vert_1.png',
+  wall_vert_2: 'wall_vert_2.png',
   entrance_arch: 'entrance_arch.png',
+  entrance_arch_open: 'entrance_arch_open.png',
   panel_pekora_noel: 'panel_pekora_noel.png',
   panel_marine_flare: 'panel_marine_flare.png',
   red_jungle_gym: 'red_jungle_gym.png',
@@ -80,7 +86,7 @@ if (FN_USE_FORGE && typeof Image !== 'undefined') {
       fnDebugState.failed.push(key);
       onOne();
     };
-    img.src = FN_ASSET_BASE + file + '?v=3';
+    img.src = FN_ASSET_BASE + file + '?v=4';
   }
 }
 
@@ -310,14 +316,51 @@ function getFantasyArenaTrackCanvas() {
 
 // =========================================================================
 // 2. 16-BIT HARMONY GARDEN PARK HEDGE & LIGHT-STONE RETAINING WALLS
-//    (Sampled directly from panel_pekora_noel.png & panel_marine_flare.png!)
+//    (Astra 6.3 Seamless wall_face_0..2 & wall_vert_0..2 + Code Fallback)
 // =========================================================================
+const FN_HORIZ_HEDGE_CACHE = [];
+function getFantasyHorizHedgeStrip(variantIdx) {
+  const idx = ((variantIdx % 3) + 3) % 3;
+  if (FN_HORIZ_HEDGE_CACHE[idx]) return FN_HORIZ_HEDGE_CACHE[idx];
+  const vImg = fnForgeImg(`wall_vert_${idx}`);
+  if (!vImg) return null;
+  // Rotate the vertically seamless 24x32 lush hedge foliage center by 90 deg -> 32x24 horizontally seamless canopy!
+  const c = document.createElement('canvas');
+  c.width = 32;
+  c.height = 24;
+  const ictx = c.getContext('2d');
+  ictx.imageSmoothingEnabled = false;
+  ictx.translate(0, 24);
+  ictx.rotate(-Math.PI / 2);
+  ictx.drawImage(vImg, 4, 0, 24, 32, 0, 0, 24, 32);
+  FN_HORIZ_HEDGE_CACHE[idx] = c;
+  return c;
+}
+
 function drawParkHedgeCanopy(ctx, left, top, w, h, gx, gy) {
+  // Prefer Astra 6.3 seamless foliage canopy when loaded
+  if (h <= 12) {
+    const hStrip = getFantasyHorizHedgeStrip(gx);
+    if (hStrip) {
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(hStrip, 0, 6, Math.min(32, w), h, left, top, Math.min(32, w), h);
+      return;
+    }
+  } else {
+    const vImg = fnForgeImg(`wall_vert_${((gy % 3) + 3) % 3}`);
+    if (vImg) {
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(vImg, 4, 0, 24, Math.min(32, h), left, top, 24, Math.min(32, h));
+      if (w > 24) ctx.drawImage(vImg, 4, 0, Math.min(24, w - 24), Math.min(32, h), left + 24, top, Math.min(24, w - 24), Math.min(32, h));
+      return;
+    }
+  }
+
+  // Code fallback (?art=code)
   const r = fnRng(fnHash(gx, gy, 541));
   const p = (c, x, y, ww, hh) => { ctx.fillStyle = c; ctx.fillRect(left + x, top + y, ww, hh); };
   p('#1e4328', 0, 0, w, h);
   const cols = ['#26553f', '#2b5b30', '#356640', '#427433', '#4a7c3e', '#608935', '#7ba93b'];
-  // Layered rounded organic 16-bit park bush clusters
   for (let by = 1; by < h - 2; by += 4) {
     for (let bx = 1; bx < w - 2; bx += 5) {
       const jx = bx + Math.floor(r() * 3) - 1;
@@ -331,7 +374,6 @@ function drawParkHedgeCanopy(ctx, left, top, w, h, gx, gy) {
       }
     }
   }
-  // Occasional tiny Harmony Garden park flowerbud accents (warm cream / soft yellow / coral)
   if (r() < 0.42 && w >= 12 && h >= 8) {
     const flCol = ['#f2d98a', '#e87a68', '#f0ece1'][Math.floor(r() * 3)];
     const fx = 4 + Math.floor(r() * (w - 8));
@@ -347,36 +389,45 @@ function drawFantasyWallFront(ctx, gx, gy, lx, ly, edges) {
   const openN = !edges || edges.openN !== false;
   const openW = Boolean(edges && edges.openW);
   const openE = Boolean(edges && edges.openE);
-  const r = fnRng(fnHash(gx, gy, 409));
 
-  // Top 11px: Lush Manicured Park Hedge & Topiary Canopy framed by Cream-Stone Coping
-  drawParkHedgeCanopy(ctx, left, top, 32, 11, gx, gy);
+  // Top 10px: Lush 6.3 Manicured Park Hedge Canopy framed by Cream-Stone Coping
+  drawParkHedgeCanopy(ctx, left, top, 32, 10, gx, gy);
   if (openN) {
     p('#1a1f1c', 0, 0, 32, 1);
-    p('#c9b9a1', 0, 1, 32, 2);
+    p('#d1c4b0', 0, 1, 32, 2);
     p('#9b9082', 0, 2, 32, 1);
-    p('#4c524b', 0, 3, 32, 1);
+    p('#243822', 0, 3, 32, 1);
     for (let j = 8; j < 32; j += 8) p('#6e685f', j, 1, 1, 2);
   }
   if (openW) {
-    p('#1a1f1c', 0, 0, 1, 11);
-    p('#c9b9a1', 1, 0, 2, 11);
-    p('#6e685f', 3, 0, 1, 11);
+    p('#1a1f1c', 0, 0, 1, 10);
+    p('#c9b9a1', 1, 0, 2, 10);
+    p('#6e685f', 3, 0, 1, 10);
   }
   if (openE) {
-    p('#6e685f', 28, 0, 1, 11);
-    p('#c9b9a1', 29, 0, 2, 11);
-    p('#1a1f1c', 31, 0, 1, 11);
+    p('#6e685f', 28, 0, 1, 10);
+    p('#c9b9a1', 29, 0, 2, 10);
+    p('#1a1f1c', 31, 0, 1, 10);
   }
 
-  // Cream-White Stone Garden Retaining Wall Ledge (y=11..13, matching panel_marine_flare & panel_pekora_noel!)
+  // Bottom 22px (y=10..31): Astra 6.3 Seamless Light-Stone Park Retaining Wall (wall_face_0..2)
+  const faceImg = fnForgeImg(`wall_face_${((lx % 3) + 3) % 3}`);
+  if (faceImg) {
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(faceImg, left, top + 10);
+    if (openW) p('#141720', 0, 10, 1, 22);
+    if (openE) p('#141720', 31, 10, 1, 22);
+    return;
+  }
+
+  // Code fallback (?art=code)
+  const r = fnRng(fnHash(gx, gy, 409));
   p('#1b3022', 0, 10, 32, 1);
   p('#dcd1bf', 0, 11, 32, 1);
   p('#b0a28d', 0, 12, 32, 1);
   p('#6e685f', 0, 13, 32, 1);
   for (let d = 8; d < 32; d += 8) p('#7d756b', d, 11, 1, 2);
 
-  // Clean 2-Course Harmony Garden Light-Stone Retaining Wall Masonry (y=14..25)
   const blocks = ['#9b9082', '#a89d8e', '#91877b', '#b0a494'];
   const hiBlk = ['#c2b6a4', '#cbc0ae', '#b8ac9b', '#d1c6b4'];
   p('#59534c', 0, 14, 32, 12);
@@ -396,13 +447,10 @@ function drawFantasyWallFront(ctx, gx, gy, lx, ly, edges) {
       p('#787066', sx, y + h - 1, ex - sx, 1);
     }
   }
-  // Tiny subtle park hedge leaf overhangs draping 1-2px onto the top stone ledge!
   for (let m = 0; m < 4; m++) {
     const mx = 2 + Math.floor(r() * 26);
     p(r() < 0.5 ? '#356640' : '#4a7c3e', mx, 11, 3, 2);
   }
-
-  // Dark Slate-Charcoal Park Plinth Curb (y=26..31)
   p('#202635', 0, 26, 32, 5);
   for (let sx = 0; sx < 32; sx += 16) {
     p('#424a59', sx, 27, 15, 3);
@@ -411,9 +459,8 @@ function drawFantasyWallFront(ctx, gx, gy, lx, ly, edges) {
     p('#1a1f2b', sx + 15, 27, 1, 3);
   }
   p('#141720', 0, 31, 32, 1);
-
-  if (openW) p('#141720', 0, 11, 1, 21);
-  if (openE) p('#141720', 31, 11, 1, 21);
+  if (openW) p('#141720', 0, 10, 1, 22);
+  if (openE) p('#141720', 31, 10, 1, 22);
 }
 
 function drawFantasyWallRoofBitmask(ctx, gx, gy, edges) {
@@ -421,25 +468,32 @@ function drawFantasyWallRoofBitmask(ctx, gx, gy, edges) {
   const top = gy * 32;
   const p = (c, x, y, ww, hh) => { ctx.fillStyle = c; ctx.fillRect(left + x, top + y, ww, hh); };
   const { openN, openS, openW, openE, diagNW, diagNE, diagSW, diagSE } = edges;
+  const vImg = fnForgeImg(`wall_vert_${((gy % 3) + 3) % 3}`);
 
-  // Lush Harmony Garden manicured park hedge & topiary canopy deck!
+  // Direct 1-tile vertical park hedge wall segment (left & right exposed): draw full seamless 6.3 wall_vert_0..2!
+  if (!openN && !openS && openW && openE && vImg) {
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(vImg, left, top);
+    return;
+  }
+
+  // Thick corners / L-junctions: fill lush 6.3 foliage deck + segmented cream-stone coping strictly on exposed edges
   drawParkHedgeCanopy(ctx, left, top, 32, 32, gx, gy);
 
-  // Clean 8px Segmented Cream-Stone Garden Wall Coping along exposed boundaries
   if (openN) {
-    p('#1a1f1c', 0, 0, 32, 1); p('#d1c4b0', 0, 1, 32, 2); p('#9b9082', 0, 2, 32, 1); p('#4a5449', 0, 3, 32, 1);
+    p('#1a1f1c', 0, 0, 32, 1); p('#d1c4b0', 0, 1, 32, 2); p('#9b9082', 0, 2, 32, 1); p('#243822', 0, 3, 32, 1);
     for (let j = 8; j < 32; j += 8) p('#6e685f', j, 1, 1, 2);
   }
   if (openS) {
-    p('#4a5449', 0, 28, 32, 1); p('#c9b9a1', 0, 29, 32, 2); p('#9b9082', 0, 30, 32, 1); p('#1a1f1c', 0, 31, 32, 1);
+    p('#243822', 0, 28, 32, 1); p('#c9b9a1', 0, 29, 32, 2); p('#9b9082', 0, 30, 32, 1); p('#1a1f1c', 0, 31, 32, 1);
     for (let j = 8; j < 32; j += 8) p('#6e685f', j, 29, 1, 2);
   }
   if (openW) {
-    p('#1a1f1c', 0, 0, 1, 32); p('#c9b9a1', 1, 0, 2, 32); p('#4a5449', 3, 0, 1, 32);
+    p('#1a1f1c', 0, 0, 1, 32); p('#c9b9a1', 1, 0, 2, 32); p('#243822', 3, 0, 1, 32);
     for (let j = 8; j < 32; j += 8) p('#6e685f', 1, j, 2, 1);
   }
   if (openE) {
-    p('#4a5449', 28, 0, 1, 32); p('#c9b9a1', 29, 0, 2, 32); p('#1a1f1c', 31, 0, 1, 32);
+    p('#243822', 28, 0, 1, 32); p('#c9b9a1', 29, 0, 2, 32); p('#1a1f1c', 31, 0, 1, 32);
     for (let j = 8; j < 32; j += 8) p('#6e685f', 29, j, 2, 1);
   }
   if (!openN && !openW && diagNW) { p('#c9b9a1', 0, 0, 3, 3); p('#1a1f1c', 0, 0, 1, 1); }
@@ -450,84 +504,38 @@ function drawFantasyWallRoofBitmask(ctx, gx, gy, edges) {
 
 // =========================================================================
 // 3. HERO 7-TILE HOLOLIVE DREAMS SOUTH ENTRANCE FACADE
-//    Left Pekora/Noel Panels + Center Royal-Blue Climbing Arch & Brick Steps + Right Marine/Flare Panels!
+//    Left Pekora/Noel Panels + Pixel-Locked Closed/Open Climbing Arch + Right Marine/Flare Panels!
 // =========================================================================
 function drawFantasyEntranceFacade(ctx, doorGx, doorGy, open) {
   const centerLeft = (doorGx - 1) * 32; // lx=6
   const top = doorGy * 32;              // ly=11
-  const archImg = fnForgeImg('entrance_arch');
+  const archImg = fnForgeImg(open ? 'entrance_arch_open' : 'entrance_arch') || fnForgeImg('entrance_arch');
   const leftPanel = fnForgeImg('panel_pekora_noel');
   const rightPanel = fnForgeImg('panel_marine_flare');
 
-  // 1. Left & Right 2-Tile Wing Panels (aligned flush with bottom stone plinth at top+32!)
+  const archW = archImg ? archImg.naturalWidth : 102;
+  const archDx = Math.round(centerLeft + (96 - archW) / 2); // 189
+
+  // 1. Left & Right 2-Tile Wing Panels tucked flush against the arch bollards (zero overlap!)
   if (leftPanel) {
-    const lLeft = (doorGx - 3) * 32; // lx=4..5
-    const ldx = Math.round(lLeft + (64 - leftPanel.naturalWidth) / 2) - 1;
+    const ldx = archDx - leftPanel.naturalWidth; // 189 - 69 = 120
     const ldy = Math.round(top + 32 - leftPanel.naturalHeight);
     ctx.drawImage(leftPanel, ldx, ldy);
-    // Subtle stadium floodlight glow at top-left 6-bulb bank
+    // 16-bit Bayer warm stadium floodlight glow on the 6-bulb bank
     drawFantasyWarmGlow(ctx, ldx + 22, ldy + 12, 18, 'rgba(255, 248, 200, 0.22)', 'rgba(255, 232, 150, 0.07)');
   }
   if (rightPanel) {
-    const rLeft = (doorGx + 2) * 32; // lx=9..10
-    const rdx = Math.round(rLeft + (64 - rightPanel.naturalWidth) / 2) + 1;
+    const rdx = archDx + archW; // 189 + 102 = 291
     const rdy = Math.round(top + 32 - rightPanel.naturalHeight);
     ctx.drawImage(rightPanel, rdx, rdy);
-    // Subtle stadium floodlight glow at top-right 6-bulb bank
+    // 16-bit Bayer warm stadium floodlight glow on the 6-bulb bank
     drawFantasyWarmGlow(ctx, rdx + rightPanel.naturalWidth - 20, rdy + 12, 18, 'rgba(255, 248, 200, 0.22)', 'rgba(255, 232, 150, 0.07)');
   }
 
-  // 2. Center 3-Tile Hero Royal-Blue Climbing Arch + Terracotta Brick Steps + Giant Golden Flexing Bicep Emblem!
+  // 2. Center 3-Tile Pixel-Locked Closed/Open Royal-Blue Climbing Arch (102x86, outerDiffs=0!)
   if (archImg) {
-    const dx = Math.round(centerLeft + (96 - archImg.naturalWidth) / 2); // centerLeft - 3
-    const dy = Math.round(top + 32 - archImg.naturalHeight);             // top - 44
-    ctx.drawImage(archImg, dx, dy);
-
-    if (!open) {
-      // CLOSED state: Crisp 16-bit brown-timber & brass double athletic park barrier gate spanning x=20..81, y=49..67
-      // across the terracotta staircase opening (clearly communicates blocked entry in DCSS while keeping arch & stairs visible!)
-      const p = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(dx + x, dy + y, w, h); };
-      // Subtle cast shadow onto lower steps
-      p('rgba(16, 12, 10, 0.36)', 20, 67, 62, 3);
-      // Left & Right sturdy iron-capped timber gate posts tucked inside the cream stair curbs
-      for (const px of [19, 79]) {
-        p('#1c120b', px, 47, 5, 21);
-        p('#7d4f2b', px + 1, 48, 3, 19);
-        p('#b57c4b', px + 1, 48, 2, 2);
-        p('#d9b24c', px + 1, 46, 3, 2);
-      }
-      // Double wooden park barrier gates meeting at center x=50..51
-      // Top & bottom horizontal rails
-      p('#1c120b', 24, 49, 55, 4);
-      p('#9c6538', 24, 50, 55, 2);
-      p('#c78d56', 24, 50, 55, 1);
-      p('#1c120b', 24, 62, 55, 4);
-      p('#85532c', 24, 63, 55, 2);
-      // Center vertical meeting stiles + decorative vertical slats
-      for (let sx = 28; sx <= 74; sx += 6) {
-        if (sx === 52) continue;
-        p('#1c120b', sx, 52, 4, 11);
-        p('#8f5b32', sx + 1, 53, 2, 9);
-        p('#b87e4c', sx + 1, 53, 1, 9);
-      }
-      // Center double-gate seam + bright athletic blue/gold warning bar & brass padlock
-      p('#1c120b', 48, 49, 6, 17);
-      p('#7a4d29', 49, 50, 2, 15);
-      p('#7a4d29', 51, 50, 2, 15);
-      p('#1c120b', 50, 50, 1, 15);
-      // Crisp royal-blue & yellow diagonal athletic barrier band across the middle
-      p('#1c120b', 24, 55, 55, 5);
-      for (let bx = 25; bx < 78; bx += 6) {
-        const isBlue = ((bx - 25) / 6) % 2 === 0;
-        p(isBlue ? '#2f5ec4' : '#edc447', bx, 56, Math.min(6, 78 - bx), 3);
-        p(isBlue ? '#5688eb' : '#fff099', bx, 56, Math.min(6, 78 - bx), 1);
-      }
-      // Center golden brass padlock clasp
-      p('#1c120b', 48, 55, 6, 6);
-      p('#e8bc43', 49, 56, 4, 4);
-      p('#fff099', 49, 56, 3, 1);
-      p('#8a6518', 50, 58, 2, 1);
-    }
+    const dy = Math.round(top + 32 - archImg.naturalHeight); // top - 54
+    ctx.drawImage(archImg, archDx, dy);
     return;
   }
 
@@ -540,7 +548,25 @@ function drawFantasyEntranceFacade(ctx, doorGx, doorGy, open) {
 
 // =========================================================================
 // 4. ALL 12 PURE-1X INTERIOR ATHLETIC & HOPPIN' ROPE PROPS
+//    (Pixel-Measured 2-Tier Multi-Segment Grounded Contact Shadows!)
 // =========================================================================
+function drawFantasyFootShadows(ctx, dx, baseY, width, segments, mirror = false) {
+  ctx.save();
+  for (const [s0, s1] of segments) {
+    const a = mirror ? (width - 1 - s1) : s0;
+    const b = mirror ? (width - 1 - s0) : s1;
+    const sw = Math.max(2, b - a + 1);
+    const sx = Math.round(dx + a);
+    // Outer soft ground ambient pad
+    ctx.fillStyle = 'rgba(10, 16, 10, 0.20)';
+    ctx.fillRect(sx - 1, baseY - 1, sw + 2, 4);
+    // Inner crisp contact core directly under pixel base
+    ctx.fillStyle = 'rgba(8, 13, 8, 0.36)';
+    ctx.fillRect(sx, baseY, sw, 2);
+  }
+  ctx.restore();
+}
+
 function drawFantasyProp(ctx, kind, gx, gy, span = 1, dxExtra = 0) {
   const ox = gx * 32;
   const oy = gy * 32;
@@ -548,19 +574,19 @@ function drawFantasyProp(ctx, kind, gx, gy, span = 1, dxExtra = 0) {
   const p = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(ox + x, oy + y, w, h); };
 
   const MAP = {
-    'vaulting-box':      { key: 'vaulting_box',      baseOff: 27, dxOff: 0,  shadow: { rx: 32, ry: 4 } },
-    'red-jungle-gym':    { key: 'red_jungle_gym',    baseOff: 27, dxOff: 0,  shadow: { rx: 32, ry: 4 } },
-    'blue-athletic-bar': { key: 'blue_athletic_bar', baseOff: 28, dxOff: 0,  shadow: { rx: 32, ry: 4 } },
-    'bouldering-wall-l': { key: 'bouldering_wall',   baseOff: 31, dxOff: 6,  mirror: false, shadow: { rx: 16, ry: 4 } },
-    'bouldering-wall-r': { key: 'bouldering_wall',   baseOff: 31, dxOff: -6, mirror: true,  shadow: { rx: 16, ry: 4 } },
-    'striped-gym-ball':  { key: 'striped_gym_ball',  baseOff: 30, dxOff: 2,  shadow: { rx: 16, ry: 4 } },
-    'giant-gyudon':      { key: 'giant_gyudon',      baseOff: 30, dxOff: -2, shadow: { rx: 18, ry: 4 } },
-    'cones-hoop':        { key: 'cones_hoop',        baseOff: 30, dxOff: 0,  shadow: { rx: 17, ry: 3 } },
-    'nousagi-props':     { key: 'nousagi_props',     baseOff: 30, dxOff: 0,  shadow: { rx: 20, ry: 4 } },
-    'tire-stack':        { key: 'tire_stack',        baseOff: 30, dxOff: 0,  shadow: { rx: 17, ry: 4 } },
-    'park-bench':        { key: 'park_bench',        baseOff: 30, dxOff: 0,  shadow: { rx: 31, ry: 4 } },
-    'park-lamp':         { key: 'park_lamp',         baseOff: 30, dxOff: 0,  shadow: { rx: 8,  ry: 3 }, lampGlow: true },
-    'ground-spotlight':  { key: 'ground_spotlight',  baseOff: 29, dxOff: 0,  shadow: { rx: 11, ry: 3 }, spotGlow: true },
+    'vaulting-box':      { key: 'vaulting_box',      baseOff: 27, dxOff: 0,  foot: [[0, 80]] },
+    'red-jungle-gym':    { key: 'red_jungle_gym',    baseOff: 27, dxOff: 0,  foot: [[0, 10], [70, 80]] },
+    'blue-athletic-bar': { key: 'blue_athletic_bar', baseOff: 27, dxOff: 0,  foot: [[0, 12], [15, 26], [52, 63], [66, 78]] },
+    'bouldering-wall-l': { key: 'bouldering_wall',   baseOff: 36, dxOff: 0,  mirror: false, foot: [[0, 34]] },
+    'bouldering-wall-r': { key: 'bouldering_wall',   baseOff: 36, dxOff: 0,  mirror: true,  foot: [[0, 34]] },
+    'striped-gym-ball':  { key: 'striped_gym_ball',  baseOff: 30, dxOff: 2,  foot: [[1, 28]] },
+    'giant-gyudon':      { key: 'giant_gyudon',      baseOff: 30, dxOff: -2, foot: [[10, 24]] },
+    'cones-hoop':        { key: 'cones_hoop',        baseOff: 30, dxOff: 0,  foot: [[0, 25], [29, 48]] },
+    'nousagi-props':     { key: 'nousagi_props',     baseOff: 30, dxOff: 0,  foot: [[2, 22], [25, 52]] },
+    'tire-stack':        { key: 'tire_stack',        baseOff: 30, dxOff: 0,  foot: [[2, 44]] },
+    'park-bench':        { key: 'park_bench',        baseOff: 30, dxOff: 0,  foot: [[3, 8], [52, 57]] },
+    'park-lamp':         { key: 'park_lamp',         baseOff: 30, dxOff: 0,  foot: [[0, 14]], lampGlow: true },
+    'ground-spotlight':  { key: 'ground_spotlight',  baseOff: 29, dxOff: 0,  foot: [[4, 31]], spotGlow: true },
   };
 
   const spec = MAP[kind];
@@ -571,14 +597,14 @@ function drawFantasyProp(ctx, kind, gx, gy, span = 1, dxExtra = 0) {
     const dy = Math.round(oy + spec.baseOff - img.naturalHeight);
     const shCx = ox + wPx / 2 + (spec.dxOff || 0) + dxExtra;
 
-    if (spec.shadow) {
-      drawFantasyShadowEllipse(ctx, shCx, oy + 29, spec.shadow.rx, spec.shadow.ry, 0.28);
+    if (spec.foot) {
+      drawFantasyFootShadows(ctx, dx, oy + spec.baseOff, img.naturalWidth, spec.foot, Boolean(spec.mirror));
     }
     if (spec.lampGlow) {
       drawFantasyWarmGlow(ctx, shCx, dy + 8, 22, 'rgba(255, 236, 165, 0.30)', 'rgba(255, 208, 110, 0.10)');
     }
     if (spec.spotGlow) {
-      drawFantasyWarmGlow(ctx, shCx, dy + 10, 20, 'rgba(255, 245, 196, 0.24)', 'rgba(255, 230, 145, 0.08)');
+      drawFantasyWarmGlow(ctx, shCx, dy + 11, 20, 'rgba(255, 245, 196, 0.24)', 'rgba(255, 230, 145, 0.08)');
     }
 
     if (spec.mirror) {
@@ -603,9 +629,9 @@ function drawNorthWoodenParkFence(ctx, fx, fy) {
   const oy = fy * 32;
   const p = (c, x, y, w, h) => { ctx.fillStyle = c; ctx.fillRect(ox + x, oy + y, w, h); };
   const fenceSegs = [
-    [94, 158],   // lx=3..4 in front of vaulting box
-    [194, 286],  // lx=6..8 in front of red jungle gym
-    [322, 386],  // lx=10..11 in front of blue athletic bar
+    [86, 170],   // lx=3..4 in front of vaulting box (81px)
+    [194, 286],  // lx=6..8 in front of red jungle gym (81px)
+    [310, 394],  // lx=10..11 in front of blue athletic bar (79px)
   ];
   for (const [fx0, fx1] of fenceSegs) {
     p('rgba(14, 20, 12, 0.28)', fx0, 64, fx1 - fx0, 2);
