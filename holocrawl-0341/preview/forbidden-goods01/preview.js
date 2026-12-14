@@ -17,7 +17,7 @@
   const stairsReady = new Promise(resolve => {
     stairsUp.onload = resolve;
     stairsUp.onerror = resolve;
-    stairsUp.src = '../city-random15/assets/crawl-stairs-up-mirrored32.png';
+    stairsUp.src = '../shared-gateways/stair_up.png';
     if (stairsUp.complete) resolve();
   });
 

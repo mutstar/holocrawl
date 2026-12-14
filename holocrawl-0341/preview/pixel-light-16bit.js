@@ -318,6 +318,7 @@ const HoloPixelLight = (() => {
   function drawBeam(ctx, pts, x0, y0, x1, y1, stops, opts) {
     if (!pts || pts.length < 3) return;
     const fadeToZero = !opts || opts.fadeToZero !== false;
+    const fadeFromStart = Math.max(0, Math.min(0.45, (opts && opts.fadeFromStart) || 0));
     const blend = opts && opts.blend;
 
     if (isSmoothMode()) {
@@ -325,16 +326,20 @@ const HoloPixelLight = (() => {
       ctx.save();
       if (blend) ctx.globalCompositeOperation = blend;
       const grad = ctx.createLinearGradient(x0, y0, x1, y1);
-      if (raw.length === 1) {
-        grad.addColorStop(0, toRgbaString(raw[0]));
-        grad.addColorStop(1, fadeToZero ? `rgba(${raw[0][0]},${raw[0][1]},${raw[0][2]},0)` : toRgbaString(raw[0]));
-      } else if (raw.length === 2) {
-        grad.addColorStop(0, toRgbaString(raw[0]));
-        grad.addColorStop(0.55, toRgbaString(raw[1]));
-        grad.addColorStop(1, fadeToZero ? `rgba(${raw[1][0]},${raw[1][1]},${raw[1][2]},0)` : toRgbaString(raw[1]));
+      if (fadeFromStart > 0) {
+        const s0 = raw[0];
+        grad.addColorStop(0, `rgba(${s0[0]},${s0[1]},${s0[2]},0)`);
+        grad.addColorStop(fadeFromStart, toRgbaString(s0));
       } else {
         grad.addColorStop(0, toRgbaString(raw[0]));
-        grad.addColorStop(0.55, toRgbaString(raw[1]));
+      }
+      if (raw.length === 1) {
+        grad.addColorStop(1, fadeToZero ? `rgba(${raw[0][0]},${raw[0][1]},${raw[0][2]},0)` : toRgbaString(raw[0]));
+      } else if (raw.length === 2) {
+        grad.addColorStop(Math.max(fadeFromStart + 0.15, 0.55), toRgbaString(raw[1]));
+        grad.addColorStop(1, fadeToZero ? `rgba(${raw[1][0]},${raw[1][1]},${raw[1][2]},0)` : toRgbaString(raw[1]));
+      } else {
+        grad.addColorStop(Math.max(fadeFromStart + 0.15, 0.55), toRgbaString(raw[1]));
         grad.addColorStop(fadeToZero ? 0.84 : 1, toRgbaString(raw[2]));
         if (fadeToZero) grad.addColorStop(1, `rgba(${raw[2][0]},${raw[2][1]},${raw[2][2]},0)`);
       }
@@ -385,7 +390,16 @@ const HoloPixelLight = (() => {
         const bayer = (BAYER4[byRow | ((ix0 + x) & 3)] + 0.5) / 16;
 
         let chosen = null;
-        if (fadeToZero) {
+        if (fadeFromStart > 0 && t < fadeFromStart) {
+          const u = t / fadeFromStart;
+          if (u < 0.34) {
+            chosen = bayer < (u / 0.34) ? b2 : null;
+          } else if (u < 0.68) {
+            chosen = bayer < ((u - 0.34) / 0.34) ? b1 : b2;
+          } else {
+            chosen = bayer < ((u - 0.68) / 0.32) ? b0 : b1;
+          }
+        } else if (fadeToZero) {
           if (t < 0.24) {
             chosen = b0;
           } else if (t < 0.44) {

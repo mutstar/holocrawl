@@ -70,7 +70,17 @@
     },
     "holox-dcss01": {
       "sprites": 23,
-      "status": "DONE_6.3_LARGE_25x19_XBEAM_4SEARCHLIGHTS_HWALL_VWALL_LOCKED_GATE"
+      "status": "DONE_6.3_LARGE_25x19_XBEAM_4SEARCHLIGHTS_HWALL_VWALL_LOCKED_GATE",
+      "commit": "162f166c"
+    },
+    "dev-dcss01": {
+      "sprites": 22,
+      "status": "DONE_6.3_SHIBUYA_NEON_CONCERT_BEAMS_HWALL_VWALL_LOCKED_GATE",
+      "commit": "08613f59"
+    },
+    "curtain-call01": {
+      "sprites": 36,
+      "status": "DONE_6.3_PARTA_PARTB_4WALLS_12TILES_GROUNDED_STAGE_SPOTLIGHTS_5F_ENCORE_GATE"
     }
   },
   "waves": [

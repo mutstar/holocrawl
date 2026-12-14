@@ -9,7 +9,7 @@
   const tile = 32;
   const stairs = ['up', 'down'].map(dir => {
     const im = new Image();
-    im.src = '../city-random15/assets/crawl-stairs-' + dir + '-mirrored32.png';
+    im.src = '../shared-gateways/stair_' + dir + '.png';
     return im;
   });
 

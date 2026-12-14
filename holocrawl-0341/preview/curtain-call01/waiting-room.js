@@ -71,34 +71,56 @@ function wall(x, y) {
   rect('#1c1821', 0, 0, 32, 32);
   if (curtainForgeActive()) {
     const fn = isFloor(x, y - 1);
+    const fs = isFloor(x, y + 1);
     const fw = isFloor(x - 1, y);
     const fe = isFloor(x + 1, y);
-    if (!isFloor(x, y + 1)) {
+    if (!fs) {
+      // 1-tile vertical backstage wall partition: seamless 6.3 wall_vert_0..2!
+      const vImg = getCurtainForge(`wall_vert_${((y % 3) + 3) % 3}`);
+      if (!fn && fw && fe && vImg) {
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(vImg, 0, 0);
+        return;
+      }
       // Beveled dark-plum stone/wood cornice caps along exposed N/W/E edges
       if (fn) {
         rect('#2e2734', 0, 0, 32, 4);
         rect('#776878', 0, 0, 32, 1);
         rect('#4e4354', 0, 1, 32, 2);
+        rect('#8a6c52', 0, 3, 32, 1);
       }
       if (fw) {
         rect('#2e2734', 0, 0, 4, 32);
         rect('#776878', 0, 0, 1, 32);
         rect('#4e4354', 1, 0, 2, 32);
+        rect('#8a6c52', 3, 0, 1, 32);
       }
       if (fe) {
         rect('#2e2734', 28, 0, 4, 32);
-        rect('#776878', 31, 0, 1, 32);
+        rect('#8a6c52', 28, 0, 1, 32);
         rect('#4e4354', 29, 0, 2, 32);
+        rect('#776878', 31, 0, 1, 32);
       }
       return;
     }
-    // 16-bit crimson-burgundy pleated theater velvet wall + antique brass crown rail + dark mahogany wainscot
+    // Top 4px plum-stone cornice lip + Bottom 28px seamless 6.3 velvet wall (1F intact / 2F torn)!
+    rect('#1f1824', 0, 0, 32, 4);
+    if (fn) {
+      rect('#776878', 0, 0, 32, 1);
+      rect('#4e4354', 0, 1, 32, 2);
+      rect('#8a6c52', 0, 3, 32, 1);
+    }
+    const wallPrefix = map.level === 2 ? 'wall_backstage_worn' : 'wall_backstage';
+    const wImg = getCurtainForge(`${wallPrefix}_${((x % 3) + 3) % 3}`);
+    if (wImg) {
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(wImg, 0, 4);
+      return;
+    }
     rect('#221922', 0, 3, 32, 29);
-    // Brushed antique brass top valance rail
     rect('#9a7b5c', 0, 4, 32, 1);
     rect('#6d5444', 0, 5, 32, 2);
     rect('#2b1e28', 0, 7, 32, 21);
-    // Backing dark timber planks visible behind torn 2F velvet
     if (map.level === 2) {
       for (let py = 10; py < 28; py += 5) rect('#362831', 0, py, 32, 1);
       for (let px = 4; px < 32; px += 8) rect('#261b23', px, 7, 1, 21);
@@ -117,7 +139,6 @@ function wall(x, y) {
         rect('#5d2e3d', bx + 4, 7 + h, 1, 5);
       }
     }
-    // Dark mahogany carved skirting rail along floor seam
     rect('#523e42', 0, 28, 32, 1);
     rect('#3a2b31', 0, 29, 32, 2);
     rect('#1c141c', 0, 31, 32, 1);
@@ -215,7 +236,7 @@ function glyphs(word, x, y, ink, painter = ctx) {
   }
 }
 
-function drawCueLampAt(gx, gy, damaged) {
+function drawCueLampAt(gx, gy, damaged, litCueList) {
   if (curtainForgeActive()) {
     // Only mount wall cue lamps on real south-facing walls so they never float in mid-air or over doors
     if (isFloor(gx, gy) || !isFloor(gx, gy + 1)) return;
@@ -226,22 +247,10 @@ function drawCueLampAt(gx, gy, damaged) {
       const top = gy * tile;
       const hasLeftWall = !isFloor(gx - 1, gy) && isFloor(gx - 1, gy + 1);
       const hasRightWall = !isFloor(gx + 1, gy) && isFloor(gx + 1, gy + 1);
-      // Skip mounting oversized cue lamps on isolated 1-tile slivers so they never jut into doorways/corridors
-      if (!hasLeftWall && !hasRightWall && img.naturalWidth > 34) return;
-      const shiftX = (!hasLeftWall && hasRightWall) ? 4 : (hasLeftWall && !hasRightWall) ? -4 : 0;
-      if (!damaged) {
-        if (typeof HoloPixelLight !== 'undefined') {
-          HoloPixelLight.drawGlow(ctx, left + 16 + shiftX, top + 16, 28, 28, ['rgba(255, 206, 118, 0.28)', 'rgba(220, 152, 74, 0.10)']);
-        } else {
-          const rad = ctx.createRadialGradient(left + 16 + shiftX, top + 16, 3, left + 16 + shiftX, top + 16, 28);
-          rad.addColorStop(0, 'rgba(255, 206, 118, 0.28)');
-          rad.addColorStop(0.55, 'rgba(220, 152, 74, 0.10)');
-          rad.addColorStop(1, 'rgba(220, 152, 74, 0)');
-          ctx.fillStyle = rad;
-          ctx.beginPath();
-          ctx.arc(left + 16 + shiftX, top + 16, 28, 0, Math.PI * 2);
-          ctx.fill();
-        }
+      if (!hasLeftWall && !hasRightWall && img.naturalWidth > 36) return;
+      const shiftX = (!hasLeftWall && hasRightWall) ? 2 : (hasLeftWall && !hasRightWall) ? -2 : 0;
+      if (!damaged && litCueList) {
+        litCueList.push({ cx: left + 16 + shiftX, cy: top + 16 });
       }
       ctx.save();
       if (img.naturalWidth > 32 && (!hasLeftWall || !hasRightWall)) {
@@ -249,7 +258,7 @@ function drawCueLampAt(gx, gy, damaged) {
         ctx.rect(hasLeftWall ? left - 8 : left, top + 4, (hasLeftWall ? 8 : 0) + tile + (hasRightWall ? 8 : 0), 24);
         ctx.clip();
       }
-      drawCurtainForgeCentered(ctx, key, left + shiftX, top + 8, 32, 16);
+      drawCurtainForgeCentered(ctx, key, left + shiftX, top + 9, 32, 14);
       ctx.restore();
       return;
     }
@@ -303,13 +312,13 @@ function tourTrunk(x, y) {
 }
 
 const PARTA_FORGE_SPECS = {
-  chair: { key: 'curtain_velvet_chair', foot: [[3, 7], [24, 29]], by: 30 },
-  vanity: { key: 'curtain_vanity_mirror', foot: [[2, 4], [17, 19]], by: 30, glow: true },
-  rack: { key: 'curtain_costume_rack', foot: [[0, 3], [30, 33]], by: 30 },
-  curtain: { key: 'curtain_drape_intact', foot: [[0, 23]], by: 30 },
-  curtainWorn: { key: 'curtain_drape_worn', foot: [[11, 15], [25, 31]], by: 30 },
-  trunk: { key: 'curtain_tour_trunk', foot: [[2, 6], [27, 31]], by: 30 },
-  bouquet: { key: 'curtain_bouquet_stand', foot: [[3, 6], [15, 19]], by: 30 },
+  chair: { key: 'curtain_velvet_chair', foot: [[3, 12], [16, 17], [21, 30]], by: 30 },
+  vanity: { key: 'curtain_vanity_mirror', foot: [[2, 4], [27, 29]], by: 30, glow: true },
+  rack: { key: 'curtain_costume_rack', foot: [[0, 5], [31, 36]], by: 30 },
+  curtain: { key: 'curtain_drape_intact', foot: [[0, 26]], by: 30 },
+  curtainWorn: { key: 'curtain_drape_worn', foot: [[6, 11], [17, 26]], by: 30 },
+  trunk: { key: 'curtain_tour_trunk', foot: [[0, 37]], by: 30 },
+  bouquet: { key: 'curtain_bouquet_stand', foot: [[3, 27]], by: 30 },
 };
 
 function drawPartAProp(gx, gy, specName) {
@@ -323,19 +332,6 @@ function drawPartAProp(gx, gy, specName) {
       const fw = Math.max(4, x1 - x0 + 1);
       rect('rgba(12, 6, 12, 0.28)', left + x0 - 1, bottomY - 2, fw + 2, 5);
       rect('rgba(10, 4, 10, 0.48)', left + x0, bottomY - 1, fw, 3);
-    }
-    if (spec.glow) {
-      if (typeof HoloPixelLight !== 'undefined') {
-        HoloPixelLight.drawGlow(ctx, cx, bottomY - 22, 20, 20, ['rgba(255, 224, 162, 0.24)']);
-      } else {
-        const rad = ctx.createRadialGradient(cx, bottomY - 22, 2, cx, bottomY - 22, 20);
-        rad.addColorStop(0, 'rgba(255, 224, 162, 0.24)');
-        rad.addColorStop(1, 'rgba(255, 224, 162, 0)');
-        ctx.fillStyle = rad;
-        ctx.beginPath();
-        ctx.arc(cx, bottomY - 22, 20, 0, Math.PI * 2);
-        ctx.fill();
-      }
     }
     drawCurtainForgeGrounded(ctx, spec.key, cx, bottomY);
     return true;
@@ -419,14 +415,23 @@ function arrange(seed, level) {
 
   // Map-wide theater wall sconces & framed vintage concert posters across all dressing rooms & hallways
   next.wallDecors = [];
-  const lampKeys = new Set();
-  for (const d of next.doors) lampKeys.add(d.lamp.y * next.w + d.lamp.x);
-  for (const b of next.benches) lampKeys.add((b.y - 1) * next.w + b.x);
+  const lampBlocked = new Set();
+  const blockLampRow = (lx, ly) => {
+    for (let dx = -1; dx <= 1; dx++) {
+      const nx = lx + dx;
+      if (nx >= 0 && nx < next.w && ly >= 0 && ly < next.h) lampBlocked.add(ly * next.w + nx);
+    }
+  };
+  for (const d of next.doors) blockLampRow(d.lamp.x, d.lamp.y);
+  for (const b of next.benches) {
+    if (b.kind !== 'vanity') blockLampRow(b.x, b.y - 1);
+    else lampBlocked.add((b.y - 1) * next.w + b.x);
+  }
   const wallPool = [];
   for (let y = 2; y < next.h - 2; y++) {
     for (let x = 2; x < next.w - 2; x++) {
       if (next.cells[y * next.w + x] !== StreetGen.WALL || !clear(x, y + 1)) continue;
-      if (lampKeys.has(y * next.w + x)) continue;
+      if (lampBlocked.has(y * next.w + x)) continue;
       if (next.doors.some(d => Math.abs(d.x - x) <= 1 && Math.abs(d.y - y) <= 1)) continue;
       wallPool.push({ x, y, rank: random() });
     }
@@ -460,18 +465,22 @@ function drawWaitingRoom() {
   base.width = layer.width; base.height = layer.height;
   base.getContext('2d').drawImage(layer, 0, 0);
 
+  const litCues = [];
+  const litSconces = [];
+  const litPosters = [];
+
   const useForgeDoor = curtainForgeActive() && getCurtainForge('curtain_waiting_door');
   for (const [i, p] of map.doors.entries()) {
     if (useForgeDoor) {
       DoorFit159.prepareDoorway(ctx, map, p, base);
       // Warm subtle brass threshold strip grounding the ornate backstage double door
-      rect('rgba(16, 10, 14, 0.44)', p.x * tile + 1, p.y * tile + 29, 30, 4);
-      rect('rgba(196, 156, 104, 0.45)', p.x * tile + 3, p.y * tile + 31, 26, 1);
+      rect('rgba(16, 10, 14, 0.44)', p.x * tile + 2, p.y * tile + 29, 28, 4);
+      rect('rgba(196, 156, 104, 0.45)', p.x * tile + 4, p.y * tile + 31, 24, 1);
       drawCurtainForgeGrounded(ctx, 'curtain_waiting_door', p.x * tile + 16, p.y * tile + 32);
     } else {
       DoorFit159.drawFitted(ctx, map, p, waitingDoor(i + 1), base, 0);
     }
-    drawCueLampAt(p.lamp.x, p.lamp.y, map.level === 2 && i % 3 !== 1);
+    drawCueLampAt(p.lamp.x, p.lamp.y, map.level === 2 && i % 3 !== 1, litCues);
   }
 
   for (const d of map.wallDecors || []) {
@@ -482,28 +491,17 @@ function drawWaitingRoom() {
     const top = d.y * tile;
     if (d.kind === 'sconce') {
       const lit = map.level === 1 || ((d.x + d.y) % 3 !== 0);
-      if (lit) {
-        if (typeof HoloPixelLight !== 'undefined') {
-          HoloPixelLight.drawGlow(ctx, left + 16, top + 20, 30, 30, ['rgba(255, 212, 134, 0.25)', 'rgba(220, 154, 82, 0.10)']);
-        } else {
-          const rad = ctx.createRadialGradient(left + 16, top + 16, 3, left + 16, top + 20, 30);
-          rad.addColorStop(0, 'rgba(255, 212, 134, 0.25)');
-          rad.addColorStop(0.55, 'rgba(220, 154, 82, 0.10)');
-          rad.addColorStop(1, 'rgba(220, 154, 82, 0)');
-          ctx.fillStyle = rad;
-          ctx.beginPath();
-          ctx.arc(left + 16, top + 20, 30, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
+      if (lit) litSconces.push({ cx: left + 16, cy: top + 16 });
+    } else {
+      litPosters.push({ cx: left + 16, cy: top + 16 });
     }
-    drawCurtainForgeCentered(ctx, key, left, top + 4, 32, 24);
+    drawCurtainForgeCentered(ctx, key, left, top + 5, 32, 24);
   }
 
   for (const [i, p] of map.benches.entries()) {
     // Draw wall cue lamp above chairs/racks (skip directly behind tall Hollywood vanity mirror so lights don't collide!)
     if (p.kind !== 'vanity') {
-      drawCueLampAt(p.x, p.y - 1, map.level === 2 && i % 2 === 0);
+      drawCueLampAt(p.x, p.y - 1, map.level === 2 && i % 2 === 0, litCues);
     }
     if (!drawPartAProp(p.x, p.y, p.kind || 'chair')) {
       bench(p.x * tile, p.y * tile + 2, 1);
@@ -516,6 +514,61 @@ function drawWaitingRoom() {
     if (!drawPartAProp(p.x, p.y, specKey)) {
       if (p.kind === 'curtain') sideCurtain(p.x * tile, p.y * tile, map.level === 2);
       else tourTrunk(p.x * tile, p.y * tile);
+    }
+  }
+
+  // PixelCore 2D Computed Backstage Theater Lighting + Additive 16-Bit Bayer Warm Candle/Cue/Vanity Blooms
+  if (curtainForgeActive() && typeof HoloPixelLight !== 'undefined') {
+    const tileMask = new Uint8Array(map.w * map.h);
+    for (let y = 0; y < map.h; y++) {
+      for (let x = 0; x < map.w; x++) {
+        if (isFloor(x, y)) tileMask[y * map.w + x] = 2;
+        else if (isFloor(x, y + 1)) tileMask[y * map.w + x] = 1;
+      }
+    }
+    const points = [];
+    for (const c of litCues) {
+      points.push({ x: c.cx, y: c.cy + 14, rx: 66, ry: 54, color: [1.38, 1.00, 0.42], intensity: 0.72, soft: true });
+    }
+    for (const s of litSconces) {
+      points.push({ x: s.cx, y: s.cy + 14, rx: 64, ry: 56, color: [1.40, 0.96, 0.42], intensity: 0.76, soft: true });
+    }
+    for (const po of litPosters) {
+      points.push({ x: po.cx, y: po.cy + 10, rx: 44, ry: 38, color: [1.22, 0.72, 1.18], intensity: 0.44, soft: true });
+    }
+    for (const p of map.benches) {
+      if (p.kind === 'vanity') {
+        const cx = p.x * tile + 16;
+        const cy = p.y * tile + 16;
+        points.push({ x: cx, y: cy, rx: 64, ry: 54, color: [1.38, 1.12, 0.64], intensity: 0.64, soft: true });
+      }
+    }
+    if (typeof HoloPixelLight.applyComputedLightMap === 'function') {
+      HoloPixelLight.applyComputedLightMap(ctx, { x: 0, y: 0, w: map.w * tile, h: map.h * tile }, {
+        ambient: map.level === 2 ? [0.60, 0.56, 0.66] : [0.74, 0.70, 0.78],
+        bayerSteps: 5,
+        landBloom: 0.14,
+        maxAdd: 1.52,
+        shoulderStart: 212,
+        shoulderKnee: 100,
+        tileMask,
+        tileCols: map.w,
+        tileRows: map.h,
+        tileSize: tile,
+        wallLightGain: 0.66,
+        points,
+      });
+    }
+    for (const c of litCues) {
+      HoloPixelLight.drawGlow(ctx, c.cx, c.cy, 24, 14, ['rgba(255, 214, 118, 0.28)', 'rgba(226, 152, 64, 0.10)'], { blend: 'lighter' });
+    }
+    for (const s of litSconces) {
+      HoloPixelLight.drawGlow(ctx, s.cx, s.cy, 22, 20, ['rgba(255, 216, 128, 0.30)', 'rgba(226, 150, 66, 0.11)'], { blend: 'lighter' });
+    }
+    for (const p of map.benches) {
+      if (p.kind === 'vanity') {
+        HoloPixelLight.drawGlow(ctx, p.x * tile + 16, p.y * tile + 8, 18, 18, ['rgba(255, 232, 168, 0.17)', 'rgba(232, 178, 94, 0.06)'], { blend: 'lighter' });
+      }
     }
   }
 }
@@ -562,7 +615,7 @@ async function init() {
   const [stairs] = await Promise.all([
     Promise.all(['up', 'down'].map(direction => {
       const image = new Image();
-      image.src = '../city-random15/assets/crawl-stairs-' + direction + '-mirrored32.png';
+      image.src = '../shared-gateways/stair_' + direction + '.png';
       return image.decode().then(() => image);
     })),
     typeof loadCurtainForgeSprites === 'function' ? loadCurtainForgeSprites() : Promise.resolve({}),
@@ -616,7 +669,7 @@ async function init() {
     const forgeCnt = Object.keys(window.CURTAIN_FORGE_LOADED_MAP || {}).length;
     const modeTag = window.CURTAIN_FORGE_ENABLED === false
       ? '코드 폴백'
-      : `Astra 순정 1× ${forgeCnt}/${(window.CURTAIN_FORGE_NAMES || []).length}종`;
+      : `gpt-6.3-astra 순정 1× ${forgeCnt}/${(window.CURTAIN_FORGE_NAMES || []).length}종`;
     canvas.setAttribute('aria-label', `${part} ${level}층 지도`);
     document.querySelector('#status').textContent =
       `커튼콜 (돌죽 뎁스 / Depths 대응) ${level}층 · ${part} · ${modeTag} · ${descriptions[level - 1]} · 지도를 누르면 2배 확대합니다.`;

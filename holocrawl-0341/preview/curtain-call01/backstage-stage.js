@@ -211,18 +211,18 @@ const BackstageStage = (() => {
     return stage;
   }
 
-  // Pixel-measured 2-layer grounded shadows matching each pure-1x sprite's exact foot contact segments
+  // Pixel-measured 2-layer grounded shadows matching each pure-1x gpt-6.3-astra sprite's exact foot segments
   const STAGE_FORGE_SPECS = {
-    light_tree: { key: 'curtain_light_tree', foot: [[5, 8], [14, 17], [24, 31]], by: 30, glowY: -32, glowR: 26 },
-    cue_podium: { key: 'curtain_cue_podium', foot: [[1, 22]], by: 30, glowY: -26, glowR: 22 },
-    case: { key: 'curtain_flight_case', foot: [[3, 6], [27, 30]], by: 30 },
-    tour_trunk: { key: 'curtain_tour_trunk', foot: [[2, 6], [27, 31]], by: 30 },
-    parcan: { key: 'curtain_stage_parcan', foot: [[2, 32]], by: 30, glowY: -12, glowR: 22 },
-    concrete: { key: 'curtain_debris_concrete', foot: [[5, 25]], by: 29 },
-    lantern: { key: 'curtain_debris_lantern', foot: [[9, 27]], by: 28 },
-    monitor: { key: 'curtain_debris_monitor', foot: [[5, 28]], by: 29 },
-    truss_rack: { key: 'curtain_truss_rack', foot: [[1, 16], [52, 66]], by: 30, glowY: -20, glowR: 34 },
-    prop_flats: { key: 'curtain_prop_flats', foot: [[3, 9], [44, 50]], by: 30 },
+    light_tree: { key: 'curtain_light_tree', foot: [[3, 8], [15, 21], [27, 33]], by: 30, glowY: -36, glowR: 26 },
+    cue_podium: { key: 'curtain_cue_podium', foot: [[1, 29]], by: 30, glowY: -28, glowR: 20 },
+    case: { key: 'curtain_flight_case', foot: [[1, 5], [10, 14], [19, 22], [28, 31]], by: 30 },
+    tour_trunk: { key: 'curtain_tour_trunk', foot: [[0, 37]], by: 30 },
+    parcan: { key: 'curtain_stage_parcan', foot: [[2, 23]], by: 30, glowY: -12, glowR: 20 },
+    concrete: { key: 'curtain_debris_concrete', foot: [[0, 35]], by: 29 },
+    lantern: { key: 'curtain_debris_lantern', foot: [[0, 26]], by: 28, lanternGlow: true },
+    monitor: { key: 'curtain_debris_monitor', foot: [[0, 43]], by: 29, cyanGlow: true },
+    truss_rack: { key: 'curtain_truss_rack', foot: [[1, 6], [57, 62]], by: 30, glowY: -18, glowR: 32 },
+    prop_flats: { key: 'curtain_prop_flats', foot: [[3, 9], [64, 70]], by: 30 },
   };
 
   function draw(ctx, stage) {
@@ -256,24 +256,48 @@ const BackstageStage = (() => {
       box('#15111b', 0, 0, 32, 32);
       if (useForge) {
         const fn = isFloorCell(x, y - 1);
+        const fs = isFloorCell(x, y + 1);
         const fw = isFloorCell(x - 1, y);
         const fe = isFloorCell(x + 1, y);
-        if (!isFloorCell(x, y + 1)) {
+        if (!fs) {
+          // 1-tile vertical theater wall partition: seamless 6.3 wall_vert_0..2!
+          const vImg = getCurtainForge(`wall_vert_${((y % 3) + 3) % 3}`);
+          if (!fn && fw && fe && vImg) {
+            ctx.imageSmoothingEnabled = false;
+            ctx.drawImage(vImg, 0, 0);
+            return;
+          }
           if (fn) {
             box('#282032', 0, 0, 32, 4);
-            box('#60516b', 0, 0, 32, 1);
+            box('#75647c', 0, 0, 32, 1);
             box('#42364c', 0, 1, 32, 2);
+            box('#8a6c52', 0, 3, 32, 1);
           }
           if (fw) {
             box('#282032', 0, 0, 4, 32);
-            box('#60516b', 0, 0, 1, 32);
+            box('#75647c', 0, 0, 1, 32);
             box('#42364c', 1, 0, 2, 32);
+            box('#8a6c52', 3, 0, 1, 32);
           }
           if (fe) {
             box('#282032', 28, 0, 4, 32);
-            box('#60516b', 31, 0, 1, 32);
+            box('#8a6c52', 28, 0, 1, 32);
             box('#42364c', 29, 0, 2, 32);
+            box('#75647c', 31, 0, 1, 32);
           }
+          return;
+        }
+        // Top 4px plum-stone parapet lip + Bottom 28px seamless 6.3 stage blackout curtain wall (wall_stage_0..2)!
+        box('#1c1624', 0, 0, 32, 4);
+        if (fn) {
+          box('#75647c', 0, 0, 32, 1);
+          box('#42364c', 0, 1, 32, 2);
+          box('#8a6c52', 0, 3, 32, 1);
+        }
+        const stImg = getCurtainForge(`wall_stage_${((x % 3) + 3) % 3}`);
+        if (stImg) {
+          ctx.imageSmoothingEnabled = false;
+          ctx.drawImage(stImg, 0, 4);
           return;
         }
         box('#1b1521', 0, 0, 32, 32);
@@ -370,71 +394,16 @@ const BackstageStage = (() => {
       if (!img) return;
       const left = d.x * tile;
       const top = d.y * tile;
-      if (d.kind === 'sconce') {
-        // Warm golden candlelight wall wash spilling gently onto the dark stage planks below
-        if (typeof HoloPixelLight !== 'undefined') {
-          HoloPixelLight.drawGlow(ctx, left + 16, top + 20, 32, 32, ['rgba(255, 214, 134, 0.26)', 'rgba(224, 158, 86, 0.10)']);
-        } else {
-          const rad = ctx.createRadialGradient(left + 16, top + 16, 3, left + 16, top + 20, 32);
-          rad.addColorStop(0, 'rgba(255, 214, 134, 0.26)');
-          rad.addColorStop(0.55, 'rgba(224, 158, 86, 0.10)');
-          rad.addColorStop(1, 'rgba(224, 158, 86, 0)');
-          ctx.fillStyle = rad;
-          ctx.beginPath();
-          ctx.arc(left + 16, top + 20, 32, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      } else if (d.kind === 'switchboard') {
-        if (typeof HoloPixelLight !== 'undefined') {
-          HoloPixelLight.drawGlow(ctx, left + 16, top + 16, 20, 20, ['rgba(130, 214, 232, 0.16)']);
-        } else {
-          const rad = ctx.createRadialGradient(left + 16, top + 16, 2, left + 16, top + 16, 20);
-          rad.addColorStop(0, 'rgba(130, 214, 232, 0.16)');
-          rad.addColorStop(1, 'rgba(130, 214, 232, 0)');
-          ctx.fillStyle = rad;
-          ctx.beginPath();
-          ctx.arc(left + 16, top + 16, 20, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-      drawCurtainForgeCentered(ctx, key, left, top + 4, 32, 24);
+      drawCurtainForgeCentered(ctx, key, left, top + 6, 32, 22);
     }
 
     function drawStageSpotlight(i, px, py) {
       const cx = px * tile + 16;
       const cy = py * tile + 16;
-      const r = 54 + (i % 3) * 8;
       if (useForge) {
-        if (typeof HoloPixelLight !== 'undefined') {
-          HoloPixelLight.drawGlow(ctx, cx, cy, r + 6, r + 6, [
-            'rgba(248, 228, 196, 0.25)',
-            'rgba(214, 186, 176, 0.17)',
-            'rgba(154, 128, 158, 0.09)',
-          ]);
-        } else {
-          const outerRad = ctx.createRadialGradient(cx, cy, 4, cx, cy, r + 6);
-          outerRad.addColorStop(0, 'rgba(248, 228, 196, 0.25)');
-          outerRad.addColorStop(0.38, 'rgba(214, 186, 176, 0.17)');
-          outerRad.addColorStop(0.74, 'rgba(154, 128, 158, 0.10)');
-          outerRad.addColorStop(0.88, 'rgba(130, 108, 140, 0.04)');
-          outerRad.addColorStop(1, 'rgba(110, 88, 126, 0)');
-          ctx.fillStyle = outerRad;
-          ctx.beginPath();
-          ctx.arc(cx, cy, r + 6, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        box('rgba(20, 15, 22, 0.45)', cx - 12, cy - 1, 25, 4);
-        box('rgba(20, 15, 22, 0.45)', cx - 2, cy - 11, 5, 25);
-        box('#bfa072', cx - 12, cy - 1, 23, 3);
-        box('#ebd9b7', cx - 11, cy, 21, 1);
-        box('#d7be8f', cx - 2, cy - 11, 3, 24);
-        box('#f6ead0', cx - 1, cy - 10, 1, 22);
-        box('rgba(20, 15, 22, 0.40)', cx - 25, cy + 15, 9, 3);
-        box('rgba(20, 15, 22, 0.40)', cx - 25, cy + 9, 3, 8);
-        box('#c7b8a0', cx - 25, cy + 15, 8, 2);
-        box('#c7b8a0', cx - 25, cy + 9, 2, 7);
-        for (const [mx, my] of [[-18, -14], [19, -9], [14, 17], [-11, 22]]) {
-          box('rgba(255, 240, 214, 0.34)', cx + mx, cy + my, 1, 1);
+        // Subtle floating dust specks caught inside the spotlight pool (no '+' tape cross)
+        for (const [mx, my] of [[-16, -12], [17, -8], [12, 15], [-10, 18]]) {
+          box('rgba(255, 240, 214, 0.28)', cx + mx, cy + my, 1, 1);
         }
         return;
       }
@@ -442,8 +411,6 @@ const BackstageStage = (() => {
       ctx.translate(px * tile, py * tile);
       const rOld = 51 + (i % 3) * 6;
       for (const [inset, c] of [[0, '#342b39'], [3, '#3a313e'], [7, '#413946'], [13, '#483f4b'], [21, '#4d4550']]) disk(c, 16, 16, rOld - inset);
-      box('#bfa478', 4, 15, 23, 3); box('#e0d6bc', 14, 5, 3, 24);
-      box('#c1b6a7', -9, 31, 8, 2); box('#c1b6a7', -9, 25, 2, 6);
       ctx.restore();
     }
 
@@ -459,20 +426,6 @@ const BackstageStage = (() => {
           const fw = Math.max(4, x1 - x0 + 1);
           box('rgba(8, 6, 12, 0.28)', left + x0 - 1, bottomY - 2, fw + 2, 5);
           box('rgba(6, 4, 10, 0.48)', left + x0, bottomY - 1, fw, 3);
-        }
-        if (spec.glowR) {
-          const gyGlow = bottomY + (spec.glowY || -14);
-          if (typeof HoloPixelLight !== 'undefined') {
-            HoloPixelLight.drawGlow(ctx, cx, gyGlow, spec.glowR, spec.glowR, ['rgba(255, 218, 144, 0.24)']);
-          } else {
-            const rad = ctx.createRadialGradient(cx, gyGlow, 2, cx, gyGlow, spec.glowR);
-            rad.addColorStop(0, 'rgba(255, 218, 144, 0.24)');
-            rad.addColorStop(1, 'rgba(255, 218, 144, 0)');
-            ctx.fillStyle = rad;
-            ctx.beginPath();
-            ctx.arc(cx, gyGlow, spec.glowR, 0, Math.PI * 2);
-            ctx.fill();
-          }
         }
         drawCurtainForgeGrounded(ctx, spec.key, cx, bottomY);
         return;
@@ -517,40 +470,11 @@ const BackstageStage = (() => {
       if (useForge && getCurtainForge('curtain_encore_gate')) {
         const cx = gx * tile + mid;
         const bottomY = gy * tile + 64;
-        box('#15111b', Math.round(cx - 47), gy * tile + 32, 94, 32);
-        if (typeof HoloPixelLight !== 'undefined') {
-          HoloPixelLight.drawGlow(ctx, cx, bottomY + 8, 68, 30, [
-            'rgba(255, 234, 170, 0.54)',
-            'rgba(240, 192, 118, 0.28)',
-            'rgba(186, 128, 108, 0.11)',
-          ]);
-        } else {
-          const spill = ctx.createRadialGradient(cx, bottomY - 2, 8, cx, bottomY + 10, 68);
-          spill.addColorStop(0, 'rgba(255, 234, 170, 0.56)');
-          spill.addColorStop(0.38, 'rgba(240, 192, 118, 0.28)');
-          spill.addColorStop(0.72, 'rgba(186, 128, 108, 0.10)');
-          spill.addColorStop(1, 'rgba(140, 92, 102, 0)');
-          ctx.fillStyle = spill;
-          ctx.beginPath();
-          ctx.ellipse(cx, bottomY + 8, 68, 30, 0, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        box('rgba(8, 6, 12, 0.44)', cx - 46, bottomY - 2, 92, 4);
+        // Flush wall-recess background matching adjacent wall_stage tiles (top parapet + 28px recess)
+        box('#15111b', Math.round(cx - 48), gy * tile + 32, 96, 32);
+        box('#1c1624', Math.round(cx - 48), gy * tile + 32, 96, 4);
+        box('rgba(8, 6, 12, 0.48)', cx - 47, bottomY - 2, 94, 4);
         drawCurtainForgeGrounded(ctx, 'curtain_encore_gate', cx, bottomY);
-        const lampY = bottomY - 27;
-        for (const [dx, col] of [[-16, 'rgba(140, 224, 248, 0.24)'], [0, 'rgba(244, 152, 200, 0.24)'], [16, 'rgba(255, 218, 124, 0.24)']]) {
-          if (typeof HoloPixelLight !== 'undefined') {
-            HoloPixelLight.drawGlow(ctx, cx + dx, lampY, 10, 10, [col]);
-          } else {
-            const halo = ctx.createRadialGradient(cx + dx, lampY, 2, cx + dx, lampY, 10);
-            halo.addColorStop(0, col);
-            halo.addColorStop(1, 'rgba(0,0,0,0)');
-            ctx.fillStyle = halo;
-            ctx.beginPath();
-            ctx.arc(cx + dx, lampY, 10, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
         return;
       }
       ctx.save();
@@ -598,6 +522,211 @@ const BackstageStage = (() => {
       ctx.restore();
     }
 
+    function applyStagePixelCoreLighting() {
+      if (!useForge || typeof HoloPixelLight === 'undefined') return;
+      const tileMask = new Uint8Array(stage.w * stage.h);
+      for (let y = 0; y < stage.h; y++) {
+        for (let x = 0; x < stage.w; x++) {
+          if (isFloorCell(x, y)) tileMask[y * stage.w + x] = 2;
+          else if (isFloorCell(x, y + 1)) tileMask[y * stage.w + x] = 1;
+        }
+      }
+      if (stage.exitDoor) {
+        const g = stage.exitDoor;
+        for (let y = g.y; y <= g.y + 1; y++) {
+          for (let x = g.x; x < g.x + g.w; x++) {
+            if (x >= 0 && y >= 0 && x < stage.w && y < stage.h) tileMask[y * stage.w + x] = 1;
+          }
+        }
+      }
+
+      const spotlights = [];
+      const points = [];
+
+      // 1. Stage spotlights illuminating golden '+' marks:
+      //    Cast grounded beams directly from nearby light_tree / parcan fixtures when present;
+      //    otherwise cast a soft fly-tower overhead shaft (e.g. 4F memory-debris spotlights) with fadeFromStart.
+      const spotBeams = [];
+      for (const [i, p] of stage.spots.entries()) {
+        const cx = p.x * tile + 16;
+        const cy = p.y * tile + 16;
+        const r = 64 + (i % 3) * 8;
+        points.push({ x: cx, y: cy, rx: r, ry: Math.round(r * 0.86), color: [1.38, 1.18, 0.88], intensity: 0.96, soft: true });
+
+        const nearLamps = stage.fixtures.filter(f =>
+          (f.kind === 'light_tree' || f.kind === 'parcan') && distance(f, p) <= 3
+        );
+        if (nearLamps.length > 0) {
+          const share = nearLamps.length > 1 ? 0.72 : 1.0;
+          for (const f of nearLamps) {
+            const sx = f.x * tile + 16;
+            const sy = f.kind === 'light_tree' ? (f.y * tile - 4) : (f.y * tile + 16);
+            spotlights.push({
+              sx, sy, tx: cx, ty: cy,
+              rNear: f.kind === 'light_tree' ? 9 : 6,
+              rFar: 38, overshoot: 18,
+              color: [1.36, 1.14, 0.78], intensity: 0.44 * share,
+              coreColor: [1.48, 1.34, 1.02], coreIntensity: 0.24 * share, coreWidth: 0.38,
+            });
+            spotBeams.push({ sx, sy, tx: cx, ty: cy, rNear: f.kind === 'light_tree' ? 9 : 6, rFar: 36, fadeFromStart: 0, alpha: 0.18 * share });
+          }
+        } else {
+          // Soft overhead fly-tower shaft (dissolves gently from ceiling air via fadeFromStart, never blunt cutoff)
+          const sx = cx - 22;
+          const sy = cy - 68;
+          spotlights.push({
+            sx, sy, tx: cx, ty: cy,
+            rNear: 10, rFar: 40, overshoot: 16,
+            color: [1.30, 1.12, 0.86], intensity: 0.40,
+            coreColor: [1.44, 1.32, 1.08], coreIntensity: 0.22, coreWidth: 0.40,
+          });
+          spotBeams.push({ sx, sy, tx: cx, ty: cy, rNear: 9, rFar: 38, fadeFromStart: 0.34, alpha: 0.17 });
+        }
+      }
+
+      // 2. Wall sconces & technical lighting switchboards
+      for (const d of stage.wallDecors || []) {
+        const cx = d.x * tile + 16;
+        const cy = d.y * tile + 22;
+        if (d.kind === 'sconce') {
+          points.push({ x: cx, y: cy + 8, rx: 64, ry: 54, color: [1.38, 0.96, 0.44], intensity: 0.72, soft: true });
+        } else if (d.kind === 'switchboard') {
+          points.push({ x: cx, y: cy + 4, rx: 44, ry: 38, color: [0.56, 1.18, 1.34], intensity: 0.48, soft: true });
+        }
+      }
+
+      // 3. Backstage lighting equipment & 4F glowing memory debris
+      for (const p of stage.fixtures) {
+        const cx = p.x * tile + ((p.span || 1) * tile) / 2;
+        const cy = p.y * tile + 14;
+        if (p.kind === 'light_tree') {
+          points.push({ x: cx, y: cy - 16, rx: 62, ry: 58, color: [1.38, 1.04, 0.50], intensity: 0.72, soft: false });
+        } else if (p.kind === 'cue_podium') {
+          points.push({ x: cx, y: cy - 10, rx: 52, ry: 46, color: [1.34, 1.06, 0.56], intensity: 0.56, soft: true });
+        } else if (p.kind === 'parcan') {
+          points.push({ x: cx, y: cy - 2, rx: 52, ry: 44, color: [1.38, 0.98, 0.44], intensity: 0.64, soft: false });
+        } else if (p.kind === 'truss_rack') {
+          points.push({ x: cx, y: cy - 6, rx: 78, ry: 54, color: [1.14, 1.16, 1.24], intensity: 0.66, soft: true });
+        } else if (p.kind === 'lantern') {
+          points.push({ x: cx, y: cy + 4, rx: 48, ry: 40, color: [1.38, 0.58, 0.36], intensity: 0.64, soft: false });
+        } else if (p.kind === 'monitor') {
+          points.push({ x: cx, y: cy + 2, rx: 44, ry: 36, color: [0.52, 1.18, 1.34], intensity: 0.48, soft: true });
+        }
+      }
+
+      // 4. 5F HERO ENDLESS ENCORE GATE — Blazing Radiant Golden-White Portal Spill!
+      if (stage.exitDoor) {
+        const cx = stage.exitDoor.x * tile + (stage.exitDoor.w * tile) / 2;
+        const by = stage.exitDoor.y * tile + 64;
+        points.push({ x: cx, y: by + 18, rx: 128, ry: 72, color: [1.46, 1.20, 0.66], intensity: 1.08, soft: true });
+        points.push({ x: cx, y: by - 14, rx: 86, ry: 54, color: [1.48, 1.28, 0.78], intensity: 0.88, soft: true });
+        spotlights.push({
+          sx: cx, sy: by - 22, tx: cx, ty: by + 72,
+          rNear: 18, rFar: 64, overshoot: 28,
+          color: [1.46, 1.22, 0.68], intensity: 0.72,
+          coreColor: [1.54, 1.44, 1.12], coreIntensity: 0.42, coreWidth: 0.46,
+        });
+      }
+
+      if (typeof HoloPixelLight.applyComputedLightMap === 'function') {
+        HoloPixelLight.applyComputedLightMap(ctx, { x: 0, y: 0, w: stage.w * tile, h: stage.h * tile }, {
+          ambient: [0.60, 0.56, 0.68],
+          bayerSteps: 5,
+          landBloom: 0.15,
+          maxAdd: 1.58,
+          shoulderStart: 212,
+          shoulderKnee: 100,
+          tileMask,
+          tileCols: stage.w,
+          tileRows: stage.h,
+          tileSize: tile,
+          wallLightGain: 0.64,
+          spotlights,
+          points,
+        });
+      }
+
+      // Additive 16-bit Bayer volumetric grounded lamp / fly-tower spotlight shafts + lamp flares + 5F Encore portal sun-spill!
+      for (const b of spotBeams) {
+        const vx = b.tx - b.sx, vy = b.ty - b.sy;
+        const dist = Math.max(1, Math.hypot(vx, vy));
+        const ux = vx / dist, uy = vy / dist;
+        const px = -uy, py = ux;
+        const ex = b.tx + ux * 16, ey = b.ty + uy * 16;
+        const pts = [
+          [b.sx + px * b.rNear, b.sy + py * b.rNear],
+          [ex + px * b.rFar, ey + py * b.rFar],
+          [ex - px * b.rFar, ey - py * b.rFar],
+          [b.sx - px * b.rNear, b.sy - py * b.rNear],
+        ];
+        const a0 = b.alpha;
+        const a1 = +(a0 * 0.64).toFixed(3);
+        const a2 = +(a0 * 0.28).toFixed(3);
+        HoloPixelLight.drawBeam(ctx, pts, b.sx, b.sy, ex, ey, [
+          `rgba(255, 236, 188, ${a0.toFixed(3)})`,
+          `rgba(232, 198, 146, ${a1})`,
+          `rgba(188, 148, 118, ${a2})`,
+        ], { fadeToZero: true, fadeFromStart: b.fadeFromStart, blend: 'lighter' });
+      }
+      for (const [i, p] of stage.spots.entries()) {
+        const cx = p.x * tile + 16;
+        const cy = p.y * tile + 16;
+        HoloPixelLight.drawGlow(ctx, cx, cy, 44 + (i % 3) * 5, 36 + (i % 3) * 4, [
+          'rgba(255, 240, 204, 0.21)',
+          'rgba(222, 190, 148, 0.09)',
+        ], { blend: 'lighter' });
+      }
+
+      for (const d of stage.wallDecors || []) {
+        const cx = d.x * tile + 16;
+        const cy = d.y * tile + 15;
+        if (d.kind === 'sconce') {
+          HoloPixelLight.drawGlow(ctx, cx, cy, 20, 20, ['rgba(255, 212, 126, 0.28)', 'rgba(224, 152, 68, 0.10)'], { blend: 'lighter' });
+        } else if (d.kind === 'switchboard') {
+          HoloPixelLight.drawGlow(ctx, cx, cy + 2, 14, 14, ['rgba(116, 224, 246, 0.22)', 'rgba(54, 162, 202, 0.08)'], { blend: 'lighter' });
+        }
+      }
+
+      for (const p of stage.fixtures) {
+        const cx = p.x * tile + ((p.span || 1) * tile) / 2;
+        const bottomY = p.y * tile + 30;
+        if (p.kind === 'light_tree') {
+          HoloPixelLight.drawGlow(ctx, cx, bottomY - 34, 24, 18, ['rgba(255, 224, 134, 0.30)', 'rgba(235, 168, 68, 0.11)'], { blend: 'lighter' });
+        } else if (p.kind === 'parcan') {
+          HoloPixelLight.drawGlow(ctx, cx, bottomY - 12, 18, 16, ['rgba(255, 216, 118, 0.32)', 'rgba(228, 154, 58, 0.11)'], { blend: 'lighter' });
+        } else if (p.kind === 'truss_rack') {
+          HoloPixelLight.drawGlow(ctx, cx, bottomY - 18, 34, 16, ['rgba(228, 240, 255, 0.22)', 'rgba(136, 204, 246, 0.08)'], { blend: 'lighter' });
+        } else if (p.kind === 'lantern') {
+          HoloPixelLight.drawGlow(ctx, cx + 2, bottomY - 8, 16, 14, ['rgba(255, 134, 86, 0.28)', 'rgba(218, 72, 48, 0.10)'], { blend: 'lighter' });
+        }
+      }
+
+      if (stage.exitDoor) {
+        const cx = stage.exitDoor.x * tile + (stage.exitDoor.w * tile) / 2;
+        const by = stage.exitDoor.y * tile + 64;
+        const gPts = [
+          [cx - 14, by - 16],
+          [cx + 14, by - 16],
+          [cx + 58, by + 64],
+          [cx - 58, by + 64],
+        ];
+        HoloPixelLight.drawBeam(ctx, gPts, cx, by - 16, cx, by + 64, [
+          'rgba(255, 244, 198, 0.32)',
+          'rgba(248, 202, 112, 0.19)',
+          'rgba(214, 138, 72, 0.08)',
+        ], { fadeToZero: true, blend: 'lighter' });
+        HoloPixelLight.drawGlow(ctx, cx, by - 6, 40, 26, [
+          'rgba(255, 246, 204, 0.28)',
+          'rgba(245, 196, 108, 0.11)',
+        ], { blend: 'lighter' });
+        // 3 Rune Cue Jewel additive blooms aligned to flush 96x29 lintel (cyan -30, pink 0, gold +30)
+        const lampY = by - 26;
+        for (const [dx, col] of [[-30, 'rgba(118, 232, 255, 0.22)'], [0, 'rgba(255, 138, 206, 0.22)'], [30, 'rgba(255, 224, 116, 0.22)']]) {
+          HoloPixelLight.drawGlow(ctx, cx + dx, lampY, 6, 6, [col], { blend: 'lighter' });
+        }
+      }
+    }
+
     function at(x, y, paint) {
       ctx.save(); ctx.translate(x * tile, y * tile); paint(); ctx.restore();
     }
@@ -609,6 +738,7 @@ const BackstageStage = (() => {
     const sortedFixtures = stage.fixtures.slice().sort((a, b) => a.y - b.y || a.x - b.x);
     for (const p of sortedFixtures) fixture(p);
     if (stage.exitDoor) gate(stage.exitDoor.x, stage.exitDoor.y);
+    applyStagePixelCoreLighting();
   }
   return { generate, draw };
 })();

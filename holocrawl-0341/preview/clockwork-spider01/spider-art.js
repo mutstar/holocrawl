@@ -15,9 +15,9 @@
   let map = null;
   let crop = { x: 0, y: 0, scale: 1 };
 
-  const stairs = ['stone_stairs_up.png', 'stone_stairs_down.png'].map(name => {
+  const stairs = ['stair_up.png', 'stair_down.png'].map(name => {
     const im = new Image();
-    im.src = `../../engine/upstream/crawl-ref/source/rltiles/dngn/gateways/${name}`;
+    im.src = `../shared-gateways/${name}`;
     return im;
   });
 

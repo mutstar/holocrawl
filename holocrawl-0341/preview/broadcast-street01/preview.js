@@ -15,8 +15,8 @@
     loadImage('../wall-height121/wall22.png'),
     readJson('../wall-height121/rects121.json'),
     readJson('../wall-height121/planes121.json'),
-    loadImage('../city-random15/assets/crawl-stairs-up-mirrored32.png'),
-    loadImage('../city-random15/assets/crawl-stairs-down-mirrored32.png'),
+    loadImage('../shared-gateways/stair_up.png'),
+    loadImage('../shared-gateways/stair_down.png'),
     typeof loadBroadcastForgeSprites === 'function' ? loadBroadcastForgeSprites() : Promise.resolve({}),
   ]);
   const hasForge = forgeMap && Object.keys(forgeMap).length === BS_FORGE_NAMES.length;

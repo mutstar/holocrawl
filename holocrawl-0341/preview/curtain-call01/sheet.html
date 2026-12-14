@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>커튼콜 (돌죽 뎁스 / Depths 대응) · 순정 1× 스프라이트 시트</title>
+<title>커튼콜 (돌죽 뎁스 / Depths 대응) · gpt-6.3-astra 순정 1× 스프라이트 시트 (36종)</title>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: #1a151e; color: #e8dcc8; font: 15px/1.5 system-ui, sans-serif; }
@@ -15,25 +15,34 @@
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
   .card { background: #261e2a; border: 1px solid #523e53; border-radius: 6px; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
   .card.wide { grid-column: span 2; }
-  .stage { width: 100%; min-height: 112px; background: #2c2231; border: 1px solid #3f2f43; border-radius: 4px; display: flex; align-items: center; justify-content: center; padding: 8px; }
-  .stage img { image-rendering: pixelated; }
+  .stage { width: 100%; min-height: 112px; background: #2c2231; border: 1px solid #3f2f43; border-radius: 4px; display: flex; align-items: center; justify-content: center; padding: 8px; gap: 0; }
+  .stage img, .stage canvas { image-rendering: pixelated; }
   .meta { width: 100%; font-size: 13px; color: #ccbda9; display: flex; justify-content: space-between; gap: 8px; }
   .name { font-weight: 600; color: #f4e6d2; }
   #summary { color: #c7b4a0; margin: 0 0 12px; }
 </style>
 <main>
   <header>
-    <h1>커튼콜 1–5층 (돌죽 뎁스 / Depths 대응) · 순정 1× Astra 24종 시트</h1>
+    <h1>커튼콜 1–5층 (돌죽 뎁스 / Depths 대응) · gpt-6.3-astra 순정 1× 36종 시트</h1>
     <a href="index.html">← 커튼콜 미리보기로</a>
   </header>
   <p id="summary">순정 1× 스프라이트를 불러오는 중…</p>
-  <h2>파트 A · 1–2층 백스테이지 (대기실 &amp; 암막 복도 · 12종)</h2>
+  <h2>0. 심리스 6.3 백스테이지 · 막 뒤 무대 벽면 12종 (4세트 × 3타일)</h2>
+  <section id="grid-w" class="grid"></section>
+  <h2>1. 파트 A · 1–2층 백스테이지 (대기실 &amp; 암막 복도 · 12종)</h2>
   <section id="grid-a" class="grid"></section>
-  <h2>파트 B · 3–5층 막 뒤 무대 &amp; 5층 앙코르 대문 (12종)</h2>
+  <h2>2. 파트 B · 3–5층 막 뒤 무대 &amp; 5층 앙코르 대문 (12종)</h2>
   <section id="grid-b" class="grid"></section>
 </main>
-<script src="curtain-forge.js?v=3"></script>
+<script src="curtain-forge.js?v=5"></script>
 <script>
+const WALL_SETS = [
+  ['wall_backstage', '1층 벨벳 백스테이지 가로벽 (3× 심리스)', true, 'h'],
+  ['wall_backstage_worn', '2층 해진 벨벳 백스테이지 가로벽 (3× 심리스)', true, 'h'],
+  ['wall_stage', '3–5층 막 뒤 암막·펜라이트 가로벽 (3× 심리스)', true, 'h'],
+  ['wall_vert', '1–5층 극장 천장 파라펫 세로벽 (3× 심리스)', false, 'v'],
+];
+
 const ITEMS = [
   ['a', 'curtain_waiting_door', '대기실 아치 양개문'],
   ['a', 'curtain_cue_lit', 'STANDBY 호출등 (점등)'],
@@ -62,9 +71,41 @@ const ITEMS = [
 ];
 
 loadCurtainForgeSprites().then(loaded => {
+  const gw = document.getElementById('grid-w');
   const ga = document.getElementById('grid-a');
   const gb = document.getElementById('grid-b');
   let ok = 0;
+
+  for (const [pref, label, wide, dir] of WALL_SETS) {
+    const imgs = [0, 1, 2].map(i => loaded[`${pref}_${i}`]).filter(Boolean);
+    ok += imgs.length;
+    const card = document.createElement('article');
+    card.className = wide ? 'card wide' : 'card';
+    const stage = document.createElement('div');
+    stage.className = 'stage';
+    const cv = document.createElement('canvas');
+    const sc = dir === 'h' ? 3 : 2;
+    cv.width = dir === 'h' ? 96 * sc : 32 * sc;
+    cv.height = dir === 'h' ? 28 * sc : 96 * sc;
+    const cctx = cv.getContext('2d');
+    cctx.imageSmoothingEnabled = false;
+    imgs.forEach((im, idx) => {
+      if (dir === 'h') cctx.drawImage(im, 0, 0, im.naturalWidth, im.naturalHeight, idx * 32 * sc, 0, 32 * sc, 28 * sc);
+      else cctx.drawImage(im, 0, 0, im.naturalWidth, im.naturalHeight, 0, idx * 32 * sc, 32 * sc, 32 * sc);
+    });
+    stage.appendChild(cv);
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    const title = document.createElement('span');
+    title.className = 'name';
+    title.textContent = label;
+    const dim = document.createElement('span');
+    dim.textContent = dir === 'h' ? `3× 32×28 (${sc}×)` : `3× 32×32 (${sc}×)`;
+    meta.append(title, dim);
+    card.append(stage, meta);
+    gw.appendChild(card);
+  }
+
   for (const [sec, key, label, wide] of ITEMS) {
     const img = loaded[key];
     const card = document.createElement('article');
@@ -82,7 +123,7 @@ loadCurtainForgeSprites().then(loaded => {
       const el = document.createElement('img');
       el.src = img.src;
       el.alt = label;
-      const scale = wide ? 3 : 3;
+      const scale = 3;
       el.width = img.naturalWidth * scale;
       el.height = img.naturalHeight * scale;
       stage.appendChild(el);
@@ -94,7 +135,7 @@ loadCurtainForgeSprites().then(loaded => {
     card.append(stage, meta);
     (sec === 'a' ? ga : gb).appendChild(card);
   }
-  document.getElementById('summary').textContent = `Astra 순정 1× 로드 완료: ${ok}/${ITEMS.length}종 (무보정 정수 3× 확대)`;
+  document.getElementById('summary').textContent = `gpt-6.3-astra 순정 1× 로드 완료: ${ok}/${(window.CURTAIN_FORGE_NAMES || []).length}종 (무보정 정수 확대)`;
   window.CURTAIN_SHEET_READY = true;
 });
 </script>

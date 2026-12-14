@@ -2,7 +2,7 @@
   const byId = id => document.getElementById(id);
   const status = byId('status');
   const wallRoot = '../wall-height121/';
-  const stairsRoot = '../city-random15/assets/';
+  const stairsRoot = '../shared-gateways/';
   const load = async url => {
     const image = new Image();
     image.src = url;
@@ -18,7 +18,7 @@
   const useArchiveConcrete = query.get('material') === 'concrete';
   const [atlas, rects, planes, up, down, deepWater, gardenSprites, archiveConcrete, forgeMap, endingForgeMap] = await Promise.all([
     load(wallRoot + 'wall22.png'), json(wallRoot + 'rects121.json'), json(wallRoot + 'planes121.json'),
-    load(stairsRoot + 'crawl-stairs-up-mirrored32.png'), load(stairsRoot + 'crawl-stairs-down-mirrored32.png'),
+    load(stairsRoot + 'stair_up.png'), load(stairsRoot + 'stair_down.png'),
     load('../native-water02/assets/water-deep128.png'), load('garden-scenery.png?v=4'),
     useArchiveConcrete ? load('archive-concrete.png') : null,
     typeof loadStageForgeSprites === 'function' ? loadStageForgeSprites() : Promise.resolve({}),

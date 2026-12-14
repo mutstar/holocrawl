@@ -20,8 +20,8 @@
 
   const stairsUp = new Image();
   const stairsDown = new Image();
-  stairsUp.src = '../city-random15/assets/crawl-stairs-up-mirrored32.png';
-  stairsDown.src = '../city-random15/assets/crawl-stairs-down-mirrored32.png';
+  stairsUp.src = '../shared-gateways/stair_up.png';
+  stairsDown.src = '../shared-gateways/stair_down.png';
 
   function drawView() {
     if (!rendered || !lastBuilt) return;

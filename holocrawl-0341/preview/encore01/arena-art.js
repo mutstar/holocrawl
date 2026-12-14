@@ -1,7 +1,7 @@
 const view = document.querySelector('canvas'), layer = document.createElement('canvas');
 const paint = layer.getContext('2d'), screen = view.getContext('2d');
 const tile = 32, colors = ['#eeb2d4', '#88d5df', '#c2b2f3', '#e5c38f', '#9cbbe4'];
-const stairs = ['up', 'down'].map(dir => { const im = new Image(); im.src = '../city-random15/assets/crawl-stairs-' + dir + '-mirrored32.png'; return im; });
+const stairs = ['up', 'down'].map(dir => { const im = new Image(); im.src = '../shared-gateways/stair_' + dir + '.png'; return im; });
 let map, level = 1, crop = { x: 0, y: 0, scale: 1 }, glints = [], blink = 0;
 
 function encoreForgeActive() {
