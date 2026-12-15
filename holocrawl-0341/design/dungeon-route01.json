@@ -633,7 +633,7 @@
       "allRunes": 10
     }
   ],
-  "currentArtTask": "특수 포탈 던전 4호 · 미방영 아카이브 보관소(Lost Archive, preview/portal-necropolis01/, 돌죽 네크로폴리스 / Necropolis 대응) gpt-6.3-astra 순정 1x + 탈네모 비정형 3종 제작 착수.",
+  "currentArtTask": "특수 포탈 던전 5호 · 한정 팝업 스토어 / 홀로 즉매회(preview/portal-bazaar01/, 돌죽 바자 / Bazaar 대응) gpt-6.3-astra 순정 1x + 탈네모 비정형 3종 제작 착수.",
   "portalDungeons": {
     "role": "DCSS 0.34.1 optional single-floor timed/tolled portal vaults (11 confirmed; Ziggurat intentionally excluded)",
     "status": "user-approved-concepts-2026-12-15",
@@ -679,9 +679,11 @@
         "dcssEquivalent": "Necropolis",
         "spawnDepth": "D:5-15, Lair, Orc, Elf, S-branches, Vaults, Depths, Crypt",
         "timed": true,
-        "name": "미방영 아카이브 보관소 (Lost Archive)",
-        "motif": "쓰러진 팬(유령) 데이터가 봉인된 3개 선택형 방송 부스",
-        "status": "planned-concept-approved"
+        "name": "시오리의 봉인 기억 도서관 (Shiori's Sealed Archive Library)",
+        "motif": "시오리 노벨라(The Archiver · 흑백 모노크롬·황금 눈동자·보라 안감·코발트 깃펜·요릭·노벨라이트·고딕 가위) 3중 봉인 유리 열람실(X·Y·Z) + 성수(starwater) · 삼위 봉인 서고(49×43) · 쌍익 성수 열람관(55×35) · 성수 방주 대도서관(53×37)",
+        "variations": 3,
+        "status": "user-approved-2026-12-15",
+        "browserPreview": "preview/portal-necropolis01/index.html"
       },
       {
         "id": "bazaar",
@@ -733,8 +735,8 @@
         "dcssEquivalent": "Desolation of Salt",
         "spawnDepth": "Elf:1-2, Vaults:1-4",
         "timed": true,
-        "name": "이나의 금서고",
-        "motif": "니노마에 이나니스 · 황량하고 메마른 금서·촉수 석주 회랑",
+        "name": "칼리오페의 명계 사신 황무지",
+        "motif": "모리 칼리오페(사신 · EN Myth) · 백골 소금 기둥·데드비츠 해골·거대 낫 성좌·재와 붉은 장미의 명계 황무지",
         "status": "planned-concept-approved"
       },
       {

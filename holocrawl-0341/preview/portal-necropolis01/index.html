@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시오리의 봉인 기억 도서관 (돌죽 네크로폴리스 / Necropolis 대응)</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#100e17; color:#f0eef5; font:15px/1.5 system-ui,sans-serif }
+  main { max-width:1240px; padding:18px; margin:auto }
+  h1 { font-size:1.3rem; margin:0 0 8px; color:#f2c96b }
+  .sub { margin:0 0 12px; color:#aba4be; font-size:13px }
+  form { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px }
+  button,input,select,a { background:#1b1727; color:inherit; border:1px solid #615485; border-radius:4px; padding:5px 10px; font:inherit; text-decoration:none }
+  button { cursor:pointer }
+  button[aria-pressed=true] { background:#342a52; border-color:#f2c96b; color:#ffffff }
+  nav { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px }
+  canvas { display:block; max-width:100%; max-height:78vh; width:auto; height:auto; image-rendering:pixelated; cursor:zoom-in; border:1px solid #483d68; background:#09080f }
+  canvas[data-zoom=detail] { cursor:zoom-out }
+  #status { margin:6px 0 10px; color:#cbc3df; font-size:13px }
+</style>
+<main>
+  <h1>시오리의 봉인 기억 도서관 (돌죽 네크로폴리스 / Necropolis · D:5–15+ 시간제한 포탈 대응)</h1>
+  <p class="sub">시오리 노벨라(The Archiver · 흑백 모노크롬·황금 눈동자·보라 안감·코발트 깃펜·요릭·노벨라이트·고딕 가위) × DCSS 0.34.1 <code>necropolis.des</code> 3중 봉인 유령 서고(X·Y·Z) 규격(납선 관측 유리·성수 <code>dngn_starwater</code>·추모비·화병·비탄의 나무·중앙 열람 홀 귀환 <code>&lt;</code>) · 탈네모 비정형 3종 · 6.3 순정 1× 36종 + HoloWater <code>starwater</code> + PixelCore 2D 고딕 촛불 조명</p>
+  <nav aria-label="시오리 봉인 기억 도서관 포탈 변형 선택">
+    <button type="button" data-variant="trine" aria-pressed="true">1. 삼위 봉인 서고 (49×43 · DCSS trine 역Y자 3열람실)</button>
+    <button type="button" data-variant="wings" aria-pressed="false">2. 쌍익 성수 열람관 (55×35 · DCSS wings 날개형 3열람실)</button>
+    <button type="button" data-variant="ark" aria-pressed="false">3. 성수(星水) 방주 대도서관 (53×37 · DCSS ark 비대칭 방주 3열람실)</button>
+  </nav>
+  <form>
+    <label>시드 <input id="seed" value="shiori-lib-01" maxlength="64"></label>
+    <button>이 시드 생성</button>
+    <button type="button" id="random">새 랜덤 맵</button>
+    <button type="button" id="overview">전체 지도</button>
+    <button type="button" id="arrive">중앙 열람 홀 확대</button>
+    <button type="button" id="focus-hero">금서 성좌 서고 확대</button>
+    <button type="button" id="focus-exhibit">관측 유리·도서관문 확대</button>
+    <button type="button" id="toggle-doors">서고문 열기/닫기</button>
+    <a href="sheet.html">순정 1× 시트 (36종)</a>
+    <a href="../shared-gateways/sheet.html">공용 입구 시트</a>
+  </form>
+  <p id="status">지도를 불러오는 중…</p>
+  <canvas aria-label="시오리의 봉인 기억 도서관 포탈 지도"></canvas>
+</main>
+<script src="../water-16bit.js?v=5"></script>
+<script src="../pixel-light-16bit.js?v=5"></script>
+<script src="necropolis-forge.js?v=shiori63v1"></script>
+<script src="necropolis-archive.js?v=shiori63v1"></script>
+</html>

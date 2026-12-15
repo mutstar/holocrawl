@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시오리의 봉인 기억 도서관 (돌죽 네크로폴리스 / Necropolis 대응) · 6.3 순정 1× 시트 (36종)</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#100e17; color:#f0eef5; font:14px/1.5 system-ui,sans-serif; padding:24px }
+  .wrap { max-width:1280px; margin:auto }
+  header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px }
+  h1 { margin:0; font-size:1.3rem; color:#f2c96b }
+  .meta { color:#aba4be; font-size:13px }
+  a.btn { background:#1d192a; color:#f0eef5; border:1px solid #615485; border-radius:6px; padding:6px 12px; text-decoration:none }
+  h2 { font-size:1rem; color:#d2bff5; margin:20px 0 10px; border-bottom:1px solid #332c48; padding-bottom:4px }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px }
+  .card { background:#181524; border:1px solid #3c3454; border-radius:8px; padding:12px; display:flex; flex-direction:column; gap:8px }
+  .stage { height:136px; background:#0d0b14; border:1px solid #2b253d; border-radius:6px; display:flex; align-items:center; justify-content:center; overflow:hidden }
+  canvas { image-rendering:pixelated }
+  .info { display:flex; justify-content:space-between; gap:8px; font-size:12px }
+  .nm { color:#f5f2fb; font-weight:600 }
+  .sz { color:#a8a0bd; font-family:ui-monospace,monospace }
+</style>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>시오리의 봉인 기억 도서관 (돌죽 네크로폴리스 / Necropolis 대응) · 6.3 순정 1× 시트</h1>
+      <div class="meta" id="summary">로딩 중…</div>
+    </div>
+    <a class="btn" href="index.html">← 던전 미리보기로</a>
+  </header>
+  <div id="sections"></div>
+</div>
+<script src="necropolis-forge.js?v=shiori63v1"></script>
+<script>
+const SECTIONS = [
+  {
+    title: '1. 모노크롬 고딕 서가 벽면 & 납선 관측 유리벽 (12종)',
+    items: [
+      ['wall_archive_0', '고딕 도서관 서가벽 A'], ['wall_archive_1', '고딕 도서관 서가벽 B'], ['wall_archive_2', '고딕 도서관 서가벽 C'],
+      ['wall_vert_0', '도서관 흑요석 세로벽 A'], ['wall_vert_1', '도서관 흑요석 세로벽 B'], ['wall_vert_2', '도서관 흑요석 세로벽 C'],
+      ['wall_glass_face_0', '열람실 관측 유리 가로벽 A'], ['wall_glass_face_1', '열람실 관측 유리 가로벽 B'], ['wall_glass_face_2', '열람실 관측 유리 가로벽 C'],
+      ['wall_glass_vert_0', '열람실 관측 유리 세로벽 A'], ['wall_glass_vert_1', '열람실 관측 유리 세로벽 B'], ['wall_glass_vert_2', '열람실 관측 유리 세로벽 C'],
+    ],
+  },
+  {
+    title: '2. D-1 황금 눈동자 고딕 도서관 양개문 & 포탈 입출구 게이트웨이 (4종)',
+    items: [
+      ['door_archive_closed', '고딕 도서관 봉인 양개문 (닫힘)'], ['door_archive_open', '고딕 도서관 봉인 양개문 (열림)'],
+      ['enter_necropolis_holo', '시오리 봉인 도서관 입구 (enter_necropolis)'], ['exit_necropolis_holo', '봉인 도서관 귀환 아치 (exit_necropolis)'],
+    ],
+  },
+  {
+    title: '3. 시오리 노벨라 · 요릭 · 노벨라이트 · 타자기 · 봉인 서고 소품 (20종)',
+    items: [
+      ['lib_shiori_altar', '시오리 대(大) 금서·코발트 깃펜·가위 성좌'],
+      ['lib_shiori_statue', '시오리 노벨라 공식 기본 의상 동상'],
+      ['lib_shiori_brush_statue', '시오리 노벨라 기모노·대형 먹붓 동상'],
+      ['lib_yorick_statue', '공식 마스코트 요릭(Yorick) 잉크 석상'],
+      ['lib_novelite_shrine', '노벨라이트(Novelites) 황금 눈동자 제단'],
+      ['lib_typewriter_desk', '시오리의 고딕 타자기·깃펜 기록 데스크'],
+      ['lib_gothic_bookcase', '사슬 봉인 금서 고딕 대서가'],
+      ['lib_specimen_cabinet', '기억 표본병·두루마리 유리 진열장'],
+      ['lib_memorial_stele', '황금 눈동자·깃펜 추모비 (gravestone)'],
+      ['lib_flower_urn', '흑장미·보라장미 추모 화병 (mourning vase)'],
+      ['lib_woe_tree', '은빛 책갈피 비탄의 나무 (tree of woe)'],
+      ['lib_reading_table', '고딕 도서관 대(大) 열람 테이블'],
+      ['lib_library_bench', '흑백 체커 벨벳 도서관 벤치'],
+      ['lib_candelabra', '고딕 주철 3구 촛대 스탠드'],
+      ['lib_book_stack_crate', '가죽 끈 봉인 금서 더미 & 고문서함'],
+      ['lib_chest_grimoire', '황금 눈동자 봉인 마도서 보물함'],
+      ['lib_ink_trap', '흑백 체커 잉크 눈동자 바닥 함정판'],
+      ['lib_wall_scissors_frame', '벽면 시오리 교차 고딕 가위 액자'],
+      ['lib_wall_holo_emblem', '벽면 홀로라이브 ▶ 도서관 문장'],
+      ['lib_wall_sconce', '벽면 주철 쌍촛불 도서관 벽등'],
+    ],
+  },
+];
+
+window.NECRO_FORGE_READY.then(({ loaded, total }) => {
+  const root = document.getElementById('sections');
+  let shown = 0;
+  for (const sec of SECTIONS) {
+    const h2 = document.createElement('h2');
+    h2.textContent = sec.title;
+    root.appendChild(h2);
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+    for (const [key, label] of sec.items) {
+      const img = window.getNecroForge(key);
+      const card = document.createElement('div');
+      card.className = 'card';
+      const stage = document.createElement('div');
+      stage.className = 'stage';
+      const cv = document.createElement('canvas');
+      let szTxt = 'MISSING';
+      if (img) {
+        shown++;
+        const sc = (img.naturalWidth > 68 || img.naturalHeight > 44) ? 2 : 3;
+        cv.width = img.naturalWidth * sc;
+        cv.height = img.naturalHeight * sc;
+        const c = cv.getContext('2d');
+        c.imageSmoothingEnabled = false;
+        c.drawImage(img, 0, 0, cv.width, cv.height);
+        szTxt = `${img.naturalWidth}×${img.naturalHeight} (${sc}×)`;
+      }
+      stage.appendChild(cv);
+      const info = document.createElement('div');
+      info.className = 'info';
+      info.innerHTML = `<span class="nm">${label}</span><span class="sz">${szTxt}</span>`;
+      card.append(stage, info);
+      grid.appendChild(card);
+    }
+    root.appendChild(grid);
+  }
+  document.getElementById('summary').textContent = `gpt-6.3-astra 순정 1× 로드 완료: ${loaded}/${total}종 (정수 2×/3× 확대 · 시오리 노벨라 모노크롬 고딕 도서관)`;
+  window.NECRO_SHEET_READY = true;
+  window.NECRO_SHEET_COUNT = shown;
+});
+</script>
+</html>

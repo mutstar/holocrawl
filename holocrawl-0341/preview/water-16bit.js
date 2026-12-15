@@ -57,6 +57,16 @@ const HoloWater = (() => {
       rimDeep:     'rgba(6, 14, 26, 0.76)',
       rimShallow:  'rgba(16, 42, 64, 0.52)',
     },
+    starwater: {
+      deep:        ['#070816', '#0c0f26', '#121636', '#1b224c', '#293368', '#a8dcff'],
+      shallow:     ['#171c3d', '#212854', '#2d366e', '#3e4a8c', '#5868b0', '#d8f4ff'],
+      shelf:       ['#111532', '#19204a', '#242f66'],
+      foamDeep:    'rgba(148, 198, 255, 0.36)',
+      foamShallow: 'rgba(212, 238, 255, 0.50)',
+      rimDeep:     'rgba(4, 5, 14, 0.84)',
+      rimShallow:  'rgba(14, 17, 40, 0.58)',
+      stars:       true,
+    },
   };
 
   const sheetCache = new Map();
@@ -198,6 +208,37 @@ const HoloWater = (() => {
         const dy = tip && bow ? 1 : 0;
         putPx(gx + i, gy + dy, tip ? ramp[4] : glintRgb);
         if (!tip && i % 2 === 1) putPx(gx + i, gy + dy + 1, isShallow ? ramp[2] : ramp[1]);
+      }
+    }
+
+    // Optional DCSS dngn_starwater twinkling astral star specks (torus-periodic 128x128)
+    if (theme.stars) {
+      const starCols = [
+        [234, 246, 255],
+        [136, 232, 255],
+        [204, 174, 255],
+      ];
+      const putStar = (px, py, rgb) => {
+        const o = (((py & 127) * S) + (px & 127)) * 4;
+        data[o] = rgb[0];
+        data[o + 1] = rgb[1];
+        data[o + 2] = rgb[2];
+        data[o + 3] = 255;
+      };
+      const starCount = isShallow ? 34 : 52;
+      for (let i = 0; i < starCount; i++) {
+        const h = hash2(i, isShallow ? 401 : 197, 1307);
+        const sx = h & 127;
+        const sy = (h >>> 7) & 127;
+        const col = starCols[(h >>> 14) % starCols.length];
+        putStar(sx, sy, col);
+        if ((h >>> 18) % 5 === 0) {
+          const halo = isShallow ? ramp[4] : ramp[3];
+          putStar(sx - 1, sy, halo);
+          putStar(sx + 1, sy, halo);
+          putStar(sx, sy - 1, halo);
+          putStar(sx, sy + 1, halo);
+        }
       }
     }
 
