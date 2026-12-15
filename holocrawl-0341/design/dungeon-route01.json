@@ -633,7 +633,7 @@
       "allRunes": 10
     }
   ],
-  "currentArtTask": "특수 포탈 던전 5호 · 한정 팝업 스토어 / 홀로 즉매회(preview/portal-bazaar01/, 돌죽 바자 / Bazaar 대응) gpt-6.3-astra 순정 1x + 탈네모 비정형 3종 제작 착수.",
+  "currentArtTask": "특수 포탈 던전 5호 · 한정 팝업 스토어 / 홀로 즉매회(preview/portal-bazaar01/, 돌죽 바자 / Bazaar 대응) 승인 완료. 다음 순서: 특수 포탈 던전 6호 · 코로네의 24시간 내구 투기장(DCSS Gauntlet 대응).",
   "portalDungeons": {
     "role": "DCSS 0.34.1 optional single-floor timed/tolled portal vaults (11 confirmed; Ziggurat intentionally excluded)",
     "status": "user-approved-concepts-2026-12-15",
@@ -690,9 +690,11 @@
         "dcssEquivalent": "Bazaar",
         "spawnDepth": "D:11-15, Orc:$, Elf, Snake, Shoals, Vaults:1-4, Depths, Pan",
         "timed": true,
-        "name": "한정 팝업 스토어 (홀로 즉매회)",
-        "motif": "시간제한 희귀 굿즈·장비 팝업 부스 4-5개 차원 시장",
-        "status": "planned-concept-approved"
+        "name": "한정 팝업 스토어 · 홀로 즉매회",
+        "motif": "홀로라이브 SUPER EXPO 차원 한정 팝업 스토어(화이트·시안·코랄·샴페인골드·공식 ▶ 로고·노우사기/35P/스바루도/유키민 인형 부스·5대 전문 부스 + 완판 셔터 + 황금 floor_halo + HoloWater lagoon) · 호수 광장 팝업 파빌리온(47×39) · 아케이드 스트리트 즉매회(57×29) · 클로버 4대 파빌리온 광장(43×41)",
+        "variations": 3,
+        "status": "user-approved-2026-12-15",
+        "browserPreview": "preview/portal-bazaar01/index.html"
       },
       {
         "id": "gauntlet",

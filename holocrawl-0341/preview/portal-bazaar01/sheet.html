@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한정 팝업 스토어 · 홀로 즉매회 (돌죽 바자 / Bazaar 대응) · 6.3 순정 1× 시트 (36종)</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#121b2d; color:#f2f6fc; font:14px/1.5 system-ui,sans-serif; padding:24px }
+  .wrap { max-width:1280px; margin:auto }
+  header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px }
+  h1 { margin:0; font-size:1.3rem; color:#6ce4ff }
+  .meta { color:#a6bad6; font-size:13px }
+  a.btn { background:#1d2b47; color:#f2f6fc; border:1px solid #4e7ab0; border-radius:6px; padding:6px 12px; text-decoration:none }
+  h2 { font-size:1rem; color:#ffe082; margin:20px 0 10px; border-bottom:1px solid #2e456e; padding-bottom:4px }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px }
+  .card { background:#19253d; border:1px solid #35507d; border-radius:8px; padding:12px; display:flex; flex-direction:column; gap:8px }
+  .stage { height:136px; background:#0f1726; border:1px solid #283d61; border-radius:6px; display:flex; align-items:center; justify-content:center; overflow:hidden }
+  canvas { image-rendering:pixelated }
+  .info { display:flex; justify-content:space-between; gap:8px; font-size:12px }
+  .nm { color:#f5f9ff; font-weight:600 }
+  .sz { color:#9fb8d8; font-family:ui-monospace,monospace }
+</style>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>한정 팝업 스토어 · 홀로 즉매회 (돌죽 바자 / Bazaar 대응) · 6.3 순정 1× 시트</h1>
+      <div class="meta" id="summary">로딩 중…</div>
+    </div>
+    <a class="btn" href="index.html">← 던전 미리보기로</a>
+  </header>
+  <div id="sections"></div>
+</div>
+<script src="bazaar-forge.js?v=bazaar63v1"></script>
+<script>
+const SECTIONS = [
+  {
+    title: '1. 홀로 SUPER EXPO 전시관 벽면 & 부티크 쇼케이스 유리벽 (12종)',
+    items: [
+      ['wall_bazaar_0', '팝업 전시관 벽면 A'], ['wall_bazaar_1', '팝업 전시관 벽면 B'], ['wall_bazaar_2', '팝업 전시관 벽면 C'],
+      ['wall_vert_0', '전시관 트러스 세로벽 A'], ['wall_vert_1', '전시관 트러스 세로벽 B'], ['wall_vert_2', '전시관 트러스 세로벽 C'],
+      ['wall_glass_face_0', '쇼케이스 유리 가로벽 A'], ['wall_glass_face_1', '쇼케이스 유리 가로벽 B'], ['wall_glass_face_2', '쇼케이스 유리 가로벽 C'],
+      ['wall_glass_vert_0', '쇼케이스 유리 세로벽 A'], ['wall_glass_vert_1', '쇼케이스 유리 세로벽 B'], ['wall_glass_vert_2', '쇼케이스 유리 세로벽 C'],
+    ],
+  },
+  {
+    title: '2. D-1 VIP 팝업 부티크 양개문 & 포탈 입출구 게이트웨이 (4종)',
+    items: [
+      ['door_bazaar_closed', '팝업 부티크 양개문 (닫힘)'], ['door_bazaar_open', '팝업 부티크 양개문 (열림)'],
+      ['enter_bazaar_holo', '한정 팝업 스토어 입구 (enter_bazaar)'], ['exit_bazaar_holo', '한정 팝업 스토어 귀환 아치 (exit_bazaar)'],
+    ],
+  },
+  {
+    title: '3. 홀로 즉매회 5대 전문 부스 · 완판 셔터 · 공식 마스코트 굿즈 소품 (20종)',
+    items: [
+      ['baz_expo_fountain', '홀로라이브 ▶ 크리스탈 광장 분수'],
+      ['baz_shop_weapons', '무기·펜라이트 한정 굿즈 부스 (weapon shop)'],
+      ['baz_shop_armour', '라이브 하피·후드 의류 부스 (armour shop)'],
+      ['baz_shop_jewellery', 'VIP 아크릴·주얼리 한정 부스 (jewellery shop)'],
+      ['baz_shop_books', '홀로 즉매회 화보·동인지 부스 (book shop)'],
+      ['baz_shop_drinks', '콜라보 카페·포션 드링크 바 (distillery shop)'],
+      ['baz_shop_soldout', '완판(SOLD OUT) 마감 셔터 부스 (abandoned)'],
+      ['baz_plush_booth', '공식 마스코트 인형 판매대 (노우사기·35P·오리·유키민)'],
+      ['baz_gacha_bank', '한정 팝업 캡슐 가챠 4연대'],
+      ['baz_info_counter', '홀로 EXPO 안내·티켓 교환 카운터'],
+      ['baz_mascot_standee', '노우사기 & 35P 공식 포토존 스탠디'],
+      ['baz_banner_flag', '홀로 EXPO ▶ 스탠딩 깃발 배너'],
+      ['baz_prize_wheel', '한정 경품 복권 추첨 룰렛'],
+      ['baz_expo_lamp', '전시 광장 쌍구 골드 가로등'],
+      ['baz_velvet_queue', 'VIP 하늘색 벨벳 대기 차단봉'],
+      ['baz_plaza_bench', '전시 광장 화이트-시안 벤치'],
+      ['baz_goods_wagon', '한정 굿즈 쇼핑백 적재 카트'],
+      ['baz_wall_expo_sign', '벽면 홀로라이브 ▶ 팝업 네온 간판'],
+      ['baz_wall_poster', '벽면 공식 마스코트 3종 즉매회 포스터'],
+      ['baz_wall_sconce', '벽면 샴페인골드 크리스탈 벽등'],
+    ],
+  },
+];
+
+window.BAZAAR_FORGE_READY.then(({ loaded, total }) => {
+  const root = document.getElementById('sections');
+  let shown = 0;
+  for (const sec of SECTIONS) {
+    const h2 = document.createElement('h2');
+    h2.textContent = sec.title;
+    root.appendChild(h2);
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+    for (const [key, label] of sec.items) {
+      const img = window.getBazaarForge(key);
+      const card = document.createElement('div');
+      card.className = 'card';
+      const stage = document.createElement('div');
+      stage.className = 'stage';
+      const cv = document.createElement('canvas');
+      let szTxt = 'MISSING';
+      if (img) {
+        shown++;
+        const sc = (img.naturalWidth > 68 || img.naturalHeight > 44) ? 2 : 3;
+        cv.width = img.naturalWidth * sc;
+        cv.height = img.naturalHeight * sc;
+        const c = cv.getContext('2d');
+        c.imageSmoothingEnabled = false;
+        c.drawImage(img, 0, 0, cv.width, cv.height);
+        szTxt = `${img.naturalWidth}×${img.naturalHeight} (${sc}×)`;
+      }
+      stage.appendChild(cv);
+      const info = document.createElement('div');
+      info.className = 'info';
+      info.innerHTML = `<span class="nm">${label}</span><span class="sz">${szTxt}</span>`;
+      card.append(stage, info);
+      grid.appendChild(card);
+    }
+    root.appendChild(grid);
+  }
+  document.getElementById('summary').textContent = `gpt-6.3-astra 순정 1× 로드 완료: ${loaded}/${total}종 (정수 2×/3× 확대 · 홀로 SUPER EXPO 한정 팝업 스토어)`;
+  window.BAZAAR_SHEET_READY = true;
+  window.BAZAAR_SHEET_COUNT = shown;
+});
+</script>
+</html>
