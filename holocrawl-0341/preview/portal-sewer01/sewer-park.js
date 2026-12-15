@@ -728,13 +728,17 @@
     ctx.fillRect(Math.round(cx - hw - 2), Math.round(bottomY - 1), (hw + 2) * 2, 3);
   }
 
-  function drawDoorTile(ctx, tx, ty, isOpen, isVert) {
+  function drawDoorTile(ctx, baseCanvas, tx, ty, isOpen, isVert) {
     const px = tx * TILE;
     const py = ty * TILE;
     const key = isOpen ? 'door_park_open' : 'door_park_closed';
     const img = window.getSewerForge ? window.getSewerForge(key) : null;
     const vwall = window.getSewerForge ? window.getSewerForge(`wall_vert_${(tx + ty) % 3}`) : null;
 
+    if (img && typeof HoloPortalDoorFit !== 'undefined') {
+      HoloPortalDoorFit.drawFittedDoor(ctx, baseCanvas, tx, ty, img, { isVert, isOpen, vimg: vwall });
+      return;
+    }
     if (isVert && vwall) {
       ctx.drawImage(vwall, 0, 0, 2, TILE, px, py, 2, TILE);
       ctx.drawImage(vwall, 30, 0, 2, TILE, px + 30, py, 2, TILE);
@@ -920,6 +924,11 @@
       ctx.restore();
     };
     const isWallLike = (tx, ty) => tx >= 0 && ty >= 0 && tx < w && ty < h && (grid[ty][tx] === T_WALL || grid[ty][tx] === T_GLASS);
+    const isBarrier = (tx, ty) => tx >= 0 && ty >= 0 && tx < w && ty < h && (grid[ty][tx] === T_WALL || grid[ty][tx] === T_GLASS || isDoor(grid[ty][tx]));
+    const isVertDoorAt = (tx, ty) => (
+      tx >= 0 && ty >= 0 && tx < w && ty < h && isDoor(grid[ty][tx]) &&
+      isBarrier(tx, ty - 1) && isBarrier(tx, ty + 1) && !isBarrier(tx - 1, ty) && !isBarrier(tx + 1, ty)
+    );
 
     for (let y = 0; y < h; y++) {
       for (let x = 0; x < w; x++) {
@@ -927,6 +936,7 @@
         if (t !== T_WALL && t !== T_GLASS) continue;
         const px = x * TILE, py = y * TILE;
         const southOpen = y + 1 < h && !isSolid(grid[y + 1][x]);
+        const southIsVertDoor = isVertDoorAt(x, y + 1);
         const northOpen = y > 0 && !isSolid(grid[y - 1][x]);
         const westOpen = x > 0 && !isSolid(grid[y][x - 1]);
         const eastOpen = x + 1 < w && !isSolid(grid[y][x + 1]);
@@ -934,12 +944,18 @@
         const rightWall = isWallLike(x + 1, y);
         const upWall = isWallLike(x, y - 1);
         const downWall = isWallLike(x, y + 1);
+        const leftBar = isBarrier(x - 1, y);
+        const rightBar = isBarrier(x + 1, y);
+        const upBar = isBarrier(x, y - 1);
+        const downBar = isBarrier(x, y + 1);
+        const verticalGlass = (t === T_GLASS) && (upBar || downBar) && !leftBar && !rightBar;
+        const showFace = southOpen && !verticalGlass && !southIsVertDoor;
         const horizRun = (leftWall || rightWall) && !(upWall && downWall);
-        const horizParapet = !southOpen && (northOpen || horizRun) && !(westOpen || eastOpen);
+        const horizParapet = !showFace && !verticalGlass && !southIsVertDoor && (northOpen || horizRun) && !(westOpen || eastOpen);
         const vidx = hash2(x, y, 613) % 3;
 
         if (t === T_GLASS) {
-          if (southOpen) {
+          if (showFace) {
             const gf = useForge && window.getSewerForge(`wall_glass_face_${vidx}`);
             const wv = useForge && window.getSewerForge(`wall_vert_${vidx}`);
             // Exact matching 6px horizontal roof coping cap (0px height mismatch with wall_park!)
@@ -970,7 +986,7 @@
             }
           }
         } else {
-          if (southOpen) {
+          if (showFace) {
             const wf = useForge && window.getSewerForge(`wall_park_${vidx}`);
             // Clean horizontal 6px roof coping cap matching glass walls identically (zero vertical ticks!)
             ctx.fillStyle = '#1b2030';
@@ -1025,8 +1041,8 @@
         const t = grid[y][x];
         if (!isDoor(t)) continue;
         const isOpen = doorsForcedOpen !== null ? doorsForcedOpen : (t === T_DOOR_O);
-        const isVert = y > 0 && y + 1 < h && isSolid(grid[y - 1][x]) && isSolid(grid[y + 1][x]);
-        drawDoorTile(ctx, x, y, isOpen, isVert);
+        const isVert = isVertDoorAt(x, y);
+        drawDoorTile(ctx, c, x, y, isOpen, isVert);
       }
     }
 

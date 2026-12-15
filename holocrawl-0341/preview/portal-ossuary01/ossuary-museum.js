@@ -752,12 +752,16 @@
     ctx.fillRect(Math.round(cx - hw - 2), Math.round(bottomY - 1), (hw + 2) * 2, 3);
   }
 
-  function drawDoorTile(ctx, tx, ty, isOpen, isVert) {
+  function drawDoorTile(ctx, baseCanvas, tx, ty, isOpen, isVert) {
     const px = tx * TILE, py = ty * TILE;
     const key = isOpen ? 'door_museum_open' : 'door_museum_closed';
     const img = window.getOssuaryForge ? window.getOssuaryForge(key) : null;
     const vwall = window.getOssuaryForge ? window.getOssuaryForge(`wall_vert_${(tx + ty) % 3}`) : null;
 
+    if (img && typeof HoloPortalDoorFit !== 'undefined') {
+      HoloPortalDoorFit.drawFittedDoor(ctx, baseCanvas, tx, ty, img, { isVert, isOpen, vimg: vwall });
+      return;
+    }
     if (isVert && vwall) {
       ctx.drawImage(vwall, 0, 0, 2, TILE, px, py, 2, TILE);
       ctx.drawImage(vwall, 30, 0, 2, TILE, px + 30, py, 2, TILE);
@@ -994,7 +998,7 @@
         if (!isDoor(t)) continue;
         const isOpen = doorsForcedOpen !== null ? doorsForcedOpen : (t === T_DOOR_O);
         const isVert = isVertDoorAt(x, y);
-        drawDoorTile(ctx, x, y, isOpen, isVert);
+        drawDoorTile(ctx, c, x, y, isOpen, isVert);
       }
     }
 
