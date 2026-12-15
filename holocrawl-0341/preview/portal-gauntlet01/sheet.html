@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>코로네의 24시간 내구 투기장 (돌죽 건틀릿 / Gauntlet 대응) · 6.3 순정 1× 시트 (38종)</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#191216; color:#f7efe2; font:14px/1.5 system-ui,sans-serif; padding:24px }
+  .wrap { max-width:1280px; margin:auto }
+  header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px }
+  h1 { margin:0; font-size:1.3rem; color:#ffd659 }
+  .meta { color:#cbbba6; font-size:13px }
+  a.btn { background:#2c1d22; color:#f7efe2; border:1px solid #8a5646; border-radius:6px; padding:6px 12px; text-decoration:none }
+  h2 { font-size:1rem; color:#ff8088; margin:20px 0 10px; border-bottom:1px solid #4d2c30; padding-bottom:4px }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px }
+  .card { background:#24191e; border:1px solid #59363a; border-radius:8px; padding:12px; display:flex; flex-direction:column; gap:8px }
+  .stage { height:164px; background:#140e12; border:1px solid #42272c; border-radius:6px; display:flex; align-items:center; justify-content:center; overflow:hidden }
+  canvas { image-rendering:pixelated }
+  .info { display:flex; justify-content:space-between; gap:8px; font-size:12px }
+  .nm { color:#faf2e6; font-weight:600 }
+  .sz { color:#d2bda2; font-family:ui-monospace,monospace }
+</style>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>코로네의 24시간 내구 투기장 (돌죽 건틀릿 / Gauntlet 대응) · 6.3 순정 1× 시트</h1>
+      <div class="meta" id="summary">로딩 중…</div>
+    </div>
+    <a class="btn" href="index.html">← 던전 미리보기로</a>
+  </header>
+  <div id="sections"></div>
+</div>
+<script src="gauntlet-forge.js?v=korone63v3"></script>
+<script>
+const SECTIONS = [
+  {
+    title: '1. 코로네 콜로세움 사암·마호가니 벽면 & 투명 정찰 철제 케이지 격자벽 (12종)',
+    items: [
+      ['wall_arena_0', '투기장 석조 가로벽 A'], ['wall_arena_1', '투기장 석조 가로벽 B'], ['wall_arena_2', '투기장 석조 가로벽 C'],
+      ['wall_vert_0', '콜로세움 지붕 세로벽 A'], ['wall_vert_1', '콜로세움 지붕 세로벽 B'], ['wall_vert_2', '콜로세움 지붕 세로벽 C'],
+      ['wall_grate_face_0', '정찰 철제 케이지 가로벽 A'], ['wall_grate_face_1', '정찰 철제 케이지 가로벽 B'], ['wall_grate_face_2', '정찰 철제 케이지 가로벽 C'],
+      ['wall_grate_vert_0', '정찰 철제 케이지 세로벽 A'], ['wall_grate_vert_1', '정찰 철제 케이지 세로벽 B'], ['wall_grate_vert_2', '정찰 철제 케이지 세로벽 C'],
+    ],
+  },
+  {
+    title: '2. D-1 뼈다귀·공벨 투기장 양개문 & 건틀릿 포탈 입출구 게이트웨이 (4종)',
+    items: [
+      ['door_arena_closed', '투기장 철문 양개문 (닫힘)'], ['door_arena_open', '투기장 철문 양개문 (열림)'],
+      ['enter_gauntlet_holo', '코로네 내구 투기장 입구 (enter_gauntlet)'], ['exit_gauntlet_holo', '코로네 내구 투기장 귀환 아치 (exit_gauntlet)'],
+    ],
+  },
+  {
+    title: '3. 공식 이누가미 코로네 동상 3종 · 코로네스키 3종 · 24H 레트로·복싱·건틀릿 소품 (22종)',
+    items: [
+      ['gnt_korone_champion_altar', '24H 챔피언 벨트·뼈다귀 우승 단상 (Hero)'],
+      ['gnt_korone_doog_statue', '공식 DOOG 전기톱 코로네 보스 동상'],
+      ['gnt_korone_viking_statue', '공식 바이킹 투구 코로네 검투사 동상'],
+      ['gnt_korone_default_statue', '공식 기본 노랑 가디건 코로네 동상'],
+      ['gnt_koronesuki_statue', '공식 코로네스키 단상 (ころねすきー)'],
+      ['gnt_koronesuki_cheer_trio', '공식 코로네스키 링사이드 응원단 3인석'],
+      ['gnt_koronesuki_corner_stool', '공식 코로네스키 코너맨 스툴 (수건·물통)'],
+      ['gnt_boxing_corner_post', '챔피언 복싱 링 코너 포스트 & 공 벨'],
+      ['gnt_arcade_marathon_rig', '24시간 레트로 게임 내구 방송 아케이드 부스'],
+      ['gnt_cornet_bakery_cart', '코로네 초코 소라빵 체력 회복 카트'],
+      ['gnt_yubi_trophy_case', '황금 뼈다귀·글러브 트로피 진열장'],
+      ['gnt_punching_bag', '뼈다귀 마크 헤비 샌드백 스탠드'],
+      ['gnt_arena_scoreboard', '24H 내구 투기장 홀로 ▶ 전광판'],
+      ['gnt_transporter_pad', 'DCSS 건틀릿 일방통행 워프 패드 (transporter)'],
+      ['gnt_dispersal_trap', 'DCSS 분산 도전 함정 바닥판 (dispersal trap)'],
+      ['gnt_prize_chest', '건틀릿 챔피언 뼈다귀 보물 상자'],
+      ['gnt_arena_brazier', '콜로세움 황금 화로 스탠드'],
+      ['gnt_weapon_rack', '미노타우로스 배틀액스·글러브 무기고'],
+      ['gnt_spectator_bench', '링사이드 파이터·관중 마호가니 벤치'],
+      ['gnt_wall_korone_banner', '벽면 홀로라이브 ▶ 투기장 마키 간판'],
+      ['gnt_wall_bone_crest', '벽면 교차 뼈다귀 황금 문장 방패'],
+      ['gnt_wall_sconce', '벽면 콜로세움 철제 횃불 벽등'],
+    ],
+  },
+];
+
+window.GAUNTLET_FORGE_READY.then(({ loaded, total }) => {
+  const root = document.getElementById('sections');
+  let shown = 0;
+  for (const sec of SECTIONS) {
+    const h2 = document.createElement('h2');
+    h2.textContent = sec.title;
+    root.appendChild(h2);
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+    for (const [key, label] of sec.items) {
+      const img = window.getGauntletForge(key);
+      const card = document.createElement('div');
+      card.className = 'card';
+      const stage = document.createElement('div');
+      stage.className = 'stage';
+      const cv = document.createElement('canvas');
+      let szTxt = 'MISSING';
+      if (img) {
+        shown++;
+        const sc = (img.naturalWidth > 68 || img.naturalHeight > 44) ? 2 : 3;
+        cv.width = img.naturalWidth * sc;
+        cv.height = img.naturalHeight * sc;
+        const c = cv.getContext('2d');
+        c.imageSmoothingEnabled = false;
+        c.drawImage(img, 0, 0, cv.width, cv.height);
+        szTxt = `${img.naturalWidth}×${img.naturalHeight} (${sc}×)`;
+      }
+      stage.appendChild(cv);
+      const info = document.createElement('div');
+      info.className = 'info';
+      info.innerHTML = `<span class="nm">${label}</span><span class="sz">${szTxt}</span>`;
+      card.append(stage, info);
+      grid.appendChild(card);
+    }
+    root.appendChild(grid);
+  }
+  document.getElementById('summary').textContent = `gpt-6.3-astra 순정 1× 로드 완료: ${loaded}/${total}종 (정수 2×/3× 확대 · 코로네의 24시간 내구 투기장)`;
+  window.GAUNTLET_SHEET_READY = true;
+  window.GAUNTLET_SHEET_COUNT = shown;
+});
+</script>
+</html>

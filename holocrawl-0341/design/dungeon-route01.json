@@ -633,7 +633,7 @@
       "allRunes": 10
     }
   ],
-  "currentArtTask": "특수 포탈 던전 5호 · 한정 팝업 스토어 / 홀로 즉매회(preview/portal-bazaar01/, 돌죽 바자 / Bazaar 대응) 승인 완료. 다음 순서: 특수 포탈 던전 6호 · 코로네의 24시간 내구 투기장(DCSS Gauntlet 대응).",
+  "currentArtTask": "특수 포탈 던전 6호 · 코로네의 24시간 내구 투기장(preview/portal-gauntlet01/, 돌죽 건틀릿 / Gauntlet 대응) 승인 완료. 다음 순서: 특수 포탈 던전 7호 · 라미의 만년설 빙주 저장고(DCSS Ice Cave 대응).",
   "portalDungeons": {
     "role": "DCSS 0.34.1 optional single-floor timed/tolled portal vaults (11 confirmed; Ziggurat intentionally excluded)",
     "status": "user-approved-concepts-2026-12-15",
@@ -702,8 +702,10 @@
         "spawnDepth": "D:11-15, Lair, Orc:$",
         "timed": true,
         "name": "코로네의 24시간 내구 투기장",
-        "motif": "이누가미 코로네 · 전체 맵 공개 선택형 서바이벌 챌린지 링",
-        "status": "planned-concept-approved"
+        "motif": "이누가미 코로네(옐로·크림슨·베이커리 마호가니·공식 DOOG 전기톱/바이킹/기본 동상 3종·코로네스키 3종[복싱/응원단 3인석/코너맨 스툴]·초코 소라빵 카트·24H 레트로 아케이드·24:00 전광판) × DCSS gauntlet.des 투명 철제 케이지 관측벽(n)·워프 패드·분산 함정·조기/우승 탈출(<) · 갈래 선택 4관문 투기장(51×43) · 피라미드 3단 내구 토너먼트(53×41) · 모래시계 협곡 중앙 링 결전(47×43)",
+        "variations": 3,
+        "status": "user-approved-2026-12-15",
+        "browserPreview": "preview/portal-gauntlet01/index.html"
       },
       {
         "id": "ice_cave",
