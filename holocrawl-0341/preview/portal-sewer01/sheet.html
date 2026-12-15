@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>폐장 직전 홀로 유원지 · 메가서킷 (돌죽 Sewer 대응) · gpt-6.3-astra 순정 1× 시트</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#141724; color:#e6ecf8; font:14px/1.45 system-ui,sans-serif }
+  main { max-width:1180px; margin:0 auto; padding:20px }
+  header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:14px }
+  h1 { margin:0; font-size:1.25rem; color:#8ef0ff }
+  h2 { margin:20px 0 10px; font-size:1rem; color:#d8b8ff; border-bottom:1px solid #2e3652; padding-bottom:4px }
+  #summary { color:#9fb4cf; font-size:13px }
+  a.back { color:#8ef0ff; text-decoration:none; border:1px solid #41557a; padding:4px 10px; border-radius:4px; background:#1f2740 }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:12px }
+  .card { background:#1d2236; border:1px solid #354166; border-radius:8px; padding:12px; display:flex; flex-direction:column; gap:8px }
+  .stage { background:#2a3148; border:1px solid #475580; border-radius:6px; min-height:118px; display:flex; align-items:center; justify-content:center; padding:8px }
+  .stage canvas { image-rendering:pixelated; display:block }
+  .meta { display:flex; justify-content:space-between; gap:6px; font-size:12px }
+  .name { color:#f0f4ff; font-weight:600 }
+  .dim { color:#88d6e8; font-variant-numeric:tabular-nums }
+</style>
+<main>
+  <header>
+    <div>
+      <h1>폐장 직전 홀로 유원지 · 메가서킷 (돌죽 하수구 / Sewer 대응) · 6.3 순정 1× 시트</h1>
+      <div id="summary">로딩 중…</div>
+    </div>
+    <a class="back" href="index.html">← 던전 미리보기로</a>
+  </header>
+
+  <h2>1. 심리스 유원지 벽 &amp; 네온 미러 글래스 벽 (12종)</h2>
+  <section class="grid" id="g-walls"></section>
+
+  <h2>2. D-1 유원지 셔터문 &amp; 포탈 입출구 게이트웨이 (4종)</h2>
+  <section class="grid" id="g-doors"></section>
+
+  <h2>3. 어트랙션 · 차량 · 분수 · 조명 · 홀로 간판 소품 (18종)</h2>
+  <section class="grid" id="g-props"></section>
+</main>
+<script>
+const ITEMS = [
+  ['walls', 'wall_park_0', '유원지 네온 벽 A'],
+  ['walls', 'wall_park_1', '유원지 네온 벽 B'],
+  ['walls', 'wall_park_2', '유원지 네온 벽 C'],
+  ['walls', 'wall_vert_0', '유원지 세로벽 A'],
+  ['walls', 'wall_vert_1', '유원지 세로벽 B'],
+  ['walls', 'wall_vert_2', '유원지 세로벽 C'],
+  ['walls', 'wall_glass_face_0', '네온 글래스 벽 A'],
+  ['walls', 'wall_glass_face_1', '네온 글래스 벽 B'],
+  ['walls', 'wall_glass_face_2', '네온 글래스 벽 C'],
+  ['walls', 'wall_glass_vert_0', '네온 글래스 세로벽 A'],
+  ['walls', 'wall_glass_vert_1', '네온 글래스 세로벽 B'],
+  ['walls', 'wall_glass_vert_2', '네온 글래스 세로벽 C'],
+  ['doors', 'door_park_closed', '유원지 셔터 양개문 (닫힘)'],
+  ['doors', 'door_park_open', '유원지 셔터 양개문 (열림)'],
+  ['doors', 'enter_sewer_holo', '홀로 유원지 포탈 입구 (enter_sewer)'],
+  ['doors', 'exit_sewer_holo', '홀로 유원지 탈출 게이트 (exit_sewer)'],
+  ['props', 'park_start_gantry', '메가서킷 스타트 트러스 게이트'],
+  ['props', 'park_ticket_kiosk', '야간 매표소 · 경품 부스'],
+  ['props', 'park_coaster_car', '메가 코스터 2량 열차'],
+  ['props', 'park_fountain_jet', '야간 워터쇼 분수 노즐'],
+  ['props', 'park_kart_cyan', '홀로 시안 레이싱 카트'],
+  ['props', 'park_bumper_pink', '사쿠라 핑크 범퍼카'],
+  ['props', 'park_bumper_gold', '카니발 골드 범퍼카'],
+  ['props', 'park_bumper_charger', '범퍼카 충전 도크'],
+  ['props', 'park_claw_arcade', '경품 인형뽑기 캐비닛'],
+  ['props', 'park_neon_lamp', '야간 유원지 쌍등 가로등'],
+  ['props', 'park_tire_barrier', '서킷 적백 타이어 방벽'],
+  ['props', 'park_stanchion_rope', '승강장 대기열 벨벳 로프'],
+  ['props', 'park_locker_bank', '코인 물품 보관함'],
+  ['props', 'park_bench', '야간 유원지 벤치'],
+  ['props', 'park_prize_chest', '홀로 경품 보상 상자'],
+  ['props', 'park_wall_sign_holo', '벽면 홀로라이브 ▶ 네온 간판'],
+  ['props', 'park_wall_poster_mascot', '벽면 노우사기·35P 어트랙션 포스터'],
+  ['props', 'park_drain_grate', '워터라이드 수로 배수 그레이트'],
+];
+
+Promise.all(ITEMS.map(([sec, key, label]) => new Promise(res => {
+  const im = new Image();
+  im.onload = () => res({ sec, key, label, im });
+  im.onerror = () => res({ sec, key, label, im: null });
+  im.src = `assets/forge/${key}.png?v=63v2`;
+}))).then(list => {
+  let ok = 0;
+  for (const it of list) {
+    const host = document.getElementById(`g-${it.sec}`);
+    const card = document.createElement('article');
+    card.className = 'card';
+    const stage = document.createElement('div');
+    stage.className = 'stage';
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    const nm = document.createElement('span');
+    nm.className = 'name';
+    nm.textContent = it.label;
+    const dm = document.createElement('span');
+    dm.className = 'dim';
+    if (it.im && it.im.naturalWidth > 0) {
+      ok++;
+      const sc = it.im.naturalWidth > 64 ? 2 : 3;
+      const cv = document.createElement('canvas');
+      cv.width = it.im.naturalWidth * sc;
+      cv.height = it.im.naturalHeight * sc;
+      const cctx = cv.getContext('2d');
+      cctx.imageSmoothingEnabled = false;
+      cctx.drawImage(it.im, 0, 0, cv.width, cv.height);
+      stage.appendChild(cv);
+      dm.textContent = `${it.im.naturalWidth}×${it.im.naturalHeight} (${sc}×)`;
+    } else {
+      dm.textContent = '로드 실패';
+    }
+    meta.append(nm, dm);
+    card.append(stage, meta);
+    host.appendChild(card);
+  }
+  document.getElementById('summary').textContent = `gpt-6.3-astra 순정 1× 로드 완료: ${ok}/${ITEMS.length}종 (정수 2×/3× 확대)`;
+  window.SEWER_SHEET_READY = ok === ITEMS.length;
+  window.SEWER_SHEET_COUNT = ok;
+});
+</script>
+</html>

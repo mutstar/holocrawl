@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>폐장 직전 홀로 유원지 · 메가서킷 (돌죽 하수구 / Sewer 대응)</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#121521; color:#e6ecf8; font:15px/1.5 system-ui,sans-serif }
+  main { max-width:1240px; padding:18px; margin:auto }
+  h1 { font-size:1.3rem; margin:0 0 8px; color:#8ef0ff }
+  .sub { margin:0 0 12px; color:#a4b5d0; font-size:13px }
+  form { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px }
+  button,input,select,a { background:#212942; color:inherit; border:1px solid #4f638d; border-radius:4px; padding:5px 10px; font:inherit; text-decoration:none }
+  button { cursor:pointer }
+  button[aria-pressed=true] { background:#355686; border-color:#7cecff; color:#f4fbff }
+  nav { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px }
+  canvas { display:block; max-width:100%; max-height:78vh; width:auto; height:auto; image-rendering:pixelated; cursor:zoom-in; border:1px solid #3c4d73; background:#0d101a }
+  canvas[data-zoom=detail] { cursor:zoom-out }
+  #status { margin:6px 0 10px; color:#b8cae3; font-size:13px }
+</style>
+<main>
+  <h1>폐장 직전 홀로 유원지 · 메가서킷 (돌죽 하수구 / Sewer · D:3–6 시간제한 포탈 대응)</h1>
+  <p class="sub">DCSS 0.34.1 <code>sewer.des</code> 단층 포탈 규격(600~800턴 시간제한 · 진입부 즉탈출 <code>&lt;</code> + 안쪽 보상 탈출 <code>&lt;</code> · 깊은/얕은 수로 · 투명 네온 유리창 · 셔터문) · 홀로돌죽 포탈 영구 표준(단층 · 탈네모 비정형 3종 베리에이션 · 6.3 순정 1× 34종 + PixelCore 2D 네온 조명)</p>
+  <nav aria-label="홀로 유원지 포탈 변형 선택">
+    <button type="button" data-variant="circuit" aria-pressed="true">1. 타원형 메가서킷 아일랜드 (46×30)</button>
+    <button type="button" data-variant="maze" aria-pressed="false">2. 가로 파노라마 네온 글래스 수로 (56×26)</button>
+    <button type="button" data-variant="coaster" aria-pressed="false">3. 세로 협곡형 코스터·범퍼카 복합동 (32×44)</button>
+  </nav>
+  <form>
+    <label>시드 <input id="seed" value="park-sewer-01" maxlength="64"></label>
+    <button>이 시드 생성</button>
+    <button type="button" id="random">새 랜덤 맵</button>
+    <button type="button" id="overview">전체 지도</button>
+    <button type="button" id="arrive">진입·즉탈출 확대</button>
+    <button type="button" id="focus-hero">핵심 어트랙션 확대</button>
+    <button type="button" id="focus-prize">보상 구역 확대</button>
+    <button type="button" id="toggle-doors">셔터문 열기/닫기</button>
+    <a href="sheet.html">순정 1× 시트 (34종)</a>
+    <a href="../shared-gateways/sheet.html">공용 입구 시트</a>
+  </form>
+  <p id="status">지도를 불러오는 중…</p>
+  <canvas aria-label="폐장 직전 홀로 유원지 포탈 던전 지도"></canvas>
+</main>
+<script src="../water-16bit.js?v=2"></script>
+<script src="../pixel-light-16bit.js?v=5"></script>
+<script src="sewer-forge.js?v=1"></script>
+<script src="sewer-park.js?v=4"></script>
+</html>

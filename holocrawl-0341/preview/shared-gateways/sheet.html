@@ -22,7 +22,7 @@
 </style>
 <main>
   <header>
-    <h1>홀로돌죽 공용 계단 &amp; 특수 분기 입구 (12종) · gpt-6.3-astra 순정 1×</h1>
+    <h1>홀로돌죽 공용 계단 &amp; 특수 분기·포탈 입구 (13종) · gpt-6.3-astra 순정 1×</h1>
     <div id="summary">로딩 중…</div>
   </header>
 
@@ -31,6 +31,9 @@
 
   <h2>2. JP 특수 분기 입구 게이트웨이 (8종 · 돌죽 enter_* 대응)</h2>
   <section class="grid" id="g-branch"></section>
+
+  <h2>3. 특수 포탈 던전 입구 게이트웨이 (1종+ · 돌죽 D:3–6~ 포탈 볼트 대응)</h2>
+  <section class="grid" id="g-portal"></section>
 </main>
 <script>
 const ITEMS = [
@@ -46,17 +49,18 @@ const ITEMS = [
   ['branch', 'enter_spider_holo', '태엽 서커스 입구 (Spider)'],
   ['branch', 'enter_depths_holo', '커튼콜 입구 (Depths)'],
   ['branch', 'enter_zot_holo', '끝나지 않는 앙코르 입구 (Zot)'],
+  ['portal', 'enter_sewer_holo', '폐장 직전 홀로 유원지 입구 (Sewer)'],
 ];
 
 Promise.all(ITEMS.map(([sec, key, label]) => new Promise(res => {
   const im = new Image();
   im.onload = () => res({ sec, key, label, im });
   im.onerror = () => res({ sec, key, label, im: null });
-  im.src = `${key}.png?v=63v2`;
+  im.src = `${key}.png?v=63v3`;
 }))).then(list => {
   let ok = 0;
   for (const it of list) {
-    const host = document.getElementById(it.sec === 'core' ? 'g-core' : 'g-branch');
+    const host = document.getElementById(`g-${it.sec}`);
     const card = document.createElement('article');
     card.className = 'card';
     const stage = document.createElement('div');

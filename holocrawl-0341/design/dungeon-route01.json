@@ -633,18 +633,129 @@
       "allRunes": 10
     }
   ],
-  "currentArtTask": "게임센터209·레이싱 트랙racing04 승인. 메가서킷 북쪽 문 3개를 롤러코스터·범퍼카 차고·네온 미로의 독립 층으로 연결한 branches05 미리보기. 트랙 허브 1층+자식 3층. 엔진 통합은 후속 작업.",
+  "currentArtTask": "DCSS 0.34.1 특수 포탈 던전 11종 컨셉 확정(지구라트 제외) 및 하수구(Sewer) 대응 '폐장 직전 홀로 유원지 · 메가서킷'(preview/portal-sewer01/) gpt-6.3-astra 풀 리메이크 착수.",
+  "portalDungeons": {
+    "role": "DCSS 0.34.1 optional single-floor timed/tolled portal vaults (11 confirmed; Ziggurat intentionally excluded)",
+    "status": "user-approved-concepts-2026-12-15",
+    "layoutStandard": "single-floor; non-rectangular sculpted silhouettes (avoid plain outer rectangles); 3 distinct map variations per portal dungeon sharing 1 dedicated gpt-6.3-astra Pure-1x tileset",
+    "excludedDcssPortals": ["Ziggurat"],
+    "portals": [
+      {
+        "id": "sewer",
+        "dcssEquivalent": "Sewer",
+        "spawnDepth": "D:3-6",
+        "timed": true,
+        "timeoutTurns": [600, 800],
+        "name": "폐장 직전 홀로 유원지 (메가서킷)",
+        "motif": "메가스피어 야간 놀이공원 · 타원형 서킷 아일랜드(46×30) · 가로 파노라마 네온 글래스 수로(56×26) · 세로 협곡형 코스터·범퍼카 복합동(32×44)",
+        "variations": 3,
+        "status": "user-approved-2026-12-15",
+        "browserPreview": "preview/portal-sewer01/index.html"
+      },
+      {
+        "id": "ossuary",
+        "dcssEquivalent": "Ossuary",
+        "spawnDepth": "D:4-7",
+        "timed": true,
+        "name": "라덴의 심야 박물관 · 석관실",
+        "motif": "주우후테이 라덴 · 봉인된 고대 석관 전시관",
+        "status": "planned-concept-approved"
+      },
+      {
+        "id": "bailey",
+        "dcssEquivalent": "Bailey",
+        "spawnDepth": "D:7-10",
+        "timed": true,
+        "name": "노엘의 백은 기사단 성채",
+        "motif": "시로가네 노엘 · 기사단 무기고·해자·성벽 요새",
+        "status": "planned-concept-approved"
+      },
+      {
+        "id": "necropolis",
+        "dcssEquivalent": "Necropolis",
+        "spawnDepth": "D:5-15, Lair, Orc, Elf, S-branches, Vaults, Depths, Crypt",
+        "timed": true,
+        "name": "미방영 아카이브 보관소 (Lost Archive)",
+        "motif": "쓰러진 팬(유령) 데이터가 봉인된 3개 선택형 방송 부스",
+        "status": "planned-concept-approved"
+      },
+      {
+        "id": "bazaar",
+        "dcssEquivalent": "Bazaar",
+        "spawnDepth": "D:11-15, Orc:$, Elf, Snake, Shoals, Vaults:1-4, Depths, Pan",
+        "timed": true,
+        "name": "한정 팝업 스토어 (홀로 즉매회)",
+        "motif": "시간제한 희귀 굿즈·장비 팝업 부스 4-5개 차원 시장",
+        "status": "planned-concept-approved"
+      },
+      {
+        "id": "gauntlet",
+        "dcssEquivalent": "Gauntlet",
+        "spawnDepth": "D:11-15, Lair, Orc:$",
+        "timed": true,
+        "name": "코로네의 24시간 내구 투기장",
+        "motif": "이누가미 코로네 · 전체 맵 공개 선택형 서바이벌 챌린지 링",
+        "status": "planned-concept-approved"
+      },
+      {
+        "id": "ice_cave",
+        "dcssEquivalent": "Ice Cave",
+        "spawnDepth": "D:11-13, Lair, Orc, Elf, S-branches",
+        "timed": true,
+        "name": "라미의 만년설 빙주 저장고",
+        "motif": "유키하나 라미 · 얼음 결정 동굴·다이후쿠 눈사람·빙결 저장고",
+        "status": "planned-concept-approved"
+      },
+      {
+        "id": "trove",
+        "dcssEquivalent": "Treasure Trove",
+        "spawnDepth": "D:12-15, S-branches",
+        "timed": false,
+        "name": "야고(YAGOO)의 시크릿 아카이브 금고",
+        "motif": "통행료(특정 아이템/골드/티켓)로 1회 개방하는 맞춤 고급 보상 금고",
+        "status": "planned-concept-approved"
+      },
+      {
+        "id": "volcano",
+        "dcssEquivalent": "Volcano",
+        "spawnDepth": "Lair, Orc",
+        "timed": true,
+        "name": "키아라의 불사조 화덕",
+        "motif": "타카나시 키아라 · 용암 분화구와 간헐적 불사조 화염 화덕",
+        "status": "planned-concept-approved"
+      },
+      {
+        "id": "desolation",
+        "dcssEquivalent": "Desolation of Salt",
+        "spawnDepth": "Elf:1-2, Vaults:1-4",
+        "timed": true,
+        "name": "이나의 금서고",
+        "motif": "니노마에 이나니스 · 황량하고 메마른 금서·촉수 석주 회랑",
+        "status": "planned-concept-approved"
+      },
+      {
+        "id": "wizlab",
+        "dcssEquivalent": "WizLab",
+        "spawnDepth": "Depths, Elf, Crypt, Vaults:1-4",
+        "timed": true,
+        "name": "소피아의 연구실",
+        "motif": "소피아 박사 · 중력·별빛·빅뱅 가설 마법 실험실",
+        "status": "planned-concept-approved"
+      }
+    ]
+  },
   "facilityBranches": {
     "mega-circuit": {
       "specification": "mega-circuit-branch209.json",
-      "kind": "permanent-side-branch",
+      "kind": "superseded-by-portal-sewer01",
+      "supersededBy": "portalDungeons.sewer",
       "hostFacility": "arcade-plaza",
       "initialFloors": 1,
       "childFloors": 3,
       "totalFloors": 4,
       "children": ["coaster", "bumper", "maze"],
       "returnToSameHostGate": true,
-      "floorBudgetStatus": "pending-reallocation-within-60; existing-route-totals-exclude-this-branch",
+      "floorBudgetStatus": "superseded-by-timed-portal-sewer01",
       "nativeIntegrated": false
     }
   },
