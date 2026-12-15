@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>라덴의 노멘 가면 박물관 (돌죽 Ossuary 대응) · 6.3 순정 1× 시트 (36종)</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#0f1715; color:#eae6ec; font:14px/1.5 system-ui,sans-serif; padding:24px }
+  .wrap { max-width:1280px; margin:auto }
+  header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px }
+  h1 { margin:0; font-size:1.3rem; color:#7bd8c4 }
+  .meta { color:#9fb8b1; font-size:13px }
+  a.btn { background:#182b26; color:#eae6ec; border:1px solid #3c7c71; border-radius:6px; padding:6px 12px; text-decoration:none }
+  h2 { font-size:1rem; color:#e2c26a; margin:20px 0 10px; border-bottom:1px solid #28443d; padding-bottom:4px }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px }
+  .card { background:#15221f; border:1px solid #2d5148; border-radius:8px; padding:12px; display:flex; flex-direction:column; gap:8px }
+  .stage { height:136px; background:#0d1513; border:1px solid #223b35; border-radius:6px; display:flex; align-items:center; justify-content:center; overflow:hidden }
+  canvas { image-rendering:pixelated }
+  .info { display:flex; justify-content:space-between; gap:8px; font-size:12px }
+  .nm { color:#f2efe8; font-weight:600 }
+  .sz { color:#8db5aa; font-family:ui-monospace,monospace }
+</style>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>라덴의 노멘(能面) 가면 박물관 (돌죽 납골당 / Ossuary 대응) · 6.3 순정 1× 시트</h1>
+      <div class="meta" id="summary">로딩 중…</div>
+    </div>
+    <a class="btn" href="index.html">← 던전 미리보기로</a>
+  </header>
+  <div id="sections"></div>
+</div>
+<script src="ossuary-forge.js?v=raden63v2"></script>
+<script>
+const SECTIONS = [
+  {
+    title: '1. 라덴 퍼스널컬러(#1C5E4F 비취·흑칠) 박물관 벽 & 진열 유리벽 (12종)',
+    items: [
+      ['wall_raden_0', '비취·흑칠 박물관 벽 A'], ['wall_raden_1', '비취·흑칠 박물관 벽 B'], ['wall_raden_2', '비취·흑칠 박물관 벽 C'],
+      ['wall_vert_0', '흑칠·비취 세로벽 A'], ['wall_vert_1', '흑칠·비취 세로벽 B'], ['wall_vert_2', '흑칠·비취 세로벽 C'],
+      ['wall_glass_face_0', '전시 유리 격벽 A'], ['wall_glass_face_1', '전시 유리 격벽 B'], ['wall_glass_face_2', '전시 유리 격벽 C'],
+      ['wall_glass_vert_0', '전시 유리 세로벽 A'], ['wall_glass_vert_1', '전시 유리 세로벽 B'], ['wall_glass_vert_2', '전시 유리 세로벽 C'],
+    ],
+  },
+  {
+    title: '2. D-1 노멘 문장 양개문 & 포탈 입출구 게이트웨이 (4종)',
+    items: [
+      ['door_museum_closed', '비취·흑칠 노멘 양개문 (닫힘)'], ['door_museum_open', '비취·흑칠 노멘 양개문 (열림)'],
+      ['enter_ossuary_holo', '라덴 노멘 박물관 입구 (enter_ossuary)'], ['exit_ossuary_holo', '노멘 박물관 탈출 아치 (exit_ossuary)'],
+    ],
+  },
+  {
+    title: '3. 노멘 가면 · 공식 라덴 동상 · 덴도시 하니와 · 라쿠고 · 나전칠기 소품 (20종)',
+    items: [
+      ['oss_nomen_altar', '나전칠기 대 노멘(小面) 가면 석관 제단'],
+      ['oss_nomen_rack', '전통 노멘 3종 진열대 (소면·옹·한냐)'],
+      ['oss_nomen_vitrine', '백색 소면(小面) 유리 진열장'],
+      ['oss_raden_statue', '주우후테이 라덴 공식 의상 동상'],
+      ['oss_raden_mask_statue', '노멘 가면 쓴 데뷔 라덴 동상'],
+      ['oss_dendoshi_haniwa', '공식 팬 마스코트 덴도시 하니와 석상'],
+      ['oss_rakugo_koza', '라덴 라쿠고 고좌(高座) · 비취 방석'],
+      ['oss_maitake_display', '마이타케 버섯 조각 & 사케 진열대'],
+      ['oss_gold_byobu', '마키에 금박 파도 4폭 병풍'],
+      ['oss_glass_vitrine', '잉크병 부적·두루마리 유리 진열장'],
+      ['oss_curator_desk', '라덴 비취·흑칠 큐레이터 안내 데스크'],
+      ['oss_gallery_bench', '비취 벨벳 박물관 관람 벤치'],
+      ['oss_velvet_stanchion', '황동·비취 벨벳 관람 차단봉'],
+      ['oss_brazier_lamp', '흑철·황동 갤러리 스탠드 조명'],
+      ['oss_treasure_reliquary', '나전칠기(螺鈿) 비취 자개 유물함'],
+      ['oss_alarm_plate', '보안 경보 센서 바닥판 (T/^)'],
+      ['oss_wall_mask_plaque', '벽면 정통 백색 노멘(小面) 가면 액자'],
+      ['oss_wall_frame_art', '벽면 금테 월하파도 수묵화'],
+      ['oss_wall_holo_emblem', '벽면 홀로라이브 ▶ 전시관 명판'],
+      ['oss_wall_sconce', '벽면 황동 쌍촉 갤러리 벽등'],
+    ],
+  },
+];
+
+window.OSSUARY_FORGE_READY.then(({ loaded, total }) => {
+  const root = document.getElementById('sections');
+  let shown = 0;
+  for (const sec of SECTIONS) {
+    const h2 = document.createElement('h2');
+    h2.textContent = sec.title;
+    root.appendChild(h2);
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+    for (const [key, label] of sec.items) {
+      const img = window.getOssuaryForge(key);
+      const card = document.createElement('div');
+      card.className = 'card';
+      const stage = document.createElement('div');
+      stage.className = 'stage';
+      const cv = document.createElement('canvas');
+      let szTxt = 'MISSING';
+      if (img) {
+        shown++;
+        const sc = (img.naturalWidth > 68 || img.naturalHeight > 44) ? 2 : 3;
+        cv.width = img.naturalWidth * sc;
+        cv.height = img.naturalHeight * sc;
+        const c = cv.getContext('2d');
+        c.imageSmoothingEnabled = false;
+        c.drawImage(img, 0, 0, cv.width, cv.height);
+        szTxt = `${img.naturalWidth}×${img.naturalHeight} (${sc}×)`;
+      }
+      stage.appendChild(cv);
+      const info = document.createElement('div');
+      info.className = 'info';
+      info.innerHTML = `<span class="nm">${label}</span><span class="sz">${szTxt}</span>`;
+      card.append(stage, info);
+      grid.appendChild(card);
+    }
+    root.appendChild(grid);
+  }
+  document.getElementById('summary').textContent = `gpt-6.3-astra 순정 1× 로드 완료: ${loaded}/${total}종 (정수 2×/3× 확대 · 라덴 퍼스널컬러 #1C5E4F 노멘 박물관)`;
+  window.OSSUARY_SHEET_READY = true;
+  window.OSSUARY_SHEET_COUNT = shown;
+});
+</script>
+</html>

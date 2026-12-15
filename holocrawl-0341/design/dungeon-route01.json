@@ -633,7 +633,7 @@
       "allRunes": 10
     }
   ],
-  "currentArtTask": "DCSS 0.34.1 특수 포탈 던전 11종 컨셉 확정(지구라트 제외) 및 하수구(Sewer) 대응 '폐장 직전 홀로 유원지 · 메가서킷'(preview/portal-sewer01/) gpt-6.3-astra 풀 리메이크 착수.",
+  "currentArtTask": "특수 포탈 던전 3호 · 노엘의 백은 기사단 성채(preview/portal-bailey01/, 돌죽 성채 / Bailey · D:7-10 대응) gpt-6.3-astra 순정 1x + 탈네모 비정형 3종 제작 착수.",
   "portalDungeons": {
     "role": "DCSS 0.34.1 optional single-floor timed/tolled portal vaults (11 confirmed; Ziggurat intentionally excluded)",
     "status": "user-approved-concepts-2026-12-15",
@@ -657,9 +657,11 @@
         "dcssEquivalent": "Ossuary",
         "spawnDepth": "D:4-7",
         "timed": true,
-        "name": "라덴의 심야 박물관 · 석관실",
-        "motif": "주우후테이 라덴 · 봉인된 고대 석관 전시관",
-        "status": "planned-concept-approved"
+        "name": "라덴의 노멘(能面) 가면 박물관",
+        "motif": "주우후테이 라덴 퍼스널컬러(#1C5E4F 비취·흑칠·백색 노멘·주홍 리본·다이아 아가일) · 2칸 계단형 피라미드(54×31) · 대칭 십자 로툰다(39×39) · 중정 개방 U자 회랑(46×32)",
+        "variations": 3,
+        "status": "user-approved-2026-12-15",
+        "browserPreview": "preview/portal-ossuary01/index.html"
       },
       {
         "id": "bailey",
