@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>라미의 만년설 빙주 저장고 (돌죽 얼음 동굴 / Ice Cave 대응)</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#0d1729; color:#eaf5ff; font:15px/1.5 system-ui,sans-serif }
+  main { max-width:1240px; padding:18px; margin:auto }
+  h1 { font-size:1.3rem; margin:0 0 8px; color:#9ed8ff }
+  .sub { margin:0 0 12px; color:#9fb8d4; font-size:13px }
+  form { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px }
+  button,input,select,a { background:#182a47; color:inherit; border:1px solid #568cc4; border-radius:4px; padding:5px 10px; font:inherit; text-decoration:none }
+  button { cursor:pointer }
+  button[aria-pressed=true] { background:#274c82; border-color:#bce3ff; color:#ffffff }
+  nav { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px }
+  canvas { display:block; max-width:100%; max-height:78vh; width:auto; height:auto; image-rendering:pixelated; cursor:zoom-in; border:1px solid #487bb3; background:#091120 }
+  canvas[data-zoom=detail] { cursor:zoom-out }
+  #status { margin:6px 0 10px; color:#c8e2fc; font-size:13px }
+</style>
+<main>
+  <h1>라미의 만년설 빙주 저장고 (돌죽 얼음 동굴 / Ice Cave · D:11–13+ 시간제한 포탈 대응)</h1>
+  <p class="sub">유키하나 라미(만년설 아이스블루·페리윙클 라벤더·공식 기본/기모노 라미 동상·공식 다이후쿠 &amp; 유키민·설야월(雪夜月) 빙주 저장고·삼나무 사케통·온백색 랜턴) × DCSS 0.34.1 <code>icecave.des</code> 규격(반투명 크리스탈 얼음 관측벽 <code>b/n</code> + 빙결 증기 분출구 <code>!</code> + 얼음/주황 크리스탈 석상 + 빙하 해자 + 조기/심층 귀환 아치 <code>&lt;</code>) · 탈네모 비정형 3종 · 6.3 순정 1× 36종 + HoloWater <code>glacial</code> + PixelCore 2D 빙하·랜턴 조명</p>
+  <nav aria-label="라미의 만년설 빙주 저장고 포탈 변형 선택">
+    <button type="button" data-variant="snowflake" aria-pressed="true">1. 눈꽃 결정 석상 정원 (51×43 · DCSS snowflake + statue_garden 6방향 눈꽃 빙주 회랑)</button>
+    <button type="button" data-variant="cavern" aria-pressed="false">2. 만년설 빙하 협곡 동굴 (66×27 · DCSS ice_cave_caverns 좁고 긴 가로 빙하 터널 + 심층 설야월 성소)</button>
+    <button type="button" data-variant="cellar" aria-pressed="false">3. 설야월 숙성 고빙실 (29×55 · DCSS ice_cave_tombish 좁고 긴 세로 빙하 회랑 + 대칭 빙주 석실)</button>
+  </nav>
+  <form>
+    <label>시드 <input id="seed" value="lamy-snow-01" maxlength="64"></label>
+    <button>이 시드 생성</button>
+    <button type="button" id="random">새 랜덤 맵</button>
+    <button type="button" id="overview">전체 지도</button>
+    <button type="button" id="arrive">북측 도착실 확대</button>
+    <button type="button" id="focus-hero">설야월 주신전 확대</button>
+    <button type="button" id="focus-exhibit">크리스탈벽·저장고문 확대</button>
+    <button type="button" id="toggle-doors">저장고문 열기/닫기</button>
+    <a href="sheet.html">순정 1× 시트 (36종)</a>
+    <a href="../shared-gateways/sheet.html">공용 입구 시트</a>
+  </form>
+  <p id="status">지도를 불러오는 중…</p>
+  <canvas aria-label="라미의 만년설 빙주 저장고 포탈 지도"></canvas>
+</main>
+<script src="../water-16bit.js?v=6"></script>
+<script src="../pixel-light-16bit.js?v=5"></script>
+<script src="../portal-door-fit.js?v=1"></script>
+<script src="icecave-forge.js?v=lamy63v3"></script>
+<script src="icecave-vault.js?v=lamy63v4"></script>
+</html>

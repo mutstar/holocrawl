@@ -633,7 +633,7 @@
       "allRunes": 10
     }
   ],
-  "currentArtTask": "특수 포탈 던전 6호 · 코로네의 24시간 내구 투기장(preview/portal-gauntlet01/, 돌죽 건틀릿 / Gauntlet 대응) 승인 완료. 다음 순서: 특수 포탈 던전 7호 · 라미의 만년설 빙주 저장고(DCSS Ice Cave 대응).",
+  "currentArtTask": "특수 포탈 던전 7호 · 라미의 만년설 빙주 저장고(preview/portal-icecave01/, 돌죽 얼음 동굴 / Ice Cave 대응) 승인 완료. 다음 순서: 특수 포탈 던전 8호 · 야고의 시크릿 아카이브 금고(DCSS Treasure Trove 대응).",
   "portalDungeons": {
     "role": "DCSS 0.34.1 optional single-floor timed/tolled portal vaults (11 confirmed; Ziggurat intentionally excluded)",
     "status": "user-approved-concepts-2026-12-15",
@@ -713,8 +713,10 @@
         "spawnDepth": "D:11-13, Lair, Orc, Elf, S-branches",
         "timed": true,
         "name": "라미의 만년설 빙주 저장고",
-        "motif": "유키하나 라미 · 얼음 결정 동굴·다이후쿠 눈사람·빙결 저장고",
-        "status": "planned-concept-approved"
+        "motif": "유키하나 라미 · 설야월(雪夜月) 빙주 저장고·공식 기본/기모노 라미 동상·공식 다이후쿠 & 유키민·반투명 크리스탈 얼음 관측벽·빙결 증기 분출구·얼음/주황 크리스탈 석상",
+        "variations": 3,
+        "status": "user-approved-2026-12-15",
+        "browserPreview": "preview/portal-icecave01/index.html"
       },
       {
         "id": "trove",

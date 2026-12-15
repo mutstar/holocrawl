@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>라미의 만년설 빙주 저장고 (돌죽 얼음 동굴 / Ice Cave 대응) · 6.3 순정 1× 시트 (36종)</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#0d1729; color:#eaf5ff; font:14px/1.5 system-ui,sans-serif; padding:24px }
+  .wrap { max-width:1280px; margin:auto }
+  header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px }
+  h1 { margin:0; font-size:1.3rem; color:#9ed8ff }
+  .meta { color:#9fb8d4; font-size:13px }
+  a.btn { background:#182a47; color:#eaf5ff; border:1px solid #568cc4; border-radius:6px; padding:6px 12px; text-decoration:none }
+  h2 { font-size:1rem; color:#c8bfff; margin:20px 0 10px; border-bottom:1px solid #2c4a75; padding-bottom:4px }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px }
+  .card { background:#14223b; border:1px solid #355a8a; border-radius:8px; padding:12px; display:flex; flex-direction:column; gap:8px }
+  .stage { height:176px; background:#0b1324; border:1px solid #264268; border-radius:6px; display:flex; align-items:center; justify-content:center; overflow:hidden }
+  canvas { image-rendering:pixelated }
+  .info { display:flex; justify-content:space-between; gap:8px; font-size:12px }
+  .nm { color:#f0f8ff; font-weight:600 }
+  .sz { color:#9dc0e0; font-family:ui-monospace,monospace }
+</style>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>라미의 만년설 빙주 저장고 (돌죽 얼음 동굴 / Ice Cave 대응) · 6.3 순정 1× 시트</h1>
+      <div class="meta" id="summary">로딩 중…</div>
+    </div>
+    <a class="btn" href="index.html">← 던전 미리보기로</a>
+  </header>
+  <div id="sections"></div>
+</div>
+<script src="icecave-forge.js?v=lamy63v3"></script>
+<script>
+const SECTIONS = [
+  {
+    title: '1. 만년설 빙하 석조 가로·세로벽 & DCSS 반투명 크리스탈 얼음 관측벽 (12종)',
+    items: [
+      ['wall_ice_0', '만년설 빙하 석조 가로벽 A'], ['wall_ice_1', '만년설 빙하 석조 가로벽 B'], ['wall_ice_2', '만년설 빙하 석조 가로벽 C'],
+      ['wall_vert_0', '빙주 저장고 지붕 세로벽 A'], ['wall_vert_1', '빙주 저장고 지붕 세로벽 B'], ['wall_vert_2', '빙주 저장고 지붕 세로벽 C'],
+      ['wall_crystal_face_0', '반투명 크리스탈 얼음 가로벽 A'], ['wall_crystal_face_1', '반투명 크리스탈 얼음 가로벽 B'], ['wall_crystal_face_2', '반투명 크리스탈 얼음 가로벽 C'],
+      ['wall_crystal_vert_0', '반투명 크리스탈 얼음 세로벽 A'], ['wall_crystal_vert_1', '반투명 크리스탈 얼음 세로벽 B'], ['wall_crystal_vert_2', '반투명 크리스탈 얼음 세로벽 C'],
+    ],
+  },
+  {
+    title: '2. D-1 눈꽃 빙주 저장고 양개문 & 얼음 동굴 포탈 입출구 게이트웨이 (4종)',
+    items: [
+      ['door_ice_closed', '빙주 저장고 눈꽃 양개문 (닫힘)'], ['door_ice_open', '빙주 저장고 눈꽃 양개문 (열림)'],
+      ['enter_ice_cave_holo', '라미 빙주 저장고 입구 (enter_ice_cave)'], ['exit_ice_cave_holo', '라미 빙주 저장고 귀환 아치 (exit_ice_cave)'],
+    ],
+  },
+  {
+    title: '3. 공식 유키하나 라미·다이후쿠·유키민 · 설야월(雪夜月) 빙주 저장고 & 얼음 동굴 소품 (20종)',
+    items: [
+      ['ice_yukiyozuki_altar', '설야월(雪夜月) 초승달 마스터 사케 제단 (Hero)'],
+      ['ice_lamy_default_statue', '공식 기본 스노우 엘프 유키하나 라미 동상'],
+      ['ice_lamy_kimono_statue', '공식 신년 후리소데 기모노 라미 동상'],
+      ['ice_daifuku_statue', '공식 다이후쿠 (だいふく) 눈꽃 항아리 동상'],
+      ['ice_yukimin_statue', '공식 유키민 (雪民) 파란 체크 리본 동상'],
+      ['ice_yukimin_trio', '공식 유키민 3인방 & 미니 사케통 쉼터'],
+      ['ice_sake_barrel_rack', '고드름 서린 전통 삼나무 카자리다루 술통 선반'],
+      ['ice_sake_chiller', '설야월(雪夜月) 크리스탈 빙주 숙성 냉장 진열장'],
+      ['ice_tasting_bar', '빙하 크리스탈·삼나무 사케 시음 바 카운터'],
+      ['ice_crystal_statue', 'DCSS 얼음 동굴 빙하 크리스탈 석상 (Ice Statue)'],
+      ['ice_orange_crystal_statue', 'DCSS 주황 크리스탈 석상 (Orange Crystal Statue)'],
+      ['ice_vapour_vent', 'DCSS 빙결 증기 분출 바닥판 (Freezing Vapour)'],
+      ['ice_transporter_pad', 'DCSS 석상 정원 빙하 워프 패드 (Transporter)'],
+      ['ice_frost_chest', '눈꽃 자물쇠 빙주 보물 상자'],
+      ['ice_snowflake_lamp', '눈꽃 은세공 온백색 랜턴 가로등'],
+      ['ice_icicle_brazier', '고드름 냉기 불꽃 수정 화로'],
+      ['ice_snow_bench', '파란 체크 쿠션 서린 삼나무 시음 벤치'],
+      ['ice_sake_crate', '얼음 채운 설야월 사케 병 나무 상자'],
+      ['ice_wall_holo_crest', '벽면 홀로라이브 ▶ 눈꽃 문장 명판'],
+      ['ice_wall_sconce', '벽면 눈꽃 수정 촛불 벽등'],
+    ],
+  },
+];
+
+window.ICECAVE_FORGE_READY.then(({ loaded, total }) => {
+  const root = document.getElementById('sections');
+  let shown = 0;
+  for (const sec of SECTIONS) {
+    const h2 = document.createElement('h2');
+    h2.textContent = sec.title;
+    root.appendChild(h2);
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+    for (const [key, label] of sec.items) {
+      const img = window.getIceCaveForge(key);
+      const card = document.createElement('div');
+      card.className = 'card';
+      const stage = document.createElement('div');
+      stage.className = 'stage';
+      const cv = document.createElement('canvas');
+      let szTxt = 'MISSING';
+      if (img) {
+        shown++;
+        const sc = (img.naturalWidth > 68 || img.naturalHeight > 44) ? 2 : 3;
+        cv.width = img.naturalWidth * sc;
+        cv.height = img.naturalHeight * sc;
+        const c = cv.getContext('2d');
+        c.imageSmoothingEnabled = false;
+        c.drawImage(img, 0, 0, cv.width, cv.height);
+        szTxt = `${img.naturalWidth}×${img.naturalHeight} (${sc}×)`;
+      }
+      stage.appendChild(cv);
+      const info = document.createElement('div');
+      info.className = 'info';
+      info.innerHTML = `<span class="nm">${label}</span><span class="sz">${szTxt}</span>`;
+      card.append(stage, info);
+      grid.appendChild(card);
+    }
+    root.appendChild(grid);
+  }
+  document.getElementById('summary').textContent = `gpt-6.3-astra 순정 1× 로드 완료: ${loaded}/${total}종 (정수 2×/3× 확대 · 라미의 만년설 빙주 저장고)`;
+  window.ICECAVE_SHEET_READY = true;
+  window.ICECAVE_SHEET_COUNT = shown;
+});
+</script>
+</html>
