@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>노엘의 백은 기사단 성채 (돌죽 성채 / Bailey 대응) · 6.3 순정 1× 시트 (36종)</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#121822; color:#eef3f9; font:14px/1.5 system-ui,sans-serif; padding:24px }
+  .wrap { max-width:1280px; margin:auto }
+  header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px }
+  h1 { margin:0; font-size:1.3rem; color:#9cd3f5 }
+  .meta { color:#a6b6c9; font-size:13px }
+  a.btn { background:#1c293d; color:#eef3f9; border:1px solid #4e6e94; border-radius:6px; padding:6px 12px; text-decoration:none }
+  h2 { font-size:1rem; color:#e6c873; margin:20px 0 10px; border-bottom:1px solid #2d405c; padding-bottom:4px }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px }
+  .card { background:#182231; border:1px solid #344a69; border-radius:8px; padding:12px; display:flex; flex-direction:column; gap:8px }
+  .stage { height:136px; background:#0f1620; border:1px solid #263850; border-radius:6px; display:flex; align-items:center; justify-content:center; overflow:hidden }
+  canvas { image-rendering:pixelated }
+  .info { display:flex; justify-content:space-between; gap:8px; font-size:12px }
+  .nm { color:#f2f6fb; font-weight:600 }
+  .sz { color:#9ab0c8; font-family:ui-monospace,monospace }
+</style>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>노엘의 백은 기사단 성채 (돌죽 성채 / Bailey 대응) · 6.3 순정 1× 시트</h1>
+      <div class="meta" id="summary">로딩 중…</div>
+    </div>
+    <a class="btn" href="index.html">← 던전 미리보기로</a>
+  </header>
+  <div id="sections"></div>
+</div>
+<script src="bailey-forge.js?v=bailey63v1"></script>
+<script>
+const SECTIONS = [
+  {
+    title: '1. 백은 성채 석조 성벽 & 돌죽 철격자(iron_grate) (12종)',
+    items: [
+      ['wall_castle_0', '백은 성벽 A'], ['wall_castle_1', '백은 성벽 B'], ['wall_castle_2', '백은 성벽 C'],
+      ['wall_vert_0', '성벽 흉벽 세로벽 A'], ['wall_vert_1', '성벽 흉벽 세로벽 B'], ['wall_vert_2', '성벽 흉벽 세로벽 C'],
+      ['wall_grate_face_0', '성채 철격자 가로벽 A'], ['wall_grate_face_1', '성채 철격자 가로벽 B'], ['wall_grate_face_2', '성채 철격자 가로벽 C'],
+      ['wall_grate_vert_0', '성채 철격자 세로벽 A'], ['wall_grate_vert_1', '성채 철격자 세로벽 B'], ['wall_grate_vert_2', '성채 철격자 세로벽 C'],
+    ],
+  },
+  {
+    title: '2. D-1 백은 기사단 성문 양개문 & 포탈 입출구 게이트웨이 (4종)',
+    items: [
+      ['door_bailey_closed', '백은 성채 양개문 (닫힘)'], ['door_bailey_open', '백은 성채 양개문 (열림)'],
+      ['enter_bailey_holo', '백은 기사단 성채 입구 (enter_bailey)'], ['exit_bailey_holo', '백은 기사단 성채 탈출 아치 (exit_bailey)'],
+    ],
+  },
+  {
+    title: '3. 시로가네 노엘 · 단원상 · 메이스 · 규동 · 성채 무기고 소품 (20종)',
+    items: [
+      ['bai_noel_mace_altar', '백은 성기사단 대(大) 메이스 성좌'],
+      ['bai_noel_statue', '시로가네 노엘 단장 공식 전투 동상'],
+      ['bai_noel_guard_statue', '시로가네 노엘 정면 사열 동상'],
+      ['bai_danin_knight', '공식 마스코트 단원상 기사 석상'],
+      ['bai_danin_muscle', '머슬 단원상 메이스 훈련 석상'],
+      ['bai_gyudon_cauldron', '성기사단 특대 규동(牛丼) 배식 솥'],
+      ['bai_armor_stand', '백은 판금 갑옷 거치대'],
+      ['bai_weapon_rack', '도끼·미늘창·메이스 성채 무기고'],
+      ['bai_training_dummy', '기사단 목인 훈련 더미'],
+      ['bai_war_table', '백은 기사단 작전 회의 테이블'],
+      ['bai_banquet_table', '기사단 규동 만찬 테이블'],
+      ['bai_knight_banner', '백은 성기사단 스탠딩 군기'],
+      ['bai_iron_brazier', '성채 강철 화로등'],
+      ['bai_shield_barrel', '무기고 보급통 & 방패 더미'],
+      ['bai_chest_armory', '백은 성채 군수 보물함'],
+      ['bai_tyrant_trap', '성채 함정 바닥판 (tyrant/alarm)'],
+      ['bai_wall_crest_shield', '벽면 백은 기사단 문장 방패'],
+      ['bai_wall_tapestry', '벽면 백은 기사단 태피스트리'],
+      ['bai_wall_holo_emblem', '벽면 홀로라이브 ▶ 성채 석판'],
+      ['bai_wall_torch', '벽면 강철 성채 횃불'],
+    ],
+  },
+];
+
+window.BAILEY_FORGE_READY.then(({ loaded, total }) => {
+  const root = document.getElementById('sections');
+  let shown = 0;
+  for (const sec of SECTIONS) {
+    const h2 = document.createElement('h2');
+    h2.textContent = sec.title;
+    root.appendChild(h2);
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+    for (const [key, label] of sec.items) {
+      const img = window.getBaileyForge(key);
+      const card = document.createElement('div');
+      card.className = 'card';
+      const stage = document.createElement('div');
+      stage.className = 'stage';
+      const cv = document.createElement('canvas');
+      let szTxt = 'MISSING';
+      if (img) {
+        shown++;
+        const sc = (img.naturalWidth > 68 || img.naturalHeight > 44) ? 2 : 3;
+        cv.width = img.naturalWidth * sc;
+        cv.height = img.naturalHeight * sc;
+        const c = cv.getContext('2d');
+        c.imageSmoothingEnabled = false;
+        c.drawImage(img, 0, 0, cv.width, cv.height);
+        szTxt = `${img.naturalWidth}×${img.naturalHeight} (${sc}×)`;
+      }
+      stage.appendChild(cv);
+      const info = document.createElement('div');
+      info.className = 'info';
+      info.innerHTML = `<span class="nm">${label}</span><span class="sz">${szTxt}</span>`;
+      card.append(stage, info);
+      grid.appendChild(card);
+    }
+    root.appendChild(grid);
+  }
+  document.getElementById('summary').textContent = `gpt-6.3-astra 순정 1× 로드 완료: ${loaded}/${total}종 (정수 2×/3× 확대 · 백은 성기사단 퍼스널컬러)`;
+  window.BAILEY_SHEET_READY = true;
+  window.BAILEY_SHEET_COUNT = shown;
+});
+</script>
+</html>

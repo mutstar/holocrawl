@@ -633,7 +633,7 @@
       "allRunes": 10
     }
   ],
-  "currentArtTask": "특수 포탈 던전 3호 · 노엘의 백은 기사단 성채(preview/portal-bailey01/, 돌죽 성채 / Bailey · D:7-10 대응) gpt-6.3-astra 순정 1x + 탈네모 비정형 3종 제작 착수.",
+  "currentArtTask": "특수 포탈 던전 4호 · 미방영 아카이브 보관소(Lost Archive, preview/portal-necropolis01/, 돌죽 네크로폴리스 / Necropolis 대응) gpt-6.3-astra 순정 1x + 탈네모 비정형 3종 제작 착수.",
   "portalDungeons": {
     "role": "DCSS 0.34.1 optional single-floor timed/tolled portal vaults (11 confirmed; Ziggurat intentionally excluded)",
     "status": "user-approved-concepts-2026-12-15",
@@ -669,8 +669,10 @@
         "spawnDepth": "D:7-10",
         "timed": true,
         "name": "노엘의 백은 기사단 성채",
-        "motif": "시로가네 노엘 · 기사단 무기고·해자·성벽 요새",
-        "status": "planned-concept-approved"
+        "motif": "시로가네 노엘 백은 성기사단(백은 석조·로열 네이비·하늘색 규동·공식 단원상·메이스) · 육각 해자 본성(45×41) · 쌍성탑 도개교 강변(54×30) · 사방 망루 십자 천수각(43×41)",
+        "variations": 3,
+        "status": "user-approved-2026-12-15",
+        "browserPreview": "preview/portal-bailey01/index.html"
       },
       {
         "id": "necropolis",

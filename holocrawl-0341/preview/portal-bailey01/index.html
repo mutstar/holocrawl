@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>노엘의 백은 기사단 성채 (돌죽 성채 / Bailey 대응)</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#121822; color:#eef3f9; font:15px/1.5 system-ui,sans-serif }
+  main { max-width:1240px; padding:18px; margin:auto }
+  h1 { font-size:1.3rem; margin:0 0 8px; color:#9cd3f5 }
+  .sub { margin:0 0 12px; color:#a6b6c9; font-size:13px }
+  form { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px }
+  button,input,select,a { background:#1b2638; color:inherit; border:1px solid #4e6e94; border-radius:4px; padding:5px 10px; font:inherit; text-decoration:none }
+  button { cursor:pointer }
+  button[aria-pressed=true] { background:#264166; border-color:#e6c873; color:#ffffff }
+  nav { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px }
+  canvas { display:block; max-width:100%; max-height:78vh; width:auto; height:auto; image-rendering:pixelated; cursor:zoom-in; border:1px solid #3f5878; background:#0d131b }
+  canvas[data-zoom=detail] { cursor:zoom-out }
+  #status { margin:6px 0 10px; color:#bed0e4; font-size:13px }
+</style>
+<main>
+  <h1>노엘의 백은 기사단 성채 (돌죽 성채 / Bailey · D:7–10 시간제한 포탈 대응)</h1>
+  <p class="sub">시로가네 노엘 백은 성기사단(백은 석조·로열 네이비·하늘색 규동·황금 문장) × DCSS 0.34.1 <code>bailey.des</code> 단층 성채 규격(해자 수로·도개교·시야 투과 철격자 <code>n</code>·무기고/갑옷 보상·진입 즉탈출 <code>&lt;</code> + 본성 탈출 <code>&lt;</code>) · 탈네모 비정형 3종 · 6.3 순정 1× 36종 + HoloWater <code>moat</code> + PixelCore 2D 성채 조명</p>
+  <nav aria-label="노엘 백은 기사단 성채 포탈 변형 선택">
+    <button type="button" data-variant="hexkeep" aria-pressed="true">1. 육각 해자 본성 (45×41 · DCSS hex_keep 육각 성채)</button>
+    <button type="button" data-variant="riverfort" aria-pressed="false">2. 쌍성탑 도개교 강변 (54×30 · DCSS River 대각 강변 요새)</button>
+    <button type="button" data-variant="donjon" aria-pressed="false">3. 사방 망루 십자 천수각 (43×41 · DCSS Donjon 4방 성망루)</button>
+  </nav>
+  <form>
+    <label>시드 <input id="seed" value="noel-bai-01" maxlength="64"></label>
+    <button>이 시드 생성</button>
+    <button type="button" id="random">새 랜덤 맵</button>
+    <button type="button" id="overview">전체 지도</button>
+    <button type="button" id="arrive">도개교 진입 확대</button>
+    <button type="button" id="focus-hero">메이스 본성 확대</button>
+    <button type="button" id="focus-exhibit">철격자·성문 확대</button>
+    <button type="button" id="toggle-doors">성문 열기/닫기</button>
+    <a href="sheet.html">순정 1× 시트 (36종)</a>
+    <a href="../shared-gateways/sheet.html">공용 입구 시트</a>
+  </form>
+  <p id="status">지도를 불러오는 중…</p>
+  <canvas aria-label="노엘의 백은 기사단 성채 포탈 지도"></canvas>
+</main>
+<script src="../water-16bit.js?v=4"></script>
+<script src="../pixel-light-16bit.js?v=5"></script>
+<script src="bailey-forge.js?v=bailey63v1"></script>
+<script src="bailey-castle.js?v=bailey63v1"></script>
+</html>
