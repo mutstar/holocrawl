@@ -82,7 +82,8 @@ const Encore = (() => {
     function place(p,kind,seatCount=0){
       if(!p || map.cells[index(p)]!==FLOOR)return false;
       const footprint=[];
-      for(let dx=0;dx<Math.max(1,Math.ceil(seatCount/2));dx++){
+      const spanTiles=seatCount>=4?3:seatCount>=2?2:1;
+      for(let dx=0;dx<spanTiles;dx++){
         const k=index(p)+dx,site=sites.get(k);
         if(!site || site.north!==p.north || map.cells[k]!==FLOOR || (seatCount && site.nearDeck>4))return false;
         const corner=[[-1,-1],[-1,1],[1,-1],[1,1]].some(([ax,ay])=>
@@ -111,7 +112,7 @@ const Encore = (() => {
         if(p.nearDeck>3 || placed.some(f=>f.kind==='seats' && separation(f,p)<5))continue;
         const seatCount=1+(count*3+limit)%4;
         if(!place(p,'seats',seatCount))continue;
-        neighbors(p,pool,'rail',2,q=>q.nearDeck<=p.nearDeck);
+        neighbors(p,pool,'rail',2,q=>q.nearDeck<=p.nearDeck && q.y!==p.y && placed.every(f=>f.y!==q.y || Math.abs(f.x-q.x)>=3));
         if(++count===limit)break;
       }
     }
@@ -166,11 +167,12 @@ const Encore = (() => {
       }
     }
     const reserved=[map.upstairs,map.start,map.exit,...(map.mouths||[])];
+    map.deck=deckFootprint(map);
     const rooms=base.rooms.map(r=>({x:r.cx,y:r.cy+(level===3?split:0),rank:roll()})).sort((a,b)=>a.rank-b.rank);
     for(const p of rooms.slice(0,level===2?21:14)){
-      for(const [dx,kind] of [[0,'speaker'],[1,'truss']]){
+      for(const [dx,kind] of [[0,'speaker'],[2,'truss']]){
         const x=p.x+dx,y=p.y,k=y*width+x;
-        if(map.cells[k]!==FLOOR || reserved.some(q=>Math.abs(q.x-x)+Math.abs(q.y-y)<3))continue;
+        if(x>=width-2 || map.cells[k]!==FLOOR || map.deck.has(k) || reserved.some(q=>Math.abs(q.x-x)+Math.abs(q.y-y)<3))continue;
         map.cells[k]=BARRIER;
         if(validate(map).ok)map.fixtures.push({x,y,kind});
         else map.cells[k]=FLOOR;
@@ -187,7 +189,6 @@ const Encore = (() => {
         map.fixtures.push(p);
       }
     }
-    map.deck=deckFootprint(map);
     furnishArena(map,base.rooms,reserved);
     map.wallDecor=wallDecorations(map);
     map.validation=validate(map);

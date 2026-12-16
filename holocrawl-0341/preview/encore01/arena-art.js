@@ -1,12 +1,28 @@
+// =========================================================================
+// Endless Encore 1-3F (DCSS Realm of Zot · Zot:1-5 Finale Arena)
+// Full gpt-6.3-astra Pure-1x + Unified 4-Way 6.3 Wall Autotiler + PixelCore 2D Light
+// =========================================================================
 const view = document.querySelector('canvas'), layer = document.createElement('canvas');
 const paint = layer.getContext('2d'), screen = view.getContext('2d');
-const tile = 32, colors = ['#eeb2d4', '#88d5df', '#c2b2f3', '#e5c38f', '#9cbbe4'];
+const tile = 32, WALL_TOP = 6, WALL_H = 26;
+const colors = ['#eeb2d4', '#88d5df', '#c2b2f3', '#e5c38f', '#9cbbe4'];
 const stairs = ['up', 'down'].map(dir => { const im = new Image(); im.src = '../shared-gateways/stair_' + dir + '.png'; return im; });
 let map, level = 1, crop = { x: 0, y: 0, scale: 1 }, glints = [], blink = 0;
 
 function encoreForgeActive() {
   return (typeof window !== 'undefined' && window.ENCORE_FORGE_ENABLED !== false)
     && typeof window.getEncoreForge === 'function';
+}
+
+function hash2(x, y, salt = 0) {
+  let h = (2166136261 ^ salt) >>> 0;
+  h = Math.imul(h ^ (x | 0), 0x85ebca6b);
+  h = Math.imul(h ^ (y | 0), 0xc2b2ae35);
+  h ^= h >>> 16;
+  h = Math.imul(h, 0x7feb352d);
+  h ^= h >>> 15;
+  h = Math.imul(h, 0x846ca68b);
+  return (h ^ (h >>> 16)) >>> 0;
 }
 
 function box(ink, x, y, w, h) { paint.fillStyle = ink; paint.fillRect(x, y, w, h); }
@@ -20,8 +36,8 @@ function disc(ink, x, y, r) {
 function dust(x, y, v) {
   for (let i = 0; i < 6; i++) {
     const dx = (v + 7 * i) % 24, dy = (v * 3 + 11 * i) % 18;
-    box(['#9c7f8f', '#7d8ba3', '#b39a80'][i % 3], x + dx, y + dy, 2 + i % 2, 1);
-    if (i % 2 === 0) box('rgba(28, 24, 42, 0.55)', x + dx + 1, y + dy + 1, 2, 1);
+    box(['#b28ea4', '#86adc2', '#d4b48a'][i % 3], x + dx, y + dy, 2 + i % 2, 1);
+    if (i % 2 === 0) box('rgba(20, 18, 34, 0.55)', x + dx + 1, y + dy + 1, 2, 1);
   }
 }
 
@@ -31,6 +47,9 @@ function isRunway(x, y) {
 }
 function isFloorCell(x, y) {
   return x >= 0 && y >= 0 && x < map.w && y < map.h && map.cells[y * map.w + x] !== StreetGen.WALL;
+}
+function isWallCell(x, y) {
+  return x < 0 || y < 0 || x >= map.w || y >= map.h || map.cells[y * map.w + x] === StreetGen.WALL;
 }
 
 const rims = [[122, 211, 220], [219, 152, 193], [225, 185, 128]];
@@ -93,12 +112,11 @@ function floorArt(x, y, v) {
   const px = x * tile, py = y * tile;
   if (isRunway(x, y)) { runwayArt(x, y, v); return; }
   if (encoreForgeActive()) {
-    // Matte low-contrast 64x64 midnight-indigo concert dome floor slabs (zero noisy 32x32 bright lines!)
     const slab = ((x >> 1) + (y >> 1)) % 2 === 0;
     box(slab ? '#272438' : '#252235', px, py, 32, 32);
     if (y % 2 === 0) box('#1c1a2a', px, py, 32, 1);
     if (x % 2 === 0) box('#1c1a2a', px, py, 1, 32);
-    const h = Math.imul(x * 73856093 ^ y * 19349663, 0x27d4eb2d) >>> 0;
+    const h = hash2(x, y, 173);
     for (let i = 0; i < 3; i++) {
       const gx = 3 + ((h >> (i * 5)) & 23);
       const gy = 3 + ((h >> (i * 5 + 3)) & 23);
@@ -110,7 +128,6 @@ function floorArt(x, y, v) {
       line('#4c4158', px + 13, py + 19, px + 22, py + 22);
       box('#a88b79', px + 23, py + 21, 2, 1);
     }
-    // Runway drop-lip shadows + 6px North & West wall AO shadows
     if (isRunway(x, y - 1)) { box('rgba(16, 17, 28, 0.52)', px, py, 32, 3); box('rgba(28, 26, 44, 0.25)', px, py + 3, 32, 2); }
     if (isRunway(x - 1, y)) { box('rgba(16, 17, 28, 0.38)', px, py, 2, 32); }
     if (!isFloorCell(x, y - 1)) {
@@ -134,40 +151,158 @@ function floorArt(x, y, v) {
   if (isRunway(x - 1, y)) { box('#1e1e2b', px, py, 2, 32); }
 }
 
-function wallArt(x, y, v) {
+// Unified 4-Way 6.3 Concert Dome Wall Coping Cache (sliced directly from wall_vert_0..2!)
+let wallPartsCache = null;
+function getWallParts() {
+  if (!encoreForgeActive()) return null;
+  if (wallPartsCache) return wallPartsCache;
+  const wvs = [0, 1, 2].map(i => getEncoreForge(`wall_vert_${i}`));
+  if (!wvs[0]) return null;
+  const edgeL = [], edgeR = [], edgeT = [], edgeB = [], deck = [];
+  for (let i = 0; i < 3; i++) {
+    const src = wvs[i] || wvs[0];
+    const cL = document.createElement('canvas'); cL.width = 4; cL.height = tile;
+    cL.getContext('2d').drawImage(src, 0, 0, 4, tile, 0, 0, 4, tile);
+    edgeL.push(cL);
+
+    const cR = document.createElement('canvas'); cR.width = 4; cR.height = tile;
+    cR.getContext('2d').drawImage(src, tile - 4, 0, 4, tile, 0, 0, 4, tile);
+    edgeR.push(cR);
+
+    const cT = document.createElement('canvas'); cT.width = tile; cT.height = 4;
+    const ct = cT.getContext('2d'); ct.imageSmoothingEnabled = false;
+    ct.translate(tile, 0); ct.rotate(Math.PI / 2); ct.drawImage(cL, 0, 0);
+    edgeT.push(cT);
+
+    const cB = document.createElement('canvas'); cB.width = tile; cB.height = 4;
+    const cb = cB.getContext('2d'); cb.imageSmoothingEnabled = false;
+    cb.translate(tile, 0); cb.rotate(Math.PI / 2); cb.drawImage(cR, 0, 0);
+    edgeB.push(cB);
+  }
+  for (let k = 0; k < 6; k++) {
+    const srcA = wvs[k % 3] || wvs[0];
+    const srcB = wvs[(k + 1) % 3] || wvs[0];
+    const dc = document.createElement('canvas'); dc.width = tile; dc.height = tile;
+    const dctx = dc.getContext('2d'); dctx.imageSmoothingEnabled = false;
+    const flipH = (k & 1) ? -1 : 1;
+    const flipV = (k & 2) ? -1 : 1;
+    dctx.save();
+    dctx.translate(flipH < 0 ? tile : 0, flipV < 0 ? tile : 0);
+    dctx.scale(flipH, flipV);
+    const shiftY = (k * 11) % tile;
+    dctx.drawImage(srcA, 6, 0, 20, tile, 0, shiftY, 20, tile);
+    dctx.drawImage(srcA, 6, 0, 20, tile, 0, shiftY - tile, 20, tile);
+    dctx.drawImage(srcB, 10, 0, 12, tile, 20, (shiftY + 13) % tile, 12, tile);
+    dctx.drawImage(srcB, 10, 0, 12, tile, 20, ((shiftY + 13) % tile) - tile, 12, tile);
+    dctx.restore();
+    deck.push(dc);
+  }
+  wallPartsCache = { edgeL, edgeR, edgeT, edgeB, deck };
+  return wallPartsCache;
+}
+
+function drawCornerCap(cx, cy, isOuterTL, isOuterTR, isOuterBL, isOuterBR) {
+  box('#141322', cx, cy, 4, 4);
+  box('#7c7696', cx + 1, cy + 1, 2, 2);
+  box('#b8e4ef',
+    cx + (isOuterTR || isOuterBR ? 2 : 1),
+    cy + (isOuterBL || isOuterBR ? 2 : 1),
+    1, 1);
+}
+
+function wallArt(x, y, v, wallLights) {
   const px = x * tile, py = y * tile;
   const useForge = encoreForgeActive();
-  box('#141322', px, py, 32, 32);
-  if (y === map.h - 1 || map.cells[(y + 1) * map.w + x] === StreetGen.WALL) {
-    if (useForge) {
-      // Beveled arena steel parapet caps along exposed N/W/E edges bordering walkable floor
-      const fn = isFloorCell(x, y - 1);
-      const fw = isFloorCell(x - 1, y);
-      const fe = isFloorCell(x + 1, y);
-      if (fn) { box('#28253b', px, py, 32, 4); box('#676082', px, py, 32, 1); box('#433e5c', px, py + 1, 32, 2); }
-      if (fw) { box('#28253b', px, py, 4, 32); box('#676082', px, py, 1, 32); box('#433e5c', px + 1, py, 2, 32); }
-      if (fe) { box('#28253b', px + 28, py, 4, 32); box('#676082', px + 31, py, 1, 32); box('#433e5c', px + 29, py, 2, 32); }
+  const wp = useForge ? getWallParts() : null;
+  const southOpen = y < map.h - 1 && isFloorCell(x, y + 1);
+  const upWall = isWallCell(x, y - 1);
+  const downWall = isWallCell(x, y + 1);
+  const leftWall = isWallCell(x - 1, y);
+  const rightWall = isWallCell(x + 1, y);
+  const touchesAnyFloor =
+    isFloorCell(x, y - 1) || isFloorCell(x, y + 1) ||
+    isFloorCell(x - 1, y) || isFloorCell(x + 1, y) ||
+    isFloorCell(x - 1, y - 1) || isFloorCell(x + 1, y - 1) ||
+    isFloorCell(x - 1, y + 1) || isFloorCell(x + 1, y + 1);
+
+  if (!southOpen) {
+    box('#141322', px, py, 32, 32);
+    if (!touchesAnyFloor) return;
+    if (wp) {
+      const vidx = hash2(x, y, 631) % 3;
+      const didx = hash2(x, y, 919) % 6;
+      paint.drawImage(wp.deck[didx], px, py);
+      if (!upWall) paint.drawImage(wp.edgeT[vidx], px, py);
+      if (!downWall) paint.drawImage(wp.edgeB[vidx], px, py + tile - 4);
+      if (!leftWall) paint.drawImage(wp.edgeL[vidx], px, py);
+      if (!rightWall) paint.drawImage(wp.edgeR[vidx], px + tile - 4, py);
+
+      if (!upWall && !leftWall) drawCornerCap(px, py, true, false, false, false);
+      if (!upWall && !rightWall) drawCornerCap(px + tile - 4, py, false, true, false, false);
+      if (!downWall && !leftWall) drawCornerCap(px, py + tile - 4, false, false, true, false);
+      if (!downWall && !rightWall) drawCornerCap(px + tile - 4, py + tile - 4, false, false, false, true);
+
+      if (upWall && leftWall && isFloorCell(x - 1, y - 1)) drawCornerCap(px, py, false, false, false, true);
+      if (upWall && rightWall && isFloorCell(x + 1, y - 1)) drawCornerCap(px + tile - 4, py, false, false, true, false);
+      if (downWall && leftWall && isFloorCell(x - 1, y + 1)) drawCornerCap(px, py + tile - 4, false, true, false, false);
+      if (downWall && rightWall && isFloorCell(x + 1, y + 1)) drawCornerCap(px + tile - 4, py + tile - 4, true, false, false, false);
+    } else if (useForge) {
+      if (!upWall) { box('#28253b', px, py, 32, 4); box('#676082', px, py, 32, 1); box('#433e5c', px, py + 1, 32, 2); }
+      if (!leftWall) { box('#28253b', px, py, 4, 32); box('#676082', px, py, 1, 32); box('#433e5c', px + 1, py, 2, 32); }
+      if (!rightWall) { box('#28253b', px + 28, py, 4, 32); box('#676082', px + 31, py, 1, 32); box('#433e5c', px + 29, py, 2, 32); }
     }
     return;
   }
+
   const decor = map.wallDecor.get(y * map.w + x);
-  // Iconic tiered arena audience seating rows & shimmering pastel penlight sea behind the barricade rail!
-  for (const row of [4, 12]) {
-    box('#2b283c', px, py + row + 3, 32, 2);
-    for (let i = 0; i < 4; i++) {
-      const dx = i * 8 + 1;
-      box('#333046', px + dx, py + row, 5, 3); box('#242333', px + dx + 1, py + row + 2, 4, 2);
-      const ink = colors[(i + v + row) % 5], gx = px + dx + 2, gy = py + row - 2 - (i + v) % 2;
-      box('#403851', gx - 1, gy, 4, 3); box(ink, gx, gy, 1, 3);
-      if (!decor && (i + v) % 7 === 0) glints.push({ x: gx, y: gy, ink, phase: v % 5 });
+  const vidx = hash2(x, y, 541) % 3;
+  const didx = hash2(x, y, 919) % 6;
+
+  if (wp) {
+    // 6px catwalk steel parapet top + 26px seamless 6.3 Arena Audience-Tier & Penlight-Sea wall!
+    paint.drawImage(wp.deck[didx], 0, 0, tile, WALL_TOP, px, py, tile, WALL_TOP);
+    if (!upWall) paint.drawImage(wp.edgeT[vidx], px, py);
+    if (!leftWall) paint.drawImage(wp.edgeL[vidx], 0, 0, 4, WALL_TOP, px, py, 4, WALL_TOP);
+    if (!rightWall) paint.drawImage(wp.edgeR[vidx], 0, 0, 4, WALL_TOP, px + tile - 4, py, 4, WALL_TOP);
+    if (!upWall && !leftWall) drawCornerCap(px, py, true, false, false, false);
+    if (!upWall && !rightWall) drawCornerCap(px + tile - 4, py, false, true, false, false);
+    if (upWall && leftWall && isFloorCell(x - 1, y - 1)) drawCornerCap(px, py, false, false, false, true);
+    if (upWall && rightWall && isFloorCell(x + 1, y - 1)) drawCornerCap(px + tile - 4, py, false, false, true, false);
+
+    const brokenRoll = level === 2 ? (hash2(x, y, 311) % 10 < 7) : (hash2(x, y, 311) % 10 < 2);
+    const faceKey = (brokenRoll ? 'wall_arena_broken_' : 'wall_arena_') + vidx;
+    const faceImg = getEncoreForge(faceKey) || getEncoreForge('wall_arena_0');
+    if (faceImg) {
+      paint.drawImage(faceImg, px, py + WALL_TOP);
+    } else {
+      box('#2b283c', px, py + WALL_TOP, tile, WALL_H);
     }
+    box('#141322', px, py + WALL_TOP, leftWall ? 0 : 1, WALL_H);
+    if (!rightWall) box('#141322', px + tile - 1, py + WALL_TOP, 1, WALL_H);
+    // Subtle animated penlight twinkle glints over undamaged seating wall
+    if (!decor && !brokenRoll && (hash2(x, y, 709) % 3 === 0)) {
+      const gx = px + 5 + (hash2(x, y, 719) % 21);
+      const gy = py + WALL_TOP + 4 + (hash2(x, y, 727) % 10);
+      glints.push({ x: gx, y: gy, ink: colors[v % 5], phase: v % 5 });
+    }
+  } else {
+    box('#141322', px, py, 32, 32);
+    for (const row of [4, 12]) {
+      box('#2b283c', px, py + row + 3, 32, 2);
+      for (let i = 0; i < 4; i++) {
+        const dx = i * 8 + 1;
+        box('#333046', px + dx, py + row, 5, 3); box('#242333', px + dx + 1, py + row + 2, 4, 2);
+        const ink = colors[(i + v + row) % 5], gx = px + dx + 2, gy = py + row - 2 - (i + v) % 2;
+        box('#403851', gx - 1, gy, 4, 3); box(ink, gx, gy, 1, 3);
+        if (!decor && (i + v) % 7 === 0) glints.push({ x: gx, y: gy, ink, phase: v % 5 });
+      }
+    }
+    box('#726c84', px, py + 23, 32, 1);
+    box('#524d66', px, py + 24, 32, 2);
+    box('#2c293d', px, py + 26, 32, 6);
+    box('#3c3950', px + 1, py + 25, 2, 7);
+    box('#4d4860', px + 21, py + 25, 2, 7);
   }
-  // Brushed stadium front fascia railing
-  box('#726c84', px, py + 23, 32, 1);
-  box('#524d66', px, py + 24, 32, 2);
-  box('#2c293d', px, py + 26, 32, 6);
-  box('#3c3950', px + 1, py + 25, 2, 7);
-  box('#4d4860', px + 21, py + 25, 2, 7);
 
   if (decor) {
     if (useForge) {
@@ -181,31 +316,11 @@ function wallArt(x, y, v) {
       const img = key ? getEncoreForge(key) : null;
       if (img) {
         if (decor === 'sign') {
-          if (typeof HoloPixelLight !== 'undefined') {
-            HoloPixelLight.drawGlow(paint, px + 16, py + 14, 24, 24, ['rgba(92, 224, 152, 0.24)']);
-          } else {
-            const rad = paint.createRadialGradient(px + 16, py + 13, 3, px + 16, py + 14, 24);
-            rad.addColorStop(0, 'rgba(92, 224, 152, 0.24)');
-            rad.addColorStop(1, 'rgba(92, 224, 152, 0)');
-            paint.fillStyle = rad;
-            paint.beginPath(); paint.arc(px + 16, py + 14, 24, 0, Math.PI * 2); paint.fill();
-          }
+          wallLights.push({ kind: 'sign', x: px + 16, y: py + 18 });
         } else if (decor === 'monitor') {
-          if (typeof HoloPixelLight !== 'undefined') {
-            HoloPixelLight.drawGlow(paint, px + 16, py + 14, 22, 22, ['rgba(136, 213, 223, 0.16)']);
-          } else {
-            const rad = paint.createRadialGradient(px + 16, py + 13, 3, px + 16, py + 14, 22);
-            rad.addColorStop(0, 'rgba(136, 213, 223, 0.16)');
-            rad.addColorStop(1, 'rgba(136, 213, 223, 0)');
-            paint.fillStyle = rad;
-            paint.beginPath(); paint.arc(px + 16, py + 14, 22, 0, Math.PI * 2); paint.fill();
-          }
+          wallLights.push({ kind: 'monitor', x: px + 16, y: py + 18 });
         }
-        if (decor === 'array') {
-          drawEncoreForgeCentered(paint, key, px, py + 1, 32, 30);
-        } else {
-          drawEncoreForgeCentered(paint, key, px, py + 2, 32, 22);
-        }
+        drawEncoreForgeCentered(paint, key, px, py + WALL_TOP, tile, WALL_H);
         return;
       }
     }
@@ -239,13 +354,10 @@ function wallArt(x, y, v) {
   }
 }
 
-function drawGroundedShadow(cx, bottomY, imgW, segs) {
-  const left = Math.round(cx - imgW / 2);
-  for (const [x0, x1] of segs) {
-    const fw = Math.max(4, x1 - x0 + 1);
-    box('rgba(8, 8, 16, 0.30)', left + x0 - 1, bottomY - 2, fw + 2, 5);
-    box('rgba(6, 6, 14, 0.50)', left + x0, bottomY - 1, fw, 3);
-  }
+function drawGroundedShadow(cx, bottomY, imgW) {
+  const hw = Math.max(8, Math.round(imgW * 0.44));
+  box('rgba(8, 8, 16, 0.30)', Math.round(cx - hw - 1), bottomY - 2, hw * 2 + 2, 5);
+  box('rgba(6, 6, 14, 0.52)', Math.round(cx - hw), bottomY - 1, hw * 2, 3);
 }
 
 function seatsCode(x, y, v, count) {
@@ -261,10 +373,6 @@ function seatsCode(x, y, v, count) {
     box('#403544', bx + 2, by + 11, 12, 6); box('#907586', bx + 2, by + 12, 12, 3);
     box('#5f4e61', bx + 2, by + 15, 12, 2);
     for (const dx of [0, 13]) { box('#645e6a', bx + dx + 1, by + 10, 1, 6); box('#ada2a8', bx + dx, by + 10, 2, 1); }
-    if (i === count - 1 && v % 3 !== 1) {
-      line('#504855', bx + 4, by + 15, bx + 10, by + 10, 2);
-      line(v % 3 === 0 ? '#c3d6da' : '#817684', bx + 6, by + 13, bx + 10, by + 9);
-    }
   }
 }
 
@@ -277,75 +385,59 @@ function barrierCode(x, y, v) {
   for (let dx = 5; dx < 27; dx += 3) {
     const dip = dx > 14 ? bent : 0;
     line('#595969', x + dx, y + 11 + dip, x + dx - 2, y + 20);
-    box('#87828a', x + dx, y + 12 + dip, 1, 3);
   }
   for (const [dy, ink] of [[9, '#b0a5a8'], [10, '#686775'], [21, '#766e79']]) {
     line(ink, x + 2, y + dy, x + 14, y + dy); line(ink, x + 14, y + dy, x + 28, y + dy + (dy === 21 ? 0 : bent));
   }
-  box('#b49877', x + 5, y + 9, 4, 2);
 }
 
 function mixerCode(x, y) {
   box('#585564', x + 3, y + 18, 2, 9); box('#555261', x + 26, y + 18, 2, 9);
   box('#222330', x + 1, y + 8, 30, 15); box('#716b79', x + 2, y + 8, 28, 1);
   box('#444252', x + 3, y + 10, 26, 11); box('#222633', x + 4, y + 10, 10, 5);
-  for (let i = 0; i < 4; i++) box(i === 3 ? '#be9773' : '#7faaa3', x + 5 + 2 * i, y + 12 - i % 2, 1, 2 + i % 2);
-  for (let i = 0; i < 6; i++) {
-    const bx = x + 5 + i * 4;
-    box('#252736', bx, y + 15, 1, 5); box(i % 3 ? '#c4b6b6' : '#a7c1c9', bx - 1, y + 15 + i % 4, 3, 1);
-    if (i >= 3) box(i % 2 ? '#96a9b2' : '#bc889d', bx, y + 11, 2, 2);
-  }
-  box('#8b808a', x + 2, y + 21, 28, 1);
 }
 
 function cableCaseCode(x, y) {
   box('#363847', x + 2, y + 9, 19, 15); box('#646170', x + 2, y + 8, 19, 3);
-  box('#969099', x + 2, y + 11, 19, 1); box('#292a37', x + 7, y + 14, 8, 4); box('#aaa1a2', x + 8, y + 14, 6, 1);
-  for (const dx of [3, 18]) { box('#ac9889', x + dx, y + 9, 2, 3); box('#8e827e', x + dx, y + 21, 2, 3); box('#262634', x + dx, y + 24, 2, 2); }
-  for (let i = 0; i < 3; i++) {
-    const bx = x + 19 + i, by = y + 19 + i * 2;
-    line('#171b26', bx - 2, by + 2, bx + 1, by - 2, 2); box('#66606b', bx + 1, by - 2, 6, 1);
-    line('#35323e', bx + 7, by - 1, bx + 9, by + 2, 2); box('#211e2a', bx, by + 3, 9, 2);
-  }
-  box('#b09276', x + 28, y + 26, 3, 1);
+  box('#969099', x + 2, y + 11, 19, 1); box('#292a37', x + 7, y + 14, 8, 4);
 }
 
 const ENCORE_FORGE_SPECS = {
-  rail: { key: 'encore_barrier', foot: [[1, 8], [34, 41]], by: 30 },
-  console: { key: 'encore_mixer', foot: [[1, 7], [34, 40]], by: 30, glow: 'rgba(128, 224, 198, 0.22)', glowY: -16, glowR: 22 },
-  'cable-case': { key: 'encore_cable_case', foot: [[1, 31]], by: 30 },
-  speaker: { key: 'encore_speaker_stack', foot: [[0, 22]], by: 30 },
-  truss: { key: 'encore_truss_ruin', foot: [[4, 30]], by: 30 },
-  'light-tower': { key: 'encore_light_tower', foot: [[1, 18]], by: 30, glow: 'rgba(136, 220, 240, 0.28)', glowY: -40, glowR: 28 },
-  confetti: { key: 'encore_confetti_cannon', foot: [[4, 27]], by: 30 },
+  rail: { key: 'encore_barrier', by: 30 },
+  console: { key: 'encore_mixer', by: 30, lightKind: 'mixer' },
+  'cable-case': { key: 'encore_cable_case', by: 30 },
+  speaker: { key: 'encore_speaker_stack', by: 30 },
+  truss: { key: 'encore_truss_ruin', by: 30 },
+  'light-tower': { key: 'encore_light_tower', by: 30, lightKind: 'tower' },
+  confetti: { key: 'encore_confetti_cannon', by: 30 },
 };
 
 function drawForgeSeats(x, y, count) {
-  const spanTiles = Math.max(1, Math.ceil(count / 2));
+  const spanTiles = count >= 4 ? 3 : count >= 2 ? 2 : 1;
   const cx = x + (spanTiles * tile) / 2;
   const by = y + 30;
   if (count === 1 && getEncoreForge('encore_seat_single')) {
     const im = getEncoreForge('encore_seat_single');
-    drawGroundedShadow(cx, by, im.naturalWidth, [[1, 5], [22, 26]]);
+    drawGroundedShadow(cx, by, im.naturalWidth);
     drawEncoreForgeGrounded(paint, 'encore_seat_single', cx, by);
     return true;
   }
   if (count === 2 && getEncoreForge('encore_seat_pair')) {
     const im = getEncoreForge('encore_seat_pair');
-    drawGroundedShadow(cx, by, im.naturalWidth, [[0, 2], [12, 19], [29, 32]]);
+    drawGroundedShadow(cx, by, im.naturalWidth);
     drawEncoreForgeGrounded(paint, 'encore_seat_pair', cx, by);
     return true;
   }
   if (count === 3 && getEncoreForge('encore_seat_trio')) {
     const im = getEncoreForge('encore_seat_trio');
-    drawGroundedShadow(cx, by, im.naturalWidth, [[0, 4], [19, 22], [36, 39], [54, 57]]);
+    drawGroundedShadow(cx, by, im.naturalWidth);
     drawEncoreForgeGrounded(paint, 'encore_seat_trio', cx, by);
     return true;
   }
   if (count === 4 && getEncoreForge('encore_seat_pair')) {
     const im = getEncoreForge('encore_seat_pair');
-    for (const ox of [x + 16, x + 48]) {
-      drawGroundedShadow(ox, by, im.naturalWidth, [[0, 2], [12, 19], [29, 32]]);
+    for (const ox of [x + 24, x + 72]) {
+      drawGroundedShadow(ox, by, im.naturalWidth);
       drawEncoreForgeGrounded(paint, 'encore_seat_pair', ox, by);
     }
     return true;
@@ -353,17 +445,17 @@ function drawForgeSeats(x, y, count) {
   if (count >= 5 && getEncoreForge('encore_seat_trio') && getEncoreForge('encore_seat_pair')) {
     const im3 = getEncoreForge('encore_seat_trio');
     const im2 = getEncoreForge('encore_seat_pair');
-    drawGroundedShadow(x + 31, by, im3.naturalWidth, [[0, 4], [19, 22], [36, 39], [54, 57]]);
-    drawEncoreForgeGrounded(paint, 'encore_seat_trio', x + 31, by);
-    drawGroundedShadow(x + 78, by, im2.naturalWidth, [[0, 2], [12, 19], [29, 32]]);
-    drawEncoreForgeGrounded(paint, 'encore_seat_pair', x + 78, by);
+    drawGroundedShadow(x + 32, by, im3.naturalWidth);
+    drawEncoreForgeGrounded(paint, 'encore_seat_trio', x + 32, by);
+    drawGroundedShadow(x + 88, by, im2.naturalWidth);
+    drawEncoreForgeGrounded(paint, 'encore_seat_pair', x + 88, by);
     return true;
   }
   return false;
 }
 
 const arenaFurniture = { seats: seatsCode, rail: barrierCode, console: mixerCode, 'cable-case': cableCaseCode };
-function fixture(p) {
+function fixture(p, propLights) {
   const x = p.x * tile, y = p.y * tile;
   if (encoreForgeActive()) {
     if (p.kind === 'seats' && drawForgeSeats(x, y, p.count || 1)) return;
@@ -372,21 +464,11 @@ function fixture(p) {
       const im = getEncoreForge(spec.key);
       const cx = x + 16;
       const by = y + spec.by;
-      drawGroundedShadow(cx, by, im.naturalWidth, spec.foot);
-      if (spec.glow) {
-        const gy = by + (spec.glowY || -16);
-        const gr = spec.glowR || 24;
-        if (typeof HoloPixelLight !== 'undefined') {
-          HoloPixelLight.drawGlow(paint, cx, gy, gr, gr, [spec.glow]);
-        } else {
-          const rad = paint.createRadialGradient(cx, gy, 2, cx, gy, gr);
-          rad.addColorStop(0, spec.glow);
-          rad.addColorStop(1, 'rgba(0,0,0,0)');
-          paint.fillStyle = rad;
-          paint.beginPath(); paint.arc(cx, gy, gr, 0, Math.PI * 2); paint.fill();
-        }
-      }
+      drawGroundedShadow(cx, by, im.naturalWidth);
       drawEncoreForgeGrounded(paint, spec.key, cx, by);
+      if (spec.lightKind) {
+        propLights.push({ kind: spec.lightKind, x: cx, y: by - (spec.lightKind === 'tower' ? im.naturalHeight - 10 : 14), groundY: by });
+      }
       return;
     }
   }
@@ -398,21 +480,16 @@ function fixture(p) {
       const dx = x + 6 + j * 2, dy = y + 15 - j * 13;
       box('#161b29', dx, dy, 18, 14); box('#636077', dx + 1, dy, 15, 2);
       box('#37384b', dx + 2, dy + 2, 14, 10); disc('#202533', dx + 9, dy + 7, 5);
-      disc('#49485a', dx + 9, dy + 7, 3); disc('#232534', dx + 9, dy + 7, 2);
-      box('#998289', dx + 2, dy + 11, 2, 1);
     }
-    line('#af8574', x + 21, y + 4, x + 16, y + 12); line('#745c66', x + 7, y + 27, x + 2, y + 30);
   } else {
     for (const shift of [0, 5]) {
       line('#777486', x + 1, y + 21 + shift, x + 15, y + 11 + shift, 2);
       line('#555265', x + 19, y + 13 + shift, x + 29, y + 19 + shift, 2);
     }
-    for (let i = 0; i < 3; i++) line('#b4a3a0', x + 2 + i * 4, y + 24 - i * 3, x + 6 + i * 4, y + 16 - i * 3);
-    line('#bea183', x + 15, y + 11, x + 18, y + 8); box('#b59a8d', x + 23, y + 20, 3, 2);
   }
 }
 
-function mainStage() {
+function mainStageBase() {
   const cx = Encore.core.x * tile + 16, cy = Encore.core.y * tile + 16;
   const useForge = encoreForgeActive();
   // Monumental concentric circular concert finale platform (Zot:5 hall_of_Zot!)
@@ -422,57 +499,13 @@ function mainStage() {
     box(i % 9 < 2 ? '#5c536a' : colors[i % 5], cx + Math.round(dx * 265), cy + Math.round(dy * 265), 4, 2);
     if (i % 7 === 0) line('#4c4159', cx + Math.round(dx * 242), cy + Math.round(dy * 242), cx + Math.round(dx * 172), cy + Math.round(dy * 172), 2);
   }
-
-  // Crossing cyan & magenta followspot volumetric cones sweeping onto the Finale Orb
-  paint.save();
-  for (const [side, rgb] of [[-1, '135,204,226'], [1, '226,148,208']]) {
+  for (const side of [-1, 1]) {
     const lampX = cx + side * 126, lampY = cy - 104;
-    const hasForgeSpot = useForge && getEncoreForge(side < 0 ? 'encore_followspot_l' : 'encore_followspot_r');
-    const lensX = hasForgeSpot ? lampX - side * 8 : lampX;
-    const lensY = hasForgeSpot ? lampY - 5 : lampY;
-    if (typeof HoloPixelLight !== 'undefined') {
-      HoloPixelLight.drawBeam(
-        paint,
-        [
-          [lensX - 5, lensY - 2],
-          [lensX + 5, lensY + 2],
-          [cx + 76, cy + 72],
-          [cx - 76, cy + 72],
-        ],
-        0, lensY, 0, cy + 66,
-        ['rgba(' + rgb + ',.32)', 'rgba(' + rgb + ',.14)', 'rgba(' + rgb + ',.05)'],
-        { fadeToZero: true }
-      );
-    } else {
-      const wash = paint.createLinearGradient(0, lensY, 0, cy + 66);
-      wash.addColorStop(0, 'rgba(' + rgb + ',.32)');
-      wash.addColorStop(0.55, 'rgba(' + rgb + ',.14)');
-      wash.addColorStop(0.84, 'rgba(' + rgb + ',.03)');
-      wash.addColorStop(1, 'rgba(' + rgb + ',0)');
-      paint.fillStyle = wash;
-      paint.beginPath();
-      paint.moveTo(lensX - 5, lensY - 2);
-      paint.lineTo(lensX + 5, lensY + 2);
-      paint.lineTo(cx + 76, cy + 72);
-      paint.lineTo(cx - 76, cy + 72);
-      paint.closePath();
-      paint.fill();
-    }
-
-    if (hasForgeSpot) {
-      const fkey = side < 0 ? 'encore_followspot_l' : 'encore_followspot_r';
-      const fim = getEncoreForge(fkey);
-      drawGroundedShadow(lampX, lampY + 14, fim.naturalWidth, [[2, fim.naturalWidth - 3]]);
+    const fkey = side < 0 ? 'encore_followspot_l' : 'encore_followspot_r';
+    const fim = useForge && getEncoreForge(fkey);
+    if (fim) {
+      drawGroundedShadow(lampX, lampY + 14, fim.naturalWidth);
       drawEncoreForgeGrounded(paint, fkey, lampX, lampY + 14);
-      if (typeof HoloPixelLight !== 'undefined') {
-        HoloPixelLight.drawGlow(paint, lensX, lensY, 13, 13, ['rgba(' + rgb + ',.42)']);
-      } else {
-        const flare = paint.createRadialGradient(lensX, lensY, 1, lensX, lensY, 13);
-        flare.addColorStop(0, 'rgba(' + rgb + ',.42)');
-        flare.addColorStop(1, 'rgba(' + rgb + ',0)');
-        paint.fillStyle = flare;
-        paint.beginPath(); paint.arc(lensX, lensY, 13, 0, Math.PI * 2); paint.fill();
-      }
     } else {
       box('#242434', lampX - 6, lampY - 5, 13, 8); box(side < 0 ? colors[1] : colors[0], lampX - 4, lampY + 2, 9, 2);
     }
@@ -481,61 +514,29 @@ function mainStage() {
       box(i % 8 < 2 ? '#554c64' : colors[(i >> 2) % 5], cx + dx, cy + 25 + side * dy, 3, 1);
     }
   }
-  paint.restore();
 
   if (useForge && getEncoreForge('encore_arch_pylon') && getEncoreForge('encore_finale_orb')) {
-    // 1. Broken concert dome LED truss arch framing the back of the Finale Orb!
     const archIm = getEncoreForge('encore_arch_pylon');
-    const archY = cy - 14;
-    if (typeof HoloPixelLight !== 'undefined') {
-      HoloPixelLight.drawGlow(paint, cx, archY - 22, 54, 54, ['rgba(156, 214, 236, 0.24)', 'rgba(232, 152, 204, 0.14)']);
-    } else {
-      const archGlow = paint.createRadialGradient(cx, archY - 26, 6, cx, archY - 22, 54);
-      archGlow.addColorStop(0, 'rgba(156, 214, 236, 0.24)');
-      archGlow.addColorStop(0.55, 'rgba(232, 152, 204, 0.14)');
-      archGlow.addColorStop(1, 'rgba(0,0,0,0)');
-      paint.fillStyle = archGlow;
-      paint.beginPath(); paint.arc(cx, archY - 22, 54, 0, Math.PI * 2); paint.fill();
-    }
-    drawGroundedShadow(cx, archY, archIm.naturalWidth, [[0, 18], [62, 80]]);
+    const archY = cy - 18;
+    drawGroundedShadow(cx, archY, archIm.naturalWidth);
     drawEncoreForgeGrounded(paint, 'encore_arch_pylon', cx, archY);
 
-    // 2. Celestial multi-layered radial spotlight bloom beneath THE FINALE ORB (Hololive Orb of Zot!)
-    if (typeof HoloPixelLight !== 'undefined') {
-      HoloPixelLight.drawGlow(paint, cx, cy + 4, 78, 78, [
-        'rgba(255, 248, 224, 0.50)',
-        'rgba(152, 224, 242, 0.30)',
-        'rgba(232, 154, 210, 0.16)',
-      ]);
-    } else {
-      const orbAura = paint.createRadialGradient(cx, cy + 4, 4, cx, cy + 4, 78);
-      orbAura.addColorStop(0, 'rgba(255, 248, 224, 0.50)');
-      orbAura.addColorStop(0.28, 'rgba(152, 224, 242, 0.30)');
-      orbAura.addColorStop(0.58, 'rgba(232, 154, 210, 0.16)');
-      orbAura.addColorStop(1, 'rgba(140, 118, 186, 0)');
-      paint.fillStyle = orbAura;
-      paint.beginPath(); paint.arc(cx, cy + 4, 78, 0, Math.PI * 2); paint.fill();
-    }
-
-    // Crisp recessed dark star-ring stage plinth around the pedestal base
     const orbIm = getEncoreForge('encore_finale_orb');
-    const orbBottomY = cy + 30;
-    drawGroundedShadow(cx, orbBottomY, orbIm.naturalWidth, [[11, 40]]);
+    const orbBottomY = cy + 34;
+    drawGroundedShadow(cx, orbBottomY, Math.round(orbIm.naturalWidth * 0.65));
     drawEncoreForgeGrounded(paint, 'encore_finale_orb', cx, orbBottomY);
     return;
   }
 
-  // Legacy code fallback for 3F arch & orb (?art=code)
   for (let i = 0; i <= 68; i++) {
     const a = Math.PI + i * Math.PI / 68, dx = Math.round(Math.cos(a) * 108), dy = Math.round(Math.sin(a) * 60);
     if (i >= 42 && i <= 46) continue;
     box('#242431', cx + dx - 3, cy + dy - 16, 8, 13); box('#746781', cx + dx - 2, cy + dy - 17, 7, 2);
     box(i % 11 === 0 ? '#4f455b' : colors[Math.floor(i / 5) % 5], cx + dx - 1, cy + dy - 13, 4, 5);
   }
-  line('#a08480', cx + 27, cy - 73, cx + 43, cy - 54); line('#796771', cx + 43, cy - 54, cx + 48, cy - 66);
   for (const [r, c] of [[42, '#514356'], [34, '#64526b'], [26, '#796784'], [20, '#a589a1'], [15, '#d0acbc']]) disc(c, cx, cy, r);
   disc('#665b85', cx, cy, 12); disc('#9c9acc', cx, cy - 1, 10); disc('#c4d5e4', cx - 2, cy - 3, 7);
-  disc('#fff0d4', cx - 3, cy - 5, 3); box('#fff4e3', cx - 18, cy - 4, 35, 1); box('#f5e6e6', cx - 3, cy - 18, 1, 27);
+  disc('#fff0d4', cx - 3, cy - 5, 3);
 }
 
 function domeStands() {
@@ -599,25 +600,145 @@ function domeStands() {
   paint.restore();
 }
 
+function applyConcertLighting(wallLights, propLights) {
+  if (typeof HoloPixelLight === 'undefined') return;
+  const tileMask = new Uint8Array(map.w * map.h);
+  for (let y = 0; y < map.h; y++) {
+    for (let x = 0; x < map.w; x++) {
+      const k = y * map.w + x;
+      if (map.cells[k] === StreetGen.WALL) {
+        const southOpen = y < map.h - 1 && isFloorCell(x, y + 1);
+        tileMask[k] = southOpen ? 1 : 0; // Keep deep dome stands & backdrop un-darkened!
+      } else {
+        tileMask[k] = 2;
+      }
+    }
+  }
+
+  const points = [];
+  const spots = [];
+
+  for (const wl of wallLights) {
+    if (wl.kind === 'sign') {
+      points.push({ x: wl.x, y: wl.y + 10, rx: 58, ry: 46, color: [110, 232, 170], intensity: 0.44, soft: true });
+    } else if (wl.kind === 'monitor') {
+      points.push({ x: wl.x, y: wl.y + 12, rx: 78, ry: 62, color: [136, 220, 240], intensity: 0.52, soft: true });
+    }
+  }
+  for (const pl of propLights) {
+    if (pl.kind === 'tower') {
+      points.push({ x: pl.x, y: pl.groundY - 4, rx: 108, ry: 86, color: [148, 224, 246], intensity: 0.66, soft: true });
+    } else if (pl.kind === 'mixer') {
+      points.push({ x: pl.x, y: pl.groundY - 6, rx: 88, ry: 72, color: [232, 152, 214], intensity: 0.58, soft: true });
+    }
+  }
+
+  // Subtle stair beacons
+  points.push({ x: (map.upstairs.x + 0.5) * tile, y: (map.upstairs.y + 0.5) * tile, rx: 84, ry: 70, color: [176, 222, 255], intensity: 0.55, soft: true });
+  if (level < 3) {
+    points.push({ x: (map.exit.x + 0.5) * tile, y: (map.exit.y + 0.5) * tile, rx: 88, ry: 72, color: [238, 168, 222], intensity: 0.58, soft: true });
+  }
+
+  // 3F Finale Main Stage (Zot:5) crossing cyan & magenta followspots + celestial Finale Orb bloom!
+  const cx = Encore.core.x * tile + 16, cy = Encore.core.y * tile + 16;
+  if (level === 3) {
+    spots.push({
+      sx: cx - 120, sy: cy - 108, tx: cx + 6, ty: cy + 28,
+      rNear: 12, rFar: 92, color: [132, 222, 246], intensity: 0.88,
+      coreWidth: 0.34, coreIntensity: 0.42, coreColor: [234, 252, 255],
+    });
+    spots.push({
+      sx: cx + 120, sy: cy - 108, tx: cx - 6, ty: cy + 28,
+      rNear: 12, rFar: 92, color: [242, 148, 218], intensity: 0.88,
+      coreWidth: 0.34, coreIntensity: 0.42, coreColor: [255, 236, 250],
+    });
+    points.push({ x: cx, y: cy + 4, rx: 210, ry: 170, color: [255, 232, 198], intensity: 0.86, soft: true });
+    points.push({ x: cx, y: cy - 34, rx: 140, ry: 110, color: [152, 224, 248], intensity: 0.66, soft: true });
+  }
+
+  HoloPixelLight.applyComputedLightMap(paint, {
+    bounds: { x: 0, y: 0, w: layer.width, h: layer.height },
+    ambient: level === 2 ? [0.62, 0.59, 0.74] : [0.68, 0.66, 0.80],
+    tileMask,
+    tileCols: map.w,
+    tileRows: map.h,
+    tileSize: tile,
+    wallLightGain: 0.68,
+    bayerSteps: 5,
+    landBloom: 0.14,
+    maxAdd: 0.92,
+    points,
+    spots,
+  });
+
+  // Additive lens glints & 3F volumetric followspot beams!
+  for (const wl of wallLights) {
+    if (wl.kind === 'sign') {
+      HoloPixelLight.drawGlow(paint, wl.x, wl.y, 12, 9, ['rgba(104,236,170,0.28)', 'rgba(56,184,128,0.10)'], { blend: 'lighter' });
+    } else if (wl.kind === 'monitor') {
+      HoloPixelLight.drawGlow(paint, wl.x, wl.y, 18, 14, ['rgba(136,224,244,0.28)', 'rgba(232,148,208,0.10)'], { blend: 'lighter' });
+    }
+  }
+  for (const pl of propLights) {
+    if (pl.kind === 'tower') {
+      HoloPixelLight.drawGlow(paint, pl.x, pl.y, 18, 15, ['rgba(148,236,255,0.42)', 'rgba(232,148,214,0.14)'], { blend: 'lighter' });
+    } else if (pl.kind === 'mixer') {
+      HoloPixelLight.drawGlow(paint, pl.x, pl.y, 16, 12, ['rgba(148,236,220,0.30)', 'rgba(232,148,214,0.12)'], { blend: 'lighter' });
+    }
+  }
+  if (level === 3) {
+    for (const [side, rgb] of [[-1, '135,216,242'], [1, '238,148,216']]) {
+      const lampX = cx + side * 126, lampY = cy - 104;
+      const lensX = lampX - side * 8, lensY = lampY - 5;
+      HoloPixelLight.drawBeam(
+        paint,
+        [
+          [lensX - 5, lensY - 2],
+          [lensX + 5, lensY + 2],
+          [cx + (side < 0 ? 64 : 52), cy + (side < 0 ? 46 : 58)],
+          [cx - (side < 0 ? 52 : 64), cy + (side < 0 ? 58 : 46)],
+        ],
+        0, lensY, 0, cy + 52,
+        ['rgba(' + rgb + ',.26)', 'rgba(' + rgb + ',.12)', 'rgba(' + rgb + ',.03)', 'rgba(' + rgb + ',0)'],
+        { fadeToZero: true, blend: 'lighter' }
+      );
+      HoloPixelLight.drawGlow(paint, lensX, lensY, 15, 14, ['rgba(' + rgb + ',.48)'], { blend: 'lighter' });
+    }
+    HoloPixelLight.drawGlow(paint, cx, cy + 28, 72, 26, [
+      'rgba(182,226,252,0.20)',
+      'rgba(236,158,220,0.10)',
+    ], { blend: 'lighter' });
+    HoloPixelLight.drawGlow(paint, cx, cy - 4, 48, 44, [
+      'rgba(255,248,224,0.44)',
+      'rgba(146,228,250,0.22)',
+      'rgba(236,154,218,0.10)',
+    ], { blend: 'lighter' });
+  }
+}
+
 function render() {
   layer.width = map.w * tile; layer.height = map.h * tile; glints = []; deck = map.deck;
   paint.imageSmoothingEnabled = false;
   const random = StreetGen.random(map.seed + ':wear:' + level);
+  const wallLights = [];
+  const propLights = [];
   for (let y = 0; y < map.h; y++) for (let x = 0; x < map.w; x++) {
     const k = y * map.w + x, v = Math.floor(random() * 100000);
-    if (map.cells[k] === StreetGen.WALL) wallArt(x, y, v); else floorArt(x, y, v);
+    if (map.cells[k] === StreetGen.WALL) wallArt(x, y, v, wallLights); else floorArt(x, y, v);
   }
-  if (level === 3) mainStage();
+  if (level === 3) domeStands();
+  if (level === 3) mainStageBase();
   const sortedFixtures = map.fixtures.slice().sort((a, b) => a.y - b.y || a.x - b.x);
-  sortedFixtures.forEach(fixture);
+  sortedFixtures.forEach(p => fixture(p, propLights));
   paint.drawImage(stairs[0], map.upstairs.x * tile, map.upstairs.y * tile);
   if (level < 3) paint.drawImage(stairs[1], map.exit.x * tile, map.exit.y * tile);
-  else domeStands();
+  applyConcertLighting(wallLights, propLights);
+  window.ENCORE_FULL_CANVAS = layer;
+  window.ENCORE_CURRENT_MAP = map;
 }
 
 function show(point) {
   if (point) {
-    // Crisp integer 2x pixel magnification for all detail close-ups
     const tilesW = 18, tilesH = 12;
     const sw = tilesW * tile, sh = tilesH * tile;
     const sx = Math.max(0, Math.min(layer.width - sw, Math.round((point.x + .5) * tile - sw / 2)));
@@ -647,7 +768,7 @@ function generate() {
   const forgeCnt = Object.keys(window.ENCORE_FORGE_LOADED_MAP || {}).length;
   const modeTag = window.ENCORE_FORGE_ENABLED === false
     ? '코드 폴백'
-    : `Astra 순정 1× ${forgeCnt}/${(window.ENCORE_FORGE_NAMES || []).length}종`;
+    : `gpt-6.3-astra 순정 1× ${forgeCnt}/${(window.ENCORE_FORGE_NAMES || []).length}종`;
   const sub = [
     '1층 부서진 앙코르 아레나 · LED 런웨이',
     '2층 부서진 앙코르 아레나 · 노출된 배선과 신호 왜곡',

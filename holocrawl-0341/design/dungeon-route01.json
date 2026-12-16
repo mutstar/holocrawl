@@ -557,6 +557,7 @@
         }
       ],
       "browserPreview": "preview/encore01/index.html",
+      "artStandard": "gpt-6.3-astra pure-1x (27/27: seamless 6.3 arena/broken/catwalk walls 9 + props 14 [compact 22x12 exit sign] + 3F finale stage/orb 4, Unified 4-Way 6.3 coping, PixelCore 2D light & volumetric followspot beams, 120/120 verified, v3 approved)",
       "floors": 3,
       "runes": 0,
       "entry": {

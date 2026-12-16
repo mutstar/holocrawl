@@ -1,10 +1,20 @@
+// =========================================================================
+// Endless Encore 1-3F (DCSS Realm of Zot · Zot:1-5 Finale Arena)
+// Full gpt-6.3-astra Pure-1x Sprite Forge Loader (27/27 assets, ?art=code fallback)
+// =========================================================================
 (() => {
   const src = document.currentScript ? document.currentScript.src : '';
   const baseUrl = src ? src.slice(0, src.lastIndexOf('/') + 1) : '';
   const params = new URLSearchParams(location.search);
   const enabled = params.get('art') !== 'code';
+  const CACHE_BUST = 'v=encore63v3';
 
   const NAMES = [
+    // 0. Seamless 6.3 Concert Arena Audience-Tier & Steel Catwalk Roof Walls (9)
+    'wall_arena_0', 'wall_arena_1', 'wall_arena_2',
+    'wall_arena_broken_0', 'wall_arena_broken_1', 'wall_arena_broken_2',
+    'wall_vert_0', 'wall_vert_1', 'wall_vert_2',
+    // 1. Wall Decor & Arena Seating / Concert Equipment (14)
     'encore_wall_monitor',
     'encore_wall_banner',
     'encore_wall_array',
@@ -19,6 +29,7 @@
     'encore_truss_ruin',
     'encore_light_tower',
     'encore_confetti_cannon',
+    // 2. 3F (Zot:5) Finale Main Stage & Legendary Finale Orb (4)
     'encore_followspot_l',
     'encore_followspot_r',
     'encore_arch_pylon',
@@ -41,7 +52,7 @@
               resolve();
             };
             img.onerror = () => resolve();
-            img.src = `${baseUrl}assets/forge/${name}.png?v=1`;
+            img.src = `${baseUrl}assets/forge/${name}.png?${CACHE_BUST}`;
           })
       )
     ).then(() => loaded);
