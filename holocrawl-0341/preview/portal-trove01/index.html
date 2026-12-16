@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>야고(YAGOO)의 시크릿 아카이브 금고 (돌죽 보물고 / Treasure Trove 대응)</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#101521; color:#f2ead8; font:15px/1.5 system-ui,sans-serif }
+  main { max-width:1240px; padding:18px; margin:auto }
+  h1 { font-size:1.3rem; margin:0 0 8px; color:#ffe27a }
+  .sub { margin:0 0 12px; color:#b3bfd4; font-size:13px }
+  form { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px }
+  button,input,select,a { background:#1a2236; color:inherit; border:1px solid #b58d3c; border-radius:4px; padding:5px 10px; font:inherit; text-decoration:none }
+  button { cursor:pointer }
+  button[aria-pressed=true] { background:#382c16; border-color:#ffe27a; color:#ffffff }
+  nav { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px }
+  canvas { display:block; max-width:100%; max-height:78vh; width:auto; height:auto; image-rendering:pixelated; cursor:zoom-in; border:1px solid #8a6c2d; background:#0b101b }
+  canvas[data-zoom=detail] { cursor:zoom-out }
+  #status { margin:6px 0 10px; color:#e6d7b5; font-size:13px }
+</style>
+<main>
+  <h1>야고(YAGOO)의 시크릿 아카이브 금고 (돌죽 보물고 / Treasure Trove · D:12–15+ 비시간제 통행료 포탈 대응)</h1>
+  <p class="sub">야고(타니고 모토아키 · 스위스 은행 티타늄 장갑·샴페인골드·홀로 시안 보안유리·공식 야고 황금 CEO 동상 &amp; 홀로그라 대리석 흉상 &amp; 액자 초상화·플레이버튼 트로피·골드바·슈퍼챗 보물 더미·CEO 데스크·마스터 서버) × DCSS 0.34.1 <code>trove.des</code> 규격(통행료 헌납 단상 + 무기/갑옷/보석/마도서 테마 진열실 + 방탄 관측 유리벽 <code>n/m/o</code> + 생체인식 스캐너 + 귀환 아치 <code>&lt;</code>) · 탈네모 비정형 3종 · 6.3 순정 1× 37종 + HoloWater <code>moat</code> + PixelCore 2D 금고 조명</p>
+  <nav aria-label="야고의 시크릿 아카이브 금고 포탈 변형 선택">
+    <button type="button" data-variant="wings" aria-pressed="true">1. 황금 쌍익 아카이브 금고 (33×23 · DCSS erebora+justicar 콤팩트 보물고 직계)</button>
+    <button type="button" data-variant="octavault" aria-pressed="false">2. 팔각 로툰다 중앙 금고 (27×29 · DCSS dread_knight 360° 콤팩트 방탄 금고)</button>
+    <button type="button" data-variant="spiral" aria-pressed="false">3. 육각 보석함 시크릿 금고 (29×21 · DCSS ozocubu+orange_crystal 초압축 보물고)</button>
+  </nav>
+  <form>
+    <label>시드 <input id="seed" value="yagoo-dream-01" maxlength="64"></label>
+    <button>이 시드 생성</button>
+    <button type="button" id="random">새 랜덤 맵</button>
+    <button type="button" id="overview">전체 지도</button>
+    <button type="button" id="arrive">진입 검문소 확대</button>
+    <button type="button" id="focus-hero">드림 마스터 금고 확대</button>
+    <button type="button" id="focus-exhibit">방탄유리·금고문 확대</button>
+    <button type="button" id="toggle-doors">금고문 열기/닫기</button>
+    <a href="sheet.html">순정 1× 시트 (37종)</a>
+    <a href="../shared-gateways/sheet.html">공용 입구 시트</a>
+  </form>
+  <p id="status">지도를 불러오는 중…</p>
+  <canvas aria-label="야고의 시크릿 아카이브 금고 포탈 지도"></canvas>
+</main>
+<script src="../water-16bit.js?v=6"></script>
+<script src="../pixel-light-16bit.js?v=5"></script>
+<script src="../portal-door-fit.js?v=1"></script>
+<script src="trove-forge.js?v=yagoo63v1"></script>
+<script src="trove-vault.js?v=yagoo63v3"></script>
+</html>

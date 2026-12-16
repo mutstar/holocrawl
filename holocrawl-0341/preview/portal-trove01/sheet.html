@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>야고(YAGOO)의 시크릿 아카이브 금고 (돌죽 보물고 / Treasure Trove 대응) · 6.3 순정 1× 시트 (37종)</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#101521; color:#f2ead8; font:14px/1.5 system-ui,sans-serif; padding:24px }
+  .wrap { max-width:1280px; margin:auto }
+  header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px }
+  h1 { margin:0; font-size:1.3rem; color:#ffe27a }
+  .meta { color:#b3bfd4; font-size:13px }
+  a.btn { background:#1a2236; color:#f2ead8; border:1px solid #b58d3c; border-radius:6px; padding:6px 12px; text-decoration:none }
+  h2 { font-size:1rem; color:#7de2ff; margin:20px 0 10px; border-bottom:1px solid #394866; padding-bottom:4px }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px }
+  .card { background:#172033; border:1px solid #415173; border-radius:8px; padding:12px; display:flex; flex-direction:column; gap:8px }
+  .stage { height:176px; background:#0d1321; border:1px solid #2b3854; border-radius:6px; display:flex; align-items:center; justify-content:center; overflow:hidden }
+  canvas { image-rendering:pixelated }
+  .info { display:flex; justify-content:space-between; gap:8px; font-size:12px }
+  .nm { color:#f7f1e3; font-weight:600 }
+  .sz { color:#d4be86; font-family:ui-monospace,monospace }
+</style>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>야고(YAGOO)의 시크릿 아카이브 금고 (돌죽 보물고 / Treasure Trove 대응) · 6.3 순정 1× 시트</h1>
+      <div class="meta" id="summary">로딩 중…</div>
+    </div>
+    <a class="btn" href="index.html">← 던전 미리보기로</a>
+  </header>
+  <div id="sections"></div>
+</div>
+<script src="trove-forge.js?v=yagoo63v1"></script>
+<script>
+const SECTIONS = [
+  {
+    title: '1. 스위스 은행 장갑 강철 격벽 가로·세로벽 & 방탄 보안 유리벽 (12종)',
+    items: [
+      ['wall_vault_0', '장갑 금고 강철 가로벽 A'], ['wall_vault_1', '장갑 금고 강철 가로벽 B'], ['wall_vault_2', '장갑 금고 강철 가로벽 C'],
+      ['wall_vert_0', '금고 천장 파라펫 세로벽 A'], ['wall_vert_1', '금고 천장 파라펫 세로벽 B'], ['wall_vert_2', '금고 천장 파라펫 세로벽 C'],
+      ['wall_glass_face_0', '방탄 보안 유리 가로벽 A'], ['wall_glass_face_1', '방탄 보안 유리 가로벽 B'], ['wall_glass_face_2', '방탄 보안 유리 가로벽 C'],
+      ['wall_glass_vert_0', '방탄 보안 유리 세로벽 A'], ['wall_glass_vert_1', '방탄 보안 유리 세로벽 B'], ['wall_glass_vert_2', '방탄 보안 유리 세로벽 C'],
+    ],
+  },
+  {
+    title: '2. D-1 다이얼 휠 장갑 금고 양개문 & 보물고 포탈 입출구 게이트웨이 (4종)',
+    items: [
+      ['door_vault_closed', '장갑 금고 다이얼 양개문 (닫힘)'], ['door_vault_open', '장갑 금고 다이얼 양개문 (열림)'],
+      ['enter_trove_holo', '야고 시크릿 아카이브 입구 (enter_trove)'], ['exit_trove_holo', '야고 시크릿 아카이브 귀환 아치 (exit_trove)'],
+    ],
+  },
+  {
+    title: '3. 공식 야고 황금 동상·대리석 흉상 · 홀로라이브 트로피 & 돌죽 보물고(Trove) 소품 (21종)',
+    items: [
+      ['trv_archive_monolith', '홀로라이브 ▶ 드림 아카이브 마스터 대형 금고 (Hero)'],
+      ['trv_yagoo_gold_statue', '공식 야고(YAGOO) 황금 CEO 전신 동상 (하늘색 넥타이)'],
+      ['trv_yagoo_bust_pedestal', '공식 홀로그라 백대리석 야고 흉상 단상'],
+      ['trv_trophy_case', '유튜브 골드·다이아 플레이버튼 & 홀로 ▶ 트로피장'],
+      ['trv_relic_weapon_case', '전설 무기 방탄 진열장 (DCSS trove_offense)'],
+      ['trv_relic_armour_case', '황금 용비늘 갑옷·방패 진열장 (DCSS trove_defense)'],
+      ['trv_jewel_vitrine', '아티팩트 반지·목걸이 유리돔 단상 (DCSS trove_jewel)'],
+      ['trv_archive_bookcase', '금장 마도서·마스터 아카이브 월넛 서가'],
+      ['trv_ceo_desk', '야고 CEO 월넛 집무 데스크 (노트북·장부·녹차)'],
+      ['trv_gold_bullion', '스위스 은행 순금 골드바(金塊) 적재 팔레트'],
+      ['trv_superchat_hoard', '금화·보석 & 빨간·황금 슈퍼챗 크리스탈 보물 더미'],
+      ['trv_archive_server', '커버(COVER) 3D 마스터 백업 콜드스토리지 서버'],
+      ['trv_deposit_lockers', '티타늄·황동 스위스 은행 대여금고 벽장'],
+      ['trv_toll_pedestal', '돌죽 보물고 통행료 헌납 천칭·황금열쇠 단상'],
+      ['trv_sovereign_chest', '장갑 네이비 강철·순금 다이얼 보물 상자'],
+      ['trv_security_scanner', '바닥 생체인식 홀로 시안 레이저 스캐너 판'],
+      ['trv_bank_lamp', '아르데코 브러시드 브라스 은행 플로어 램프'],
+      ['trv_leather_bench', '이그제큐티브 가죽·황동 박물관 관람 벤치'],
+      ['trv_wall_holo_plaque', '벽면 커버 코퍼레이션 홀로라이브 ▶ 황금 명판'],
+      ['trv_wall_yagoo_frame', '벽면 황금 액자 야고(YAGOO) CEO 공식 초상화'],
+      ['trv_wall_sconce', '벽면 아르데코 샴페인골드 은행 벽등'],
+    ],
+  },
+];
+
+window.TROVE_FORGE_READY.then(({ loaded, total }) => {
+  const root = document.getElementById('sections');
+  let shown = 0;
+  for (const sec of SECTIONS) {
+    const h2 = document.createElement('h2');
+    h2.textContent = sec.title;
+    root.appendChild(h2);
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+    for (const [key, label] of sec.items) {
+      const img = window.getTroveForge(key);
+      const card = document.createElement('div');
+      card.className = 'card';
+      const stage = document.createElement('div');
+      stage.className = 'stage';
+      const cv = document.createElement('canvas');
+      let szTxt = 'MISSING';
+      if (img) {
+        shown++;
+        const sc = (img.naturalWidth > 68 || img.naturalHeight > 44) ? 2 : 3;
+        cv.width = img.naturalWidth * sc;
+        cv.height = img.naturalHeight * sc;
+        const c = cv.getContext('2d');
+        c.imageSmoothingEnabled = false;
+        c.drawImage(img, 0, 0, cv.width, cv.height);
+        szTxt = `${img.naturalWidth}×${img.naturalHeight} (${sc}×)`;
+      }
+      stage.appendChild(cv);
+      const info = document.createElement('div');
+      info.className = 'info';
+      info.innerHTML = `<span class="nm">${label}</span><span class="sz">${szTxt}</span>`;
+      card.append(stage, info);
+      grid.appendChild(card);
+    }
+    root.appendChild(grid);
+  }
+  document.getElementById('summary').textContent = `gpt-6.3-astra 순정 1× 로드 완료: ${loaded}/${total}종 (정수 2×/3× 확대 · 야고의 시크릿 아카이브 금고)`;
+  window.TROVE_SHEET_READY = true;
+  window.TROVE_SHEET_COUNT = shown;
+});
+</script>
+</html>
