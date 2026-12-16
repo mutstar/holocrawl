@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>칼리오페의 명계 사신 황무지 (돌죽 소금의 황무지 / Desolation of Salt 대응)</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#15111c; color:#f4eaf2; font:15px/1.5 system-ui,sans-serif }
+  main { max-width:1240px; padding:18px; margin:auto }
+  h1 { font-size:1.3rem; margin:0 0 8px; color:#ff88b0 }
+  .sub { margin:0 0 12px; color:#cabcd4; font-size:13px }
+  form { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px }
+  button,input,select,a { background:#231b2e; color:inherit; border:1px solid #b5456d; border-radius:4px; padding:5px 10px; font:inherit; text-decoration:none }
+  button { cursor:pointer }
+  button[aria-pressed=true] { background:#4a192e; border-color:#ff94ba; color:#ffffff }
+  nav { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px }
+  canvas { display:block; max-width:100%; max-height:78vh; width:auto; height:auto; image-rendering:pixelated; cursor:zoom-in; border:1px solid #8c3758; background:#100c16 }
+  canvas[data-zoom=detail] { cursor:zoom-out }
+  #status { margin:6px 0 10px; color:#e7d4e5; font-size:13px }
+</style>
+<main>
+  <h1>칼리오페의 명계 사신 황무지 (돌죽 소금의 황무지 / Desolation of Salt · Elf·Vaults 600–800턴 시간제한 포탈 대응)</h1>
+  <p class="sub">모리 칼리오페(Mori Calliope · 백골 소금 사막·흑요석 폐허·와인 크림슨·로즈핑크·앤티크 골드·공식 사신 낫/진홍 와인 드레스 동상 2종[1:1 크기 통일]·공식 홀로카 고증 데스센세 <code>hBP02-098</code> &amp; 모리 칼리오페의 낫 <code>hBP02-088</code>·데드비츠 해골·명계 DJ 턴테이블·레드와인 연회상·관짝 보물함) × DCSS 0.34.1 <code>desolation.des</code> 규격(끝없는 소금 사구 <code>endless_salt</code> + 개방형 소금 평원 + 산개 미니 폐허 + 석화 나무 <code>petrified_tree</code> + 소금 기둥 + 무너진 기둥 + 소금 안개 분출구 <code>cloud_type=salt</code> + 귀환 아치 <code>&lt;</code>) · 비대칭 개방형 3종 · 6.3 순정 1× 36종 + 통합 4방향 벽 오토타일러</p>
+  <nav aria-label="칼리오페의 명계 사신 황무지 포탈 변형 선택">
+    <button type="button" data-variant="wastes" aria-pressed="true">1. 백골 소금 폐허 황무지 (48×38 · DCSS desolation_of_salt 개방 사막 + 4대 산개 미니 폐허)</button>
+    <button type="button" data-variant="pilgrimage" aria-pressed="false">2. 사신의 소금 순례길 (56×26 · DCSS nicolae_desolation_pilgrimage 서→동 3대 폐허 순례 사막)</button>
+    <button type="button" data-variant="sanctum" aria-pressed="false">3. 무너진 명계 대성당 폐허 (46×40 · DCSS nicolae_desolation_temple 반파 대성당 + 석화 숲)</button>
+  </nav>
+  <form>
+    <label>시드 <input id="seed" value="calli-salt-01" maxlength="64"></label>
+    <button>이 시드 생성</button>
+    <button type="button" id="random">새 랜덤 맵</button>
+    <button type="button" id="overview">전체 지도</button>
+    <button type="button" id="arrive">진입 황무지 확대</button>
+    <button type="button" id="focus-hero">거대 낫 제단 확대</button>
+    <button type="button" id="focus-exhibit">폐허·석화숲 확대</button>
+    <button type="button" id="toggle-doors">성당문 열기/닫기</button>
+    <a href="sheet.html">순정 1× 시트 (36종)</a>
+    <a href="../shared-gateways/sheet.html">공용 입구 시트</a>
+  </form>
+  <p id="status">지도를 불러오는 중…</p>
+  <canvas aria-label="칼리오페의 명계 사신 황무지 포탈 지도"></canvas>
+</main>
+<script src="../pixel-light-16bit.js?v=5"></script>
+<script src="../portal-door-fit.js?v=1"></script>
+<script src="desolation-forge.js?v=calli63v1"></script>
+<script src="desolation-wastes.js?v=calli63v3"></script>
+</html>

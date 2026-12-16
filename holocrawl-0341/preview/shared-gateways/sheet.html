@@ -22,7 +22,7 @@
 </style>
 <main>
   <header>
-    <h1>홀로돌죽 공용 계단 &amp; 특수 분기·포탈 입구 (21종) · gpt-6.3-astra 순정 1×</h1>
+    <h1>홀로돌죽 공용 계단 &amp; 특수 분기·포탈 입구 (22종) · gpt-6.3-astra 순정 1×</h1>
     <div id="summary">로딩 중…</div>
   </header>
 
@@ -32,7 +32,7 @@
   <h2>2. JP 특수 분기 입구 게이트웨이 (8종 · 돌죽 enter_* 대응)</h2>
   <section class="grid" id="g-branch"></section>
 
-  <h2>3. 특수 포탈 던전 입구 게이트웨이 (9종+ · 돌죽 D:3–15+ 포탈 볼트 대응)</h2>
+  <h2>3. 특수 포탈 던전 입구 게이트웨이 (10종+ · 돌죽 D:3–15+ 포탈 볼트 대응)</h2>
   <section class="grid" id="g-portal"></section>
 </main>
 <script>
@@ -58,13 +58,14 @@ const ITEMS = [
   ['portal', 'enter_ice_cave_holo', '라미의 만년설 빙주 저장고 입구 (Ice Cave)'],
   ['portal', 'enter_trove_holo', '야고의 시크릿 아카이브 금고 입구 (Treasure Trove)'],
   ['portal', 'enter_volcano_holo', '키아라의 불사조 화덕 입구 (Volcano)'],
+  ['portal', 'enter_desolation_holo', '칼리오페의 명계 사신 황무지 입구 (Desolation of Salt)'],
 ];
 
 Promise.all(ITEMS.map(([sec, key, label]) => new Promise(res => {
   const im = new Image();
   im.onload = () => res({ sec, key, label, im });
   im.onerror = () => res({ sec, key, label, im: null });
-  im.src = `${key}.png?v=63v13`;
+  im.src = `${key}.png?v=63v14`;
 }))).then(list => {
   let ok = 0;
   for (const it of list) {

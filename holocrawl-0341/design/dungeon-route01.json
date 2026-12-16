@@ -673,7 +673,7 @@
       "allRunes": 10
     }
   ],
-  "currentArtTask": "특수 포탈 던전 9호 · 키아라의 불사조 화덕(preview/portal-volcano01/, 돌죽 화산 / Volcano 대응) 6.3 순정 1× 36/36 + HoloWater lava 신설 + 비정형 3종 + 120/120 시드 검증 완료 (사용자 리뷰 대기). 다음 순서: 특수 포탈 던전 10호 · 칼리오페의 명계 사신 황무지(DCSS Desolation of Salt 대응).",
+  "currentArtTask": "특수 포탈 던전 10호 · 칼리오페의 명계 사신 황무지(preview/portal-desolation01/, 돌죽 소금의 황무지 / Desolation of Salt 대응) 6.3 순정 1× 36/36 + 256×256 끝없는 소금 사구 + 개방형 비대칭 3종 + 120/120 시드 검증 완료(승인·커밋·푸시). 다음 순서(최종 11호): 소피아의 연구실(DCSS WizLab 대응).",
   "portalDungeons": {
     "role": "DCSS 0.34.1 optional single-floor timed/tolled portal vaults (11 confirmed; Ziggurat intentionally excluded)",
     "status": "user-approved-concepts-2026-12-15",
@@ -791,8 +791,10 @@
         "spawnDepth": "Elf:1-2, Vaults:1-4",
         "timed": true,
         "name": "칼리오페의 명계 사신 황무지",
-        "motif": "모리 칼리오페(사신 · EN Myth) · 백골 소금 기둥·데드비츠 해골·거대 낫 성좌·재와 붉은 장미의 명계 황무지",
-        "status": "planned-concept-approved"
+        "motif": "모리 칼리오페(사신 · EN Myth) · 백골 소금 사막·흑요석 폐허·와인 크림슨·로즈핑크·앤티크 골드 · 공식 사신 낫/진홍 와인 드레스 칼리오페 동상(46×80/44×78 1:1 통일)·공식 홀로카 데스센세(hBP02-098) & 모리 칼리오페의 낫(hBP02-088)·컴팩트 데드비츠 해골·명계 DJ 부스·거대 낫 ▶ 제단·석화 백골 나무·인간형 소금 기둥·소금 안개 분출구 · 개방형 비대칭 원작 직계 3종(백골 소금 폐허 황무지 48×38 · 사신의 소금 순례길 56×26 · 무너진 명계 대성당 폐허 46×40)",
+        "variations": 3,
+        "status": "user-approved-2026-12-16",
+        "browserPreview": "preview/portal-desolation01/index.html"
       },
       {
         "id": "wizlab",

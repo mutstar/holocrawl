@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>칼리오페의 명계 사신 황무지 (돌죽 소금의 황무지 / Desolation of Salt 대응) · 6.3 순정 1× 시트 (36종)</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#15111c; color:#f4eaf2; font:14px/1.5 system-ui,sans-serif; padding:24px }
+  .wrap { max-width:1280px; margin:auto }
+  header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px }
+  h1 { margin:0; font-size:1.3rem; color:#ff88b0 }
+  .meta { color:#cabcd4; font-size:13px }
+  a.btn { background:#231b2e; color:#f4eaf2; border:1px solid #b5456d; border-radius:6px; padding:6px 12px; text-decoration:none }
+  h2 { font-size:1rem; color:#f0c665; margin:20px 0 10px; border-bottom:1px solid #4d2c42; padding-bottom:4px }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px }
+  .card { background:#201829; border:1px solid #59354c; border-radius:8px; padding:12px; display:flex; flex-direction:column; gap:8px }
+  .stage { height:180px; background:#130e1a; border:1px solid #3c2638; border-radius:6px; display:flex; align-items:center; justify-content:center; overflow:hidden }
+  canvas { image-rendering:pixelated }
+  .info { display:flex; justify-content:space-between; gap:8px; font-size:12px }
+  .nm { color:#fbf3f8; font-weight:600 }
+  .sz { color:#e0b2d0; font-family:ui-monospace,monospace }
+</style>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>칼리오페의 명계 사신 황무지 (돌죽 소금의 황무지 / Desolation of Salt 대응) · 6.3 순정 1× 시트</h1>
+      <div class="meta" id="summary">로딩 중…</div>
+    </div>
+    <a class="btn" href="index.html">← 던전 미리보기로</a>
+  </header>
+  <div id="sections"></div>
+</div>
+<script src="desolation-forge.js?v=calli63v1"></script>
+<script>
+const SECTIONS = [
+  {
+    title: '1. 소금 서리 흑요석 명계 폐허벽 & 고딕 납골 철격자벽 (12종)',
+    items: [
+      ['wall_salt_ruin_0', '소금 폐허 흑요석 가로벽 A'], ['wall_salt_ruin_1', '소금 폐허 흑요석 가로벽 B'], ['wall_salt_ruin_2', '소금 폐허 흑요석 가로벽 C'],
+      ['wall_vert_0', '명계 폐허 파라펫 세로벽 A'], ['wall_vert_1', '명계 폐허 파라펫 세로벽 B'], ['wall_vert_2', '명계 폐허 파라펫 세로벽 C'],
+      ['wall_grate_face_0', '고딕 납골 철격자 가로벽 A'], ['wall_grate_face_1', '고딕 납골 철격자 가로벽 B'], ['wall_grate_face_2', '고딕 납골 철격자 가로벽 C'],
+      ['wall_grate_vert_0', '고딕 납골 철격자 세로벽 A'], ['wall_grate_vert_1', '고딕 납골 철격자 세로벽 B'], ['wall_grate_vert_2', '고딕 납골 철격자 세로벽 C'],
+    ],
+  },
+  {
+    title: '2. D-1 고딕 사신 양개문 & 소금의 황무지 포탈 입출구 게이트웨이 (4종)',
+    items: [
+      ['door_reaper_closed', '고딕 사신 쌍낫 양개문 (닫힘)'], ['door_reaper_open', '고딕 사신 쌍낫 양개문 (열림)'],
+      ['enter_desolation_holo', '칼리오페 명계 사신 황무지 입구 (enter_desolation)'], ['exit_desolation_holo', '칼리오페 명계 사신 황무지 귀환 아치 (exit_desolation)'],
+    ],
+  },
+  {
+    title: '3. 모리 칼리오페 · 공식 데스센세/데드비츠 & 돌죽 소금의 황무지(Desolation) 소품 (20종)',
+    items: [
+      ['dsl_scythe_throne_altar', '거대 교차 사신 낫 & 홀로 ▶ 영혼 제단 (Hero)'],
+      ['dsl_calli_reaper_statue', '공식 기본 사신 낫 모리 칼리오페 동상 (1:1 통일)'],
+      ['dsl_calli_gown_statue', '공식 진홍 와인 드레스 모리 칼리오페 동상 (1:1 통일)'],
+      ['dsl_deathsensei_statue', '공식 홀로카(hBP02-098) 데스센세(Death-sensei) 동상'],
+      ['dsl_deadbeat_skeleton', '데드비츠(Dead Beats) 힙합 해골 팬 마스코트'],
+      ['dsl_deadbeat_dj_booth', '명계 사신 DJ 턴테이블 & 해골 스피커 부스'],
+      ['dsl_petrified_tree', '돌죽 소금 석화 백골 나무 (petrified_tree)'],
+      ['dsl_salt_pillar_figure', '돌죽 인간형 소금 기둥 석상 (pillar of salt)'],
+      ['dsl_crumbled_column', '돌죽 부서진 소금 고딕 석주 (crumbled_column)'],
+      ['dsl_salt_mist_vent', '돌죽 소금 안개 구름 분출구 (cloud_type=salt)'],
+      ['dsl_petrified_rose_patch', '돌죽 석화 꽃 & 칼리오페 진홍 장미 군락'],
+      ['dsl_scythe_weapon_rack', '사신 무기고 (공식 칼리오페 낫 hBP02-088 & 할버드)'],
+      ['dsl_wine_chalice_table', '명계 레드와인·황금 성배·해골 촛대 연회상'],
+      ['dsl_reaper_coffin_chest', '금장 흑요석 미니 관짝 보물 상자'],
+      ['dsl_gargoyle_perch', '돌죽 소금 서리 날개 가고일 수호 석상'],
+      ['dsl_soul_lantern_post', '고딕 흑철 진홍 영혼 랜턴 가로등'],
+      ['dsl_bone_ribcage_ruin', '소금 사막 반매몰 백골 갈비뼈 유적 & 장미'],
+      ['dsl_obsidian_pew', '균열 흑요석·와인 벨벳 대성당 벤치'],
+      ['dsl_wall_skull_crest', '벽면 앤티크 골드 왕관 & 로즈핑크 홀로 ▶ 문장'],
+      ['dsl_wall_rose_sconce', '벽면 고딕 흑철 진홍 촛불 벽등'],
+    ],
+  },
+];
+
+window.DESOLATION_FORGE_READY.then(({ loaded, total }) => {
+  const root = document.getElementById('sections');
+  let shown = 0;
+  for (const sec of SECTIONS) {
+    const h2 = document.createElement('h2');
+    h2.textContent = sec.title;
+    root.appendChild(h2);
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+    for (const [key, label] of sec.items) {
+      const img = window.getDesolationForge(key);
+      const card = document.createElement('div');
+      card.className = 'card';
+      const stage = document.createElement('div');
+      stage.className = 'stage';
+      const cv = document.createElement('canvas');
+      let szTxt = 'MISSING';
+      if (img) {
+        shown++;
+        const sc = (img.naturalWidth > 68 || img.naturalHeight > 44) ? 2 : 3;
+        cv.width = img.naturalWidth * sc;
+        cv.height = img.naturalHeight * sc;
+        const c = cv.getContext('2d');
+        c.imageSmoothingEnabled = false;
+        c.drawImage(img, 0, 0, cv.width, cv.height);
+        szTxt = `${img.naturalWidth}×${img.naturalHeight} (${sc}×)`;
+      }
+      stage.appendChild(cv);
+      const info = document.createElement('div');
+      info.className = 'info';
+      info.innerHTML = `<span class="nm">${label}</span><span class="sz">${szTxt}</span>`;
+      card.append(stage, info);
+      grid.appendChild(card);
+    }
+    root.appendChild(grid);
+  }
+  document.getElementById('summary').textContent = `gpt-6.3-astra 순정 1× 로드 완료: ${loaded}/${total}종 (정수 2×/3× 확대 · 칼리오페의 명계 사신 황무지)`;
+  window.DESOLATION_SHEET_READY = true;
+  window.DESOLATION_SHEET_COUNT = shown;
+});
+</script>
+</html>
