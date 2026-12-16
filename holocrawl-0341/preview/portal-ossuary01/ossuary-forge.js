@@ -6,7 +6,7 @@
   const params = new URLSearchParams(location.search);
   const CODE_ONLY = params.get('art') === 'code';
   const BASE = 'assets/forge/';
-  const CACHE_BUST = 'v=raden63v2';
+  const CACHE_BUST = 'v=ossuary63sd1';
 
   const MANIFEST = [
     // 1. Seamless Raden emerald-jade & black-lacquer museum walls + display glass (12)

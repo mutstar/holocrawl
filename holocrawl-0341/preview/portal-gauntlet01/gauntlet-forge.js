@@ -6,7 +6,7 @@
   const params = new URLSearchParams(location.search);
   const CODE_ONLY = params.get('art') === 'code';
   const BASE = 'assets/forge/';
-  const CACHE_BUST = 'v=korone63v3';
+  const CACHE_BUST = 'v=gauntlet63sd1';
 
   const MANIFEST = [
     // 1. Seamless Colosseum Arena Walls & Transparent Scouting Cage Grates (12)

@@ -3,83 +3,126 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<title>호쇼 난파 해변 (돌죽 여울 / Shoals 대응) · 순정 1× 시트 (22종)</title>
+<title>호쇼 난파 해변 (돌죽 여울 / Shoals 대응) · 6.3 순정 1× 시트 (29종)</title>
 <style>
   *{box-sizing:border-box}
   body{margin:0;background:#0a1c2e;color:#eef2f6;font:14px/1.5 system-ui,sans-serif}
-  main{max-width:1200px;margin:auto;padding:20px}
-  header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+  main{max-width:1240px;margin:auto;padding:20px}
+  header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:18px}
   h1{margin:0;font-size:1.3rem;color:#f7e4b4}
+  h2{margin:0 0 12px;font-size:1.05rem;color:#f5d694;border-left:4px solid #c43640;padding-left:10px}
   a{color:#eef2f6;background:#14324c;border:1px solid #4880a4;border-radius:4px;padding:5px 10px;text-decoration:none}
+  .forge-sec{margin-bottom:22px;padding:14px;background:#0e253b;border:1px solid #2b5878;border-radius:8px}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
   .card{background:#122d46;border:1px solid #35678a;border-radius:6px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px}
-  .stage{width:100%;height:150px;background:#c2aa7e;border:1px solid #6b5b3e;border-radius:4px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .stage{width:100%;height:200px;background:#c2aa7e;border:1px solid #6b5b3e;border-radius:4px;display:flex;align-items:center;justify-content:center;overflow:hidden}
   .stage.water{background:#237492;border-color:#4fb2cc}
+  .stage.hull{background:#1c3144;border-color:#4b789a}
   .stage img{image-rendering:pixelated}
   .label{font-weight:600;color:#f5e4bc;text-align:center}
   .meta{font-size:12px;color:#9fc6de}
 </style>
 <main>
   <header>
-    <h1>호쇼 난파 해변 (돌죽 여울 / Shoals 대응) · Astra 순정 1× 22종 시트</h1>
+    <h1>호쇼 난파 해변 (돌죽 여울 / Shoals 대응) · Astra 6.3 순정 1× 29종 시트</h1>
     <a href="index.html">해변 미리보기로 돌아가기</a>
   </header>
-  <section class="grid" id="grid"></section>
+  <div id="sections"></div>
 </main>
 <script>
-const ITEMS = [
-  ['shoals_pirate_ship_bow', '호쇼호 난파 선수 (3칸)', false],
-  ['shoals_pirate_ship_stern', '호쇼호 난파 선미·선실 (3칸)', false],
-  ['shoals_lighthouse', '해안 등대 (2칸)', false],
-  ['shoals_rune_shrine', '파도의 룬 제단 (3층 목표)', false],
-  ['shoals_palm_tree', '열대 야자수 (2칸)', false],
-  ['shoals_pirate_hut', '해적 표류목 오두막 (2칸)', false],
-  ['shoals_cannon', '호쇼 함포 & 포탄 (수평 접지)', false],
-  ['shoals_treasure_chest', '열린 보물 상자', false],
-  ['shoals_anchor', '녹슨 대형 닻', false],
-  ['shoals_rum_barrels', '해적 럼주통 & 상자', false],
-  ['shoals_parasol', '썸머 해변 파라솔', false],
-  ['shoals_captain_flag', '센쵸 도쿠로군 깃발 (컴팩트)', false],
-  ['shoals_marine_helm', '센쵸 조타륜 & 해적 선장 모자', false],
-  ['shoals_dokuro_statue', '도쿠로군 마스코트 석상', false],
-  ['shoals_marine_easel', '센쵸 스케치 이젤 & 선장 코트', false],
-  ['shoals_dokuro_sandcastle', '도쿠로군 썸머 모래성 (2칸)', false],
-  ['shoals_coral_pink', '분홍 산호초 암초', true],
-  ['shoals_coral_teal', '청록 산호·불가사리 암초', true],
-  ['shoals_rowboat', '좌초된 노 젓는 보트 (2칸)', false],
-  ['shoals_buoy', '해상 항로 부표', true],
-  ['shoals_driftwood', '표류목 & 선체 파편', false],
-  ['shoals_lantern_post', '부두 선박 랜턴 기둥', false],
+const SECTIONS = [
+  {
+    title: '1. 호쇼 해적선 6.3 심리스 선체 벽 & 난간 (6종)',
+    items: [
+      ['wall_hull_0', '호쇼 해적선 선체 벽 #1 (32×26)', 'hull'],
+      ['wall_hull_1', '호쇼 해적선 선체 벽 #2 (32×26)', 'hull'],
+      ['wall_hull_2', '호쇼 해적선 선체 벽 #3 (32×26)', 'hull'],
+      ['wall_hull_vert_0', '호쇼 해적선 상부 난간 #1 (32×32)', 'hull'],
+      ['wall_hull_vert_1', '호쇼 해적선 상부 난간 #2 (32×32)', 'hull'],
+      ['wall_hull_vert_2', '호쇼 해적선 상부 난간 #3 (32×32)', 'hull'],
+    ],
+  },
+  {
+    title: '2. 공식 호쇼 마린 · 도쿠로군 동상 & 대형 랜드마크 (8종)',
+    items: [
+      ['shoals_marine_statue', '공식 호쇼 마린 선장 동상 (신규)', 'sand'],
+      ['shoals_dokuro_statue', '공식 도쿠로군 해적 흉상', 'sand'],
+      ['shoals_rune_shrine', '파도의 룬 제단 (3층 목표)', 'sand'],
+      ['shoals_pirate_ship_bow', '호쇼호 난파 선수 (3칸)', 'sand'],
+      ['shoals_pirate_ship_stern', '호쇼호 난파 선미·선실 (3칸)', 'sand'],
+      ['shoals_lighthouse', '해안 적백 등대 (2칸)', 'sand'],
+      ['shoals_palm_tree', '열대 코코넛 야자수 (2칸)', 'sand'],
+      ['shoals_pirate_hut', '해적 표류목 오두막 (2칸)', 'sand'],
+    ],
+  },
+  {
+    title: '3. 센쵸 해적단 캠프 & 모래 해변 소품 (9종)',
+    items: [
+      ['shoals_marine_helm', '센쵸 조타륜 & 해적 선장 모자', 'sand'],
+      ['shoals_marine_easel', '센쵸 스케치 이젤 & 선장 코트', 'sand'],
+      ['shoals_dokuro_sandcastle', '도쿠로군 썸머 모래성 (2칸)', 'sand'],
+      ['shoals_captain_flag', '센쵸 도쿠로군 해적 깃발', 'sand'],
+      ['shoals_cannon', '호쇼 함포 & 포탄', 'sand'],
+      ['shoals_treasure_chest', '열린 해적 보물 상자', 'sand'],
+      ['shoals_anchor', '녹슨 대형 철제 닻', 'sand'],
+      ['shoals_rum_barrels', '해적 럼주통 & 화물 상자', 'sand'],
+      ['shoals_parasol', '썸머 해변 파라솔 & 타월', 'sand'],
+    ],
+  },
+  {
+    title: '4. 산호초 암초대 · 해상 부표 · 부두 소품 (6종)',
+    items: [
+      ['shoals_coral_pink', '분홍 열대 산호초 암초', 'water'],
+      ['shoals_coral_teal', '청록 열대 산호·불가사리 암초', 'water'],
+      ['shoals_rowboat', '좌초된 목재 보트 (2칸)', 'sand'],
+      ['shoals_buoy', '해상 항로 종 부표', 'water'],
+      ['shoals_driftwood', '표류목 & 선체 파편', 'sand'],
+      ['shoals_lantern_post', '부두 선박 랜턴 기둥', 'sand'],
+    ],
+  },
 ];
-const grid = document.querySelector('#grid');
+
+const root = document.querySelector('#sections');
+const total = SECTIONS.reduce((acc, s) => acc + s.items.length, 0);
 let done = 0;
-for (const [name, title, onWater] of ITEMS) {
-  const card = document.createElement('article');
-  card.className = 'card';
-  const stage = document.createElement('div');
-  stage.className = 'stage' + (onWater ? ' water' : '');
-  const img = document.createElement('img');
-  img.alt = title;
-  img.src = `assets/forge/${name}.png?v=2`;
-  const label = document.createElement('div');
-  label.className = 'label';
-  label.textContent = title;
-  const meta = document.createElement('div');
-  meta.className = 'meta';
-  img.onload = () => {
-    const sc = Math.max(img.naturalWidth, img.naturalHeight) > 68 ? 2 : 3;
-    img.style.width = `${img.naturalWidth * sc}px`;
-    img.style.height = `${img.naturalHeight * sc}px`;
-    meta.textContent = `${name}.png · ${img.naturalWidth}×${img.naturalHeight}px (×${sc})`;
-    if (++done === ITEMS.length) window.SHOALS_SHEET_READY = true;
-  };
-  img.onerror = () => {
-    meta.textContent = `${name}.png 로드 실패`;
-    if (++done === ITEMS.length) window.SHOALS_SHEET_READY = true;
-  };
-  stage.appendChild(img);
-  card.append(stage, label, meta);
-  grid.appendChild(card);
+
+for (const sec of SECTIONS) {
+  const wrap = document.createElement('section');
+  wrap.className = 'forge-sec';
+  const h2 = document.createElement('h2');
+  h2.textContent = sec.title;
+  const grid = document.createElement('div');
+  grid.className = 'grid';
+  for (const [name, title, bgKind] of sec.items) {
+    const card = document.createElement('article');
+    card.className = 'card';
+    const stage = document.createElement('div');
+    stage.className = 'stage' + (bgKind === 'water' ? ' water' : bgKind === 'hull' ? ' hull' : '');
+    const img = document.createElement('img');
+    img.alt = title;
+    const label = document.createElement('div');
+    label.className = 'label';
+    label.textContent = title;
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    img.onload = () => {
+      const displaySc = bgKind === 'hull' ? 3 : Math.max(1, Math.min(3, Math.floor(194 / img.naturalHeight), Math.floor(210 / img.naturalWidth)));
+      img.style.width = `${img.naturalWidth * displaySc}px`;
+      img.style.height = `${img.naturalHeight * displaySc}px`;
+      meta.textContent = `${name}.png · ${img.naturalWidth}×${img.naturalHeight}px (×${displaySc})`;
+      if (++done === total) window.SHOALS_SHEET_READY = true;
+    };
+    img.onerror = () => {
+      meta.textContent = `${name}.png 로드 실패`;
+      if (++done === total) window.SHOALS_SHEET_READY = true;
+    };
+    img.src = `assets/forge/${name}.png?v=shoals63sd1`;
+    stage.appendChild(img);
+    card.append(stage, label, meta);
+    grid.appendChild(card);
+  }
+  wrap.append(h2, grid);
+  root.appendChild(wrap);
 }
 </script>
 </html>

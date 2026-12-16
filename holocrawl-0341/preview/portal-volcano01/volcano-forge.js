@@ -6,7 +6,7 @@
   const params = new URLSearchParams(location.search);
   const CODE_ONLY = params.get('art') === 'code';
   const BASE = 'assets/forge/';
-  const CACHE_BUST = 'v=kiara63v1';
+  const CACHE_BUST = 'v=volcano63sd1';
 
   const MANIFEST = [
     // 1. Seamless Volcanic Basalt Temple Walls & Forged Obsidian Iron-Grate Walls (12)

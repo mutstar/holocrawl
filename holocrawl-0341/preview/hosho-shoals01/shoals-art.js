@@ -1,6 +1,7 @@
 // Houshou Shipwreck Coast 16-bit Renderer (호쇼 난파 해변 1-3층 · DCSS 0.34.1 Shoals equivalent)
 // Uses shared HoloWater (lagoon theme), seamless 128x128 coastal sand, weathered boardwalk planks,
-// stratified coastal sea-stack rock cliffs, authentic DCSS Low(-18)/High(+25) Tide toggle, and 22 pure-1x Astra sprites.
+// stratified coastal sea-stack rock cliffs, Unified 4-Way 6.3 Ship Hull Wall Coping, PixelCore 2D coastal lighting,
+// authentic DCSS Low(-18)/High(+25) Tide toggle, and 29 pure-1x Astra 6.3 sprites.
 (() => {
   const view = document.querySelector('canvas');
   const layer = document.createElement('canvas');
@@ -224,70 +225,248 @@
       drawSandTile(x, y, false);
     }
 
-    // Organic craggy warm coastal limestone boulder silhouette (inset exposed corners 4-5px — ZERO square concrete!)
+    // Organic craggy sunlit coastal limestone sea-stack silhouette (true stepped chamfered corners — ZERO boxy concrete!)
     const lIn = rW ? 0 : 3;
     const rIn = rE ? 0 : 3;
     const tIn = rN ? 0 : 3;
     const bIn = rS ? 0 : 2;
+    const x0 = px + lIn;
+    const y0 = py + tIn;
     const cw = 32 - lIn - rIn;
     const ch = 32 - tIn - bIn;
 
-    // Dark outline & warm weathered coastal limestone body
-    box('#383129', px + lIn - (rW ? 0 : 1), py + tIn, cw + (rW ? 0 : 1) + (rE ? 0 : 1), ch);
-    box('#7d7260', px + lIn, py + tIn, cw, ch);
-    if (!rN && !rW) { box('rgba(0,0,0,0)', px, py, 1, 1); box('#5a5143', px + lIn, py + tIn, 2, 2); }
+    // Stepped 16-bit boulder clipping mask so exposed outer corners are genuinely rounded over sand/water!
+    paint.save();
+    paint.beginPath();
+    const cTL = (!rN && !rW) ? 4 : 0;
+    const cTR = (!rN && !rE) ? 4 : 0;
+    const cBR = (!rS && !rE) ? 4 : 0;
+    const cBL = (!rS && !rW) ? 4 : 0;
+    paint.moveTo(x0 + cTL, y0);
+    paint.lineTo(x0 + cw - cTR, y0);
+    if (cTR) { paint.lineTo(x0 + cw - cTR, y0 + 2); paint.lineTo(x0 + cw - 2, y0 + 2); paint.lineTo(x0 + cw - 2, y0 + cTR); paint.lineTo(x0 + cw, y0 + cTR); }
+    paint.lineTo(x0 + cw, y0 + ch - cBR);
+    if (cBR) { paint.lineTo(x0 + cw - 2, y0 + ch - cBR); paint.lineTo(x0 + cw - 2, y0 + ch - 2); paint.lineTo(x0 + cw - cBR, y0 + ch - 2); paint.lineTo(x0 + cw - cBR, y0 + ch); }
+    paint.lineTo(x0 + cBL, y0 + ch);
+    if (cBL) { paint.lineTo(x0 + cBL, y0 + ch - 2); paint.lineTo(x0 + 2, y0 + ch - 2); paint.lineTo(x0 + 2, y0 + ch - cBL); paint.lineTo(x0, y0 + ch - cBL); }
+    paint.lineTo(x0, y0 + cTL);
+    if (cTL) { paint.lineTo(x0 + 2, y0 + cTL); paint.lineTo(x0 + 2, y0 + 2); paint.lineTo(x0 + cTL, y0 + 2); }
+    paint.closePath();
+    paint.clip();
+
+    // Warm sunlit coastal sea-stack limestone body
+    box('#8f826a', x0, y0, cw, ch);
 
     if (rS) {
-      // Craggy upper rock plateau with sunlit coastal sandstone facets
-      box('#8c806c', px + lIn + 1, py + tIn + 1, cw - 2, ch - 2);
-      for (let i = 0; i < 4; i++) {
+      // Craggy sunlit upper limestone plateau with layered sandstone facets & organic crevices
+      box('#a09278', x0 + 1, y0 + 1, cw - 2, ch - 2);
+      for (let i = 0; i < 5; i++) {
         const bx = lIn + 2 + ((h >>> (i * 4)) % Math.max(4, cw - 11));
         const by = tIn + 2 + ((h >>> (i * 4 + 3)) % Math.max(4, ch - 9));
-        box(i % 2 === 0 ? '#a2957f' : '#6c6252', px + bx, py + by, 8, 5);
-        if (i % 2 === 0) box('#b6a992', px + bx + 1, py + by, 5, 1);
+        box(i % 2 === 0 ? '#b7a98d' : '#7b6f5a', px + bx, py + by, 9, 5);
+        if (i % 2 === 0) box('#cec1a4', px + bx + 1, py + by, 6, 1);
+      }
+      // Subtle moss tuft on sheltered limestone plateau
+      if ((h % 5) === 0) {
+        const mx = lIn + 4 + ((h >>> 6) % Math.max(4, cw - 12));
+        const my = tIn + 4 + ((h >>> 10) % Math.max(4, ch - 12));
+        box('#476b54', px + mx, py + my, 6, 3);
+        box('#69946e', px + mx + 1, py + my, 3, 1);
       }
       if (!rN) {
-        box('#b8ac95', px + lIn + 2, py + tIn, cw - 4, 2);
-        box('#9c907b', px + lIn + 1, py + tIn + 2, cw - 2, 2);
+        box('#362d24', x0, y0, cw, 1);
+        box('#d4c8ac', x0 + 1, y0 + 1, cw - 2, 2);
+        box('#b8aa8e', x0 + 1, y0 + 3, cw - 2, 2);
       }
-      if (!rW) box('#a89c86', px + lIn, py + tIn + 2, 2, ch - 4);
-      if (!rE) box('#544c3f', px + 32 - rIn - 2, py + tIn + 2, 2, ch - 4);
+      if (!rW) {
+        box('#362d24', x0, y0, 1, ch);
+        box('#c4b79b', x0 + 1, y0 + 1, 2, ch - 2);
+      }
+      if (!rE) {
+        box('#5e5343', x0 + cw - 3, y0 + 1, 2, ch - 2);
+        box('#362d24', x0 + cw - 1, y0, 1, ch);
+      }
+      if (!rN && !rW) { box('#362d24', x0 + 2, y0 + 1, 2, 1); box('#362d24', x0 + 1, y0 + 2, 1, 2); }
+      if (!rN && !rE) { box('#362d24', x0 + cw - 4, y0 + 1, 2, 1); box('#362d24', x0 + cw - 2, y0 + 2, 1, 2); }
+      paint.restore();
       return;
     }
 
-    // South-facing stratified coastal limestone sea-stack cliff face!
-    // Crown plateau
-    box('#9c907a', px + lIn + 1, py + tIn + 1, cw - 2, 10 - tIn);
-    box('#bab09a', px + lIn + 2, py + tIn + 1, cw - 4, 2);
-    // Craggy fractured middle strata (warm weathered limestone boulders)
-    box('#7e7360', px + lIn, py + 10, cw, 12);
-    box('#958974', px + lIn + 2, py + 11, Math.min(11, cw - 4), 4);
-    box('#8a7e6a', px + lIn + Math.floor(cw * 0.48), py + 12, Math.max(4, Math.floor(cw * 0.44)), 4);
-    box('#5b5244', px + lIn + 1, py + 16, cw - 2, 2);
-    box('#706554', px + lIn + 2, py + 18, Math.min(13, cw - 4), 4);
-    // Organic vertical fissure crack
+    // South-facing stratified sunlit coastal limestone sea-stack cliff face!
+    box('#afa186', x0, y0, cw, 11 - tIn);
+    if (!rN) {
+      box('#362d24', x0, y0, cw, 1);
+      box('#d6caae', x0 + 1, y0 + 1, cw - 2, 2);
+      box('#bfb296', x0 + 1, y0 + 3, cw - 2, 2);
+    } else {
+      box('#c2b598', x0 + 1, y0 + 1, cw - 2, 2);
+    }
+    // Fractured layered limestone cliff strata
+    box('#8c7f68', x0, py + 10, cw, 12);
+    box('#a89a7f', x0 + 2, py + 11, Math.min(12, cw - 4), 4);
+    box('#bfb295', x0 + 3, py + 11, Math.min(9, cw - 6), 1);
+    box('#9c8e74', x0 + Math.floor(cw * 0.46), py + 12, Math.max(4, Math.floor(cw * 0.44)), 4);
+    box('#615646', x0 + 1, py + 16, cw - 2, 2);
+    box('#7c705b', x0 + 2, py + 18, Math.min(14, cw - 4), 4);
+    box('#94876e', x0 + 3, py + 18, Math.min(10, cw - 6), 1);
+    // Vertical geological fissure crack
     const crackX = lIn + 5 + (h % Math.max(6, cw - 10));
-    box('#40382e', px + crackX, py + 10, 1, 16);
-    box('#a89b84', px + crackX + 1, py + 11, 1, 8);
+    box('#3d3429', px + crackX, py + 10, 1, 16);
+    box('#c0b396', px + crackX + 1, py + 11, 1, 8);
     // Damp tidal sea-moss & weathered rock foot along waterline or sand
     const waterSouth = effAt(x, y + 1) <= HoshoShoals.SHALLOW;
-    box(waterSouth ? '#3a5448' : '#584e40', px + lIn + 1, py + 22, cw - 2, 6);
-    box(waterSouth ? '#283d35' : '#40382e', px + lIn + 2, py + 28, cw - 4, 2);
+    box(waterSouth ? '#3a5c4e' : '#655948', x0, py + 22, cw, 6);
+    box(waterSouth ? '#274036' : '#4a4033', x0, py + 27, cw, 2);
+    box('#302820', x0, y0 + ch - 1, cw, 1);
     if (waterSouth) {
-      box('#567a64', px + lIn + 3, py + 23, Math.max(4, Math.floor(cw * 0.38)), 2);
-      box('rgba(196, 242, 246, 0.42)', px + lIn + 2, py + 29, cw - 4, 1);
+      box('#5a866d', x0 + 3, py + 23, Math.max(4, Math.floor(cw * 0.42)), 2);
+      box('rgba(202, 246, 250, 0.52)', x0 + 2, y0 + ch - 2, cw - 4, 1);
     }
-    if (!rW) box('#a89c86', px + lIn, py + tIn + 2, 2, 20 - tIn);
-    if (!rE) box('#4c4438', px + 32 - rIn - 2, py + tIn + 2, 2, 22 - tIn);
+    if (!rW) {
+      box('#362d24', x0, y0, 1, ch);
+      box('#c0b396', x0 + 1, y0 + 1, 2, 20 - tIn);
+    }
+    if (!rE) {
+      box('#554b3c', x0 + cw - 3, y0 + 1, 2, 22 - tIn);
+      box('#362d24', x0 + cw - 1, y0, 1, ch);
+    }
+    if (!rN && !rW) { box('#362d24', x0 + 2, y0 + 1, 2, 1); box('#362d24', x0 + 1, y0 + 2, 1, 2); }
+    if (!rN && !rE) { box('#362d24', x0 + cw - 4, y0 + 1, 2, 1); box('#362d24', x0 + cw - 2, y0 + 2, 1, 2); }
+    if (!rS && !rW) { box('#362d24', x0 + 1, y0 + ch - 4, 1, 2); box('#362d24', x0 + 2, y0 + ch - 2, 2, 1); }
+    if (!rS && !rE) { box('#362d24', x0 + cw - 2, y0 + ch - 4, 1, 2); box('#362d24', x0 + cw - 4, y0 + ch - 2, 2, 1); }
+    paint.restore();
   }
 
-  // 16-bit Houshou Pirate Galleon Broken Timber Hull Wall (3F Shoals:4 Shipwreck Enclosures!)
+  // Unified 4-Way 6.3 Shipwreck Hull Coping Cache (sliced directly from wall_hull_vert_0..2!)
+  const HULL_WALL_TOP = 6;
+  const HULL_WALL_H = 26;
+  let hullWallPartsCache = null;
+
+  function getHullWallParts() {
+    if (!shoalsForgeActive()) return null;
+    if (hullWallPartsCache) return hullWallPartsCache;
+    const wvs = [0, 1, 2].map(i => getShoalsForge(`wall_hull_vert_${i}`));
+    if (!wvs[0]) return null;
+    const edgeL = [], edgeR = [], edgeT = [], edgeB = [], deck = [];
+    for (let i = 0; i < 3; i++) {
+      const src = wvs[i] || wvs[0];
+      const cL = document.createElement('canvas'); cL.width = 4; cL.height = 32;
+      cL.getContext('2d').drawImage(src, 0, 0, 4, 32, 0, 0, 4, 32);
+      edgeL.push(cL);
+
+      const cR = document.createElement('canvas'); cR.width = 4; cR.height = 32;
+      cR.getContext('2d').drawImage(src, 28, 0, 4, 32, 0, 0, 4, 32);
+      edgeR.push(cR);
+
+      const cT = document.createElement('canvas'); cT.width = 32; cT.height = 4;
+      const ct = cT.getContext('2d'); ct.imageSmoothingEnabled = false;
+      ct.translate(32, 0); ct.rotate(Math.PI / 2); ct.drawImage(cL, 0, 0);
+      edgeT.push(cT);
+
+      const cB = document.createElement('canvas'); cB.width = 32; cB.height = 4;
+      const cb = cB.getContext('2d'); cb.imageSmoothingEnabled = false;
+      cb.translate(32, 0); cb.rotate(Math.PI / 2); cb.drawImage(cR, 0, 0);
+      edgeB.push(cB);
+    }
+    for (let k = 0; k < 6; k++) {
+      const srcA = wvs[k % 3] || wvs[0];
+      const srcB = wvs[(k + 1) % 3] || wvs[0];
+      const dc = document.createElement('canvas'); dc.width = 32; dc.height = 32;
+      const dctx = dc.getContext('2d'); dctx.imageSmoothingEnabled = false;
+      const flipH = (k & 1) ? -1 : 1;
+      const flipV = (k & 2) ? -1 : 1;
+      dctx.save();
+      dctx.translate(flipH < 0 ? 32 : 0, flipV < 0 ? 32 : 0);
+      dctx.scale(flipH, flipV);
+      const shiftY = (k * 11) % 32;
+      dctx.drawImage(srcA, 6, 0, 20, 32, 0, shiftY, 20, 32);
+      dctx.drawImage(srcA, 6, 0, 20, 32, 0, shiftY - 32, 20, 32);
+      dctx.drawImage(srcB, 10, 0, 12, 32, 20, (shiftY + 13) % 32, 12, 32);
+      dctx.drawImage(srcB, 10, 0, 12, 32, 20, ((shiftY + 13) % 32) - 32, 12, 32);
+      dctx.restore();
+      deck.push(dc);
+    }
+    hullWallPartsCache = { edgeL, edgeR, edgeT, edgeB, deck };
+    return hullWallPartsCache;
+  }
+
+  function drawHullCornerCap(cx, cy, isOuterTL, isOuterTR, isOuterBL, isOuterBR) {
+    box('#1a1214', cx, cy, 4, 4);
+    box('#b88438', cx + 1, cy + 1, 2, 2);
+    box('#f5d684',
+      cx + (isOuterTR || isOuterBR ? 2 : 1),
+      cy + (isOuterBL || isOuterBR ? 2 : 1),
+      1, 1);
+  }
+
+  // 16-bit Houshou Pirate Galleon Broken Timber Hull Wall (6.3 seamless hull + Unified 4-Way Gunwale Coping!)
   function drawHullTile(x, y) {
     const px = x * tile, py = y * tile;
-    const hN = effAt(x, y - 1) === HoshoShoals.HULL;
-    const hS = effAt(x, y + 1) === HoshoShoals.HULL;
-    const hW = effAt(x - 1, y) === HoshoShoals.HULL;
-    const hE = effAt(x + 1, y) === HoshoShoals.HULL;
+    const isHull = (nx, ny) => effAt(nx, ny) === HoshoShoals.HULL;
+    const hN = isHull(x, y - 1);
+    const hS = isHull(x, y + 1);
+    const hW = isHull(x - 1, y);
+    const hE = isHull(x + 1, y);
+
+    const wp = getHullWallParts();
+    if (wp) {
+      const vidx = ((y % 3) + 3) % 3;
+      const hidx = ((x % 3) + 3) % 3;
+      const didx = hash2(x, y, 919) % 6;
+
+      if (hS) {
+        // Upper / vertical ship gunwale rail cap with 4-way crimson-gold rails & brass corner cleats
+        paint.drawImage(wp.deck[didx], px, py);
+        if (!hN) paint.drawImage(wp.edgeT[hidx], px, py);
+        if (!hW) paint.drawImage(wp.edgeL[vidx], px, py);
+        if (!hE) paint.drawImage(wp.edgeR[vidx], px + 28, py);
+        if (!hN && !hW) drawHullCornerCap(px, py, true, false, false, false);
+        if (!hN && !hE) drawHullCornerCap(px + 28, py, false, true, false, false);
+        if (hN && hW && !isHull(x - 1, y - 1)) drawHullCornerCap(px, py, false, false, false, true);
+        if (hN && hE && !isHull(x + 1, y - 1)) drawHullCornerCap(px + 28, py, false, false, true, false);
+        if (hS && hW && !isHull(x - 1, y + 1)) drawHullCornerCap(px, py + 28, false, true, false, false);
+        if (hS && hE && !isHull(x + 1, y + 1)) drawHullCornerCap(px + 28, py + 28, true, false, false, false);
+        return;
+      }
+
+      // South-facing Houshou pirate ship hull wall: 6px gunwale roof + 26px seamless 6.3 porthole hull!
+      paint.drawImage(wp.deck[didx], 0, 0, 32, HULL_WALL_TOP, px, py, 32, HULL_WALL_TOP);
+      if (!hN) paint.drawImage(wp.edgeT[hidx], px, py);
+      if (!hW) paint.drawImage(wp.edgeL[vidx], 0, 0, 4, HULL_WALL_TOP, px, py, 4, HULL_WALL_TOP);
+      if (!hE) paint.drawImage(wp.edgeR[vidx], 0, 0, 4, HULL_WALL_TOP, px + 28, py, 4, HULL_WALL_TOP);
+      if (!hN && !hW) drawHullCornerCap(px, py, true, false, false, false);
+      if (!hN && !hE) drawHullCornerCap(px + 28, py, false, true, false, false);
+      if (hN && hW && !isHull(x - 1, y - 1)) drawHullCornerCap(px, py, false, false, false, true);
+      if (hN && hE && !isHull(x + 1, y - 1)) drawHullCornerCap(px + 28, py, false, false, true, false);
+
+      const faceImg = getShoalsForge(`wall_hull_${hidx}`) || getShoalsForge('wall_hull_0');
+      if (faceImg) {
+        paint.drawImage(faceImg, px, py + HULL_WALL_TOP);
+      } else {
+        box('#5b3826', px, py + HULL_WALL_TOP, 32, HULL_WALL_H);
+      }
+
+      // Breached doorway splintered timber edge accents (or crisp 1px hull end outline)
+      if (!hW && effAt(x - 1, y) === HoshoShoals.DECK) {
+        box('#c49464', px, py + 7, 2, 5);
+        box('#24150e', px, py + 12, 2, 3);
+        box('#8c5c3a', px, py + 15, 2, 5);
+        box('#24150e', px, py + 20, 2, 3);
+        box('#c49464', px, py + 23, 2, 5);
+      } else if (!hW) {
+        box('#1a1214', px, py + HULL_WALL_TOP, 1, HULL_WALL_H);
+      }
+      if (!hE && effAt(x + 1, y) === HoshoShoals.DECK) {
+        box('#c49464', px + 30, py + 8, 2, 5);
+        box('#24150e', px + 30, py + 13, 2, 3);
+        box('#8c5c3a', px + 30, py + 16, 2, 5);
+        box('#24150e', px + 30, py + 21, 2, 3);
+        box('#c49464', px + 30, py + 24, 2, 5);
+      } else if (!hE) {
+        box('#1a1214', px + 31, py + HULL_WALL_TOP, 1, HULL_WALL_H);
+      }
+      return;
+    }
 
     if (hS) {
       // Upper gunwale timber rail cap (dark seasoned oak + crimson & gold side bevels)
@@ -384,30 +563,31 @@
     }
   }
 
-  // Exact pixel-measured foot contact segments from cast_shoals_forge.py (22 sprites!)
+  // Exact pixel-measured foot contact segments from install_all29.py (23 Pure-1x Astra 6.3 props!)
   const FORGE_SPECS = {
-    pirate_ship_bow:   { key: 'shoals_pirate_ship_bow',   foot: [[8, 64]], by: 56, spanW: 3 },
-    pirate_ship_stern: { key: 'shoals_pirate_ship_stern', foot: [[16, 62]], by: 58, spanW: 3, glow: 'rgba(255, 206, 118, 0.26)', glowY: -40, glowR: 44 },
-    lighthouse:        { key: 'shoals_lighthouse',        foot: [[1, 34]], by: 30, spanW: 2, glow: 'rgba(255, 224, 132, 0.36)', glowY: -64, glowR: 48 },
-    rune_shrine:       { key: 'shoals_rune_shrine',       foot: [[2, 63]], by: 30, spanW: 1, runeAura: true },
-    palm_tree:         { key: 'shoals_palm_tree',         foot: [[18, 34]], by: 30, spanW: 2 },
-    pirate_hut:        { key: 'shoals_pirate_hut',        foot: [[5, 52]], by: 54, spanW: 2, glow: 'rgba(255, 198, 108, 0.24)', glowY: -18, glowR: 26 },
-    cannon:            { key: 'shoals_cannon',            foot: [[5, 12], [27, 34], [38, 47]], by: 30, spanW: 1 },
-    treasure_chest:    { key: 'shoals_treasure_chest',    foot: [[1, 37]], by: 30, spanW: 1, glow: 'rgba(255, 218, 116, 0.22)', glowY: -16, glowR: 24 },
-    anchor:            { key: 'shoals_anchor',            foot: [[12, 31]], by: 30, spanW: 1 },
-    rum_barrels:       { key: 'shoals_rum_barrels',       foot: [[3, 36]], by: 30, spanW: 1 },
-    parasol:           { key: 'shoals_parasol',           foot: [[17, 32]], by: 30, spanW: 1 },
-    captain_flag:      { key: 'shoals_captain_flag',      foot: [[0, 11]], by: 30, spanW: 1 },
-    marine_helm:       { key: 'shoals_marine_helm',       foot: [[5, 29]], by: 30, spanW: 1 },
-    dokuro_statue:     { key: 'shoals_dokuro_statue',     foot: [[0, 33]], by: 30, spanW: 1 },
-    marine_easel:      { key: 'shoals_marine_easel',      foot: [[0, 5], [13, 17], [23, 50]], by: 30, spanW: 1 },
-    dokuro_sandcastle: { key: 'shoals_dokuro_sandcastle', foot: [[0, 58]], by: 30, spanW: 2 },
-    coral_pink:        { key: 'shoals_coral_pink',        foot: [[6, 27]], by: 29, spanW: 1, waterRipple: true },
-    coral_teal:        { key: 'shoals_coral_teal',        foot: [[2, 28]], by: 29, spanW: 1, waterRipple: true },
-    rowboat:           { key: 'shoals_rowboat',           foot: [[8, 42]], by: 30, spanW: 2 },
-    buoy:              { key: 'shoals_buoy',              foot: [[5, 28]], by: 30, spanW: 1, waterRipple: true, glow: 'rgba(255, 210, 120, 0.28)', glowY: -50, glowR: 26 },
-    driftwood:         { key: 'shoals_driftwood',         foot: [[4, 38]], by: 30, spanW: 1 },
-    lantern_post:      { key: 'shoals_lantern_post',      foot: [[2, 21]], by: 30, spanW: 1, glow: 'rgba(255, 212, 122, 0.34)', glowY: -24, glowR: 28 },
+    marine_statue:     { key: 'shoals_marine_statue',     foot: [[3, 29]], by: 30, spanW: 1, glow: 'rgba(255, 214, 134, 0.24)', glowY: -26, glowR: 28 },
+    pirate_ship_bow:   { key: 'shoals_pirate_ship_bow',   foot: [[0, 88]], by: 56, spanW: 3 },
+    pirate_ship_stern: { key: 'shoals_pirate_ship_stern', foot: [[3, 102]], by: 58, spanW: 3, glow: 'rgba(255, 206, 118, 0.28)', glowY: -42, glowR: 46 },
+    lighthouse:        { key: 'shoals_lighthouse',        foot: [[0, 37]], by: 30, spanW: 2, glow: 'rgba(255, 224, 132, 0.36)', glowY: -68, glowR: 50 },
+    rune_shrine:       { key: 'shoals_rune_shrine',       foot: [[0, 81]], by: 30, spanW: 1, runeAura: true },
+    palm_tree:         { key: 'shoals_palm_tree',         foot: [[18, 31]], by: 30, spanW: 2 },
+    pirate_hut:        { key: 'shoals_pirate_hut',        foot: [[4, 68]], by: 56, spanW: 2, glow: 'rgba(255, 198, 108, 0.24)', glowY: -20, glowR: 28 },
+    cannon:            { key: 'shoals_cannon',            foot: [[2, 11], [24, 48]], by: 30, spanW: 1 },
+    treasure_chest:    { key: 'shoals_treasure_chest',    foot: [[1, 38]], by: 30, spanW: 1, glow: 'rgba(255, 218, 116, 0.22)', glowY: -16, glowR: 24 },
+    anchor:            { key: 'shoals_anchor',            foot: [[14, 39]], by: 30, spanW: 1 },
+    rum_barrels:       { key: 'shoals_rum_barrels',       foot: [[3, 41]], by: 30, spanW: 1 },
+    parasol:           { key: 'shoals_parasol',           foot: [[13, 37]], by: 30, spanW: 1 },
+    captain_flag:      { key: 'shoals_captain_flag',      foot: [[0, 12]], by: 30, spanW: 1 },
+    marine_helm:       { key: 'shoals_marine_helm',       foot: [[4, 38]], by: 30, spanW: 1 },
+    dokuro_statue:     { key: 'shoals_dokuro_statue',     foot: [[0, 26]], by: 30, spanW: 1 },
+    marine_easel:      { key: 'shoals_marine_easel',      foot: [[1, 6], [14, 18], [26, 30], [36, 57]], by: 30, spanW: 1 },
+    dokuro_sandcastle: { key: 'shoals_dokuro_sandcastle', foot: [[0, 67]], by: 30, spanW: 2 },
+    coral_pink:        { key: 'shoals_coral_pink',        foot: [[0, 42]], by: 29, spanW: 1, waterRipple: true },
+    coral_teal:        { key: 'shoals_coral_teal',        foot: [[0, 41]], by: 29, spanW: 1, waterRipple: true },
+    rowboat:           { key: 'shoals_rowboat',           foot: [[9, 55]], by: 30, spanW: 2 },
+    buoy:              { key: 'shoals_buoy',              foot: [[1, 34]], by: 30, spanW: 1, waterRipple: true, glow: 'rgba(255, 210, 120, 0.28)', glowY: -50, glowR: 26 },
+    driftwood:         { key: 'shoals_driftwood',         foot: [[0, 51]], by: 30, spanW: 1 },
+    lantern_post:      { key: 'shoals_lantern_post',      foot: [[1, 17]], by: 30, spanW: 1, glow: 'rgba(255, 212, 122, 0.34)', glowY: -26, glowR: 28 },
   };
 
   function drawCodeFallbackProp(p) {
@@ -460,6 +640,12 @@
       box('#b82830', x + 30, y - 4, 8, 6);
       return;
     }
+    if (p.kind === 'marine_statue') {
+      box('#8e202c', x + 8, y - 28, 16, 52);
+      box('#201c24', x + 4, y - 38, 24, 12);
+      box('#e8bc58', x + 6, y + 18, 20, 10);
+      return;
+    }
     if (p.kind === 'marine_helm' || p.kind === 'dokuro_statue' || p.kind === 'marine_easel') {
       box('#7a242c', x + 6, y + 6, 20, 22);
       box('#e2b85c', x + 10, y + 4, 12, 8);
@@ -474,7 +660,7 @@
     box('#d6b05c', x + 8, y + 10, Math.min(sw - 16, 16), 4);
   }
 
-  function drawProp(p) {
+  function drawProp(p, useComputedLight = false) {
     if (!shoalsForgeActive()) {
       drawCodeFallbackProp(p);
       return;
@@ -501,28 +687,28 @@
       paint.strokeStyle = 'rgba(202, 246, 250, 0.42)';
       paint.lineWidth = 1;
       paint.beginPath();
-      paint.ellipse(cx, by - 1, Math.round(im.naturalWidth * 0.48), 5, 0, 0, Math.PI * 2);
+      paint.ellipse(cx, by - 1, Math.round(im.naturalWidth * 0.46), 5, 0, 0, Math.PI * 2);
       paint.stroke();
       paint.restore();
     }
 
-    // 3F Wave Rune Shrine (파도의 룬) celestial aqua-cyan + warm gold tidal aura!
+    // 3F Wave Rune Shrine (파도의 룬) celestial aqua-cyan + warm gold tidal aura behind sprite
     if (spec.runeAura) {
       if (typeof HoloPixelLight !== 'undefined') {
-        HoloPixelLight.drawGlow(paint, cx, by - 38, 72, 72, [
-          'rgba(176, 252, 255, 0.56)',
-          'rgba(72, 212, 232, 0.30)',
-          'rgba(246, 198, 108, 0.14)',
+        HoloPixelLight.drawGlow(paint, cx, by - 40, 74, 74, [
+          'rgba(176, 252, 255, 0.50)',
+          'rgba(72, 212, 232, 0.26)',
+          'rgba(246, 198, 108, 0.12)',
         ]);
       } else {
-        const aura = paint.createRadialGradient(cx, by - 42, 4, cx, by - 38, 72);
-        aura.addColorStop(0, 'rgba(176, 252, 255, 0.56)');
-        aura.addColorStop(0.35, 'rgba(72, 212, 232, 0.30)');
-        aura.addColorStop(0.70, 'rgba(246, 198, 108, 0.14)');
+        const aura = paint.createRadialGradient(cx, by - 42, 4, cx, by - 40, 74);
+        aura.addColorStop(0, 'rgba(176, 252, 255, 0.50)');
+        aura.addColorStop(0.35, 'rgba(72, 212, 232, 0.26)');
+        aura.addColorStop(0.70, 'rgba(246, 198, 108, 0.12)');
         aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
         paint.fillStyle = aura;
         paint.beginPath();
-        paint.arc(cx, by - 38, 72, 0, Math.PI * 2);
+        paint.arc(cx, by - 40, 74, 0, Math.PI * 2);
         paint.fill();
       }
     }
@@ -535,8 +721,8 @@
     // Draw pure-1x sprite!
     drawShoalsForgeGrounded(paint, spec.key, cx, by);
 
-    // Warm lantern / lighthouse beacon glow overlay
-    if (spec.glow) {
+    // Legacy per-prop glow fallback when PixelCore 2D computed light map is unavailable
+    if (spec.glow && !useComputedLight) {
       const gy = by + (spec.glowY || -24);
       const gr = spec.glowR || 26;
       if (typeof HoloPixelLight !== 'undefined') {
@@ -558,7 +744,7 @@
     layer.height = map.h * tile;
     paint.imageSmoothingEnabled = false;
 
-    // 1. Render base terrain (HoloWater lagoon deep/shallow + matte/intertidal sand + weathered deck + cliffs + hulls)
+    // 1. Render base terrain (HoloWater lagoon deep/shallow + matte/intertidal sand + weathered deck + cliffs + 6.3 hulls)
     for (let y = 0; y < map.h; y++) {
       for (let x = 0; x < map.w; x++) {
         const idx = y * map.w + x;
@@ -599,13 +785,110 @@
       paint.drawImage(stairs[1], map.exit.x * tile, map.exit.y * tile);
     }
 
-    // 3. Y-sorted pure-1x landmarks & coastal props
+    // 3. Y-sorted pure-1x 6.3 landmarks & coastal props
+    const useComputedLight = typeof HoloPixelLight !== 'undefined'
+      && typeof HoloPixelLight.applyComputedLightMap === 'function';
     const sorted = map.props.slice().sort((a, b) => {
       const ay = a.y + (a.kind === 'pirate_ship_bow' || a.kind === 'pirate_ship_stern' || a.kind === 'pirate_hut' ? 1 : 0);
       const by = b.y + (b.kind === 'pirate_ship_bow' || b.kind === 'pirate_ship_stern' || b.kind === 'pirate_hut' ? 1 : 0);
       return ay - by || a.x - b.x;
     });
-    for (const p of sorted) drawProp(p);
+    for (const p of sorted) drawProp(p, useComputedLight);
+
+    // 4. PixelCore 2D Computed Coastal Light Map (bright tropical daylight / golden-hour Shoals lighting!)
+    if (useComputedLight) {
+      const w = map.w, h = map.h;
+      const tileMask = new Uint8Array(w * h);
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const eff = effAt(x, y);
+          const isWall = eff === HoshoShoals.HULL || eff === HoshoShoals.ROCK;
+          if (!isWall) {
+            tileMask[y * w + x] = 2;
+          } else {
+            const sEff = effAt(x, y + 1);
+            const sWall = sEff === HoshoShoals.HULL || sEff === HoshoShoals.ROCK;
+            tileMask[y * w + x] = sWall ? 0 : 1;
+          }
+        }
+      }
+
+      const points = [];
+      const additiveGlows = [];
+
+      // Subtle warm coastal daylight accent on stairs
+      points.push({
+        x: (map.upstairs.x + 0.5) * tile,
+        y: (map.upstairs.y + 0.5) * tile,
+        rx: 76, ry: 64, color: [248, 224, 168], intensity: 0.28, soft: true,
+      });
+      if (level < 3) {
+        points.push({
+          x: (map.exit.x + 0.5) * tile,
+          y: (map.exit.y + 0.5) * tile,
+          rx: 82, ry: 68, color: [248, 212, 140], intensity: 0.32, soft: true,
+        });
+      }
+
+      for (const p of sorted) {
+        const spec = FORGE_SPECS[p.kind];
+        const spanW = p.spanW || (spec && spec.spanW) || 1;
+        const cx = p.x * tile + (spanW * tile) / 2;
+        const by = p.y * tile + (spec ? spec.by : 30);
+
+        if (p.kind === 'rune_shrine') {
+          points.push({ x: cx, y: by - 22, rx: 160, ry: 136, color: [88, 236, 248], intensity: 0.72, soft: true });
+          points.push({ x: cx, y: by - 14, rx: 108, ry: 90, color: [252, 210, 126], intensity: 0.44, soft: true });
+          additiveGlows.push([cx, by - 44, 38, 34, ['rgba(196,254,255,0.34)', 'rgba(84,226,242,0.16)', 'rgba(250,206,118,0.08)']]);
+        } else if (p.kind === 'marine_statue') {
+          points.push({ x: cx, y: by - 18, rx: 80, ry: 68, color: [255, 216, 144], intensity: 0.40, soft: true });
+        } else if (p.kind === 'lighthouse') {
+          points.push({ x: cx, y: by - 56, rx: 142, ry: 118, color: [255, 224, 140], intensity: 0.58, soft: true });
+          additiveGlows.push([cx, by - 68, 34, 30, ['rgba(255,238,168,0.34)', 'rgba(255,204,108,0.14)']]);
+        } else if (p.kind === 'pirate_ship_stern') {
+          points.push({ x: cx, y: by - 36, rx: 116, ry: 94, color: [255, 202, 114], intensity: 0.48, soft: true });
+          additiveGlows.push([cx - 6, by - 44, 32, 22, ['rgba(255,216,128,0.26)', 'rgba(255,180,90,0.10)']]);
+        } else if (p.kind === 'pirate_hut') {
+          points.push({ x: cx + 8, y: by - 18, rx: 78, ry: 64, color: [255, 198, 110], intensity: 0.36, soft: true });
+          additiveGlows.push([cx + 12, by - 20, 18, 16, ['rgba(255,212,126,0.24)', 'rgba(255,176,88,0.08)']]);
+        } else if (p.kind === 'lantern_post') {
+          points.push({ x: cx + 4, y: by - 24, rx: 86, ry: 72, color: [255, 212, 122], intensity: 0.46, soft: true });
+          additiveGlows.push([cx + 5, by - 26, 20, 18, ['rgba(255,226,142,0.30)', 'rgba(255,190,98,0.10)']]);
+        } else if (p.kind === 'buoy') {
+          points.push({ x: cx, y: by - 48, rx: 84, ry: 70, color: [255, 212, 124], intensity: 0.44, soft: true });
+          additiveGlows.push([cx, by - 50, 18, 16, ['rgba(255,228,144,0.30)', 'rgba(255,186,96,0.10)']]);
+        } else if (p.kind === 'treasure_chest') {
+          points.push({ x: cx, y: by - 14, rx: 58, ry: 48, color: [255, 218, 120], intensity: 0.28, soft: true });
+        }
+      }
+
+      const ambient = level === 1
+        ? [0.89, 0.91, 0.94]
+        : level === 2
+          ? [0.86, 0.89, 0.94]
+          : [0.81, 0.85, 0.92];
+
+      HoloPixelLight.applyComputedLightMap(paint, {
+        bounds: { x: 0, y: 0, w: w * tile, h: h * tile },
+        ambient,
+        tileMask,
+        tileCols: w,
+        tileRows: h,
+        tileSize: tile,
+        wallLightGain: 0.72,
+        bayerSteps: 5,
+        landBloom: 0.14,
+        maxAdd: 0.85,
+        points,
+      });
+
+      for (const [gx, gy, grx, gry, stops] of additiveGlows) {
+        HoloPixelLight.drawGlow(paint, gx, gy, grx, gry, stops, { blend: 'lighter' });
+      }
+    }
+
+    window.SHOALS_FULL_CANVAS = layer;
+    window.SHOALS_CURRENT_MAP = map;
   }
 
   function show(point) {
@@ -647,7 +930,7 @@
     const forgeCnt = Object.keys(window.SHOALS_FORGE_LOADED_MAP || {}).length;
     const modeTag = window.SHOALS_FORGE_ENABLED === false
       ? '코드 폴백'
-      : `Astra 순정 1× ${forgeCnt}/${(window.SHOALS_FORGE_NAMES || []).length}종`;
+      : `Astra 6.3 순정 1× ${forgeCnt}/${(window.SHOALS_FORGE_NAMES || []).length}종`;
     const sub = [
       '1층 난파 해변 & 목재 부두 (Shoals:1–2)',
       '2층 산호초 암초대 & 등대 (Shoals:3)',

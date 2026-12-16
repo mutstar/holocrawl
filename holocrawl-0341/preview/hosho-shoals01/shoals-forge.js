@@ -5,6 +5,13 @@
   const enabled = params.get('art') !== 'code';
 
   const NAMES = [
+    'wall_hull_0',
+    'wall_hull_1',
+    'wall_hull_2',
+    'wall_hull_vert_0',
+    'wall_hull_vert_1',
+    'wall_hull_vert_2',
+    'shoals_marine_statue',
     'shoals_pirate_ship_bow',
     'shoals_pirate_ship_stern',
     'shoals_lighthouse',
@@ -45,7 +52,7 @@
               resolve();
             };
             img.onerror = () => resolve();
-            img.src = `${baseUrl}assets/forge/${name}.png?v=2`;
+            img.src = `${baseUrl}assets/forge/${name}.png?v=shoals63sd1`;
           })
       )
     ).then(() => loaded);

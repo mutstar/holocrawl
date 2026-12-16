@@ -6,7 +6,7 @@
   const params = new URLSearchParams(location.search);
   const CODE_ONLY = params.get('art') === 'code';
   const BASE = 'assets/forge/';
-  const CACHE_BUST = 'v=sopia63v3';
+  const CACHE_BUST = 'v=sopia63sd1';
 
   const MANIFEST = [
     // 1. Seamless Cosmic Observatory Walls & Translucent Star-Crystal Glass Walls (12)

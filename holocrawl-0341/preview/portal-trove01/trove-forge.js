@@ -6,7 +6,7 @@
   const params = new URLSearchParams(location.search);
   const CODE_ONLY = params.get('art') === 'code';
   const BASE = 'assets/forge/';
-  const CACHE_BUST = 'v=yagoo63v1';
+  const CACHE_BUST = 'v=trove63sd1';
 
   const MANIFEST = [
     // 1. Seamless Armored Bank-Vault Steel Walls & Bulletproof Security Glass Walls (12)

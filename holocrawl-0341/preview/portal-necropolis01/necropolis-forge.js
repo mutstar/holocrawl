@@ -6,7 +6,7 @@
   const params = new URLSearchParams(location.search);
   const CODE_ONLY = params.get('art') === 'code';
   const BASE = 'assets/forge/';
-  const CACHE_BUST = 'v=shiori63v1';
+  const CACHE_BUST = 'v=necro63sd1';
 
   const MANIFEST = [
     // 1. Seamless Monochrome Gothic Library Bookshelf Walls & Leaded Viewing Glass (12)

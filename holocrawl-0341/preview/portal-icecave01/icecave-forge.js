@@ -6,7 +6,7 @@
   const params = new URLSearchParams(location.search);
   const CODE_ONLY = params.get('art') === 'code';
   const BASE = 'assets/forge/';
-  const CACHE_BUST = 'v=lamy63v3';
+  const CACHE_BUST = 'v=icecave63sd1';
 
   const MANIFEST = [
     // 1. Seamless Glacial Ice Block Walls & Translucent Crystal Observation Walls (12)

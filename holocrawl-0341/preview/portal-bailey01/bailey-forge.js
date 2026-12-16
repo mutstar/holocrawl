@@ -6,7 +6,7 @@
   const params = new URLSearchParams(location.search);
   const CODE_ONLY = params.get('art') === 'code';
   const BASE = 'assets/forge/';
-  const CACHE_BUST = 'v=bailey63v1';
+  const CACHE_BUST = 'v=bailey63sd1';
 
   const MANIFEST = [
     // 1. Seamless Silver-Knight Castle Walls & DCSS Iron Grates (12)

@@ -1195,10 +1195,10 @@ const HoshoShoals = (() => {
           cells[ty * W + (tx - 1)] !== HULL &&
           cells[ty * W + (tx + 1)] !== HULL;
         if (isRune) {
-          // Ceremonial Wave Rune Shrine centerpiece with wide breathing room + 4 symmetrical Senchou guards
+          // Ceremonial Wave Rune Shrine centerpiece flanked by official Captain Marine & Dokuro-kun statues + cannons
           props.push({ x: cx, y: cy, kind: 'rune_shrine', spanW: 1 });
           for (const [dx, dy, kind] of [
-            [-3, 0, 'dokuro_statue'], [3, 0, 'marine_helm'],
+            [-3, 0, 'marine_statue'], [3, 0, 'dokuro_statue'],
             [-3, 2, 'cannon'], [3, 2, 'cannon'],
           ]) {
             if (cells[(cy + dy) * W + (cx + dx)] === DECK) {
@@ -1236,12 +1236,12 @@ const HoshoShoals = (() => {
     // 7a-2. Furnish 1F-2F Breached Half-Hull Shipwreck Ruins (clean 2-prop layout with open deck space!)
     if (level < 3) {
       const ruinSets = [
+        [[0, 1, 'marine_statue'], [-2, 1, 'treasure_chest']],
         [[-1, 0, 'marine_helm'], [2, 1, 'cannon']],
-        [[0, 0, 'dokuro_statue'], [-2, 1, 'treasure_chest']],
-        [[-1, 0, 'marine_easel'], [2, -1, 'rum_barrels']],
+        [[0, 0, 'dokuro_statue'], [2, -1, 'rum_barrels']],
       ];
       for (const rn of ruins) {
-        const items = ruinSets[(rn.idx + level) % ruinSets.length];
+        const items = ruinSets[rn.idx % ruinSets.length];
         for (const [dx, dy, kind] of items) {
           const tx = rn.cx + dx, ty = rn.cy + dy;
           if (cells[ty * W + tx] === DECK && !blocked[ty * W + tx] && !nearReserved(tx, ty, 1)) {

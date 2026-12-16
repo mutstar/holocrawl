@@ -53,7 +53,7 @@
   };
 
   const LAB_FORGE_NAMES = Object.values(LAB_FORGE_GROUPS).flat();
-  const ASSET_VER = 'koyori63v6';
+  const ASSET_VER = 'koyori63sd1';
 
   window.LAB_FORGE_ENABLED = LAB_FORGE_ENABLED;
   window.LAB_FORGE_GROUPS = LAB_FORGE_GROUPS;

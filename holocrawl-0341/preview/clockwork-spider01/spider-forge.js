@@ -49,7 +49,7 @@
       const im = new Image();
       im.onload = () => { CACHE[name] = im; resolve(im); };
       im.onerror = () => resolve(null);
-      im.src = `${ASSET_BASE}${name}.png?v=4`;
+      im.src = `${ASSET_BASE}${name}.png?v=sd50`;
     });
   }
 
