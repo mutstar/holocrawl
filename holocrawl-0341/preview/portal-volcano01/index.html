@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>키아라의 불사조 화덕 (돌죽 화산 / Volcano 대응)</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#140d10; color:#fae9d8; font:15px/1.5 system-ui,sans-serif }
+  main { max-width:1240px; padding:18px; margin:auto }
+  h1 { font-size:1.3rem; margin:0 0 8px; color:#ffaa47 }
+  .sub { margin:0 0 12px; color:#d4b3a3; font-size:13px }
+  form { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px }
+  button,input,select,a { background:#26161b; color:inherit; border:1px solid #c95d28; border-radius:4px; padding:5px 10px; font:inherit; text-decoration:none }
+  button { cursor:pointer }
+  button[aria-pressed=true] { background:#4f1f14; border-color:#ffbe55; color:#ffffff }
+  nav { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px }
+  canvas { display:block; max-width:100%; max-height:78vh; width:auto; height:auto; image-rendering:pixelated; cursor:zoom-in; border:1px solid #993e1c; background:#10090b }
+  canvas[data-zoom=detail] { cursor:zoom-out }
+  #status { margin:6px 0 10px; color:#f2cfad; font-size:13px }
+</style>
+<main>
+  <h1>키아라의 불사조 화덕 (돌죽 화산 / Volcano · Lair·Orc 600–800턴 시간제한 포탈 대응)</h1>
+  <p class="sub">타카나시 키아라(Takanashi Kiara · 화산 현무암·용암 불사조 오렌지·민트아쿠아 깃털 포인트·공식 검방패 기본/불사조 드레스 동상 2종[1:1 크기 통일]·공식 홀로카 고증 KFP 치킨 직원 <code>hBP01-125</code> &amp; 코토리 <code>hBP01-121</code>·KFP 화산 그릴·딥프라이어 가마솥·유주얼 룸 경고판) × DCSS 0.34.1 <code>volcano.des</code> 규격(용암 해자 <code>HoloWater lava</code> + 화염 구름 분출구 <code>V/F</code> + 관측 철격자벽 <code>n</code> + 흑요석 용 석상 <code>G</code> + 화염 무기·화염저항 용비늘 갑옷 + 귀환 터널 <code>&lt;</code>) · 탈네모 비정형 3종 · 6.3 순정 1× 36종 + PixelCore 2D 용암 화덕 조명</p>
+  <nav aria-label="키아라의 불사조 화덕 포탈 변형 선택">
+    <button type="button" data-variant="pools" aria-pressed="true">1. 불사조 5대 분화구 동굴 (46×34 · DCSS volcano_pools 비대칭 자연동굴·5갈래 용암 포켓)</button>
+    <button type="button" data-variant="village" aria-pressed="false">2. 용암 해안 KFP 휴양 마을 (46×31 · DCSS volcano_village 북쪽 바다×독립 오두막 3채×남쪽 용암 해일)</button>
+    <button type="button" data-variant="crater" aria-pressed="false">3. 나선 절벽 화산 분화구 (42×35 · DCSS smoking_crater+grotto 시계방향 등반로·용암 성소)</button>
+  </nav>
+  <form>
+    <label>시드 <input id="seed" value="kiara-kfp-01" maxlength="64"></label>
+    <button>이 시드 생성</button>
+    <button type="button" id="random">새 랜덤 맵</button>
+    <button type="button" id="overview">전체 지도</button>
+    <button type="button" id="arrive">진입 부두 확대</button>
+    <button type="button" id="focus-hero">불사조 화덕 제단 확대</button>
+    <button type="button" id="focus-exhibit">철격자·화덕문 확대</button>
+    <button type="button" id="toggle-doors">화덕문 열기/닫기</button>
+    <a href="sheet.html">순정 1× 시트 (36종)</a>
+    <a href="../shared-gateways/sheet.html">공용 입구 시트</a>
+  </form>
+  <p id="status">지도를 불러오는 중…</p>
+  <canvas aria-label="키아라의 불사조 화덕 포탈 지도"></canvas>
+</main>
+<script src="../water-16bit.js?v=7"></script>
+<script src="../pixel-light-16bit.js?v=5"></script>
+<script src="../portal-door-fit.js?v=1"></script>
+<script src="volcano-forge.js?v=kiara63v1"></script>
+<script src="volcano-hearth.js?v=kiara63v3"></script>
+</html>

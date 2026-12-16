@@ -222,7 +222,10 @@
           ],
           "name": "끝나지 않는 축제",
           "layout": "8~10층 공통 랜덤 생성",
-          "stallFloors": [8, 9],
+          "stallFloors": [
+            8,
+            9
+          ],
           "brokenStallFloor": 10,
           "debrisFloor": 10,
           "preview": "preview/festival130/index.html"
@@ -397,24 +400,36 @@
       "concept": "방송국 아래에 이어진 리허설 스튜디오와 무대 설비 구역",
       "entry": {
         "fromBranch": "main",
-        "floorRange": [11, 12],
+        "floorRange": [
+          11,
+          12
+        ],
         "count": 1,
         "selection": "uniform-per-run",
         "appearance": "방송 거리의 열린 바닥 한 칸에 놓이는 정사각형 지하 계단. 낮은 청회색 철제 테두리 양옆에 황색 주의 표시가 있다."
       },
       "themes": [
         {
-          "floors": [1, 2],
+          "floors": [
+            1,
+            2
+          ],
           "name": "리허설 스튜디오",
           "layout": "방음벽이 둘러싼 연습실과 장비 카트가 지나는 넓은 연결 통로"
         },
         {
-          "floors": [3, 4],
+          "floors": [
+            3,
+            4
+          ],
           "name": "무대 설비층",
           "layout": "조명 제어실과 케이블 덕트, 세트 보관실 사이를 잇는 통로"
         },
         {
-          "floors": [5, 5],
+          "floors": [
+            5,
+            5
+          ],
           "name": "지하 세트 하역장",
           "layout": "대형 세트 운반 리프트와 적재장, 코요리의 비밀 연구소(구 금지된 굿즈 창고)로 이어지는 격리 셔터"
         }
@@ -428,7 +443,10 @@
       "selection": "One from A/B (water axis) and one from C/D (land axis) per run",
       "entries": {
         "fromBranch": "branchHub",
-        "floors": [2, 3]
+        "floors": [
+          2,
+          3
+        ]
       },
       "floorsEach": 3,
       "runesEach": 1,
@@ -486,17 +504,26 @@
       "spriteSheet": "preview/forbidden-goods01/sheet.html",
       "themes": [
         {
-          "floors": [1, 1],
+          "floors": [
+            1,
+            1
+          ],
           "name": "제1실험동 · 시약 조제층",
           "layout": "절차적 생성. 분홍 시약 연구실·슬라임 배양실·실패작 분류실 3구역과 5종 시약 드럼통, 바닥 점액 웅덩이가 배치된다."
         },
         {
-          "floors": [2, 2],
+          "floors": [
+            2,
+            2
+          ],
           "name": "제2실험동 · 배양조 폭주층",
           "layout": "절차적 생성. 배양조 파손 구역·대형 촉매 배양실 2구역에서 깨진 빈 배양조와 대규모 점액 누출이 늘어난다."
         },
         {
-          "floors": [3, 3],
+          "floors": [
+            3,
+            3
+          ],
           "name": "지하 3층 · 극비 핵심 실험실",
           "layout": "돌죽 Slime:5(slime_pit) 대응 고정형 팔각 격리 사일로. 동서남북 돌출 격납 베이 4곳과 방사형 기둥 8개, 대각선 대형 점액 호수 4개가 중앙 28×24 핵심 실험 아레나와 10×8 극비 코요리 룬 보관고를 둘러싼다."
         }
@@ -513,8 +540,21 @@
       "name": "끝나지 않는 앙코르",
       "concept": "끝나지 못한 대형 3D 라이브 돔. 화려한 조명이 낡고 부서진 아레나 위에 남아 있다.",
       "themes": [
-        {"floors": [1, 2], "name": "부서진 앙코르 아레나", "layout": "LED 런웨이와 남보라 아레나 바닥, 빈 객석의 난간 너머 펜라이트 바다. 기울어진 스피커와 파손 트러스, 깨진 LED 타일 사이에 빛바랜 컨페티가 붙어 있다. 2층에서는 파손과 배선 노출, 빛 왜곡이 심해진다."},
-        {"floors": [3], "name": "피날레 메인 스테이지", "layout": "남쪽 진입부는 시드별 절차 생성. 북쪽 절반은 Zot:5 hall_of_Zot에 대응하는 고정지형으로, 좌우 폐 모양 런웨이 회랑 두 곳이 중앙의 거대한 원형 메인 스테이지로 이어진다. 깨진 LED 아치와 무너진 트러스 사이에 피날레 오브가 있다."}
+        {
+          "floors": [
+            1,
+            2
+          ],
+          "name": "부서진 앙코르 아레나",
+          "layout": "LED 런웨이와 남보라 아레나 바닥, 빈 객석의 난간 너머 펜라이트 바다. 기울어진 스피커와 파손 트러스, 깨진 LED 타일 사이에 빛바랜 컨페티가 붙어 있다. 2층에서는 파손과 배선 노출, 빛 왜곡이 심해진다."
+        },
+        {
+          "floors": [
+            3
+          ],
+          "name": "피날레 메인 스테이지",
+          "layout": "남쪽 진입부는 시드별 절차 생성. 북쪽 절반은 Zot:5 hall_of_Zot에 대응하는 고정지형으로, 좌우 폐 모양 런웨이 회랑 두 곳이 중앙의 거대한 원형 메인 스테이지로 이어진다. 깨진 LED 아치와 무너진 트러스 사이에 피날레 오브가 있다."
+        }
       ],
       "browserPreview": "preview/encore01/index.html",
       "floors": 3,
@@ -633,19 +673,24 @@
       "allRunes": 10
     }
   ],
-  "currentArtTask": "특수 포탈 던전 8호 · 야고(YAGOO)의 시크릿 아카이브 금고(preview/portal-trove01/, 돌죽 보물고 / Treasure Trove 대응) 6.3 순정 1× 37/37 + 비정형 3종 + 120/120 시드 검증 완료 (사용자 리뷰 대기). 다음 순서: 특수 포탈 던전 9호 · 키아라의 불사조 화덕(DCSS Volcano 대응).",
+  "currentArtTask": "특수 포탈 던전 9호 · 키아라의 불사조 화덕(preview/portal-volcano01/, 돌죽 화산 / Volcano 대응) 6.3 순정 1× 36/36 + HoloWater lava 신설 + 비정형 3종 + 120/120 시드 검증 완료 (사용자 리뷰 대기). 다음 순서: 특수 포탈 던전 10호 · 칼리오페의 명계 사신 황무지(DCSS Desolation of Salt 대응).",
   "portalDungeons": {
     "role": "DCSS 0.34.1 optional single-floor timed/tolled portal vaults (11 confirmed; Ziggurat intentionally excluded)",
     "status": "user-approved-concepts-2026-12-15",
     "layoutStandard": "single-floor; non-rectangular sculpted silhouettes (avoid plain outer rectangles); 3 distinct map variations per portal dungeon sharing 1 dedicated gpt-6.3-astra Pure-1x tileset",
-    "excludedDcssPortals": ["Ziggurat"],
+    "excludedDcssPortals": [
+      "Ziggurat"
+    ],
     "portals": [
       {
         "id": "sewer",
         "dcssEquivalent": "Sewer",
         "spawnDepth": "D:3-6",
         "timed": true,
-        "timeoutTurns": [600, 800],
+        "timeoutTurns": [
+          600,
+          800
+        ],
         "name": "폐장 직전 홀로 유원지 (메가서킷)",
         "motif": "메가스피어 야간 놀이공원 · 타원형 서킷 아일랜드(46×30) · 가로 파노라마 네온 글래스 수로(56×26) · 세로 협곡형 코스터·범퍼카 복합동(32×44)",
         "variations": 3,
@@ -724,9 +769,9 @@
         "spawnDepth": "D:12-15, S-branches",
         "timed": false,
         "name": "야고(YAGOO)의 시크릿 아카이브 금고",
-        "motif": "야고(타니고 모토아키) · 스위스 은행 티타늄·샴페인골드 장갑 금고·공식 야고 황금 CEO 동상·홀로그라 백대리석 흉상·황금 액자 초상화·드림 아카이브 마스터 금고·플레이버튼 트로피·골드바·슈퍼챗 보물 더미·통행료 천칭 단상·무기/갑옷/보석/마도서 진열장",
+        "motif": "야고(타니고 모토아키) · 스위스 은행 티타늄·샴페인골드 장갑 금고 · DCSS trove.des 원작 콤팩트 보석함 3종(쌍익 33×23 · 팔각 27×29 · 육각 29×21) · 공식 야고 황금 CEO 동상/홀로그라 대리석 흉상/황금 액자 초상화·드림 아카이브 마스터 금고·플레이버튼 트로피·골드바·슈퍼챗 보물 더미·통행료 천칭 단상·무기/갑옷/보석/마도서 진열장",
         "variations": 3,
-        "status": "visual-review-pending-2026-12-16",
+        "status": "user-approved-2026-12-16",
         "browserPreview": "preview/portal-trove01/index.html"
       },
       {
@@ -735,8 +780,10 @@
         "spawnDepth": "Lair, Orc",
         "timed": true,
         "name": "키아라의 불사조 화덕",
-        "motif": "타카나시 키아라 · 용암 분화구와 간헐적 불사조 화염 화덕",
-        "status": "planned-concept-approved"
+        "motif": "타카나시 키아라 · 화산 현무암·불사조 오렌지·민트아쿠아 깃털 · 공식 검방패/불사조 드레스 동상(81px 1:1 통일)·공식 홀로카 KFP 치킨 직원(hBP01-125) & 코토리(hBP01-121)·불사조 벽돌 화덕 제단·KFP 그릴·딥프라이어 가마솥·유주얼 룸 표지판 · 비대칭 자연지형 3종(5대 분화구 동굴 46×34 · 용암 해안 KFP 휴양 마을 46×31[북쪽 바다×독립 오두막 3채×남쪽 용암 해일] · 나선 절벽 화산 분화구 42×35)",
+        "status": "user-approved-2026-12-16",
+        "variations": 3,
+        "browserPreview": "preview/portal-volcano01/index.html"
       },
       {
         "id": "desolation",
@@ -767,7 +814,11 @@
       "initialFloors": 1,
       "childFloors": 3,
       "totalFloors": 4,
-      "children": ["coaster", "bumper", "maze"],
+      "children": [
+        "coaster",
+        "bumper",
+        "maze"
+      ],
       "returnToSameHostGate": true,
       "floorBudgetStatus": "superseded-by-timed-portal-sewer01",
       "nativeIntegrated": false
@@ -1023,7 +1074,10 @@
   "pekoraDerbyReview": {
     "revision": 205,
     "preview": "../preview/pekora-derby205/",
-    "footprint": [17, 13],
+    "footprint": [
+      17,
+      13
+    ],
     "status": "user-approved-browser205",
     "approvalDate": "2026-11-11",
     "nativeIntegrated": false
@@ -1032,7 +1086,10 @@
     "revision": 206,
     "preview": "../preview/mega-coaster206/",
     "validation": "../preview/mega-coaster206/validation.json",
-    "footprint": [19, 14],
+    "footprint": [
+      19,
+      14
+    ],
     "status": "visual-review-pending",
     "nativeIntegrated": false
   },
@@ -1040,8 +1097,15 @@
     "revision": 207,
     "preview": "../preview/mega-plaza207/",
     "validation": "../preview/mega-plaza207/validation.json",
-    "footprint": [29, 19],
-    "members": ["mega-coaster", "capsule-kong", "robo-crane"],
+    "footprint": [
+      29,
+      19
+    ],
+    "members": [
+      "mega-coaster",
+      "capsule-kong",
+      "robo-crane"
+    ],
     "status": "superseded-by208",
     "nativeIntegrated": false
   },
@@ -1050,11 +1114,17 @@
     "baseRevision": 194,
     "preview": "../preview/arcade-plaza209/",
     "validation": "../preview/arcade-plaza209/branches05-validation.json",
-    "photoBoothFootprint": [3, 3],
+    "photoBoothFootprint": [
+      3,
+      3
+    ],
     "circuitDoorWidth": 4,
     "circuitDoorHeight": 3,
     "circuitStyle": "oval-racing-track-racing04",
-    "circuitFloorSize": [29, 21],
+    "circuitFloorSize": [
+      29,
+      21
+    ],
     "circuitEntranceRevision": "209-forecourt06",
     "childDoorCount": 3,
     "childFloorCount": 3,
@@ -1066,8 +1136,14 @@
     "revision": 208,
     "preview": "../preview/mega-game-plaza208/",
     "validation": "../preview/mega-game-plaza208/validation.json",
-    "footprint": [25, 16],
-    "members": ["capsule-kong", "robo-crane"],
+    "footprint": [
+      25,
+      16
+    ],
+    "members": [
+      "capsule-kong",
+      "robo-crane"
+    ],
     "status": "superseded-by-existing-arcade-plaza194",
     "nativeIntegrated": false
   }

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>키아라의 불사조 화덕 (돌죽 화산 / Volcano 대응) · 6.3 순정 1× 시트 (36종)</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#140d10; color:#fae9d8; font:14px/1.5 system-ui,sans-serif; padding:24px }
+  .wrap { max-width:1280px; margin:auto }
+  header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px }
+  h1 { margin:0; font-size:1.3rem; color:#ffaa47 }
+  .meta { color:#d4b3a3; font-size:13px }
+  a.btn { background:#26161b; color:#fae9d8; border:1px solid #c95d28; border-radius:6px; padding:6px 12px; text-decoration:none }
+  h2 { font-size:1rem; color:#55ebd0; margin:20px 0 10px; border-bottom:1px solid #572b24; padding-bottom:4px }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px }
+  .card { background:#211418; border:1px solid #663529; border-radius:8px; padding:12px; display:flex; flex-direction:column; gap:8px }
+  .stage { height:180px; background:#120a0d; border:1px solid #45211b; border-radius:6px; display:flex; align-items:center; justify-content:center; overflow:hidden }
+  canvas { image-rendering:pixelated }
+  .info { display:flex; justify-content:space-between; gap:8px; font-size:12px }
+  .nm { color:#fff0df; font-weight:600 }
+  .sz { color:#f2b66d; font-family:ui-monospace,monospace }
+</style>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>키아라의 불사조 화덕 (돌죽 화산 / Volcano 대응) · 6.3 순정 1× 시트</h1>
+      <div class="meta" id="summary">로딩 중…</div>
+    </div>
+    <a class="btn" href="index.html">← 던전 미리보기로</a>
+  </header>
+  <div id="sections"></div>
+</div>
+<script src="volcano-forge.js?v=kiara63v1"></script>
+<script>
+const SECTIONS = [
+  {
+    title: '1. 화산 흑요석 현무암 신전벽 & 단조 철격자 관측벽 (12종)',
+    items: [
+      ['wall_volcano_0', '화산 현무암 신전 가로벽 A'], ['wall_volcano_1', '화산 현무암 신전 가로벽 B'], ['wall_volcano_2', '화산 현무암 신전 가로벽 C'],
+      ['wall_vert_0', '화산 신전 파라펫 세로벽 A'], ['wall_vert_1', '화산 신전 파라펫 세로벽 B'], ['wall_vert_2', '화산 신전 파라펫 세로벽 C'],
+      ['wall_grate_face_0', '단조 흑철 화덕 격자 가로벽 A'], ['wall_grate_face_1', '단조 흑철 화덕 격자 가로벽 B'], ['wall_grate_face_2', '단조 흑철 화덕 격자 가로벽 C'],
+      ['wall_grate_vert_0', '단조 흑철 화덕 격자 세로벽 A'], ['wall_grate_vert_1', '단조 흑철 화덕 격자 세로벽 B'], ['wall_grate_vert_2', '단조 흑철 화덕 격자 세로벽 C'],
+    ],
+  },
+  {
+    title: '2. D-1 불사조 화덕 단조 양개문 & 화산 포탈 입출구 게이트웨이 (4종)',
+    items: [
+      ['door_volcano_closed', '불사조 화덕 단조 양개문 (닫힘)'], ['door_volcano_open', '불사조 화덕 단조 양개문 (열림)'],
+      ['enter_volcano_holo', '키아라의 불사조 화덕 입구 (enter_volcano)'], ['exit_volcano_holo', '키아라의 불사조 화덕 귀환 터널 (exit_volcano)'],
+    ],
+  },
+  {
+    title: '3. 타카나시 키아라 · 공식 KFP/코토리 마스코트 & 돌죽 화산(Volcano) 소품 (20종)',
+    items: [
+      ['vlc_phoenix_hearth_altar', '불사조 벽돌 화덕 & 부활 제단 (Hero · 홀로 ▶)'],
+      ['vlc_kiara_warrior_statue', '공식 기본 검·방패 타카나시 키아라 동상 (1:1 통일)'],
+      ['vlc_kiara_dress_statue', '공식 불사조 날개 드레스 타카나시 키아라 동상 (1:1 통일)'],
+      ['vlc_kfp_employee_statue', '공식 홀로카(hBP01-125) KFP 치킨 직원 마스코트 동상'],
+      ['vlc_kotori_nest_statue', '공식 홀로카(hBP01-121) 코토리 불사조 둥지 석상'],
+      ['vlc_kfp_dining_booth', 'KFP 화산 그릴 & 후라이드 치킨 버킷 카운터'],
+      ['vlc_flame_geyser_vent', '돌죽 화산 화염 구름 분출구 (V/F fog_machine)'],
+      ['vlc_lava_gargoyle_statue', '돌죽 흑요석 용암 드래곤 가고일 수호 석상 (G)'],
+      ['vlc_flaming_weapon_rack', '화염 부여 무기고 (키아라 검·방패 & 화염 도끼·미늘창)'],
+      ['vlc_fire_armour_stand', '화염 저항(rF+) 붉은 용비늘 갑옷 진열대'],
+      ['vlc_ember_brazier', '단조 흑철·황금 불사조 화로대'],
+      ['vlc_magma_cauldron', '부글거리는 KFP 화산 딥프라이어 용암 가마솥'],
+      ['vlc_phoenix_chest', '흑요석·황금 불사조 화염 보물 상자'],
+      ['vlc_kfp_bucket_crate', 'KFP 화산 향신료·숯 보급 상자 & 치킨 버킷'],
+      ['vlc_usual_room_sign', 'KFP "유주얼 룸(Usual Room)" 흑철 경고 표지판'],
+      ['vlc_obsidian_table', '화산 현무암 KFP 연회 테이블 (치킨·화염저항 물약)'],
+      ['vlc_basalt_bench', '화산 현무암 & 불사조 진홍 쿠션 벤치'],
+      ['vlc_wall_phoenix_crest', '벽면 황금 불사조 날개 & 홀로라이브 ▶ 문장'],
+      ['vlc_wall_kfp_menu', '벽면 KFP 화산 그릴 발광 메뉴 보드'],
+      ['vlc_wall_torch_sconce', '벽면 단조 흑철 화산 횃불 벽등'],
+    ],
+  },
+];
+
+window.VOLCANO_FORGE_READY.then(({ loaded, total }) => {
+  const root = document.getElementById('sections');
+  let shown = 0;
+  for (const sec of SECTIONS) {
+    const h2 = document.createElement('h2');
+    h2.textContent = sec.title;
+    root.appendChild(h2);
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+    for (const [key, label] of sec.items) {
+      const img = window.getVolcanoForge(key);
+      const card = document.createElement('div');
+      card.className = 'card';
+      const stage = document.createElement('div');
+      stage.className = 'stage';
+      const cv = document.createElement('canvas');
+      let szTxt = 'MISSING';
+      if (img) {
+        shown++;
+        const sc = (img.naturalWidth > 68 || img.naturalHeight > 44) ? 2 : 3;
+        cv.width = img.naturalWidth * sc;
+        cv.height = img.naturalHeight * sc;
+        const c = cv.getContext('2d');
+        c.imageSmoothingEnabled = false;
+        c.drawImage(img, 0, 0, cv.width, cv.height);
+        szTxt = `${img.naturalWidth}×${img.naturalHeight} (${sc}×)`;
+      }
+      stage.appendChild(cv);
+      const info = document.createElement('div');
+      info.className = 'info';
+      info.innerHTML = `<span class="nm">${label}</span><span class="sz">${szTxt}</span>`;
+      card.append(stage, info);
+      grid.appendChild(card);
+    }
+    root.appendChild(grid);
+  }
+  document.getElementById('summary').textContent = `gpt-6.3-astra 순정 1× 로드 완료: ${loaded}/${total}종 (정수 2×/3× 확대 · 키아라의 불사조 화덕)`;
+  window.VOLCANO_SHEET_READY = true;
+  window.VOLCANO_SHEET_COUNT = shown;
+});
+</script>
+</html>

@@ -76,6 +76,18 @@ const HoloWater = (() => {
       rimDeep:     'rgba(5, 13, 28, 0.78)',
       rimShallow:  'rgba(18, 46, 76, 0.50)',
     },
+    lava: {
+      deep:        ['#3a0c0c', '#641710', '#a82b14', '#e4581c', '#ff982e', '#fff098'],
+      shallow:     ['#541712', '#882716', '#ca491a', '#f67f28', '#ffc24a', '#fff8c4'],
+      shelf:       ['#762014', '#b43a18', '#e66722'],
+      foamDeep:    'rgba(255, 198, 86, 0.54)',
+      foamShallow: 'rgba(255, 238, 156, 0.66)',
+      rimDeep:     'rgba(26, 8, 8, 0.86)',
+      rimShallow:  'rgba(48, 14, 10, 0.68)',
+      bankRgbDeep:    '28,8,6',
+      bankRgbShallow: '54,16,10',
+      embers:      true,
+    },
   };
 
   const sheetCache = new Map();
@@ -251,6 +263,35 @@ const HoloWater = (() => {
       }
     }
 
+    // Optional volcanic molten magma ember sparks & hot crust bubbles (torus-periodic 128x128)
+    if (theme.embers) {
+      const emberCols = [
+        [255, 244, 168],
+        [255, 186, 64],
+        [255, 114, 34],
+      ];
+      const putEmber = (px, py, rgb) => {
+        const o = (((py & 127) * S) + (px & 127)) * 4;
+        data[o] = rgb[0];
+        data[o + 1] = rgb[1];
+        data[o + 2] = rgb[2];
+        data[o + 3] = 255;
+      };
+      const emberCount = isShallow ? 30 : 40;
+      for (let i = 0; i < emberCount; i++) {
+        const h = hash2(i, isShallow ? 613 : 331, 2029);
+        const ex = h & 127;
+        const ey = (h >>> 7) & 127;
+        if (smooth1[ey * S + ex] < 2) continue;
+        const col = emberCols[(h >>> 14) % emberCols.length];
+        putEmber(ex, ey, col);
+        if ((h >>> 18) % 3 === 0) {
+          putEmber(ex + 1, ey, ramp[4]);
+          putEmber(ex, ey + 1, ramp[3]);
+        }
+      }
+    }
+
     ctx.putImageData(img, 0, 0);
     sheetCache.set(cacheKey, canvas);
     return canvas;
@@ -350,13 +391,15 @@ const HoloWater = (() => {
     }
 
     // 2. Soft 16-bit Shoreline Overhang Shadows & Organic Lapping Sheen against Walls / Floors
+    const bDeep = theme.bankRgbDeep || '4,14,22';
+    const bShal = theme.bankRgbShallow || '12,44,56';
     if (isSolid(n)) {
       const wallExtra = n === 'wall' ? 2 : 0;
       for (let x = 0; x < 32; x++) {
         const wv = shoreWave(wx0 + x);
         p(rim, x, 0, 1, 1 + (wallExtra ? 1 : 0));
-        p(isShallow ? 'rgba(12,44,56,0.34)' : 'rgba(4,14,22,0.48)', x, 1 + (wallExtra ? 1 : 0), 1, 2 + Math.min(1, wv));
-        p(isShallow ? 'rgba(14,52,64,0.16)' : 'rgba(5,18,28,0.22)', x, 3 + wallExtra + Math.min(1, wv), 1, 2);
+        p(isShallow ? `rgba(${bShal},0.34)` : `rgba(${bDeep},0.48)`, x, 1 + (wallExtra ? 1 : 0), 1, 2 + Math.min(1, wv));
+        p(isShallow ? `rgba(${bShal},0.16)` : `rgba(${bDeep},0.22)`, x, 3 + wallExtra + Math.min(1, wv), 1, 2);
         if (organicFoam(wx0 + x, 0.7)) {
           p(foam, x, 2 + wallExtra + (wv > 1 ? 1 : 0), 1, 1);
         }
@@ -367,7 +410,7 @@ const HoloWater = (() => {
       for (let y = 0; y < 32; y++) {
         const wv = shoreWave(wy0 + y + 5);
         p(rim, 0, y, 1 + wallExtra, 1);
-        p(isShallow ? 'rgba(14,48,60,0.24)' : 'rgba(5,16,26,0.34)', 1 + wallExtra, y, 1 + (wv > 0 ? 1 : 0), 1);
+        p(isShallow ? `rgba(${bShal},0.24)` : `rgba(${bDeep},0.34)`, 1 + wallExtra, y, 1 + (wv > 0 ? 1 : 0), 1);
       }
     }
     if (isSolid(e)) {
@@ -375,14 +418,14 @@ const HoloWater = (() => {
       for (let y = 0; y < 32; y++) {
         const wv = shoreWave(wy0 + y + 19);
         p(rim, 31 - wallExtra, y, 1 + wallExtra, 1);
-        p(isShallow ? 'rgba(14,48,60,0.20)' : 'rgba(5,16,26,0.30)', 29 - wallExtra - (wv > 1 ? 1 : 0), y, 2, 1);
+        p(isShallow ? `rgba(${bShal},0.20)` : `rgba(${bDeep},0.30)`, 29 - wallExtra - (wv > 1 ? 1 : 0), y, 2, 1);
       }
     }
     if (isSolid(s)) {
       for (let x = 0; x < 32; x++) {
         const wv = shoreWave(wx0 + x + 13);
         p(rim, x, 31, 1, 1);
-        p(isShallow ? 'rgba(14,48,60,0.22)' : 'rgba(5,16,26,0.30)', x, 30, 1, 1);
+        p(isShallow ? `rgba(${bShal},0.22)` : `rgba(${bDeep},0.30)`, x, 30, 1, 1);
         if (organicFoam(wx0 + x, 2.9)) {
           p(foam, x, 29 - (wv > 1 ? 1 : 0), 1, 1);
         }
@@ -395,7 +438,7 @@ const HoloWater = (() => {
         const d = ix + iy;
         if (d > (heavy ? 3 : 2)) continue;
         const a = d === 0 ? 0.64 : d === 1 ? 0.36 : 0.18;
-        p(isShallow ? `rgba(10,38,48,${a})` : `rgba(3,11,18,${a})`, cx + sxDir * ix, cy + syDir * iy, 1, 1);
+        p(isShallow ? `rgba(${bShal},${a})` : `rgba(${bDeep},${a})`, cx + sxDir * ix, cy + syDir * iy, 1, 1);
       }
     };
     if (isSolid(nw) && !isSolid(n) && !isSolid(w)) drawCornerShadow(0, 0, 1, 1, true);
