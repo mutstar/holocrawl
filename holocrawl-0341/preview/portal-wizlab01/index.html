@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>소피아의 연구실 (돌죽 마법사의 연구실 / WizLab 대응)</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#0d1022; color:#eef1ff; font:15px/1.5 system-ui,sans-serif }
+  main { max-width:1240px; padding:18px; margin:auto }
+  h1 { font-size:1.3rem; margin:0 0 8px; color:#8d96ff }
+  .sub { margin:0 0 12px; color:#c4cce8; font-size:13px }
+  form { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px }
+  button,input,select,a { background:#181d3d; color:inherit; border:1px solid #5c65d6; border-radius:4px; padding:5px 10px; font:inherit; text-decoration:none }
+  button { cursor:pointer }
+  button[aria-pressed=true] { background:#2d3678; border-color:#78eaff; color:#ffffff }
+  nav { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px }
+  canvas { display:block; max-width:100%; max-height:78vh; width:auto; height:auto; image-rendering:pixelated; cursor:zoom-in; border:1px solid #4c56bd; background:#090b18 }
+  canvas[data-zoom=detail] { cursor:zoom-out }
+  #status { margin:6px 0 10px; color:#d7defa; font-size:13px }
+</style>
+<main>
+  <h1>소피아의 연구실 (돌죽 마법사의 연구실 / WizLab · Depths·Elf·Crypt·Vaults 600–800턴 시간제한 포탈 대응)</h1>
+  <p class="sub">소라시나 소피아(宙科そぴあ · 소피아 박사 · 페리윙클 <code>#7B85FF</code>·우주복 펄화이트·천문 황동·홀로 시안·빅뱅 마젠타·공식 우주복 기본/유레카 박사 동상 2종[1:1 크기 통일]·소피크루 미니 탐사 로봇·빅뱅 가설 천구의 홀로 ▶ 제단·물리 칠판·천체 망원경·<code>📡</code> 심우주 안테나·박사의 가르침 부유 마도서) × DCSS 0.34.1 <code>wizlab.des</code> 규격(<code>wizlab_lehudib</code> 달 기지 + <code>wizlab_iskenderun</code> 별빛 관측탑 + <code>wizlab_golubria</code> 다중 포드 궤도 정거장 · 반투명 별빛 수정벽 <code>J/n</code> · 중력 발전기 <code>G</code> · 차원 순간이동 패드 <code>Transporter</code> · <code>HoloWater</code> <code>starwater</code> · 귀환 아치 <code>&lt;</code>) · 비대칭 우주 연구실 3종 · 6.3 순정 1× 35종 + 통합 4방향 벽 오토타일러</p>
+  <nav aria-label="소피아의 연구실 포탈 변형 선택">
+    <button type="button" data-variant="moonbase" aria-pressed="true">1. 달 기지 중력 실험실 (48×38 · DCSS wizlab_lehudib 자연 월면 동굴 + 중앙 수정 빅뱅 돔)</button>
+    <button type="button" data-variant="tower" aria-pressed="false">2. 아스트랄 별빛 관측탑 (44×40 · DCSS wizlab_iskenderun 성수 해자 + 팔각 이중 고리 관측탑)</button>
+    <button type="button" data-variant="station" aria-pressed="false">3. 빅뱅 가설 궤도 정거장 (50×34 · DCSS wizlab_golubria 성수 위 5대 비대칭 부유 실험 포드)</button>
+  </nav>
+  <form>
+    <label>시드 <input id="seed" value="sopia-lab-01" maxlength="64"></label>
+    <button>이 시드 생성</button>
+    <button type="button" id="random">새 랜덤 맵</button>
+    <button type="button" id="overview">전체 지도</button>
+    <button type="button" id="arrive">진입부 확대</button>
+    <button type="button" id="focus-hero">빅뱅 천구의 제단 확대</button>
+    <button type="button" id="focus-exhibit">실험실·관측 구역 확대</button>
+    <button type="button" id="toggle-doors">에어록 문 열기/닫기</button>
+    <a href="sheet.html">순정 1× 시트 (35종)</a>
+    <a href="../shared-gateways/sheet.html">공용 입구 시트</a>
+  </form>
+  <p id="status">지도를 불러오는 중…</p>
+  <canvas aria-label="소피아의 연구실 포탈 지도"></canvas>
+</main>
+<script src="../water-16bit.js?v=12"></script>
+<script src="../pixel-light-16bit.js?v=5"></script>
+<script src="../portal-door-fit.js?v=1"></script>
+<script src="wizlab-forge.js?v=sopia63v3"></script>
+<script src="wizlab-observatory.js?v=sopia63v3"></script>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>소피아의 연구실 · gpt-6.3-astra 순정 1× 스프라이트 시트 (35종)</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#0d1022; color:#eef1ff; font:14px/1.45 system-ui,sans-serif }
+  main { max-width:1300px; padding:18px; margin:auto }
+  header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:14px }
+  h1 { font-size:1.25rem; margin:0; color:#8d96ff }
+  a { color:#78eaff; text-decoration:none; border:1px solid #5c65d6; padding:4px 10px; border-radius:4px; background:#181d3d }
+  h2 { font-size:1rem; margin:18px 0 8px; color:#f0c654; border-bottom:1px solid #353e85; padding-bottom:4px }
+  .grid { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:10px }
+  .card { background:#151a36; border:1px solid #3b4494; border-radius:6px; padding:10px; display:flex; flex-direction:column; gap:6px }
+  .stage { height:172px; display:flex; align-items:center; justify-content:center; background:#0e1226; border-radius:4px; border:1px solid #262e66; overflow:hidden }
+  .stage img { image-rendering:pixelated; display:block }
+  .meta { display:flex; justify-content:space-between; gap:6px; font-size:12px }
+  .name { color:#eef1ff; font-weight:600 }
+  .dim { color:#a8b4dc; font-variant-numeric:tabular-nums }
+</style>
+<main>
+  <header>
+    <h1>소피아의 연구실 (DCSS WizLab) · gpt-6.3-astra 순정 1× 시트 (35종)</h1>
+    <div><span id="summary">불러오는 중…</span> <a href="index.html">지도로 돌아가기</a></div>
+  </header>
+  <div id="sections"></div>
+</main>
+<script>
+const CACHE = 'v=sopia63v3';
+const SECTIONS = [
+  {
+    title: '1. 우주 천문 관측소 석조·티타늄벽 & 반투명 별빛 수정 관측벽 (12종)',
+    items: [
+      ['wall_wizlab_0', '우주 관측소 석조벽 A'],
+      ['wall_wizlab_1', '우주 관측소 석조벽 B'],
+      ['wall_wizlab_2', '우주 관측소 석조벽 C'],
+      ['wall_vert_0', '관측소 파라펫 세로벽 A'],
+      ['wall_vert_1', '관측소 파라펫 세로벽 B'],
+      ['wall_vert_2', '관측소 파라펫 세로벽 C'],
+      ['wall_crystal_face_0', '반투명 별빛 수정 가로벽 A'],
+      ['wall_crystal_face_1', '반투명 별빛 수정 가로벽 B'],
+      ['wall_crystal_face_2', '반투명 별빛 수정 가로벽 C'],
+      ['wall_crystal_vert_0', '반투명 별빛 수정 세로벽 A'],
+      ['wall_crystal_vert_1', '반투명 별빛 수정 세로벽 B'],
+      ['wall_crystal_vert_2', '반투명 별빛 수정 세로벽 C'],
+    ],
+  },
+  {
+    title: '2. D-1 천문 에어록 양개문 & 마법사의 연구실 포탈 입출구 게이트웨이 (4종)',
+    items: [
+      ['door_wizlab_closed', '천문 에어록 양개문 (닫힘)'],
+      ['door_wizlab_open', '천문 에어록 양개문 (열림)'],
+      ['enter_wizlab_holo', '소피아의 연구실 입구 (enter_wizlab)'],
+      ['exit_wizlab_holo', '소피아의 연구실 귀환 아치 (exit_wizlab)'],
+    ],
+  },
+  {
+    title: '3. 소라시나 소피아 박사 · 소피크루 · 중력/빅뱅 가설 & 돌죽 WizLab 소품 (19종)',
+    items: [
+      ['wiz_bigbang_orrery_altar', '빅뱅 가설 천구의 & 홀로 ▶ 제단 (Hero)'],
+      ['wiz_sopia_default_statue', '공식 우주복 소라시나 소피아 동상 (1:1 통일)'],
+      ['wiz_sopia_eureka_statue', '소피아 박사 유레카(ひらめき) 동상 (1:1 통일)'],
+      ['wiz_sopicrew_bot', '소피크루(SopiCrew) 미니 탐사 로봇'],
+      ['wiz_telescope_dome', '황동·백색 대형 천체 망원경'],
+      ['wiz_blackboard_physics', '소피아 박사 빅뱅·중력 물리학 칠판'],
+      ['wiz_gravity_dynamo', '돌죽 수수께끼 중력 발전기 (enigmatic dynamo)'],
+      ['wiz_spellbook_pedestal', '박사의 가르침 부유 별빛 마도서 독서대'],
+      ['wiz_arcane_bookcase', '천체물리·비전 마도서 서가 & 토성 모형'],
+      ['wiz_alchemy_console', '양자·연금 우주 실험 워크벤치'],
+      ['wiz_radar_dish_array', '소피아 📡 심우주 파라볼라 안테나 비컨'],
+      ['wiz_lunar_crystal_statue', '돌죽 레후딥 월면 수정 수호 석상'],
+      ['wiz_transporter_pad', '돌죽 차원 순간이동 바닥 패드 (Transporter)'],
+      ['wiz_starlight_chest', '비전 마도서·별빛 유물 보물 상자'],
+      ['wiz_meteorite_display', '반중력 월면 운석 표본 실린더'],
+      ['wiz_arcane_lamp_post', '미니 토성 궤도 별빛 가로등'],
+      ['wiz_lab_stool_bench', '페리윙클 관측소 관람 벤치'],
+      ['wiz_wall_holo_crest', '벽면 황동 토성고리 & 홀로 ▶ 문장'],
+      ['wiz_wall_star_sconce', '벽면 초승달 별빛 구체 벽등'],
+    ],
+  },
+];
+
+const container = document.getElementById('sections');
+let total = 0, loaded = 0;
+
+for (const sec of SECTIONS) {
+  const h2 = document.createElement('h2');
+  h2.textContent = sec.title;
+  container.appendChild(h2);
+  const grid = document.createElement('div');
+  grid.className = 'grid';
+  container.appendChild(grid);
+
+  for (const [id, label] of sec.items) {
+    total++;
+    const card = document.createElement('div');
+    card.className = 'card';
+    const stage = document.createElement('div');
+    stage.className = 'stage';
+    const img = new Image();
+    img.alt = label;
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    const nameEl = document.createElement('span');
+    nameEl.className = 'name';
+    nameEl.textContent = label;
+    const dimEl = document.createElement('span');
+    dimEl.className = 'dim';
+    dimEl.textContent = '…';
+    meta.append(nameEl, dimEl);
+    stage.appendChild(img);
+    card.append(stage, meta);
+    grid.appendChild(card);
+
+    img.onload = () => {
+      const sc = (img.naturalWidth > 72 || img.naturalHeight > 54) ? 2 : 3;
+      img.style.width = `${img.naturalWidth * sc}px`;
+      img.style.height = `${img.naturalHeight * sc}px`;
+      dimEl.textContent = `${img.naturalWidth}×${img.naturalHeight} (${sc}×)`;
+      loaded++;
+      document.getElementById('summary').textContent = `gpt-6.3-astra 순정 1× 로드: ${loaded}/${total}`;
+      if (loaded === total) {
+        window.WIZLAB_SHEET_COUNT = loaded;
+        window.WIZLAB_SHEET_READY = true;
+      }
+    };
+    img.src = `assets/forge/${id}.png?${CACHE}`;
+  }
+}
+</script>
+</html>
