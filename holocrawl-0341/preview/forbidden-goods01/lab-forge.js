@@ -1,5 +1,5 @@
-// Full Astra pure-1x sprite loader for Koyori's Secret Laboratory (1-3F, Slime Pits equivalent).
-// Supports `?art=code` fallback to procedural canvas art.
+// Full gpt-6.3-astra Pure-1x sprite loader for Koyori's Secret Laboratory (1-3F, Slime Pits equivalent).
+// Supports `?art=code` fallback to procedural canvas art (31/31 assets).
 (() => {
   const scriptSrc = document.currentScript && document.currentScript.src;
   const baseUrl = scriptSrc ? new URL('assets/forge/', scriptSrc).href : 'assets/forge/';
@@ -7,10 +7,25 @@
   const LAB_FORGE_ENABLED = params.get('art') !== 'code';
 
   const LAB_FORGE_GROUPS = {
+    wallTiles: [
+      'wall_lab_0',
+      'wall_lab_1',
+      'wall_lab_2',
+      'wall_lab_ooze_0',
+      'wall_lab_ooze_1',
+      'wall_lab_ooze_2',
+      'wall_vert_0',
+      'wall_vert_1',
+      'wall_vert_2',
+    ],
     landmarks: [
       'lab_down_shutter',
       'lab_vault_door',
+      'door_lab_closed',
+      'door_lab_open',
       'lab_rune_pedestal',
+      'lab_koyori_statue',
+      'lab_joshukun_statue',
     ],
     walls: [
       'lab_wall_beacon',
@@ -38,7 +53,7 @@
   };
 
   const LAB_FORGE_NAMES = Object.values(LAB_FORGE_GROUPS).flat();
-  const ASSET_VER = '1';
+  const ASSET_VER = 'koyori63v6';
 
   window.LAB_FORGE_ENABLED = LAB_FORGE_ENABLED;
   window.LAB_FORGE_GROUPS = LAB_FORGE_GROUPS;
@@ -79,7 +94,7 @@
     return true;
   }
 
-  // Draw pure 1x sprite centered cleanly inside a target box (dx, dy, bw, bh).
+  // Draw pure 1x sprite centered cleanly inside a target box (bx, by, bw, bh).
   function drawLabForgeCentered(ctx, name, bx, by, bw, bh) {
     const img = getLabForge(name);
     if (!img || !ctx) return false;

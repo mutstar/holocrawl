@@ -78,6 +78,8 @@
       const { source, built, wallPlan } = renderFloorOffscreen(seed, floor);
       const { map, zones } = built;
       rendered = source;
+      window.LAB_FULL_CANVAS = source;
+      window.LAB_CURRENT_BUILT = built;
       points = {
         arrival: map.upstairs,
         shutter: map.exit,
@@ -97,7 +99,7 @@
             ? '2층 배양조 폭주층 (절차적)'
             : '3층 극비 핵심 실험실 (고정 팔각 사일로 · 룬)';
       const forgeCnt = Object.keys(window.LAB_FORGE_LOADED_MAP || {}).length;
-      const modeTag = window.LAB_FORGE_ENABLED === false ? '코드 폴백' : `Astra 순정 1× ${forgeCnt}/${(window.LAB_FORGE_NAMES || []).length}종`;
+      const modeTag = window.LAB_FORGE_ENABLED === false ? '코드 폴백' : `gpt-6.3-astra 순정 1× ${forgeCnt}/${(window.LAB_FORGE_NAMES || []).length}종`;
       status.textContent =
         `${label} · 80×70칸 · ${modeTag} · 벽 장식 ${wallPlan.decorations.length}개 · 바닥 점액 ${built.slimeTiles.size}칸(무피해 우회 확보) · 연구 설비 ${built.looseProps.length}개`;
     } catch (error) {

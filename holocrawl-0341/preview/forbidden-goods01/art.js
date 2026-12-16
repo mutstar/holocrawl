@@ -124,7 +124,112 @@ function labForgeActive() {
     && typeof window.getLabForge === 'function';
 }
 
-function drawWallTile(p, left, top, hasOoze, seedHash) {
+const LAB_WALL_TOP = 6;
+const LAB_WALL_H = 26;
+function labHash2(x, y, salt = 0) {
+  let h = (2166136261 ^ salt) >>> 0;
+  h = Math.imul(h ^ (x | 0), 0x85ebca6b);
+  h = Math.imul(h ^ (y | 0), 0xc2b2ae35);
+  h ^= h >>> 16;
+  h = Math.imul(h, 0x7feb352d);
+  h ^= h >>> 15;
+  h = Math.imul(h, 0x846ca68b);
+  return (h ^ (h >>> 16)) >>> 0;
+}
+
+// Unified 4-Way 6.3 Laboratory Bulkhead Coping Cache (sliced directly from wall_vert_0..2!)
+let labWallPartsCache = null;
+function getLabWallParts() {
+  if (!labForgeActive()) return null;
+  if (labWallPartsCache) return labWallPartsCache;
+  const wvs = [0, 1, 2].map(i => getLabForge(`wall_vert_${i}`));
+  if (!wvs[0]) return null;
+  const edgeL = [], edgeR = [], edgeT = [], edgeB = [], deck = [];
+  for (let i = 0; i < 3; i++) {
+    const src = wvs[i] || wvs[0];
+    const cL = document.createElement('canvas'); cL.width = 4; cL.height = 32;
+    cL.getContext('2d').drawImage(src, 0, 0, 4, 32, 0, 0, 4, 32);
+    edgeL.push(cL);
+
+    const cR = document.createElement('canvas'); cR.width = 4; cR.height = 32;
+    cR.getContext('2d').drawImage(src, 28, 0, 4, 32, 0, 0, 4, 32);
+    edgeR.push(cR);
+
+    const cT = document.createElement('canvas'); cT.width = 32; cT.height = 4;
+    const ct = cT.getContext('2d'); ct.imageSmoothingEnabled = false;
+    ct.translate(32, 0); ct.rotate(Math.PI / 2); ct.drawImage(cL, 0, 0);
+    edgeT.push(cT);
+
+    const cB = document.createElement('canvas'); cB.width = 32; cB.height = 4;
+    const cb = cB.getContext('2d'); cb.imageSmoothingEnabled = false;
+    cb.translate(32, 0); cb.rotate(Math.PI / 2); cb.drawImage(cR, 0, 0);
+    edgeB.push(cB);
+  }
+  for (let k = 0; k < 6; k++) {
+    const srcA = wvs[k % 3] || wvs[0];
+    const srcB = wvs[(k + 1) % 3] || wvs[0];
+    const dc = document.createElement('canvas'); dc.width = 32; dc.height = 32;
+    const dctx = dc.getContext('2d'); dctx.imageSmoothingEnabled = false;
+    const flipH = (k & 1) ? -1 : 1;
+    const flipV = (k & 2) ? -1 : 1;
+    dctx.save();
+    dctx.translate(flipH < 0 ? 32 : 0, flipV < 0 ? 32 : 0);
+    dctx.scale(flipH, flipV);
+    const shiftY = (k * 11) % 32;
+    dctx.drawImage(srcA, 6, 0, 20, 32, 0, shiftY, 20, 32);
+    dctx.drawImage(srcA, 6, 0, 20, 32, 0, shiftY - 32, 20, 32);
+    dctx.drawImage(srcB, 10, 0, 12, 32, 20, (shiftY + 13) % 32, 12, 32);
+    dctx.drawImage(srcB, 10, 0, 12, 32, 20, ((shiftY + 13) % 32) - 32, 12, 32);
+    dctx.restore();
+    deck.push(dc);
+  }
+  labWallPartsCache = { edgeL, edgeR, edgeT, edgeB, deck };
+  return labWallPartsCache;
+}
+
+function drawLabCornerCap(p, cx, cy, isOuterTL, isOuterTR, isOuterBL, isOuterBR) {
+  p('#141a21', cx, cy, 4, 4);
+  p('#7a8e9c', cx + 1, cy + 1, 2, 2);
+  p('#e8b2c8',
+    cx + (isOuterTR || isOuterBR ? 2 : 1),
+    cy + (isOuterBL || isOuterBR ? 2 : 1),
+    1, 1);
+}
+
+function drawWallTile(p, left, top, hasOoze, seedHash, tx, ty, floorFn) {
+  const wp = labForgeActive() && p.ctx ? getLabWallParts() : null;
+  if (wp) {
+    const ctx = p.ctx;
+    const x = typeof tx === 'number' ? tx : Math.floor(left / 32);
+    const y = typeof ty === 'number' ? ty : Math.floor(top / 32);
+    const isWall = (nx, ny) => (floorFn ? !floorFn(nx, ny) : true);
+    const upWall = isWall(x, y - 1);
+    const leftWall = isWall(x - 1, y);
+    const rightWall = isWall(x + 1, y);
+    const vidx = labHash2(x, y, 541) % 3;
+    const didx = labHash2(x, y, 919) % 6;
+
+    // 6px brushed steel laboratory parapet roof + 26px seamless 6.3 Koyori bulkhead face!
+    ctx.drawImage(wp.deck[didx], 0, 0, 32, LAB_WALL_TOP, left, top, 32, LAB_WALL_TOP);
+    if (!upWall) ctx.drawImage(wp.edgeT[vidx], left, top);
+    if (!leftWall) ctx.drawImage(wp.edgeL[vidx], 0, 0, 4, LAB_WALL_TOP, left, top, 4, LAB_WALL_TOP);
+    if (!rightWall) ctx.drawImage(wp.edgeR[vidx], 0, 0, 4, LAB_WALL_TOP, left + 28, top, 4, LAB_WALL_TOP);
+    if (!upWall && !leftWall) drawLabCornerCap(p, left, top, true, false, false, false);
+    if (!upWall && !rightWall) drawLabCornerCap(p, left + 28, top, false, true, false, false);
+    if (floorFn && upWall && leftWall && floorFn(x - 1, y - 1)) drawLabCornerCap(p, left, top, false, false, false, true);
+    if (floorFn && upWall && rightWall && floorFn(x + 1, y - 1)) drawLabCornerCap(p, left + 28, top, false, false, true, false);
+
+    const faceKey = (hasOoze ? 'wall_lab_ooze_' : 'wall_lab_') + vidx;
+    const faceImg = getLabForge(faceKey) || getLabForge('wall_lab_0');
+    if (faceImg) {
+      ctx.drawImage(faceImg, left, top + LAB_WALL_TOP);
+    } else {
+      p('#2c3a46', left, top + LAB_WALL_TOP, 32, LAB_WALL_H);
+    }
+    if (!leftWall) p('#141a21', left, top + LAB_WALL_TOP, 1, LAB_WALL_H);
+    if (!rightWall) p('#141a21', left + 31, top + LAB_WALL_TOP, 1, LAB_WALL_H);
+    return;
+  }
   if (labForgeActive()) {
     // 16-bit underground Koyori laboratory bulkhead: multi-panel riveted gunmetal steel,
     // brushed white-silver top coping, rose-pink & burnished-gold containment baseboard.
@@ -480,20 +585,22 @@ function drawWarehouseProp(paint, kind, left, top, width, band, variantOverride)
     }
     const propMap = {
       scanner: ['lab_bench_scanner', 92],
-      vat: ['lab_vat_intact', 68],
+      vat: ['lab_vat_intact', 64],
       'broken-vat': ['lab_vat_broken', 62],
-      rack: ['lab_reagent_rack', 102],
-      cage: width >= 90 ? ['lab_slime_cage', 96] : ['lab_slime_cage_sm', 70],
-      crate: ['lab_holox_crate', 64],
+      rack: ['lab_reagent_rack', 94],
+      cage: width >= 90 ? ['lab_slime_cage', 92] : ['lab_slime_cage_sm', 64],
+      crate: ['lab_holox_crate', 60],
+      'koyori-statue': ['lab_koyori_statue', 30],
+      joshukun: ['lab_joshukun_statue', 26],
     }[kind];
     if (propMap && getLabForge(propMap[0])) {
       groundBox(cx, by, propMap[1], 5);
       // Subtle ambient floor glow under glowing bio-vats and broken acid vats
       if (kind === 'vat') {
-        p('#38b49228', Math.round(cx - 32), by - 4, 30, 8);
-        p('#e874a424', Math.round(cx + 2), by - 4, 30, 8);
+        p('#38b49228', Math.round(cx - 30), by - 4, 28, 8);
+        p('#e874a424', Math.round(cx + 2), by - 4, 28, 8);
       } else if (kind === 'broken-vat') {
-        p('#4cc89634', Math.round(cx - 30), by - 4, 60, 9);
+        p('#4cc89634', Math.round(cx - 28), by - 4, 56, 9);
       }
       drawLabForgeGrounded(paint.ctx, propMap[0], left + cx, top + by);
       return;
@@ -501,6 +608,19 @@ function drawWarehouseProp(paint, kind, left, top, width, band, variantOverride)
   }
   // Ground contact shadow
   p('#10151b99', 2, 24, width - 4, 6);
+
+  if (kind === 'koyori-statue' || kind === 'joshukun') {
+    const pink = kind === 'koyori-statue';
+    p('#171e26', 6, 20, 20, 8);
+    p('#546875', 7, 21, 18, 6);
+    p('#e06c9c', 9, 23, 14, 2);
+    p(pink ? '#f4f8fa' : '#f4b8d0', 10, 8, 12, 13);
+    p('#e87ca8', 10, 4, 4, 5);
+    p('#e87ca8', 18, 4, 4, 5);
+    p('#56d4f0', 13, 12, 2, 2);
+    p('#56d4f0', 17, 12, 2, 2);
+    return;
+  }
 
   if (kind === 'vat' || kind === 'broken-vat') {
     // Koyori Experimental Slime/Assistant-kun Incubation Vat (intact or shattered!)
@@ -879,34 +999,32 @@ function drawDownShutter(p, left, top) {
 }
 
 function drawWarehouseZoneFloor(paint, zone) {
-  // Permanent in-game art rule: NEVER draw artificial tinted zone boxes or preview frames on floors.
-  // For walled 1F/2F lab rooms, only render recessed stainless doorway threshold plates strictly inside open bulkhead portals.
+  // Permanent in-game art rule: NEVER draw artificial tinted zone boxes or dark shutter-like slabs on open doorways!
+  // Open 2-tile portals keep continuous lab epoxy floor flowing straight through, with only subtle 2px flush guide ticks along the side jambs.
   if (labForgeActive()) {
     if (zone.openPortals && zone.openPortals.length) {
       for (const pt of zone.openPortals) {
+        if (pt.kind === 'door') continue; // Real 1-tile D-1 sliding doors are rendered by HoloPortalDoorFit!
         const tx = pt.x * 32;
         const ty = pt.y * 32;
         const tw = pt.w * 32;
         const th = pt.h * 32;
-        paint('#1f2831', tx, ty, tw, th);
         if (pt.w > pt.h) {
-          paint('#3b4a56', tx, ty + 1, tw, 2);
-          paint('#13191f', tx, ty + th - 2, tw, 2);
-          for (let i = 4; i < tw - 4; i += 8) {
-            pBar(paint, tx + i, ty + 4, 4, 2, i % 16 === 4);
-            pBar(paint, tx + i, ty + th - 6, 4, 2, i % 16 === 4);
-          }
-          paint('#2b3640', tx + 4, ty + 9, tw - 8, th - 18);
-          paint('#4a5b68', tx + 8, ty + 15, tw - 16, 2);
+          // Horizontal open passage (walking North <-> South): crisp flush vertical curb ticks on left & right wall ends only!
+          paint('#1a222966', tx, ty, 3, th);
+          paint('#1a222966', tx + tw - 3, ty, 3, th);
+          paint('#e06c9c78', tx + 3, ty + 4, 2, 8);
+          paint('#cfa04678', tx + 3, ty + th - 12, 2, 8);
+          paint('#e06c9c78', tx + tw - 5, ty + 4, 2, 8);
+          paint('#cfa04678', tx + tw - 5, ty + th - 12, 2, 8);
         } else {
-          paint('#3b4a56', tx + 1, ty, 2, th);
-          paint('#13191f', tx + tw - 2, ty, 2, th);
-          for (let i = 4; i < th - 4; i += 8) {
-            pBar(paint, tx + 4, ty + i, 2, 4, i % 16 === 4);
-            pBar(paint, tx + tw - 6, ty + i, 2, 4, i % 16 === 4);
-          }
-          paint('#2b3640', tx + 9, ty + 4, tw - 18, th - 8);
-          paint('#4a5b68', tx + 15, ty + 8, 2, th - 16);
+          // Vertical open passage (walking West <-> East): flush horizontal curb ticks on top & bottom wall ends only!
+          paint('#1a222966', tx, ty, tw, 3);
+          paint('#1a222966', tx, ty + th - 3, tw, 3);
+          paint('#e06c9c78', tx + 4, ty + 3, 8, 2);
+          paint('#cfa04678', tx + tw - 12, ty + 3, 8, 2);
+          paint('#e06c9c78', tx + 4, ty + th - 5, 8, 2);
+          paint('#cfa04678', tx + tw - 12, ty + th - 5, 8, 2);
         }
       }
     }
@@ -1084,25 +1202,22 @@ function drawFinalSiloFloor(paint, map) {
     paint('#e06c9c3a', px + pw - 2, py, 2, ph);
   }
 
-  // 3. Reinforced hazard blast thresholds on all 4 cardinal portals into the Central Core Arena
+  // 3. Unmistakably OPEN cardinal passage markers into the Central Core Arena (continuous floor straight through!)
   for (const pt of portals) {
     const tx = pt.x * 32;
     const ty = pt.y * 32;
     const tw = pt.w * 32;
     const th = pt.h * 32;
-    paint('#202932', tx, ty, tw, th);
     if (pt.w > pt.h) {
-      for (let i = 0; i < tw; i += 8) {
-        pBar(paint, tx + i, ty + 2, 4, 4, i % 16 === 0);
-        pBar(paint, tx + i, ty + th - 6, 4, 4, i % 16 === 0);
-      }
-      paint('#e06c9c55', tx + 8, ty + 12, tw - 16, 8);
+      paint('#1d273088', tx, ty, tw, th);
+      paint('#e06c9c90', tx + 2, ty + 2, 2, th - 4);
+      paint('#e06c9c90', tx + tw - 4, ty + 2, 2, th - 4);
+      paint('#cfa04690', tx + tw / 2 - 2, ty + 9, 4, 14);
     } else {
-      for (let i = 0; i < th; i += 8) {
-        pBar(paint, tx + 2, ty + i, 4, 4, i % 16 === 0);
-        pBar(paint, tx + tw - 6, ty + i, 4, 4, i % 16 === 0);
-      }
-      paint('#e06c9c55', tx + 12, ty + 8, 8, th - 16);
+      paint('#1d273088', tx, ty, tw, th);
+      paint('#e06c9c90', tx + 2, ty + 2, tw - 4, 2);
+      paint('#e06c9c90', tx + 2, ty + th - 4, tw - 4, 2);
+      paint('#cfa04690', tx + 9, ty + th / 2 - 2, 14, 4);
     }
   }
 }
@@ -1126,6 +1241,10 @@ function drawWarehouse(context, map, zones, wallDecorations, extras, stairsUp) {
   paint('#12171d', 0, 0, w * size, h * size);
 
   const wallDecorKeys = new Set(wallDecorations.map(d => d.y * w + d.x));
+  const vertDoorKeys = new Set((map.labDoors || []).filter(d => d.isVert).map(d => d.y * w + d.x));
+  const horizDoorKeys = new Set((map.labDoors || []).filter(d => !d.isVert).map(d => d.y * w + d.x));
+  const isWallOrVertDoor = (nx, ny) => !floor(nx, ny) || vertDoorKeys.has(ny * w + nx);
+  const isWallOrHorizDoor = (nx, ny) => !floor(nx, ny) || horizDoorKeys.has(ny * w + nx);
 
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
@@ -1145,14 +1264,38 @@ function drawWarehouse(context, map, zones, wallDecorations, extras, stairsUp) {
             paint('rgba(8, 12, 16, 0.12)', left + 3, top, 3, 32);
           }
         }
-      } else if (floor(x, y + 1)) {
-        drawWallTile(paint, left, top, oozeWalls.has(k) && !(useForge && wallDecorKeys.has(k)), (x * 37 + y * 17) & 255);
+      } else if (floor(x, y + 1) && !vertDoorKeys.has((y + 1) * w + x)) {
+        // Treat horizontally adjacent H-doors as connected wall so the 6px roof coping runs uninterrupted across H-door jambs!
+        const horizWallFloor = (nx, ny) => floor(nx, ny) && !horizDoorKeys.has(ny * w + nx);
+        drawWallTile(paint, left, top, oozeWalls.has(k) && !(useForge && wallDecorKeys.has(k)), (x * 37 + y * 17) & 255, x, y, horizWallFloor);
       } else if (useForge) {
-        // Beveled metallic parapet cap along exposed N/W/E wall edges bordering walkable floor
-        const fn = floor(x, y - 1);
-        const fw = floor(x - 1, y);
-        const fe = floor(x + 1, y);
-        if (fn || fw || fe) {
+        const wp = getLabWallParts();
+        const fn = !isWallOrVertDoor(x, y - 1);
+        const fs = !isWallOrVertDoor(x, y + 1);
+        const fw = !isWallOrHorizDoor(x - 1, y);
+        const fe = !isWallOrHorizDoor(x + 1, y);
+        const touchesAnyFloor = fn || fs || fw || fe ||
+          floor(x - 1, y - 1) || floor(x + 1, y - 1) ||
+          floor(x - 1, y + 1) || floor(x + 1, y + 1);
+        if (wp && touchesAnyFloor) {
+          const vidx = labHash2(x, y, 631) % 3;
+          const didx = labHash2(x, y, 919) % 6;
+          context.drawImage(wp.deck[didx], left, top);
+          if (fn) context.drawImage(wp.edgeT[vidx], left, top);
+          if (fs) context.drawImage(wp.edgeB[vidx], left, top + 28);
+          if (fw) context.drawImage(wp.edgeL[vidx], left, top);
+          if (fe) context.drawImage(wp.edgeR[vidx], left + 28, top);
+
+          if (fn && fw) drawLabCornerCap(paint, left, top, true, false, false, false);
+          if (fn && fe) drawLabCornerCap(paint, left + 28, top, false, true, false, false);
+          if (fs && fw) drawLabCornerCap(paint, left, top + 28, false, false, true, false);
+          if (fs && fe) drawLabCornerCap(paint, left + 28, top + 28, false, false, false, true);
+
+          if (!fn && !fw && floor(x - 1, y - 1)) drawLabCornerCap(paint, left, top, false, false, false, true);
+          if (!fn && !fe && floor(x + 1, y - 1)) drawLabCornerCap(paint, left + 28, top, false, false, true, false);
+          if (!fs && !fw && floor(x - 1, y + 1)) drawLabCornerCap(paint, left, top + 28, false, true, false, false);
+          if (!fs && !fe && floor(x + 1, y + 1)) drawLabCornerCap(paint, left + 28, top + 28, true, false, false, false);
+        } else if (fn || fw || fe) {
           if (fn) {
             paint('#2a3640', left, top, size, 4);
             paint('#748996', left, top, size, 1);
@@ -1185,6 +1328,40 @@ function drawWarehouse(context, map, zones, wallDecorations, extras, stairsUp) {
   if (map.siloRing) drawFinalSiloFloor(paint, map);
   // Draw grounded zone work-bay mats BEFORE acid puddles so toxic slime glows identically bright everywhere!
   for (const zone of zones) drawWarehouseZoneFloor(paint, zone);
+
+  // Real 6.3 D-1 Koyori Lab Automatic Sliding Doors (closed/open, horizontal & vertical, 0px wall-fitted!)
+  if (map.labDoors && map.labDoors.length) {
+    const baseSnap = document.createElement('canvas');
+    baseSnap.width = context.canvas.width;
+    baseSnap.height = context.canvas.height;
+    baseSnap.getContext('2d').drawImage(context.canvas, 0, 0);
+    const vimg = getLabForge('wall_vert_0');
+    for (const d of map.labDoors) {
+      const key = d.isOpen ? 'door_lab_open' : 'door_lab_closed';
+      const img = useForge ? getLabForge(key) : null;
+      if (img && typeof HoloPortalDoorFit !== 'undefined') {
+        HoloPortalDoorFit.drawFittedDoor(context, baseSnap, d.x, d.y, img, {
+          isVert: d.isVert,
+          isOpen: d.isOpen,
+          vimg,
+        });
+      } else {
+        // Crisp ?art=code fallback door
+        const px = d.x * 32, py = d.y * 32;
+        paint('#556b7a', px + 2, py + 2, 28, 4);
+        paint('#e06c9c', px + 8, py + 3, 16, 2);
+        if (!d.isOpen) {
+          paint('#263a47', px + 4, py + 6, 24, 24);
+          paint('#68d4ee', px + 6, py + 8, 8, 10);
+          paint('#68d4ee', px + 18, py + 8, 8, 10);
+          paint('#cfa046', px + 15, py + 6, 2, 24);
+        } else {
+          paint('#465c6a', px + 2, py + 6, 5, 24);
+          paint('#465c6a', px + 25, py + 6, 5, 24);
+        }
+      }
+    }
+  }
 
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
@@ -1238,5 +1415,116 @@ function drawWarehouse(context, map, zones, wallDecorations, extras, stairsUp) {
   if (runeVault) {
     drawVaultDoor(paint, runeVault.door.x, runeVault.door.y);
     drawRunePedestal(paint, runeVault.rune.x, runeVault.rune.y);
+  }
+
+  // PixelCore 2D Computed Light Map for Koyori's Secret Laboratory (1-3F)
+  if (typeof HoloPixelLight !== 'undefined' && typeof HoloPixelLight.applyComputedLightMap === 'function') {
+    const tileMask = new Uint8Array(w * h);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const k = y * w + x;
+        if (floor(x, y)) tileMask[k] = 2;
+        else tileMask[k] = floor(x, y + 1) ? 1 : 0;
+      }
+    }
+    const points = [];
+    const additiveGlows = [];
+
+    // Subsampled mutagenic bio-lime glow from floor acid pools (1 light per 2x2 slime cell)
+    const seenSlime = new Set();
+    for (const k of slimeTiles) {
+      const sx = k % w;
+      const sy = (k - sx) / w;
+      const ck = ((sy >> 1) << 8) | (sx >> 1);
+      if (seenSlime.has(ck)) continue;
+      seenSlime.add(ck);
+      points.push({ x: (sx + 0.5) * 32, y: (sy + 0.5) * 32, rx: 68, ry: 56, color: [88, 224, 152], intensity: 0.36, soft: true });
+    }
+
+    // Wall alarm beacons, glowing reagent pipes & bio-waste chutes
+    for (const d of wallDecorations) {
+      const wx = d.x * 32 + 16;
+      const wy = d.y * 32 + 18;
+      if (d.id === 'beacon') {
+        points.push({ x: wx, y: wy + 12, rx: 72, ry: 58, color: [242, 128, 178], intensity: 0.50, soft: true });
+        additiveGlows.push([wx - 5, wy - 1, 13, 10, ['rgba(244,120,174,0.34)', 'rgba(244,120,174,0.10)']]);
+      } else if (d.id === 'chute') {
+        points.push({ x: wx, y: wy + 12, rx: 60, ry: 48, color: [96, 232, 158], intensity: 0.42, soft: true });
+        additiveGlows.push([wx, wy + 5, 13, 8, ['rgba(120,242,164,0.28)', 'rgba(54,196,136,0.08)']]);
+      } else if (d.id === 'pipe') {
+        points.push({ x: wx, y: wy + 12, rx: 64, ry: 50, color: [110, 212, 236], intensity: 0.38, soft: true });
+      }
+    }
+
+    // Laboratory vats, benches, cages & official Koyori/Joshu-kun statues
+    const allProps = [];
+    for (const z of zones) {
+      for (const [kind, dx, dy, span] of z.props) allProps.push({ kind, x: z.x + dx, y: z.y + dy, span });
+    }
+    for (const p of looseProps) allProps.push(p);
+    for (const pr of allProps) {
+      const px = (pr.x + pr.span * 0.5) * 32;
+      const py = pr.y * 32 + 16;
+      if (pr.kind === 'vat') {
+        points.push({ x: px, y: py, rx: 92, ry: 76, color: [112, 224, 188], intensity: 0.52, soft: true });
+        additiveGlows.push([px - 14, py - 10, 18, 16, ['rgba(96,238,166,0.26)', 'rgba(52,188,144,0.08)']]);
+        additiveGlows.push([px + 14, py - 10, 18, 16, ['rgba(246,136,188,0.26)', 'rgba(220,96,154,0.08)']]);
+      } else if (pr.kind === 'broken-vat') {
+        points.push({ x: px, y: py + 4, rx: 84, ry: 68, color: [98, 228, 152], intensity: 0.44, soft: true });
+      } else if (pr.kind === 'scanner') {
+        points.push({ x: px, y: py, rx: 100, ry: 78, color: [242, 146, 198], intensity: 0.48, soft: true });
+        additiveGlows.push([px, py - 8, 20, 12, ['rgba(120,224,248,0.22)', 'rgba(242,140,192,0.10)']]);
+      } else if (pr.kind === 'koyori-statue' || pr.kind === 'joshukun') {
+        points.push({ x: px, y: py - 6, rx: 78, ry: 68, color: [248, 174, 214], intensity: 0.54, soft: true });
+      }
+    }
+
+    // Subtle cyan/pink biometric indicator glow on automatic sliding lab doors
+    for (const d of map.labDoors || []) {
+      const dx = (d.x + 0.5) * 32;
+      const dy = (d.y + 0.5) * 32;
+      points.push({
+        x: dx, y: dy, rx: 56, ry: 48,
+        color: d.isOpen ? [112, 232, 198] : [236, 138, 186],
+        intensity: 0.34, soft: true,
+      });
+    }
+
+    // Upward stairs decontamination light, airlock shutter & 3F Core Rune Vault climax lighting
+    points.push({ x: (upstairs.x + 0.5) * 32, y: (upstairs.y + 0.5) * 32, rx: 92, ry: 76, color: [242, 166, 204], intensity: 0.56, soft: true });
+    if (exitDoor) {
+      const ex = (exitDoor.x + 2) * 32;
+      const ey = (exitDoor.y + 2) * 32;
+      points.push({ x: ex, y: ey, rx: 108, ry: 86, color: [238, 182, 118], intensity: 0.62, soft: true });
+      additiveGlows.push([ex, ey - 10, 26, 12, ['rgba(244,132,184,0.26)', 'rgba(104,234,162,0.12)']]);
+    }
+    if (runeVault) {
+      const dx = (runeVault.door.x + 1) * 32;
+      const dy = (runeVault.door.y + 0.6) * 32;
+      points.push({ x: dx, y: dy, rx: 112, ry: 88, color: [246, 202, 116], intensity: 0.66, soft: true });
+      const rx = runeVault.rune.x * 32 + 16;
+      const ry = runeVault.rune.y * 32 + 16;
+      points.push({ x: rx, y: ry, rx: 158, ry: 132, color: [246, 152, 202], intensity: 0.72, soft: true });
+      points.push({ x: rx, y: ry - 10, rx: 96, ry: 82, color: [118, 236, 208], intensity: 0.64, soft: true });
+      additiveGlows.push([rx, ry - 4, 34, 30, ['rgba(255,232,244,0.34)', 'rgba(116,238,204,0.18)', 'rgba(242,138,194,0.08)']]);
+    }
+
+    HoloPixelLight.applyComputedLightMap(context, {
+      bounds: { x: 0, y: 0, w: w * size, h: h * size },
+      ambient: map.level === 2 ? [0.64, 0.69, 0.75] : [0.68, 0.73, 0.79],
+      tileMask,
+      tileCols: w,
+      tileRows: h,
+      tileSize: size,
+      wallLightGain: 0.68,
+      bayerSteps: 5,
+      landBloom: 0.14,
+      maxAdd: 0.90,
+      points,
+    });
+
+    for (const [gx, gy, grx, gry, stops] of additiveGlows) {
+      HoloPixelLight.drawGlow(context, gx, gy, grx, gry, stops, { blend: 'lighter' });
+    }
   }
 }

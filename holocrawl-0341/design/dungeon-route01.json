@@ -502,6 +502,7 @@
       "damageRule": "부식벽 대신 바닥의 초록 변이 점액 웅덩이 접촉 시 피해. 벽면 점액은 시각 연출이며, 1-3층 전 층에서 1칸 병목 금지 및 입구-출구/룬 무피해 우회 경로(BFS)를 100% 보장한다.",
       "browserPreview": "preview/forbidden-goods01/index.html",
       "spriteSheet": "preview/forbidden-goods01/sheet.html",
+      "artStandard": "gpt-6.3-astra pure-1x (33/33: seamless 6.3 lab/ooze/catwalk walls 9 + D-1 28x31 sliding lab doors closed/open 2 [HoloPortalDoorFit 0px seal & continuous vertical coping] + clean 2-tile open passages + official Hakui Koyori & Joshu-kun hBP04-105 statues + down-airlock/vault/rune 5 + wall decor/lab equipment/drums 17, Unified 4-Way 6.3 coping, PixelCore 2D light, 120/120 safe-BFS & 537 doors verified, v6 approved)",
       "themes": [
         {
           "floors": [

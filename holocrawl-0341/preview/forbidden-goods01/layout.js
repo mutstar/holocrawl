@@ -9,10 +9,10 @@ const warehouseZonesByFloor = {
       band: '#e06c9c',
       walled: true,
       portals: [
-        { dx: 5, dy: 0, w: 2, h: 1, outX: 5, outY: -1 },
-        { dx: 5, dy: 8, w: 2, h: 1, outX: 5, outY: 9 },
-        { dx: 0, dy: 4, w: 1, h: 2, outX: -1, outY: 4 },
-        { dx: 12, dy: 4, w: 1, h: 2, outX: 13, outY: 4 },
+        { dx: 5, dy: 0, w: 2, h: 1, outX: 5, outY: -1, kind: 'open' },
+        { dx: 6, dy: 8, w: 1, h: 1, outX: 6, outY: 9, kind: 'door', isVert: false, isOpen: false },
+        { dx: 0, dy: 4, w: 1, h: 1, outX: -1, outY: 4, kind: 'door', isVert: true, isOpen: false },
+        { dx: 12, dy: 4, w: 1, h: 1, outX: 13, outY: 4, kind: 'door', isVert: true, isOpen: true },
       ],
       dividers: [
         [1, 3], [2, 3],
@@ -22,6 +22,7 @@ const warehouseZonesByFloor = {
         ['scanner', 1, 1, 3],
         ['scanner', 8, 1, 3],
         ['cart', 1, 7, 2],
+        ['joshukun', 4, 7, 1],
         ['crate', 8, 7, 2],
         ['drum', 11, 7, 1],
       ],
@@ -35,10 +36,10 @@ const warehouseZonesByFloor = {
       band: '#52c49e',
       walled: true,
       portals: [
-        { dx: 6, dy: 0, w: 2, h: 1, outX: 6, outY: -1 },
-        { dx: 6, dy: 9, w: 2, h: 1, outX: 6, outY: 10 },
-        { dx: 0, dy: 4, w: 1, h: 2, outX: -1, outY: 4 },
-        { dx: 14, dy: 4, w: 1, h: 2, outX: 15, outY: 4 },
+        { dx: 6, dy: 0, w: 2, h: 1, outX: 6, outY: -1, kind: 'open' },
+        { dx: 6, dy: 9, w: 1, h: 1, outX: 6, outY: 10, kind: 'door', isVert: false, isOpen: true },
+        { dx: 0, dy: 4, w: 1, h: 1, outX: -1, outY: 4, kind: 'door', isVert: true, isOpen: true },
+        { dx: 14, dy: 4, w: 1, h: 1, outX: 15, outY: 4, kind: 'door', isVert: true, isOpen: false },
       ],
       dividers: [
         [8, 1], [8, 2], [8, 3],
@@ -63,10 +64,10 @@ const warehouseZonesByFloor = {
       band: '#4cc4e6',
       walled: true,
       portals: [
-        { dx: 5, dy: 0, w: 2, h: 1, outX: 5, outY: -1 },
-        { dx: 5, dy: 8, w: 2, h: 1, outX: 5, outY: 9 },
-        { dx: 0, dy: 3, w: 1, h: 2, outX: -1, outY: 3 },
-        { dx: 12, dy: 3, w: 1, h: 2, outX: 13, outY: 3 },
+        { dx: 5, dy: 0, w: 2, h: 1, outX: 5, outY: -1, kind: 'open' },
+        { dx: 6, dy: 8, w: 1, h: 1, outX: 6, outY: 9, kind: 'door', isVert: false, isOpen: false },
+        { dx: 0, dy: 3, w: 1, h: 1, outX: -1, outY: 3, kind: 'door', isVert: true, isOpen: true },
+        { dx: 12, dy: 3, w: 1, h: 1, outX: 13, outY: 3, kind: 'door', isVert: true, isOpen: false },
       ],
       dividers: [
         [1, 5], [2, 5],
@@ -92,10 +93,10 @@ const warehouseZonesByFloor = {
       band: '#e06c9c',
       walled: true,
       portals: [
-        { dx: 6, dy: 0, w: 2, h: 1, outX: 6, outY: -1 },
-        { dx: 6, dy: 9, w: 2, h: 1, outX: 6, outY: 10 },
-        { dx: 0, dy: 4, w: 1, h: 2, outX: -1, outY: 4 },
-        { dx: 14, dy: 4, w: 1, h: 2, outX: 15, outY: 4 },
+        { dx: 6, dy: 0, w: 2, h: 1, outX: 6, outY: -1, kind: 'open' },
+        { dx: 6, dy: 9, w: 1, h: 1, outX: 6, outY: 10, kind: 'door', isVert: false, isOpen: true },
+        { dx: 0, dy: 4, w: 1, h: 1, outX: -1, outY: 4, kind: 'door', isVert: true, isOpen: false },
+        { dx: 14, dy: 4, w: 1, h: 1, outX: 15, outY: 4, kind: 'door', isVert: true, isOpen: true },
       ],
       dividers: [
         [8, 1], [8, 2],
@@ -123,10 +124,10 @@ const warehouseZonesByFloor = {
       band: '#52c49e',
       walled: true,
       portals: [
-        { dx: 6, dy: 0, w: 2, h: 1, outX: 6, outY: -1 },
-        { dx: 6, dy: 9, w: 2, h: 1, outX: 6, outY: 10 },
-        { dx: 0, dy: 4, w: 1, h: 2, outX: -1, outY: 4 },
-        { dx: 14, dy: 4, w: 1, h: 2, outX: 15, outY: 4 },
+        { dx: 6, dy: 0, w: 2, h: 1, outX: 6, outY: -1, kind: 'open' },
+        { dx: 6, dy: 9, w: 1, h: 1, outX: 6, outY: 10, kind: 'door', isVert: false, isOpen: false },
+        { dx: 0, dy: 4, w: 1, h: 1, outX: -1, outY: 4, kind: 'door', isVert: true, isOpen: true },
+        { dx: 14, dy: 4, w: 1, h: 1, outX: 15, outY: 4, kind: 'door', isVert: true, isOpen: false },
       ],
       dividers: [
         [3, 3], [4, 3],
@@ -222,6 +223,14 @@ function buildForbiddenWarehouse(seed, floor = 1) {
       placed.push(area);
     }
     if (placed.length === zoneDefs.length) {
+      map.labDoors = [];
+      for (const z of placed) {
+        for (const pt of z.openPortals || []) {
+          if (pt.kind === 'door') {
+            map.labDoors.push({ x: pt.x, y: pt.y, isVert: Boolean(pt.isVert), isOpen: Boolean(pt.isOpen) });
+          }
+        }
+      }
       const extras = populateWarehouseDetails(map, placed, level);
       map.validation = StreetGen.validate(map);
       map.path = StreetGen.route(map, map.start, map.exit);
@@ -413,9 +422,9 @@ function buildFinalVaultFloor(seed) {
       height: vh - 2,
       band: '#e06c9c',
       props: [
-        ['crate', 0, 0, 2],
-        ['crate', vw - 4, 0, 2],
         ['broken-vat', Math.floor((vw - 2) / 2) - 1, 0, 2],
+        ['koyori-statue', 1, 1, 1],
+        ['joshukun', vw - 4, 1, 1],
         ['crate', 0, vh - 3, 2],
         ['crate', vw - 4, vh - 3, 2],
       ],
@@ -715,10 +724,20 @@ function placeWarehouseZone(map, zone, placed) {
           const doorClear = isOpenRect(x + pt.dx, y + pt.dy, pt.w, pt.h);
           const outClear = isOpenRect(x + pt.outX, y + pt.outY, pt.w, pt.h);
           if (doorClear && outClear) {
-            openPortals.push({ x: x + pt.dx, y: y + pt.dy, w: pt.w, h: pt.h, dx: pt.dx, dy: pt.dy });
+            openPortals.push({
+              x: x + pt.dx,
+              y: y + pt.dy,
+              w: pt.w,
+              h: pt.h,
+              dx: pt.dx,
+              dy: pt.dy,
+              kind: pt.kind || 'open',
+              isVert: Boolean(pt.isVert),
+              isOpen: Boolean(pt.isOpen),
+            });
           }
         }
-        // Every walled lab room must have at least 2 wide exterior entrances so it never forms a dead-end trap
+        // Every walled lab room must have at least 2 exterior entrances so it never forms a dead-end trap
         if (openPortals.length < 2) continue;
       }
 
@@ -786,6 +805,7 @@ function populateWarehouseDetails(map, zones, level) {
   const nearAnchor = (x, y, r = 2) => {
     const pts = [start, upstairs, exit];
     if (pts.some(p => Math.abs(p.x - x) <= r && Math.abs(p.y - y) <= r)) return true;
+    if (map.labDoors && map.labDoors.some(d => Math.abs(d.x - x) <= 1 && Math.abs(d.y - y) <= 1)) return true;
     if (
       exitDoor &&
       x >= exitDoor.x - 1 &&
