@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>홀로그라 상점가 1–3층 · Full Astra 6.3 순정 1× 스프라이트 시트</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#151214;color:#eee7dc;font:14px/1.45 system-ui,sans-serif}
+  main{max-width:1240px;padding:20px;margin:auto}
+  header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px}
+  h1{margin:0;font-size:22px;color:#f3c478}
+  a{color:#9adbd0;text-decoration:none;border:1px solid #496e68;padding:4px 10px;border-radius:4px;background:#1e2625}
+  h2{margin:22px 0 10px;font-size:16px;color:#dfd0bc;border-bottom:1px solid #3d3330;padding-bottom:5px}
+  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  figure{margin:0;background:#201c1f;border:1px solid #3f363a;border-radius:4px;overflow:hidden}
+  .stage{display:grid;place-items:center;min-height:118px;padding:8px;background:#2d282c}
+  img{display:block;image-rendering:pixelated}
+  figcaption{padding:7px 10px;font-size:13px}
+  code{color:#b6e4da;font-size:12px}
+  small{display:block;color:#a59a92;margin-top:2px}
+  #summary{color:#c9bdb0;margin:4px 0 14px}
+  @media (max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main>
+  <header>
+    <h1>홀로그라 상점가 1–3층 · Full Astra 6.3 순정 1× 스프라이트 시트</h1>
+    <a href="index.html">← 지도로 돌아가기</a>
+  </header>
+  <p id="summary">불러오는 중…</p>
+  <div id="sections"></div>
+</main>
+<script src="arcade-forge.js?v=4"></script>
+<script>
+  const LABELS = {
+    wall_arcade_0: '1–2F 쇼텐가이 벽돌·민트타일벽 A (32×26)',
+    wall_arcade_1: '1–2F 쇼텐가이 벽돌·민트타일벽 B (32×26)',
+    wall_arcade_2: '1–2F 쇼텐가이 벽돌·민트타일벽 C (32×26)',
+    wall_arcade_vert_0: '1–2F 아케이드 천창 파라펫 A (32×32)',
+    wall_arcade_vert_1: '1–2F 아케이드 천창 파라펫 B (32×32)',
+    wall_arcade_vert_2: '1–2F 아케이드 천창 파라펫 C (32×32)',
+    arcade_door_closed: '1–2F 목재·황동 상점가 양개문 (닫힘)',
+    arcade_door_open: '1–2F 목재·황동 상점가 양개문 (열림)',
+    wall_vault_0: '3F 에메랄드·보라 소품 전당 대리석벽 A (32×26)',
+    wall_vault_1: '3F 에메랄드·보라 소품 전당 대리석벽 B (32×26)',
+    wall_vault_2: '3F 에메랄드·보라 소품 전당 대리석벽 C (32×26)',
+    wall_vault_vert_0: '3F 황동·에메랄드 파라펫 A (32×32)',
+    wall_vault_vert_1: '3F 황동·에메랄드 파라펫 B (32×32)',
+    wall_vault_vert_2: '3F 황동·에메랄드 파라펫 C (32×32)',
+    wall_vault_glass_0: '3F 투명 에메랄드 수정 관측벽 A (32×26)',
+    wall_vault_glass_1: '3F 투명 에메랄드 수정 관측벽 B (32×26)',
+    wall_vault_glass_2: '3F 투명 에메랄드 수정 관측벽 C (32×26)',
+    wall_vault_glass_vert_0: '3F 세로 에메랄드 수정 관측벽 A (32×32)',
+    wall_vault_glass_vert_1: '3F 세로 에메랄드 수정 관측벽 B (32×32)',
+    wall_vault_glass_vert_2: '3F 세로 에메랄드 수정 관측벽 C (32×32)',
+    vault_door_closed: '3F 에메랄드·황동 소품 전당 대문 (닫힘)',
+    vault_door_open: '3F 에메랄드·황동 소품 전당 대문 (열림)',
+    shop_weapon: '무기 상점 부스 (WEAPON)',
+    shop_armour: '방어구 상점 부스 (ARMOUR)',
+    shop_potion: '포션·스크롤 약국/음료 바 (POTION)',
+    shop_goods: '장신구·홀로그라 만물상 (JEWELLERY)',
+    shop_book: '마도서·에피소드 서점 (BOOK)',
+    arcade_sign_arch: '2F 쇼텐가이 아케이드 대문 아치',
+    vault_stair_portal: '2F→3F 홀로그라 소품 전당 하행 게이트',
+    arcade_vending: '레트로 코랄 음료 자판기',
+    arcade_broken_window: '홀로그라 국룰 깨진 사무실 유리창 (X테이프)',
+    arcade_notice_board: '상점가 코르크 게시판',
+    arcade_shutter_closed: '포스터 붙은 닫힌 상점 셔터',
+    arcade_street_lamp: '쇼와 아케이드 원형 가로등',
+    arcade_cardboard_stack: '홀로그라 소품 택배 상자 더미',
+    arcade_prop_cart: '촬영 소품 손수레 (확성기·슬레이트)',
+    arcade_benches: '레트로 아케이드 나무 벤치',
+    vault_blade_case: '춤추는 무기 수정 진열관 (Hall of Blades)',
+    vault_blade_rack: '마법 무기 거치대',
+    vault_treasure_chest: '3F 소품 전당 대형 보관 상자',
+    vault_artefact_pedestal: '홀로그라 마스터 아티팩트 제단',
+    vault_grimoire_lectern: '빛나는 마도서 독서대',
+    vault_crystal_pillar: '에메랄드·보라 대리석 수정 기둥',
+    vault_prop_showcase: '홀로그라 위험 소품 유리 진열장',
+    vault_magic_brazier: '신비 청록·황금 마법 화로',
+    vault_carpet_crest: '소품 전당 바닥 ▶ 모자이크 문장',
+    vault_broken_portal_frame: '금 간 차원 소품 거울 아치',
+    vault_gold_pile: '금화·보석 보물 더미',
+  };
+
+  const SECTION_META = [
+    ['arch', '건축 타일 · 1–2F 쇼텐가이 & 3F 소품 전당 심리스 벽·수정벽·문 (22종)'],
+    ['shops', '2층 메인 상점가 핵심 5대 부스 & 아치·3층 게이트 (7종)'],
+    ['arcadeProps', '1–2층 홀로그라 뒷골목·아케이드 소품 (8종)'],
+    ['vaultProps', '3층 홀로그라 소품 전당 · 칼날의 전당 & 아티팩트 (11종)'],
+  ];
+
+  (async () => {
+    const map = await loadArcadeForgeSprites();
+    const loaded = Object.keys(map).length;
+    document.getElementById('summary').textContent =
+      `총 ${loaded} / ${ARCADE_FORGE_NAMES.length}종 순정 1× (gpt-6.3-astra · 32색 · 반투명 0px · 무보간 2× 확대)`;
+    const host = document.getElementById('sections');
+    for (const [key, title] of SECTION_META) {
+      const h2 = document.createElement('h2');
+      h2.textContent = title;
+      const grid = document.createElement('div');
+      grid.className = 'grid';
+      for (const name of ARCADE_FORGE_GROUPS[key]) {
+        const fig = document.createElement('figure');
+        const box = document.createElement('div');
+        box.className = 'stage';
+        const img = map[name];
+        const cap = document.createElement('figcaption');
+        if (img) {
+          const el = img.cloneNode();
+          const zoom = img.naturalWidth > 110 ? 1 : 2;
+          el.style.width = img.naturalWidth * zoom + 'px';
+          el.style.height = img.naturalHeight * zoom + 'px';
+          box.append(el);
+          cap.innerHTML = `${LABELS[name] || name}<br><code>${name}.png</code><small>${img.naturalWidth}×${img.naturalHeight}px (표시 ${zoom}×)</small>`;
+        } else {
+          box.textContent = 'MISSING';
+          cap.innerHTML = `<code>${name}.png</code>`;
+        }
+        fig.append(box, cap);
+        grid.append(fig);
+      }
+      host.append(h2, grid);
+    }
+    window.ARCADE_SHEET_READY = true;
+  })();
+</script>
+</html>

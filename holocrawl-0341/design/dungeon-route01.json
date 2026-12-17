@@ -579,26 +579,29 @@
   "farmingBranch": {
     "role": "DCSS Orcish Mines + Elven Halls combined equivalent (optional 0-rune shopping & gear farming branch)",
     "provisionalName": "홀로그라 상점가",
-    "status": "planned-art-pending",
+    "status": "user-approved-browser-preview-2026-12-17",
     "entryFrom": "잔향도시 9-11층",
     "floors": 3,
     "runes": 0,
+    "browserPreview": "preview/hologra-arcade01/index.html",
+    "spriteSheet": "preview/hologra-arcade01/sheet.html",
+    "artStandard": "gpt-6.3-astra pure-1x (48/48: dual 6.3 seamless wall suites [1–2F shotengai brick/mint + 3F obsidian-violet/emerald marble + 6 seamless horizontal/vertical crystal glass tiles wall_vault_glass_0..2 & wall_vault_glass_vert_0..2 with 0px coping/rail fusion + sculpted T-junction piers + 90-deg inner corners] + 28x31 doors closed/open 4 + 5 guaranteed HoloGra shops + arcade/hall props 22, DCSS layout_caves.des 1–2F cavern + layout_geoelf.des 3F octagonal halls, HoloWater lagoon/starwater, PixelCore 2D light, 120/120 BFS verified, v7 approved)",
     "themes": [
       {
         "floors": [
           1,
           2
         ],
-        "name": "홀로그라 뒷골목 상점가",
-        "layout": "오크 광산 대응. 홀로그라식 엉뚱한 가게·자판기·소품 숍이 밀집한 중반 상점·파밍 구역"
+        "name": "홀로그라 지하 대동굴 상점가",
+        "layout": "오크 광산(layout_caves.des) 대응. 1층 지하 대동굴·독립 점포 오두막 시장 + 2층 비정형 대동굴 상점가 3종(팔각 아케이드·개방 분수 촌락·곡선 지하 수로)과 확정 5대 상점(무기·방어구·포션·만물·마도서)"
       },
       {
         "floors": [
           3,
           3
         ],
-        "name": "홀로그라 소품 보물고",
-        "layout": "엘프의 전당 끝방 대응. 에피소드 속 위험한 소품과 고급 아티팩트가 모인 고위험·고보상 끝방"
+        "name": "홀로그라 소품 전당",
+        "layout": "엘프의 전당(layout_geoelf.des · Elf:2 칼날의 전당 + Elf:$) 대응. 7개 팔각 대리석 회랑과 3종 전당(수정 킬홀 전당·칼날의 전당·성수 팔각 전당)에 춤추는 무기·마도서·차원 소품·고급 아티팩트가 배치"
       }
     ]
   },
@@ -679,7 +682,7 @@
       "allRunes": 10
     }
   ],
-  "currentArtTask": "특수 포탈 던전 11/11 전량 완주 완료! (11호 소피아의 연구실 preview/portal-wizlab01/ · DCSS WizLab · 6.3 순정 1× 35/35 + shared-gateways 23/23 + 120/120 시드 검증 승인·커밋·푸시). 다음 후보: 10룬 확장 분기 지형(파밍 분기 홀로그라 상점가 / 특수 3대 분기 금고·심연·무덤 / ID 지옥 / EN 판데모니움) 또는 M2 플레이어블 스프라이트(캐릭터·몹·아이템·22신 제단).",
+  "currentArtTask": "10룬 확장 첫 분기 [홀로그라 상점가 1–3층 (preview/hologra-arcade01/ · DCSS Orc+Elf 통합 · 3층 홀로그라 소품 전당 · 6.3 순정 1× 48/48 · 120/120 BFS)] 승인·커밋 완료! 다음 작업: DCSS Vaults 대응 대성채/요새 분기(1–3F · 1룬) 홀로멤 컨셉 선정 및 제작.",
   "portalDungeons": {
     "role": "DCSS 0.34.1 optional single-floor timed/tolled portal vaults (11 confirmed; Ziggurat intentionally excluded)",
     "status": "user-approved-concepts-2026-12-15",
