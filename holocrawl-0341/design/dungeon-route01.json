@@ -607,14 +607,18 @@
   },
   "specialBranches": {
     "role": "DCSS Vaults / Abyss / Tomb (Crypt merged) equivalents (Holo versions, optional)",
-    "status": "planned-art-pending",
+    "status": "in-progress-vaults-approved-2026-12-17",
     "branches": [
       {
         "dcssEquivalent": "Vaults",
-        "provisionalName": "미정 (홀로 금고)",
+        "provisionalName": "백귀성 (나키리 아야메의 전국시대 대성채)",
+        "status": "user-approved-browser-preview-2026-12-17",
         "entryFrom": "잔향도시 후반",
         "floors": 3,
-        "runes": 1
+        "runes": 1,
+        "browserPreview": "preview/hyakki-vaults01/index.html",
+        "spriteSheet": "preview/hyakki-vaults01/sheet.html",
+        "artStandard": "gpt-6.3-astra pure-1x (40/40: dual Sengoku castle wall suites [1-2F white shikkui plaster & Kawara + 3F black-lacquer Tenshukaku iron keep] + 6 seamless backlit kumiko shoji walls with 0px coping/rail fusion + 4 arched 28x31 castle & gold-leaf fusuma doors + locked 50px 2-head SD Nakiri Ayame x2 [default 35x50, kimono 38x50] + official Poyoyo + Hyakki Silver Rune Shrine + Asura/Rasetsu sword stand + Karma/Shiranui twin onibi braziers + 11 Sengoku castle props & sealed Tomb gate, DCSS layout_vaults.des 1-2F Ring/Omnicross/Omnigrid + authentic 66x54 Vaults:$ 3-stair central siege & 4 corner quadrants, HoloWater castle moat, PixelCore 2D light, 120/120 BFS verified, v3 approved)"
       },
       {
         "dcssEquivalent": "Abyss",
@@ -626,7 +630,7 @@
       {
         "dcssEquivalent": "Tomb (Crypt merged)",
         "provisionalName": "미정 (홀로 무덤)",
-        "entryFrom": "홀로 금고",
+        "entryFrom": "백귀성 2층 (시메나와 봉인 석문)",
         "floors": 3,
         "runes": 1
       }
@@ -682,7 +686,7 @@
       "allRunes": 10
     }
   ],
-  "currentArtTask": "10룬 확장 첫 분기 [홀로그라 상점가 1–3층 (preview/hologra-arcade01/ · DCSS Orc+Elf 통합 · 3층 홀로그라 소품 전당 · 6.3 순정 1× 48/48 · 120/120 BFS)] 승인·커밋 완료! 다음 작업: DCSS Vaults 대응 대성채/요새 분기(1–3F · 1룬) 홀로멤 컨셉 선정 및 제작.",
+  "currentArtTask": "10룬 확장 2호 [백귀성 · 나키리 아야메의 전국시대 대성채 1–3층 (preview/hyakki-vaults01/ · DCSS Vaults · 6.3 순정 1× 40/40 · 50px SD 아야메 2종 · 120/120 BFS)] 승인·커밋 완료! 다음 작업: Tomb/Crypt(무덤 · 백귀성 2층 봉인 석문 직결 · 3층 · 1룬) 컨셉 선정 및 제작.",
   "portalDungeons": {
     "role": "DCSS 0.34.1 optional single-floor timed/tolled portal vaults (11 confirmed; Ziggurat intentionally excluded)",
     "status": "user-approved-concepts-2026-12-15",

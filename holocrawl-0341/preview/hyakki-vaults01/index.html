@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>나키리 아야메의 백귀성 1–3층 (돌죽 Vaults 대응 · 일본 전국시대 대성채)</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#141116;color:#f2eae4;font:15px/1.5 system-ui,sans-serif}
+  main{max-width:1200px;margin:auto;padding:18px}
+  h1{font-size:1.35rem;margin:0 0 10px;color:#f3b562}
+  nav,form,#arch-bar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+  button,input,a{font:inherit;color:inherit;background:#241c21;border:1px solid #75464c;border-radius:4px;padding:5px 10px;text-decoration:none}
+  button{cursor:pointer}
+  button[aria-pressed=true]{color:#fff;background:#8c222e;border-color:#f3b562}
+  #status{color:#dfd0c8;margin:6px 0 10px}
+  canvas{display:block;max-width:100%;max-height:78vh;width:auto;height:auto;image-rendering:pixelated;cursor:zoom-in;border:1px solid #6b3d44}
+  canvas[data-zoom=detail]{cursor:zoom-out}
+</style>
+<main>
+  <h1>백귀성 · 나키리 아야메의 전국시대 대성채 1–3층 (돌죽 Vaults 대응 · 1룬)</h1>
+  <nav aria-label="층 선택">
+    <button type="button" data-floor="1">1층 백귀성 니노마루 외성 (Vaults:1 · 해자·성곽 격자)</button>
+    <button type="button" data-floor="2">2층 백귀성 혼마루 어전 (Vaults:2 · 다다미 무기고·지하묘실 문)</button>
+    <button type="button" data-floor="3">3층 백귀성 천수각 최상층 (Vaults:$ · 중앙 강하 사방 포위전 & 백귀의 은빛 룬)</button>
+  </nav>
+  <form>
+    <label>시드 <input id="seed" value="ayame-01" maxlength="64"></label>
+    <button>시드 적용</button>
+    <button type="button" id="random">랜덤 시드</button>
+    <button type="button" id="overview">전체 보기</button>
+    <button type="button" id="focus-main">핵심 구역 2× 확대</button>
+    <button type="button" id="focus-rune" hidden>은빛 룬 성소 2× 확대</button>
+    <button type="button" id="toggle-doors">성문·후스마 열기</button>
+    <a href="sheet.html">순정 1× 시트 (40종)</a>
+    <a href="../hologra-arcade01/">홀로그라 상점가 (Orc+Elf)으로</a>
+    <a href="../city-street-dcss01/">잔향도시 메인으로</a>
+  </form>
+  <div id="arch-bar" hidden></div>
+  <p id="status" role="status">백귀성 지도를 불러오는 중…</p>
+  <canvas aria-label="백귀성 지도"></canvas>
+</main>
+<script src="../water-16bit.js?v=12"></script>
+<script src="../pixel-light-16bit.js?v=5"></script>
+<script src="../portal-door-fit.js?v=2"></script>
+<script src="hyakki-forge.js?v=1"></script>
+<script src="hyakki-gen.js?v=1"></script>
+<script src="hyakki-art.js?v=1"></script>
+</html>
