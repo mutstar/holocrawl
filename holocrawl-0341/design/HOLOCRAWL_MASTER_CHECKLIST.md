@@ -156,7 +156,20 @@
 
 - [x] **브라우저 시안 자동 회귀 검증 루틴 정착**: Playwright 40–200시드 전수 검사 + `?art=code` 폴백 + 에러 0 확인
 - [ ] **캐릭터·몬스터 투입 시 흑백 명도 대비 자동 검사**: 배경 대비 플레이어·적 시인성 검증 스크립트 추가
-- [ ] **네이티브 AI 자동탐험/위자드 봇 스트레스 테스트**: 58층 전 구간 자동 주행으로 크래시·막힘·무한루프·밸런스 이상 탐지
+- [ ] **네이티브 AI 자동탐험/위자드 봇 스트레스 테스트 & 최종 밸런스 통계 파이프라인**: 58층 전 구간 자동 주행으로 크래시·막힘·무한루프·급사 구간·승률/드롭 밸런스 탐지 *(최종 테스트 북마크 툴킷)*
+  - **DCSS `0.34.1` 엔진 내장 CLI 도구 (`engine/upstream/crawl-ref/source/`)**:
+    - 공식 자동 클리어 Lua 봇 `qw`: `test/stress/qw.rc` (`-headless -no-throttle -rc test/stress/qw.rc` — 홀로돌죽 분기·22신 커스텀 후 야간 수백 판 병렬 실행)
+    - 맵·고정지형·룬 생성 전수 통계: `-mapstat`, `-force-map`, `-dump-disconnect`, `test/rune-gen.lua`, `test/bstair-gen.lua`
+    - 아이템·드롭·상점 경제 분포 통계: `-objstat -iters N`
+    - 전투·보스 밸런스 고속 시뮬레이터: `-arena` (`delay:0` 몬스터/보스전 대량 매치), `test/fsim.lua` (5,000회 교전 평균 기대 피해 `AvEffDam`)
+    - 헤드리스 회귀·단위 테스트: `-test`, `-script`, `catch2-tests/`
+  - **외부 GitHub AI·봇·Morgue 통계 오픈소스**:
+    - [`crawl/qw`](https://github.com/crawl/qw) (원본 [`elliptic/qw`](https://github.com/elliptic/qw)): 사람 개입 없이 3–15룬 자동 클리어 검증된 고속 Lua 봇 (대량 통계·크래시 검증용, 비용 0원)
+    - [`colinmorris/crawl-coroner`](https://github.com/colinmorris/crawl-coroner): 매 판 자동 생성되는 `morgue/*.txt` 수천 개를 Pandas(HDF5)로 파싱해 층별 사망률·보스 사인·신별 승률·스킬 채택률 통계 집계
+    - [`crawl/sequell`](https://github.com/crawl/sequell) · [`crawl/scoring`](https://github.com/crawl/scoring) · [DCSS Stats](https://dcss-stats.com/): 온라인 전적 DB·쿼리(`!lg`, `!lm`)·승률 대시보드 레퍼런스
+    - [`nkhoit/dcss-ai`](https://github.com/nkhoit/dcss-ai): 로컬 WebTiles WebSocket + 39개 툴 호출 + 사망 회고 메모리(`learnings.md`) 기반 LLM 자율 플레이 에이전트 (소수 판 초보자 관점 신규 기믹·22신·UI 가독성 QA용)
+    - [`dtdannen/dcss-ai-wrapper`](https://github.com/dtdannen/dcss-ai-wrapper): 강화학습(벡터 상태) 및 자동 플래너(PDDL) 연구용 DCSS API 래퍼
+  - **최종 테스트 권장 3단계 분업**: ① 구조·드롭 무결성(`-test` + `-mapstat` + `-objstat`) → ② 대량 자동 클리어·밸런스 통계(홀로돌죽 커스텀 `qw` 수백 판 + `morgue` 파서 집계 + `fsim`/`-arena`) → ③ 초보자 관점 신규 기믹 점검(`dcss-ai` 방식 LLM 에이전트 5–10판) & 사람 최종 손맛/재미 플레이테스트
 - [ ] **타일 아틀라스·렌더링 프레임·메모리 프로파일링**
 - [ ] **다국어 로컬라이징(L10n)**: 한국어 기본 완성 + 일본어/영어 용어집·UI 번역 검수
 - [ ] **크래시 로그 수집 & 원클릭 배포 패키징** (Windows 실행 번들 / 웹타일 옵션 검토)
