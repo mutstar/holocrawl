@@ -5,18 +5,17 @@
   const enabled = params.get('art') !== 'code';
 
   const NAMES = [
-    'swamp_tree_a',
-    'swamp_tree_b',
-    'swamp_tree_c',
-    'swamp_tree_d',
-    'swamp_tree_e',
-    'swamp_tree_f',
-    'swamp_tree_g',
-    'swamp_tree_h',
-    'swamp_torii_gate',
-    'swamp_rune_shrine',
-    'swamp_sakura_gnarled',
+    'wall_shrine_0',
+    'wall_shrine_1',
+    'wall_shrine_2',
+    'wall_shrine_vert_0',
+    'wall_shrine_vert_1',
+    'wall_shrine_vert_2',
+    'swamp_miko_statue',
     'swamp_35p_statue',
+    'swamp_rune_shrine',
+    'swamp_torii_gate',
+    'swamp_sakura_gnarled',
     'swamp_bell_stand',
     'swamp_ema_board',
     'swamp_omikuji_box',
@@ -29,6 +28,14 @@
     'swamp_reeds_lotus',
     'swamp_mossy_stump',
     'swamp_shrine_banner',
+    'swamp_tree_a',
+    'swamp_tree_b',
+    'swamp_tree_c',
+    'swamp_tree_d',
+    'swamp_tree_e',
+    'swamp_tree_f',
+    'swamp_tree_g',
+    'swamp_tree_h',
   ];
 
   const loaded = {};
@@ -47,7 +54,7 @@
               resolve();
             };
             img.onerror = () => resolve();
-            img.src = `${baseUrl}assets/forge/${name}.png?v=1`;
+            img.src = `${baseUrl}assets/forge/${name}.png?v=swamp63v1`;
           })
       )
     ).then(() => loaded);

@@ -454,6 +454,7 @@ const MikoSwamp = (() => {
         localFixedProps = [
           { x: 11, y: 13, kind: 'stone_lantern', spanW: 1 },
           { x: 15, y: 13, kind: 'stone_lantern', spanW: 1 },
+          { x: 13, y: 14, kind: 'miko_statue', spanW: 1 },
         ];
       } else if (archetype === 'castle') {
         vaultLabel = '수몰 사각 신사 성채 (grunt_swamp_rune_castle 식 · 3탑 중 1곳 룬)';
@@ -497,9 +498,10 @@ const MikoSwamp = (() => {
           { x: vw, y: 11 },
           { x: 19, y: vh },
         ];
-        localTorii = [{ x: 10, y: 21, spanW: 3 }];
+        localTorii = [{ x: 10, y: 22, spanW: 3 }];
         localFixedProps = [
           { x: 9, y: 19, kind: 'stone_lantern', spanW: 1 },
+          { x: 11, y: 19, kind: 'miko_statue', spanW: 1 },
           { x: 13, y: 19, kind: 'stone_lantern', spanW: 1 },
           { x: 18, y: 19, kind: 'broken_lantern', spanW: 1 },
         ];
@@ -540,8 +542,8 @@ const MikoSwamp = (() => {
         ];
         localTorii = [{ x: 13, y: 8, spanW: 3 }];
         localFixedProps = [
-          { x: 11, y: 15, kind: '35p_statue', spanW: 1 },
-          { x: 17, y: 15, kind: 'komainu', spanW: 1 },
+          { x: 11, y: 15, kind: 'miko_statue', spanW: 1 },
+          { x: 17, y: 15, kind: '35p_statue', spanW: 1 },
           { x: 12, y: 13, kind: 'stone_lantern', spanW: 1 },
           { x: 16, y: 13, kind: 'stone_lantern', spanW: 1 },
         ];
@@ -995,12 +997,12 @@ const MikoSwamp = (() => {
     // 6b. 1F-2F Sunken Shrine Ruin Pavilions (clean 2-prop layout with breathing space!)
     if (level < 3) {
       const ruinLayouts = [
-        [[-2, 0, '35p_statue'], [2, 0, 'stone_lantern']],
-        [[-1, 0, 'chozuya'], [2, 1, 'omikuji_box']],
+        [[-2, 0, 'miko_statue'], [2, 0, '35p_statue']],
+        [[-1, 0, 'chozuya'], [2, 1, 'stone_lantern']],
         [[-1, 0, 'offertory_box'], [2, 0, 'bell_stand']],
       ];
       for (const rn of ruins) {
-        const items = ruinLayouts[(rn.idx + level) % ruinLayouts.length];
+        const items = ruinLayouts[rn.idx % ruinLayouts.length];
         for (const [dx, dy, kind] of items) {
           const tx = rn.cx + dx, ty = rn.cy + dy;
           if (cells[ty * W + tx] === STONE && !blocked[ty * W + tx] && !nearReserved(tx, ty, 1)) {
@@ -1060,7 +1062,7 @@ const MikoSwamp = (() => {
 
     // Curated sparse Sakura Miko shrine props (wide 8-tile spacing!)
     const shrinePool = [
-      '35p_statue', 'bell_stand', 'omikuji_box', 'stone_lantern',
+      'miko_statue', '35p_statue', 'bell_stand', 'omikuji_box', 'stone_lantern',
       'broken_lantern', 'komainu', 'shrine_banner', 'mossy_stump',
     ];
     const poolOff = rng.random2(shrinePool.length);

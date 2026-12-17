@@ -1,6 +1,7 @@
 // Submerged Shrine 16-bit Renderer (수몰 신사 1-3층 · 사쿠라 미코 · DCSS 0.34.1 Swamp equivalent)
 // Uses shared HoloWater (swamp theme), seamless 128x128 murky-sakura canopy & mossy mud sheets,
-// moss-vined weathered shrine masonry, damp cedar footbridges, subtle marsh mist, and 16 pure-1x Astra sprites.
+// Unified 4-Way 6.3 Moss-Vined Shrine Wall Coping, PixelCore 2D twilight marsh lighting,
+// damp cedar footbridges, subtle marsh mist, and 31 pure-1x Astra 6.3 sprites (incl. 50px SD Sakura Miko).
 (() => {
   const view = document.querySelector('canvas');
   const layer = document.createElement('canvas');
@@ -230,26 +231,38 @@
     const px = x * tile, py = y * tile;
     const h = hash2(x, y, 389);
     // Weathered mossy temple paving flagstones (2 staggered ashlar slabs per 32x32 tile)
-    box('#5b5d55', px, py, 32, 32);
-    const toneA = (h & 1) ? '#686960' : '#62645c';
-    const toneB = (h & 2) ? '#6e6f66' : '#64665d';
+    box('#4e524a', px, py, 32, 32);
+    const tonesA = ['#64675e', '#5e6259', '#696b62', '#5b6057'];
+    const tonesB = ['#696c62', '#60645b', '#65685f', '#5d6158'];
+    const toneA = tonesA[h & 3];
+    const toneB = tonesB[(h >>> 2) & 3];
     box(toneA, px + 1, py + 1, 30, 14);
-    box('#787970', px + 1, py + 1, 30, 1);
+    box('#76796f', px + 1, py + 1, 30, 1);
+    box('#53564e', px + 1, py + 14, 30, 1);
     box(toneB, px + 1, py + 17, 30, 14);
-    box('#787970', px + 1, py + 17, 30, 1);
+    box('#76796f', px + 1, py + 17, 30, 1);
+    box('#53564e', px + 1, py + 30, 30, 1);
     // Subtle dark mortar seams
-    box('#3d3f39', px, py + 15, 32, 2);
-    box('#3d3f39', px, py + 31, 32, 1);
+    box('#383b35', px, py + 15, 32, 2);
+    box('#383b35', px, py + 31, 32, 1);
     const vSeam1 = ((x + y) % 2 === 0) ? 15 : 9;
     const vSeam2 = ((x + y) % 2 === 0) ? 24 : 18;
-    box('#3d3f39', px + vSeam1, py, 1, 15);
-    box('#3d3f39', px + vSeam2, py + 16, 1, 16);
+    box('#383b35', px + vSeam1, py, 1, 15);
+    box('#75786e', px + vSeam1 + 1, py + 1, 1, 13);
+    box('#383b35', px + vSeam2, py + 16, 1, 16);
+    box('#75786e', px + vSeam2 + 1, py + 17, 1, 13);
 
-    // Creeping swamp moss inside stone crevices (DCSS floor_sprouting_squares feel!)
-    if (h % 3 === 0) {
+    // Subtle weathered granite speckles & creeping swamp moss inside stone crevices
+    if ((h % 2) === 0) {
       const mx = 3 + ((h >>> 4) % 18);
-      box('#3c5238', px + mx, py + 14, 7, 3);
-      box('#506b49', px + mx + 1, py + 15, 4, 1);
+      const my = (h & 8) ? 14 : 30;
+      box('#354b32', px + mx, py + my, 7, 2);
+      box('#4c6846', px + mx + 1, py + my, 4, 1);
+    }
+    if ((h % 7) === 0) {
+      const sx = 4 + ((h >>> 7) % 20), sy = 3 + ((h >>> 12) % 22);
+      box('#494d46', px + sx, py + sy, 3, 2);
+      box('#7a7d73', px + sx + 1, py + sy, 2, 1);
     }
     if (h % 5 === 2) {
       const ox = 5 + ((h >>> 6) % 20), oy = 4 + ((h >>> 11) % 22);
@@ -593,14 +606,120 @@
     box('#191416', px + 22, py + dipR + 1, 9, 1);
   }
 
-  // Ancient Moss-Vined Weathered Shrine Masonry Wall (DCSS wall_brick_vines / c!)
+  // Unified 4-Way 6.3 Moss-Vined Weathered Shrine Wall Coping Cache (sliced directly from wall_shrine_vert_0..2!)
+  const SHRINE_WALL_TOP = 6;
+  const SHRINE_WALL_H = 26;
+  let shrineWallPartsCache = null;
+
+  function getShrineWallParts() {
+    if (!swampForgeActive()) return null;
+    if (shrineWallPartsCache) return shrineWallPartsCache;
+    const wvs = [0, 1, 2].map(i => getSwampForge(`wall_shrine_vert_${i}`));
+    if (!wvs[0]) return null;
+    const edgeL = [], edgeR = [], edgeT = [], edgeB = [], roof = [];
+    for (let i = 0; i < 3; i++) {
+      const src = wvs[i] || wvs[0];
+      const cL = document.createElement('canvas'); cL.width = 4; cL.height = 32;
+      cL.getContext('2d').drawImage(src, 0, 0, 4, 32, 0, 0, 4, 32);
+      edgeL.push(cL);
+
+      const cR = document.createElement('canvas'); cR.width = 4; cR.height = 32;
+      cR.getContext('2d').drawImage(src, 28, 0, 4, 32, 0, 0, 4, 32);
+      edgeR.push(cR);
+
+      const cT = document.createElement('canvas'); cT.width = 32; cT.height = 4;
+      const ct = cT.getContext('2d'); ct.imageSmoothingEnabled = false;
+      ct.translate(32, 0); ct.rotate(Math.PI / 2); ct.drawImage(cL, 0, 0);
+      edgeT.push(cT);
+
+      const cB = document.createElement('canvas'); cB.width = 32; cB.height = 4;
+      const cb = cB.getContext('2d'); cb.imageSmoothingEnabled = false;
+      cb.translate(32, 0); cb.rotate(Math.PI / 2); cb.drawImage(cR, 0, 0);
+      edgeB.push(cB);
+    }
+    for (let k = 0; k < 6; k++) {
+      const srcA = wvs[k % 3] || wvs[0];
+      const srcB = wvs[(k + 1) % 3] || wvs[0];
+      const rc = document.createElement('canvas'); rc.width = 32; rc.height = 32;
+      const rctx = rc.getContext('2d'); rctx.imageSmoothingEnabled = false;
+      const flipH = (k & 1) ? -1 : 1;
+      const flipV = (k & 2) ? -1 : 1;
+      rctx.save();
+      rctx.translate(flipH < 0 ? 32 : 0, flipV < 0 ? 32 : 0);
+      rctx.scale(flipH, flipV);
+      const shiftY = (k * 11) % 32;
+      rctx.drawImage(srcA, 6, 0, 20, 32, 0, shiftY, 20, 32);
+      rctx.drawImage(srcA, 6, 0, 20, 32, 0, shiftY - 32, 20, 32);
+      rctx.drawImage(srcB, 10, 0, 12, 32, 20, (shiftY + 13) % 32, 12, 32);
+      rctx.drawImage(srcB, 10, 0, 12, 32, 20, ((shiftY + 13) % 32) - 32, 12, 32);
+      rctx.restore();
+      roof.push(rc);
+    }
+    shrineWallPartsCache = { edgeL, edgeR, edgeT, edgeB, roof };
+    return shrineWallPartsCache;
+  }
+
+  function drawShrineCornerCap(cx, cy, isOuterTL, isOuterTR, isOuterBL, isOuterBR) {
+    box('#161918', cx, cy, 4, 4);
+    box('#7e3637', cx + 1, cy + 1, 2, 2);
+    box('#a85958',
+      cx + (isOuterTR || isOuterBR ? 2 : 1),
+      cy + (isOuterBL || isOuterBR ? 2 : 1),
+      1, 1);
+  }
+
+  // Ancient Moss-Vined Weathered Shrine Masonry Wall (6.3 seamless wall + Unified 4-Way Shrine Coping!)
   function drawShrineWallTile(x, y) {
     const px = x * tile, py = y * tile;
-    const wN = cellAt(x, y - 1) === MikoSwamp.SHRINE_WALL;
-    const wS = cellAt(x, y + 1) === MikoSwamp.SHRINE_WALL;
-    const wW = cellAt(x - 1, y) === MikoSwamp.SHRINE_WALL;
-    const wE = cellAt(x + 1, y) === MikoSwamp.SHRINE_WALL;
+    const isWall = (nx, ny) => cellAt(nx, ny) === MikoSwamp.SHRINE_WALL;
+    const wN = isWall(x, y - 1);
+    const wS = isWall(x, y + 1);
+    const wW = isWall(x - 1, y);
+    const wE = isWall(x + 1, y);
     const h = hash2(x, y, 829);
+
+    const wp = getShrineWallParts();
+    if (wp) {
+      const vidx = ((y % 3) + 3) % 3;
+      const hidx = ((x % 3) + 3) % 3;
+      const ridx = hash2(x, y, 863) % 6;
+
+      if (wS) {
+        paint.drawImage(wp.roof[ridx], px, py);
+        if (!wN) paint.drawImage(wp.edgeT[hidx], px, py);
+        if (!wW) paint.drawImage(wp.edgeL[vidx], px, py);
+        if (!wE) paint.drawImage(wp.edgeR[vidx], px + 28, py);
+        if (!wN && !wW) drawShrineCornerCap(px, py, true, false, false, false);
+        if (!wN && !wE) drawShrineCornerCap(px + 28, py, false, true, false, false);
+        if (wN && wW && !isWall(x - 1, y - 1)) drawShrineCornerCap(px, py, false, false, false, true);
+        if (wN && wE && !isWall(x + 1, y - 1)) drawShrineCornerCap(px + 28, py, false, false, true, false);
+        if (wS && wW && !isWall(x - 1, y + 1)) drawShrineCornerCap(px, py + 28, false, true, false, false);
+        if (wS && wE && !isWall(x + 1, y + 1)) drawShrineCornerCap(px + 28, py + 28, true, false, false, false);
+        return;
+      }
+
+      // South-facing moss-vined shrine wall: 6px mossy kawara parapet coping + 26px seamless 6.3 shrine masonry!
+      paint.drawImage(wp.roof[ridx], 0, 0, 32, SHRINE_WALL_TOP, px, py, 32, SHRINE_WALL_TOP);
+      if (!wN) paint.drawImage(wp.edgeT[hidx], px, py);
+      if (!wW) paint.drawImage(wp.edgeL[vidx], 0, 0, 4, SHRINE_WALL_TOP, px, py, 4, SHRINE_WALL_TOP);
+      if (!wE) paint.drawImage(wp.edgeR[vidx], 0, 0, 4, SHRINE_WALL_TOP, px + 28, py, 4, SHRINE_WALL_TOP);
+      if (!wN && !wW) drawShrineCornerCap(px, py, true, false, false, false);
+      if (!wN && !wE) drawShrineCornerCap(px + 28, py, false, true, false, false);
+      if (wN && wW && !isWall(x - 1, y - 1)) drawShrineCornerCap(px, py, false, false, false, true);
+      if (wN && wE && !isWall(x + 1, y - 1)) drawShrineCornerCap(px + 28, py, false, false, true, false);
+
+      const faceImg = getSwampForge(`wall_shrine_${hidx}`) || getSwampForge('wall_shrine_0');
+      if (faceImg) {
+        paint.drawImage(faceImg, px, py + SHRINE_WALL_TOP);
+      } else {
+        box('#585a52', px, py + SHRINE_WALL_TOP, 32, SHRINE_WALL_H);
+      }
+
+      // Crisp 1px weathered end-post outline where shrine wall opens into passage or marsh
+      if (!wW) box('#161918', px, py + SHRINE_WALL_TOP, 1, SHRINE_WALL_H);
+      if (!wE) box('#161918', px + 31, py + SHRINE_WALL_TOP, 1, SHRINE_WALL_H);
+      return;
+    }
 
     if (wS) {
       // Dark mossy weathered shrine roof-cap / parapet top
@@ -670,24 +789,25 @@
     }
   }
 
-  // Exact pixel-measured foot segments from cast_swamp_forge.py (16 sprites!)
+  // Exact pixel-measured foot segments from install_all31.py (17 pure-1x 6.3 props + 50px SD Sakura Miko!)
   const FORGE_SPECS = {
-    torii_gate:     { key: 'swamp_torii_gate',     foot: [[10, 19], [57, 66]], by: 30, spanW: 3, waterRipple: true },
-    rune_shrine:    { key: 'swamp_rune_shrine',    foot: [[2, 44]], by: 30, spanW: 1, runeAura: true },
-    sakura_gnarled: { key: 'swamp_sakura_gnarled', foot: [[5, 57]], by: 30, spanW: 2, waterRipple: true },
-    '35p_statue':   { key: 'swamp_35p_statue',     foot: [[0, 27]], by: 30, spanW: 1 },
-    bell_stand:     { key: 'swamp_bell_stand',     foot: [[1, 32]], by: 30, spanW: 1 },
-    ema_board:      { key: 'swamp_ema_board',      foot: [[5, 9], [39, 43]], by: 30, spanW: 2 },
-    omikuji_box:    { key: 'swamp_omikuji_box',    foot: [[3, 8], [33, 38]], by: 30, spanW: 1 },
-    chozuya:        { key: 'swamp_chozuya',        foot: [[0, 53]], by: 30, spanW: 2 },
-    stone_lantern:  { key: 'swamp_stone_lantern',  foot: [[5, 21]], by: 30, spanW: 1, glow: 'rgba(248, 206, 126, 0.34)', glowY: -28, glowR: 30 },
-    broken_lantern: { key: 'swamp_broken_lantern', foot: [[0, 22], [28, 32], [39, 44]], by: 30, spanW: 1 },
-    offertory_box:  { key: 'swamp_offertory_box',  foot: [[0, 8], [44, 51]], by: 30, spanW: 2 },
-    komainu:        { key: 'swamp_komainu',        foot: [[0, 31]], by: 30, spanW: 1 },
-    sunken_boat:    { key: 'swamp_sunken_boat',    foot: [[3, 47]], by: 29, spanW: 2, waterRipple: true, glow: 'rgba(244, 188, 114, 0.24)', glowY: -14, glowR: 22 },
-    reeds_lotus:    { key: 'swamp_reeds_lotus',    foot: [[3, 31]], by: 29, spanW: 1, waterRipple: true },
-    mossy_stump:    { key: 'swamp_mossy_stump',    foot: [[0, 42]], by: 30, spanW: 1 },
-    shrine_banner:  { key: 'swamp_shrine_banner',  foot: [[0, 11]], by: 30, spanW: 1 },
+    miko_statue:    { key: 'swamp_miko_statue',    foot: [[3, 31]], by: 30, spanW: 1 },
+    torii_gate:     { key: 'swamp_torii_gate',     foot: [[8, 25], [60, 77]], by: 30, spanW: 3, waterRipple: true },
+    rune_shrine:    { key: 'swamp_rune_shrine',    foot: [[0, 66]], by: 30, spanW: 1, runeAura: true },
+    sakura_gnarled: { key: 'swamp_sakura_gnarled', foot: [[2, 69]], by: 30, spanW: 2, waterRipple: true },
+    '35p_statue':   { key: 'swamp_35p_statue',     foot: [[1, 29]], by: 30, spanW: 1 },
+    bell_stand:     { key: 'swamp_bell_stand',     foot: [[2, 14], [18, 22], [26, 38]], by: 30, spanW: 1 },
+    ema_board:      { key: 'swamp_ema_board',      foot: [[4, 9], [46, 51]], by: 30, spanW: 2 },
+    omikuji_box:    { key: 'swamp_omikuji_box',    foot: [[2, 9], [43, 50]], by: 30, spanW: 1 },
+    chozuya:        { key: 'swamp_chozuya',        foot: [[1, 59]], by: 30, spanW: 2 },
+    stone_lantern:  { key: 'swamp_stone_lantern',  foot: [[1, 26]], by: 30, spanW: 1, glow: 'rgba(248, 206, 126, 0.34)', glowY: -28, glowR: 30 },
+    broken_lantern: { key: 'swamp_broken_lantern', foot: [[2, 32]], by: 30, spanW: 1 },
+    offertory_box:  { key: 'swamp_offertory_box',  foot: [[1, 11], [50, 59]], by: 30, spanW: 2 },
+    komainu:        { key: 'swamp_komainu',        foot: [[1, 30]], by: 30, spanW: 1 },
+    sunken_boat:    { key: 'swamp_sunken_boat',    foot: [[1, 63]], by: 29, spanW: 2, waterRipple: true, glow: 'rgba(244, 188, 114, 0.24)', glowY: -15, glowR: 22 },
+    reeds_lotus:    { key: 'swamp_reeds_lotus',    foot: [[0, 35]], by: 29, spanW: 1, waterRipple: true },
+    mossy_stump:    { key: 'swamp_mossy_stump',    foot: [[0, 48]], by: 30, spanW: 1 },
+    shrine_banner:  { key: 'swamp_shrine_banner',  foot: [[0, 8], [15, 15]], by: 30, spanW: 1 },
   };
 
   function drawCodeFallbackProp(p) {
@@ -729,7 +849,7 @@
     box('#8c403c', x + 8, y + 10, Math.min(sw - 16, 16), 4);
   }
 
-  function drawProp(p) {
+  function drawProp(p, useComputedLight = false) {
     if (!swampForgeActive()) {
       drawCodeFallbackProp(p);
       return;
@@ -760,23 +880,23 @@
       paint.restore();
     }
 
-    // 3F Submerged Shrine Rune Pedestal misty pale-jade & muted sakura-gold aura (draft rune!)
-    if (spec.runeAura) {
+    // 3F Submerged Shrine Rune Pedestal misty pale-jade & muted sakura-gold aura (fallback when computed light is off)
+    if (spec.runeAura && !useComputedLight) {
       if (typeof HoloPixelLight !== 'undefined') {
-        HoloPixelLight.drawGlow(paint, cx, by - 30, 68, 68, [
+        HoloPixelLight.drawGlow(paint, cx, by - 36, 68, 68, [
           'rgba(166, 232, 198, 0.46)',
           'rgba(124, 184, 158, 0.24)',
           'rgba(196, 154, 162, 0.12)',
         ]);
       } else {
-        const aura = paint.createRadialGradient(cx, by - 32, 4, cx, by - 30, 68);
+        const aura = paint.createRadialGradient(cx, by - 36, 4, cx, by - 36, 68);
         aura.addColorStop(0, 'rgba(166, 232, 198, 0.46)');
         aura.addColorStop(0.38, 'rgba(124, 184, 158, 0.24)');
         aura.addColorStop(0.72, 'rgba(196, 154, 162, 0.12)');
         aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
         paint.fillStyle = aura;
         paint.beginPath();
-        paint.arc(cx, by - 30, 68, 0, Math.PI * 2);
+        paint.arc(cx, by - 36, 68, 0, Math.PI * 2);
         paint.fill();
       }
     }
@@ -785,7 +905,7 @@
     drawGroundedShadow(cx, by, im.naturalWidth, footSegs, inWater ? 'water' : 'mud');
     drawSwampForgeGrounded(paint, spec.key, cx, by);
 
-    if (spec.glow) {
+    if (spec.glow && !useComputedLight) {
       const gy = by + (spec.glowY || -24);
       const gr = spec.glowR || 26;
       if (typeof HoloPixelLight !== 'undefined') {
@@ -866,11 +986,96 @@
       paint.drawImage(stairs[1], map.exit.x * tile, map.exit.y * tile);
     }
 
-    // 3. Y-sorted pure-1x landmarks & shrine marsh props
+    // 3. Y-sorted pure-1x 6.3 landmarks & shrine marsh props
+    const useComputedLight = typeof HoloPixelLight !== 'undefined'
+      && typeof HoloPixelLight.applyComputedLightMap === 'function';
     const sorted = map.props.slice().sort((a, b) => a.y - b.y || a.x - b.x);
-    for (const p of sorted) drawProp(p);
+    for (const p of sorted) drawProp(p, useComputedLight);
 
-    // 4. Ultra-subtle atmospheric swamp mist drifts (DCSS swamp.des fog_machine ambiance)
+    // 4. PixelCore 2D Computed Misty Twilight Shrine-Marsh Lighting!
+    if (useComputedLight) {
+      const w = map.w, h = map.h;
+      const tileMask = new Uint8Array(w * h);
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const c = map.cells[y * w + x];
+          if (c !== MikoSwamp.SHRINE_WALL) {
+            tileMask[y * w + x] = 2;
+          } else {
+            const sWall = cellAt(x, y + 1) === MikoSwamp.SHRINE_WALL;
+            tileMask[y * w + x] = sWall ? 0 : 1;
+          }
+        }
+      }
+
+      const points = [];
+      const additiveGlows = [];
+
+      // Subtle misty shrine-lamp marker on stairs
+      points.push({
+        x: (map.upstairs.x + 0.5) * tile,
+        y: (map.upstairs.y + 0.5) * tile,
+        rx: 78, ry: 64, color: [232, 224, 186], intensity: 0.30, soft: true,
+      });
+      if (level < 3) {
+        points.push({
+          x: (map.exit.x + 0.5) * tile,
+          y: (map.exit.y + 0.5) * tile,
+          rx: 82, ry: 68, color: [176, 226, 200], intensity: 0.34, soft: true,
+        });
+      }
+
+      for (const p of sorted) {
+        const spec = FORGE_SPECS[p.kind];
+        const spanW = p.spanW || (spec && spec.spanW) || 1;
+        const cx = p.x * tile + (spanW * tile) / 2;
+        const by = p.y * tile + (spec ? spec.by : 30);
+
+        if (p.kind === 'rune_shrine') {
+          points.push({ x: cx, y: by - 26, rx: 162, ry: 138, color: [104, 232, 188], intensity: 0.76, soft: true });
+          points.push({ x: cx, y: by - 16, rx: 106, ry: 88, color: [242, 184, 198], intensity: 0.42, soft: true });
+          additiveGlows.push([cx, by - 36, 40, 36, ['rgba(202,255,232,0.34)', 'rgba(112,226,184,0.16)', 'rgba(232,174,188,0.08)']]);
+        } else if (p.kind === 'miko_statue') {
+          points.push({ x: cx, y: by - 22, rx: 86, ry: 72, color: [252, 208, 186], intensity: 0.44, soft: true });
+        } else if (p.kind === '35p_statue') {
+          points.push({ x: cx, y: by - 16, rx: 64, ry: 54, color: [244, 218, 178], intensity: 0.28, soft: true });
+        } else if (p.kind === 'stone_lantern') {
+          points.push({ x: cx, y: by - 26, rx: 98, ry: 84, color: [255, 206, 120], intensity: 0.56, soft: true });
+          additiveGlows.push([cx, by - 28, 22, 20, ['rgba(255,232,158,0.32)', 'rgba(255,192,98,0.12)']]);
+        } else if (p.kind === 'sunken_boat') {
+          points.push({ x: cx + 22, y: by - 14, rx: 78, ry: 64, color: [255, 186, 116], intensity: 0.40, soft: true });
+          additiveGlows.push([cx + 22, by - 16, 16, 14, ['rgba(255,214,136,0.28)', 'rgba(244,162,92,0.10)']]);
+        } else if (p.kind === 'torii_gate') {
+          points.push({ x: cx, y: by - 24, rx: 94, ry: 76, color: [216, 224, 214], intensity: 0.22, soft: true });
+        }
+      }
+
+      const ambient = level === 1
+        ? [0.79, 0.84, 0.82]
+        : level === 2
+          ? [0.74, 0.80, 0.80]
+          : [0.69, 0.76, 0.78];
+
+      HoloPixelLight.applyComputedLightMap(paint, {
+        bounds: { x: 0, y: 0, w: w * tile, h: h * tile },
+        ambient,
+        tileMask,
+        tileCols: w,
+        tileRows: h,
+        tileSize: tile,
+        wallLightGain: 0.76,
+        bayerSteps: 5,
+        landBloom: 0.14,
+        maxAdd: 0.84,
+        points,
+      });
+
+      for (const [gx, gy, grx, gry, stops] of additiveGlows) {
+        HoloPixelLight.drawGlow(paint, gx, gy, grx, gry, stops, { blend: 'lighter' });
+      }
+    }
+
+    // 5. Ultra-subtle atmospheric swamp mist drifts (DCSS swamp.des fog_machine ambiance)
     for (const m of (map.mistPockets || [])) {
       const mx = (m.x + 0.5) * tile;
       const my = (m.y + 0.5) * tile;
@@ -891,6 +1096,9 @@
         paint.fill();
       }
     }
+
+    window.SWAMP_FULL_CANVAS = layer;
+    window.SWAMP_CURRENT_MAP = map;
   }
 
   function show(point) {
@@ -927,7 +1135,7 @@
     const forgeCnt = Object.keys(window.SWAMP_FORGE_LOADED_MAP || {}).length;
     const modeTag = window.SWAMP_FORGE_ENABLED === false
       ? '코드 폴백'
-      : `Astra 순정 1× ${forgeCnt}/${(window.SWAMP_FORGE_NAMES || []).length}종`;
+      : `Astra 6.3 순정 1× ${forgeCnt}/${(window.SWAMP_FORGE_NAMES || []).length}종`;
     const sub = level === 3 && map.sanctuary
       ? `3층 ${map.sanctuary.label} · 룬 초안 (Swamp:$)`
       : [

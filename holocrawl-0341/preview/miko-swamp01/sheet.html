@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<title>수몰 신사 (돌죽 늪지대 / Swamp 대응) · 순정 1× 시트 (24종)</title>
+<title>수몰 신사 (돌죽 늪지대 / Swamp 대응) · Astra 6.3 순정 1× 시트 (31종)</title>
 <style>
   *{box-sizing:border-box}
   body{margin:0;background:#101917;color:#e6ebe8;font:14px/1.5 system-ui,sans-serif}
@@ -21,25 +21,24 @@
 </style>
 <main>
   <header>
-    <h1>수몰 신사 (사쿠라 미코 · 탁한 벚나무 늪지대 · 돌죽 늪지대 / Swamp 대응) · Astra 순정 1× 24종 시트</h1>
+    <h1>수몰 신사 (사쿠라 미코 · 탁한 벚나무 늪지대 · 돌죽 늪지대 / Swamp 대응) · Astra 6.3 순정 1× 31종 시트</h1>
     <a href="index.html">수몰 신사 미리보기로 돌아가기</a>
   </header>
   <section class="grid" id="grid"></section>
 </main>
 <script>
 const ITEMS = [
-  ['swamp_tree_a', '탁한 수양 벚나무 숲 A', true],
-  ['swamp_tree_b', '탁한 수양 벚나무 숲 B (기운 수형)', true],
-  ['swamp_tree_c', '탁한 수양 벚나무 숲 C (쌍줄기)', true],
-  ['swamp_tree_d', '이끼 낀 고목 벚나무 가지 D', true],
-  ['swamp_tree_e', '어두운 이끼잎 반개화 벚나무 E', true],
-  ['swamp_tree_f', '신사 삼나무·편백 늪나무 F', true],
-  ['swamp_tree_g', '잿빛 시든 수양 벚나무 G', true],
-  ['swamp_tree_h', '낮은 이끼 뿌리 덤불 H', true],
-  ['swamp_torii_gate', '이끼 낀 침수 도리이 (3칸)', true],
-  ['swamp_rune_shrine', '수몰 신사 룬 제단 (3층 · 초안)', false],
-  ['swamp_sakura_gnarled', '탁한 수양 벚나무 (2칸)', true],
+  ['wall_shrine_0', '6.3 심리스 이끼 신사 벽 A (32×26)', false],
+  ['wall_shrine_1', '6.3 심리스 이끼 신사 벽 B (32×26)', false],
+  ['wall_shrine_2', '6.3 심리스 이끼 신사 벽 C (32×26)', false],
+  ['wall_shrine_vert_0', '6.3 심리스 이끼 지붕 파라펫 A (32×32)', false],
+  ['wall_shrine_vert_1', '6.3 심리스 이끼 지붕 파라펫 B (32×32)', false],
+  ['wall_shrine_vert_2', '6.3 심리스 이끼 지붕 파라펫 C (32×32)', false],
+  ['swamp_miko_statue', '공식 50px 2등신 SD 사쿠라 미코 동상', false],
   ['swamp_35p_statue', '이끼 낀 35P 수호 석상', false],
+  ['swamp_rune_shrine', '수몰 신사 룬 제단 (3층 · 초안)', false],
+  ['swamp_torii_gate', '이끼 낀 침수 도리이 (3칸)', true],
+  ['swamp_sakura_gnarled', '탁한 수양 벚나무 (2칸)', true],
   ['swamp_bell_stand', '신사 방울대 & 시메나와', false],
   ['swamp_ema_board', '이끼 낀 에마 걸이대 (2칸)', false],
   ['swamp_omikuji_box', '오미쿠지 함 & 종이 가지', false],
@@ -52,6 +51,14 @@ const ITEMS = [
   ['swamp_reeds_lotus', '늪 갈대 & 빛바랜 연꽃', true],
   ['swamp_mossy_stump', '이끼·버섯 벚나무 그루터기', false],
   ['swamp_shrine_banner', '해진 신사 노보리 깃발', false],
+  ['swamp_tree_a', '탁한 수양 벚나무 숲 A', true],
+  ['swamp_tree_b', '탁한 수양 벚나무 숲 B (기운 수형)', true],
+  ['swamp_tree_c', '탁한 수양 벚나무 숲 C (쌍줄기)', true],
+  ['swamp_tree_d', '이끼 낀 고목 벚나무 가지 D', true],
+  ['swamp_tree_e', '어두운 이끼잎 반개화 벚나무 E', true],
+  ['swamp_tree_f', '신사 삼나무·편백 늪나무 F', true],
+  ['swamp_tree_g', '잿빛 시든 수양 벚나무 G', true],
+  ['swamp_tree_h', '낮은 이끼 뿌리 덤불 H', true],
 ];
 const grid = document.querySelector('#grid');
 let done = 0;
@@ -62,7 +69,6 @@ for (const [name, title, onWater] of ITEMS) {
   stage.className = 'stage' + (onWater ? ' water' : '');
   const img = document.createElement('img');
   img.alt = title;
-  img.src = `assets/forge/${name}.png?v=1`;
   const label = document.createElement('div');
   label.className = 'label';
   label.textContent = title;
@@ -79,6 +85,7 @@ for (const [name, title, onWater] of ITEMS) {
     meta.textContent = `${name}.png 로드 실패`;
     if (++done === ITEMS.length) window.SWAMP_SHEET_READY = true;
   };
+  img.src = `assets/forge/${name}.png?v=swamp63v1`;
   stage.appendChild(img);
   card.append(stage, label, meta);
   grid.appendChild(card);
