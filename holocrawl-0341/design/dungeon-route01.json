@@ -629,7 +629,9 @@
       },
       {
         "dcssEquivalent": "Tomb (Crypt merged)",
-        "provisionalName": "미정 (홀로 무덤)",
+        "provisionalName": "미오의 황천 고대 능묘 (봉인 고분)",
+        "status": "user-approved-concept-2026-12-17-art-pending",
+        "motif": "오오카미 미오(흑랑 신사 · 타로/주술 · 하토타우로스 · 미오파 · 50px SD 미오 동상 예정) × 백귀성 2층 시메나와 봉인 석문 직결 · 1–2층 Crypt(봉인된 고대 석실 납골당 · 주술 부적 · 석관) → 3층 Tomb:$(황천의 고대 대묘실 · 함정·매복·황금의 룬)",
         "entryFrom": "백귀성 2층 (시메나와 봉인 석문)",
         "floors": 3,
         "runes": 1
@@ -686,7 +688,7 @@
       "allRunes": 10
     }
   ],
-  "currentArtTask": "10룬 확장 2호 [백귀성 · 나키리 아야메의 전국시대 대성채 1–3층 (preview/hyakki-vaults01/ · DCSS Vaults · 6.3 순정 1× 40/40 · 50px SD 아야메 2종 · 120/120 BFS)] 승인·커밋 완료! 다음 작업: Tomb/Crypt(무덤 · 백귀성 2층 봉인 석문 직결 · 3층 · 1룬) 컨셉 선정 및 제작.",
+  "currentArtTask": "10룬 확장 2호 [백귀성 · 나키리 아야메 1–3층 (e5787a21)] 완료 & 3호 [미오의 황천 고대 능묘 (오오카미 미오 · DCSS Tomb+Crypt 통합 · 3층 · 1룬 · 백귀성 2층 봉인 석문 직결)] 컨셉 확정! 다음 세션에서 6.3 순정 1× 도트·맵 제작 착수.",
   "portalDungeons": {
     "role": "DCSS 0.34.1 optional single-floor timed/tolled portal vaults (11 confirmed; Ziggurat intentionally excluded)",
     "status": "user-approved-concepts-2026-12-15",
