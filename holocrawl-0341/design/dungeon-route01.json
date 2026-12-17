@@ -394,9 +394,13 @@
     },
     "branchHub": {
       "provisionalName": "방송 지하무대",
-      "status": "draft",
+      "status": "user-approved-browser-preview-2026-12-17",
       "floors": 5,
       "runes": 0,
+      "browserPreview": "preview/broadcast-stage01/index.html",
+      "spriteSheet": "preview/broadcast-stage01/sheet.html",
+      "endingsSheet": "preview/broadcast-stage01/endings-sheet.html",
+      "artStandard": "gpt-6.3-astra pure-1x (67/67 core: seamless 6.3 studio/equipment/dock walls & parapets 18 + arched 6.3 doors 3 [stageDrawFittedForgeDoor with T-junction cap] + reforged core props 46, PixelCore 2D lighting with tileMask=0 preserving all 14 5F reward vaults [215/215 ending sprites intact], 1–4F + all 14 5F exampleSeeds verified)",
       "concept": "방송국 아래에 이어진 리허설 스튜디오와 무대 설비 구역",
       "entry": {
         "fromBranch": "main",

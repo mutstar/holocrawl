@@ -139,18 +139,25 @@ function createLoadingDockArt(art, atlas, rects, planes, forgeMap = {}) {
     return endingBases.get(key);
   }
 
-  function wallTile(mask, x, y) {
+  const hasForgeWalls = typeof stageHasForgeWalls === 'function'
+    && stageHasForgeWalls(forgeMap, 'wall_dock', 'wall_dock_vert');
+
+  function wallTile(mask, x, y, capSouth = false) {
     if (typeof STAGE_FORGE_ENABLED !== 'undefined' && !STAGE_FORGE_ENABLED) {
       return endingBaseWallTile(mask, x, y);
     }
+    const openW = (mask & 64) === 0;
+    const openE = (mask & 4) === 0;
+    const tx = ((x % 3) + 3) % 3;
+    const ty = ((y % 3) + 3) % 3;
     const variant = (x * 11 + y * 7) & 7;
-    const key = mask * 8 + variant;
+    const key = hasForgeWalls
+      ? `f:${mask}:${tx}:${(openW || openE || capSouth) ? ty : 0}:${capSouth ? 1 : 0}`
+      : `c:${mask * 8 + variant}`;
     if (!walls.has(key)) walls.set(key, art.sprite(32, 32, ctx => {
       ctx.drawImage(atlas, ...rects[`${mask}:0`], 0, 0, 32, 32);
       const image = ctx.getImageData(0, 0, 32, 32);
       const front = planes[String(mask)];
-      const openW = (mask & 64) === 0;
-      const openE = (mask & 4) === 0;
       const v = variant & 3;
       const setRGB = (i, r, g, b) => {
         image.data[i] = r;
@@ -179,6 +186,21 @@ function createLoadingDockArt(art, atlas, rects, planes, forgeMap = {}) {
           const seam = (py === 15 || px === 15) && px >= 5 && px <= 26 && py >= 5 && py <= 26;
           setRGB(i, seam ? 34 : 24, seam ? 32 : 23, seam ? 28 : 20);
         }
+      }
+
+      // 1b) Full 6.3 Seamless Loading Dock Concrete + Bumper-Rail Wall & Parapet (5F endingBaseWallTile stays 100% untouched!)
+      if (hasForgeWalls && stageApplyForgeWall(image, front, mask, x, y, forgeMap, 'wall_dock', 'wall_dock_vert', {
+        capSouth,
+        edgeRGB: [20, 21, 21],
+        leftBevelRGB: [152, 148, 136],
+        rightBevelRGB: [48, 49, 47],
+        capHiRGB: [164, 159, 146],
+        capMidRGB: [116, 113, 104],
+        capLoRGB: [72, 71, 66],
+        capJointRGB: [54, 52, 48],
+      })) {
+        ctx.putImageData(image, 0, 0);
+        return;
       }
 
       // 2) Heavy Cast Concrete Dock Wall + Steel Bumper Rail + Blue-Slate Industrial Wainscot
@@ -391,8 +413,8 @@ function createLoadingDockArt(art, atlas, rects, planes, forgeMap = {}) {
   const sceneryPallet = useForge && forgeMap.dock_scenery_pallet
     ? art.sprite(96, 64, ctx => {
         ctx.fillStyle = 'rgba(20, 17, 14, 0.48)';
-        ctx.fillRect(14, 56, 68, 5);
-        drawStageForgeGrounded(ctx, forgeMap.dock_scenery_pallet, 48, 60);
+        ctx.fillRect(10, 58, 76, 5);
+        drawStageForgeGrounded(ctx, forgeMap.dock_scenery_pallet, 48, 62);
       })
     : prop(96, 64, p => {
         p('#322d27', 10, 56, 78, 4);

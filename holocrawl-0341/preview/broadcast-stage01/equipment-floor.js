@@ -164,7 +164,10 @@ function createEquipmentFloorArt(art, atlas, rects, planes, forgeMap = {}) {
     return floors.get(key);
   }
 
-  function wallTile(mask, x, y) {
+  const hasForgeWalls = typeof stageHasForgeWalls === 'function'
+    && stageHasForgeWalls(forgeMap, 'wall_equip', 'wall_equip_vert');
+
+  function wallTile(mask, x, y, capSouth = false) {
     if (typeof STAGE_FORGE_ENABLED !== 'undefined' && !STAGE_FORGE_ENABLED) {
       const variant = (x * 3 + y * 5) % 7;
       const key = `code:${mask}:${variant}`;
@@ -187,14 +190,18 @@ function createEquipmentFloorArt(art, atlas, rects, planes, forgeMap = {}) {
       return walls.get(key);
     }
 
+    const openW = (mask & 64) === 0;
+    const openE = (mask & 4) === 0;
+    const tx = ((x % 3) + 3) % 3;
+    const ty = ((y % 3) + 3) % 3;
     const variant = (x * 3 + y * 5) & 7;
-    const key = mask * 8 + variant;
+    const key = hasForgeWalls
+      ? `f:${mask}:${tx}:${(openW || openE || capSouth) ? ty : 0}:${capSouth ? 1 : 0}`
+      : `c:${mask * 8 + variant}`;
     if (!walls.has(key)) walls.set(key, art.sprite(32, 32, ctx => {
       ctx.drawImage(atlas, ...rects[`${mask}:0`], 0, 0, 32, 32);
       const image = ctx.getImageData(0, 0, 32, 32);
       const front = planes[String(mask)];
-      const openW = (mask & 64) === 0;
-      const openE = (mask & 4) === 0;
       const v = variant & 3;
       const setRGB = (i, r, g, b) => {
         image.data[i] = r;
@@ -223,6 +230,21 @@ function createEquipmentFloorArt(art, atlas, rects, planes, forgeMap = {}) {
           const seam = (py === 15 || px === 15) && px >= 5 && px <= 26 && py >= 5 && py <= 26;
           setRGB(i, seam ? 35 : 26, seam ? 33 : 24, seam ? 29 : 21);
         }
+      }
+
+      // 1b) Full 6.3 Seamless Stage Equipment Riveted Steel Bulkhead Wall & Parapet
+      if (hasForgeWalls && stageApplyForgeWall(image, front, mask, x, y, forgeMap, 'wall_equip', 'wall_equip_vert', {
+        capSouth,
+        edgeRGB: [20, 19, 17],
+        leftBevelRGB: [142, 136, 122],
+        rightBevelRGB: [44, 42, 37],
+        capHiRGB: [154, 147, 134],
+        capMidRGB: [108, 102, 92],
+        capLoRGB: [68, 64, 58],
+        capJointRGB: [52, 49, 44],
+      })) {
+        ctx.putImageData(image, 0, 0);
+        return;
       }
 
       // 2) 16-bit Riveted Industrial Backstage Bulkhead Steel Plates + Heavy Dark Kickplate

@@ -145,7 +145,10 @@ function createStudioArt(atlas, rects, planes, forgeMap = {}) {
     return paving.get(key);
   }
 
-  function wallTile(mask, x, y) {
+  const hasForgeWalls = typeof stageHasForgeWalls === 'function'
+    && stageHasForgeWalls(forgeMap, 'wall_studio', 'wall_studio_vert');
+
+  function wallTile(mask, x, y, capSouth = false) {
     if (typeof STAGE_FORGE_ENABLED !== 'undefined' && !STAGE_FORGE_ENABLED) {
       const variant = (x * 5 + y * 7) % 6;
       const key = `code:${mask}:${variant}`;
@@ -173,14 +176,18 @@ function createStudioArt(atlas, rects, planes, forgeMap = {}) {
       return walls.get(key);
     }
 
+    const openW = (mask & 64) === 0;
+    const openE = (mask & 4) === 0;
+    const tx = ((x % 3) + 3) % 3;
+    const ty = ((y % 3) + 3) % 3;
     const variant = (x * 5 + y * 7) & 7;
-    const key = mask * 8 + variant;
+    const key = hasForgeWalls
+      ? `f:${mask}:${tx}:${(openW || openE || capSouth) ? ty : 0}:${capSouth ? 1 : 0}`
+      : `c:${mask * 8 + variant}`;
     if (!walls.has(key)) walls.set(key, sprite(32, 32, ctx => {
       ctx.drawImage(atlas, ...rects[`${mask}:0`], 0, 0, 32, 32);
       const image = ctx.getImageData(0, 0, 32, 32);
       const front = planes[String(mask)];
-      const openW = (mask & 64) === 0;
-      const openE = (mask & 4) === 0;
       const setRGB = (i, r, g, b) => {
         image.data[i] = r;
         image.data[i + 1] = g;
@@ -208,6 +215,21 @@ function createStudioArt(atlas, rects, planes, forgeMap = {}) {
           const seam = (py === 15 || px === 15) && px >= 5 && px <= 26 && py >= 5 && py <= 26;
           setRGB(i, seam ? 28 : 19, seam ? 35 : 24, seam ? 43 : 31);
         }
+      }
+
+      // 1b) Full 6.3 Seamless Studio Acoustic Wall & Parapet Composite
+      if (hasForgeWalls && stageApplyForgeWall(image, front, mask, x, y, forgeMap, 'wall_studio', 'wall_studio_vert', {
+        capSouth,
+        edgeRGB: [15, 21, 27],
+        leftBevelRGB: [128, 149, 164],
+        rightBevelRGB: [32, 42, 51],
+        capHiRGB: [144, 166, 181],
+        capMidRGB: [92, 111, 125],
+        capLoRGB: [56, 70, 82],
+        capJointRGB: [44, 56, 68],
+      })) {
+        ctx.putImageData(image, 0, 0);
+        return;
       }
 
       // 2) 16-bit Fluted Acoustic Studio Panel Wall + Anodized Dado Rail + Charcoal Baseboard

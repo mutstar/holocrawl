@@ -149,13 +149,18 @@
     return tile !== ' ' && tile !== '#';
   }
 
-  function renderBase(map, surface, doorSprite, isPlatform, wallDecorations, reserved, decorate, endingVault) {
+  function renderBase(map, surface, doorSprite, isPlatform, wallDecorations, reserved, decorate, endingVault, doorOpts = null, lightOpts = null) {
     const {w, h, cells} = map;
     const {decorations} = wallDecorations;
     map.doors = placeDoors(map, reserved, decorations);
     const wallMap = endingVault?.wardDoors.length
       ? {...map, doors:[...map.doors, ...endingVault.wardDoors]} : map;
     wallDecorations.fill(map.doors);
+    const useForgeDoor = (typeof STAGE_FORGE_ENABLED === 'undefined' || STAGE_FORGE_ENABLED)
+      && Boolean(doorOpts && typeof stageDrawFittedForgeDoor === 'function' && forgeMap[doorOpts.forgeKey]);
+    const verticalDoorNorth = useForgeDoor
+      ? new Set(map.doors.filter(d => !d.horizontal).map(d => `${d.x},${d.y - 1}`))
+      : null;
     const wall = (x, y, tiles = cells) => x >= 0 && y >= 0 && x < w && y < h && tiles[y * w + x] === StreetGen.WALL;
     return art.sprite(w * 32, h * 32, layer => {
       layer.fillStyle = '#14191e';
@@ -166,7 +171,7 @@
           const walls = DoorFit159.wallCells(wallMap, x, y);
           const mask = neighbors.reduce((bits, [dx, dy], bit) =>
             wall(x + dx, y + dy, walls) ? bits | (1 << bit) : bits, 0);
-          tile = surface.wallTile(mask, x, y);
+          tile = surface.wallTile(mask, x, y, Boolean(verticalDoorNorth && verticalDoorNorth.has(`${x},${y}`)));
           if (endingVault) {
             const dx = x - endingVault.x, dy = y - endingVault.y;
             const {ending} = endingVault;
@@ -228,12 +233,59 @@
         }
       }
       for (const door of map.doors) {
-        DoorFit159.drawFitted(layer,map,door,doorSprite,layer.canvas,(DoorFit159.frame.canvasW-DoorFit159.frame.w)/2);
+        if (useForgeDoor) {
+          stageDrawFittedForgeDoor(layer, layer.canvas, door, forgeMap[doorOpts.forgeKey], forgeMap, doorOpts.vertPrefix);
+        } else {
+          DoorFit159.drawFitted(layer,map,door,doorSprite,layer.canvas,(DoorFit159.frame.canvasW-DoorFit159.frame.w)/2);
+        }
       }
       decorate(layer);
       for (const {sprite, x, y} of decorations) layer.drawImage(sprite, x * 32, y * 32);
       layer.drawImage(up, map.upstairs.x * 32, map.upstairs.y * 32);
       if (map.exitType !== 'wall') layer.drawImage(down, map.exit.x * 32, map.exit.y * 32);
+      if (lightOpts && (typeof STAGE_FORGE_ENABLED === 'undefined' || STAGE_FORGE_ENABLED)
+          && typeof HoloPixelLight !== 'undefined'
+          && typeof HoloPixelLight.applyComputedLightMap === 'function') {
+        const tileMask = new Uint8Array(w * h);
+        for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+          if (endingVault && endingTile(endingVault.ending, x - endingVault.x, y - endingVault.y) !== ' ') {
+            tileMask[y * w + x] = 0;
+          } else {
+            tileMask[y * w + x] = wall(x, y) ? 1 : 2;
+          }
+        }
+        const extraPoints = (lightOpts.points || []).slice();
+        if (lightOpts.doorGlow) {
+          for (const d of map.doors) {
+            extraPoints.push({
+              x: d.x * 32 + 16, y: d.y * 32 + 10, rx: 40, ry: 34,
+              color: lightOpts.doorGlow, intensity: 0.22, soft: true,
+            });
+          }
+        }
+        for (const dec of decorations) {
+          if (dec.id === 'window' || dec.id === 'rack' || dec.id === 'power-lever' || dec.id === 'charging-shelf') {
+            extraPoints.push({
+              x: (dec.x + dec.width / 2) * 32, y: dec.y * 32 + 24, rx: 56, ry: 44,
+              color: dec.id === 'power-lever' ? [1.0, 0.78, 0.56] : [0.76, 0.94, 1.0],
+              intensity: 0.24, soft: true,
+            });
+          }
+        }
+        HoloPixelLight.applyComputedLightMap(layer, {
+          bounds: { x: 0, y: 0, w: w * 32, h: h * 32 },
+          ambient: lightOpts.ambient,
+          tileMask,
+          tileCols: w,
+          tileRows: h,
+          tileSize: 32,
+          wallLightGain: 0.70,
+          bayerSteps: 5,
+          landBloom: 0.14,
+          maxAdd: 0.68,
+          points: extraPoints,
+        });
+      }
     });
   }
 
@@ -252,6 +304,34 @@
     const wallDecorations = createWallDecorationPlan(next, studioWallChoices, reserved);
     const isPlatform = (x, y) => stages.some(stage => x >= stage.x && x < stage.x + stage.width
       && y >= stage.y && y < stage.y + 4);
+    const studioLights = [];
+    for (const st of stages) {
+      studioLights.push({
+        x: (st.x + st.width / 2) * 32, y: (st.y + 1.8) * 32, rx: st.width * 24, ry: 78,
+        color: [1.0, 0.91, 0.76], intensity: 0.34, soft: true,
+      });
+    }
+    if (booth) {
+      studioLights.push({
+        x: booth.x * 32 + 126, y: booth.y * 32 + 54, rx: 88, ry: 66,
+        color: [0.68, 0.96, 1.0], intensity: 0.34, soft: true,
+      });
+      studioLights.push({
+        x: booth.x * 32 + 128, y: booth.y * 32 + 126, rx: 92, ry: 58,
+        color: [0.98, 0.90, 0.78], intensity: 0.24, soft: true,
+      });
+    }
+    if (vaults.rehearsal) {
+      const rv = vaults.rehearsal;
+      studioLights.push({
+        x: rv.x * 32 + 128, y: rv.y * 32 + 30, rx: 72, ry: 48,
+        color: [1.0, 0.54, 0.48], intensity: 0.26, soft: true,
+      });
+      studioLights.push({
+        x: rv.x * 32 + 128, y: rv.y * 32 + 96, rx: 118, ry: 68,
+        color: [1.0, 0.92, 0.74], intensity: 0.36, soft: true,
+      });
+    }
     const source = renderBase(next, art, doors.studio, isPlatform, wallDecorations, reserved, layer => {
       for (const stage of stages) {
         const sx = stage.x * 32, sy = stage.y * 32, sw = stage.width * 32, sh = 4 * 32;
@@ -287,6 +367,10 @@
       for (const [kind, site] of Object.entries(vaults)) {
         layer.drawImage(vaultArt[kind], site.x * 32, site.y * 32);
       }
+    }, null, { forgeKey: 'stage_door_studio', vertPrefix: 'wall_studio_vert' }, {
+      ambient: [0.85, 0.87, 0.91],
+      doorGlow: [1.0, 0.62, 0.58],
+      points: studioLights,
     });
     if (booth) for (const {x, y} of booth.glass) cells[y * w + x] = StreetGen.WALL;
     for (const {blocked} of Object.values(vaults)) {
@@ -322,6 +406,37 @@
     blockEquipmentFloorBays(map, bays);
     const workAreas = placeStageWorkAreas(map, bays, workAreaArt);
     const points = {};
+    const equipLights = [];
+    if (bays.lighting) {
+      equipLights.push({
+        x: bays.lighting.x * 32 + 96, y: (bays.lighting.y - 1) * 32 + 48, rx: 112, ry: 74,
+        color: [1.0, 0.89, 0.68], intensity: 0.36, soft: true,
+      });
+    }
+    if (bays.service) {
+      equipLights.push({
+        x: bays.service.x * 32 + 112, y: (bays.service.y - 1) * 32 + 64, rx: 108, ry: 76,
+        color: [1.0, 0.87, 0.62], intensity: 0.38, soft: true,
+      });
+    }
+    if (bays.loading) {
+      equipLights.push({
+        x: bays.loading.x * 32 + 108, y: (bays.loading.y - 1) * 32 + 44, rx: 104, ry: 68,
+        color: [0.96, 0.90, 0.74], intensity: 0.30, soft: true,
+      });
+    }
+    if (bays.cable) {
+      equipLights.push({
+        x: bays.cable.x * 32 + 96, y: (bays.cable.y - 1) * 32 + 44, rx: 88, ry: 62,
+        color: [0.98, 0.86, 0.66], intensity: 0.26, soft: true,
+      });
+    }
+    for (const wa of workAreas) {
+      equipLights.push({
+        x: (wa.x + wa.width / 2) * 32, y: (wa.y + wa.depth / 2) * 32, rx: 86, ry: 64,
+        color: [1.0, 0.86, 0.60], intensity: 0.30, soft: true,
+      });
+    }
     const source = renderBase(map, equipmentArt, doors.equipment, () => false, wallDecorations, reserved, layer => {
       for (const [kind, {x, y, width}] of Object.entries(bays)) {
         layer.drawImage(equipmentArt.bays[kind], x * 32, (y - 1) * 32);
@@ -332,6 +447,10 @@
         layer.drawImage(equipmentArt.cart, (x + cartColumn) * 32, (y + 2) * 32);
       }
       drawStageWorkAreas(layer, workAreas, workAreaArt);
+    }, null, { forgeKey: 'stage_door_equip', vertPrefix: 'wall_equip_vert' }, {
+      ambient: [0.84, 0.83, 0.80],
+      doorGlow: [0.95, 0.86, 0.68],
+      points: equipLights,
     });
     const {decorations} = wallDecorations;
     for (const {id, x, y, width} of decorations) points[id] ??= {x: x + (width - 1) / 2, y};
@@ -347,10 +466,46 @@
       .map(({x, y, width, depth}) => ({x: x - 1, y: y - 1, width: width + 2, height: depth + 1}));
     const wallDecorations = createWallDecorationPlan(map, dockWallChoices, reserved);
     const workAreas = placeStageWorkAreas(map, {lift, warehouse, shutter: shutterArea}, workAreaArt, [vault]);
+    const dockLights = [
+      {
+        x: lift.x * 32 + 112, y: lift.y * 32 + 18, rx: 126, ry: 86,
+        color: [1.0, 0.89, 0.66], intensity: 0.36, soft: true,
+      },
+      {
+        x: lift.x * 32 + 286, y: lift.y * 32 + 68, rx: 78, ry: 60,
+        color: [1.0, 0.82, 0.52], intensity: 0.28, soft: true,
+      },
+      {
+        x: lift.x * 32 + 314, y: lift.y * 32 - 14, rx: 52, ry: 42,
+        color: [0.68, 0.98, 0.78], intensity: 0.24, soft: true,
+      },
+      {
+        x: shutter.x * 32 + 96, y: shutter.y * 32 - 8, rx: 98, ry: 66,
+        color: [1.0, 0.48, 0.42], intensity: 0.32, soft: true,
+      },
+      {
+        x: shutter.x * 32 + 236, y: shutter.y * 32 + 4, rx: 84, ry: 62,
+        color: [0.84, 0.96, 0.90], intensity: 0.28, soft: true,
+      },
+      {
+        x: warehouse.x * 32 + 128, y: warehouse.y * 32 + 72, rx: 108, ry: 78,
+        color: [0.98, 0.91, 0.76], intensity: 0.28, soft: true,
+      },
+    ];
+    for (const wa of workAreas) {
+      dockLights.push({
+        x: (wa.x + wa.width / 2) * 32, y: (wa.y + wa.depth / 2) * 32, rx: 80, ry: 62,
+        color: [0.98, 0.90, 0.72], intensity: 0.24, soft: true,
+      });
+    }
     const source = renderBase(map, dockArt, doors.dock, () => false, wallDecorations, reserved, layer => {
       drawLoadingDock(layer, dockArt, layout, deepWater, gardenSprites, archiveConcrete);
       drawStageWorkAreas(layer, workAreas, workAreaArt);
-    }, vault);
+    }, vault, { forgeKey: 'stage_door_dock', vertPrefix: 'wall_dock_vert' }, {
+      ambient: [0.86, 0.85, 0.83],
+      doorGlow: [0.96, 0.88, 0.66],
+      points: dockLights,
+    });
     const points = {
       freight: {x: lift.x + (lift.width - 1) / 2, y: lift.y + 1},
       warehouse: {x: warehouse.x + 3.5, y: warehouse.y + 2},

@@ -33,9 +33,30 @@
   <p id="summary">불러오는 중…</p>
   <div id="sections"></div>
 </main>
-<script src="stage-forge.js?v=4"></script>
+<script src="stage-forge.js?v=7"></script>
 <script>
   const LABELS = {
+    wall_studio_0: '1~2F 스튜디오 흡음벽 A (32×22 심리스)',
+    wall_studio_1: '1~2F 스튜디오 흡음벽 B (32×22 심리스)',
+    wall_studio_2: '1~2F 스튜디오 흡음벽 C (32×22 심리스)',
+    wall_studio_vert_0: '1~2F 스튜디오 파라펫 A (32×32)',
+    wall_studio_vert_1: '1~2F 스튜디오 파라펫 B (32×32)',
+    wall_studio_vert_2: '1~2F 스튜디오 파라펫 C (32×32)',
+    stage_door_studio: '1~2F 스튜디오 방음 양개문 (6.3)',
+    wall_equip_0: '3~4F 설비층 철골 격벽 A (32×22 심리스)',
+    wall_equip_1: '3~4F 설비층 철골 격벽 B (32×22 심리스)',
+    wall_equip_2: '3~4F 설비층 철골 격벽 C (32×22 심리스)',
+    wall_equip_vert_0: '3~4F 설비층 파라펫 A (32×32)',
+    wall_equip_vert_1: '3~4F 설비층 파라펫 B (32×32)',
+    wall_equip_vert_2: '3~4F 설비층 파라펫 C (32×32)',
+    stage_door_equip: '3~4F 철제 루버 설비문 (6.3)',
+    wall_dock_0: '5F 하역장 콘크리트벽 A (32×22 심리스)',
+    wall_dock_1: '5F 하역장 콘크리트벽 B (32×22 심리스)',
+    wall_dock_2: '5F 하역장 콘크리트벽 C (32×22 심리스)',
+    wall_dock_vert_0: '5F 하역장 파라펫 A (32×32)',
+    wall_dock_vert_1: '5F 하역장 파라펫 B (32×32)',
+    wall_dock_vert_2: '5F 하역장 파라펫 C (32×32)',
+    stage_door_dock: '5F 하역장 방폭 화물문 (6.3)',
     studio_wall_window: '매립형 조정실 창',
     studio_wall_rack: '매립형 장비 랙',
     studio_wall_shutter: '매립형 셔터',
@@ -43,7 +64,7 @@
     studio_charging_shelf: '인이어·무선 마이크 충전 선반',
     studio_mixing_console: '매립형 믹싱 콘솔',
     studio_monitor_trio: '조정실 3연 프리뷰 모니터',
-    studio_countdown_panel: '리허설 카운트다운 패널 (00:52)',
+    studio_countdown_panel: '리허설 카운트다운 패널 (00:25)',
     studio_boom_mic_monitor: '붐 마이크와 바닥 모니터',
     studio_script_stand: '대본 보면대',
     studio_vocal_partition: '보컬 흡음 파티션',
@@ -58,7 +79,7 @@
     studio_wood_crate: '소품용 목재 상자',
     studio_color_bins: '적재형 소품 보관함',
     studio_cable_reel: '방송 케이블 드럼 릴',
-    equip_lighting_rack: '조명 제어실 5연 모니터 랙',
+    equip_lighting_rack: '조명 제어실 4연 모니터 랙',
     equip_lighting_desk: 'DMX 조명 디머 제어 콘솔',
     equip_cable_junction: '고압 케이블 분전함',
     equip_stage_lift: '무대 설비 승강기 셔터 베이',
@@ -72,7 +93,7 @@
     work_cable_spool: '무대 전력 케이블 드럼',
     work_stage_lamp: '바닥 거치형 PAR 무대 조명',
     dock_freight_lift: '대형 지하 화물 리프트',
-    dock_goods_shutter: '금지된 굿즈 창고 격리 셔터',
+    dock_goods_shutter: '코요리 연구소(구 굿즈 창고) 격리 셔터',
     dock_hoist_controls: '호이스트 제어 패널',
     dock_forklift_charger: '지게차 충전 스테이션',
     dock_inspection_window: '하역 검수 창구·송장 카운터',
@@ -85,10 +106,11 @@
   };
 
   const SECTION_META = [
+    ['arch', '1~5층 심리스 6.3 벽면·파라펫 & 전용 문 (21종 · gpt-6.3-astra 순정 1×)'],
     ['studioWall', '1~2층 리허설 스튜디오 · 벽 매립 및 조정실 장비 (8종)'],
     ['studioStage', '1~2층 리허설 스튜디오 · 무대·리허설 세트·소품 보관실 (14종)'],
     ['equipment', '3~4층 무대 설비층 · 조명·전력·승강기·정비 구역·작업장 (13종)'],
-    ['dock', '5층 지하 세트 하역장 · 화물 리프트·금지된 굿즈 셔터·하역 설비 (11종)'],
+    ['dock', '5층 지하 세트 하역장 · 화물 리프트·격리 셔터·하역 설비 (11종)'],
   ];
 
   (async () => {
