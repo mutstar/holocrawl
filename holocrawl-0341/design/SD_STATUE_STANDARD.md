@@ -30,5 +30,5 @@
    - After installing or updating any SD statue PNG, re-measure its pixel foot contact segment (`foot`) and update the zone's grounded shadow/glow anchor (`glowY ~ -26..-30` instead of old `-44..-60`) and `?v=` cache buster.
 
 ## 4. Rollout Coverage
-- **13 Completed 6.3 Zones (25 Statues)**: `forbidden-goods01` (Koyori), `hosho-shoals01` (Marine), `miko-swamp01` (Miko), `clockwork-spider01` (CC ×3), `portal-ossuary01` (Raden ×2), `portal-bailey01` (Noel ×2), `portal-necropolis01` (Shiori ×2), `portal-gauntlet01` (Korone ×3), `portal-icecave01` (Lamy ×2), `portal-trove01` (YAGOO ×2), `portal-volcano01` (Kiara ×2), `portal-desolation01` (Calli ×2), `portal-wizlab01` (Sopia ×2).
-- **Upcoming 6.3 Upgrades & Future Branches**: `pekoland-snake01` (Usada Pekora SD), and every future Hololive branch/portal MUST forge directly against `scripts/templates/sd_statue_ruler_50px.png`.
+- **14 Completed 6.3 Zones (27 Statues)**: `forbidden-goods01` (Koyori), `hosho-shoals01` (Marine), `miko-swamp01` (Miko), `pekoland-snake01` (Pekora ×2), `clockwork-spider01` (CC ×3), `portal-ossuary01` (Raden ×2), `portal-bailey01` (Noel ×2), `portal-necropolis01` (Shiori ×2), `portal-gauntlet01` (Korone ×3), `portal-icecave01` (Lamy ×2), `portal-trove01` (YAGOO ×2), `portal-volcano01` (Kiara ×2), `portal-desolation01` (Calli ×2), `portal-wizlab01` (Sopia ×2).
+- **Upcoming 6.3 Upgrades & Future Branches**: Every future Hololive branch/portal character statue MUST forge directly against `scripts/templates/sd_statue_ruler_50px.png`.

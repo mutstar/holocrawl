@@ -1,7 +1,7 @@
 // Pekoland Underground Fortress 1-3F Renderer (Usada Pekora · DCSS 0.34.1 Snake Pit equivalent)
-// Matte 64x64 sandstone & royal slate-brass paving, 16-bit molten lava, stratified sandstone rock walls (x),
-// Pekoland royal-blue/gold dressed fortress walls (c), north/west 6px wall AO, pure-1x Astra sprites,
-// integer 2x detail zoom, zero artificial zone boxes, and full ?art=code fallback.
+// Matte 128x128 sandstone & travertine paving, 16-bit molten lava, stratified sandstone cavern rock (x),
+// Unified 4-Way 6.3 Pekoland Fortress Wall Coping (c), 6.3 fortress doors (+), PixelCore 2D lava & torch lighting,
+// 29 pure-1x Astra 6.3 sprites (incl. 50px SD Classic & MEGAMI Pekora statues), and full ?art=code fallback.
 (() => {
   const tile = 32;
   const view = document.querySelector('canvas');
@@ -321,13 +321,118 @@
     }
   }
 
-  // Pekoland Dressed Sandstone & Antique-Bronze Fortress Wall (c / wall_stone_snake — unified with cavern sandstone!)
+  // Unified 4-Way 6.3 Pekoland Fortress Wall Coping Cache (sliced directly from wall_fort_vert_0..2!)
+  const FORT_WALL_TOP = 6;
+  const FORT_WALL_H = 26;
+  let fortWallPartsCache = null;
+
+  function getFortWallParts() {
+    if (!pekoForgeActive()) return null;
+    if (fortWallPartsCache) return fortWallPartsCache;
+    const wvs = [0, 1, 2].map(i => getPekoForge(`wall_fort_vert_${i}`));
+    if (!wvs[0]) return null;
+    const edgeL = [], edgeR = [], edgeT = [], edgeB = [], deck = [];
+    for (let i = 0; i < 3; i++) {
+      const src = wvs[i] || wvs[0];
+      const cL = document.createElement('canvas'); cL.width = 4; cL.height = 32;
+      cL.getContext('2d').drawImage(src, 0, 0, 4, 32, 0, 0, 4, 32);
+      edgeL.push(cL);
+
+      const cR = document.createElement('canvas'); cR.width = 4; cR.height = 32;
+      cR.getContext('2d').drawImage(src, 28, 0, 4, 32, 0, 0, 4, 32);
+      edgeR.push(cR);
+
+      const cT = document.createElement('canvas'); cT.width = 32; cT.height = 4;
+      const ct = cT.getContext('2d'); ct.imageSmoothingEnabled = false;
+      ct.translate(32, 0); ct.rotate(Math.PI / 2); ct.drawImage(cL, 0, 0);
+      edgeT.push(cT);
+
+      const cB = document.createElement('canvas'); cB.width = 32; cB.height = 4;
+      const cb = cB.getContext('2d'); cb.imageSmoothingEnabled = false;
+      cb.translate(32, 0); cb.rotate(Math.PI / 2); cb.drawImage(cR, 0, 0);
+      edgeB.push(cB);
+    }
+    for (let k = 0; k < 6; k++) {
+      const srcA = wvs[k % 3] || wvs[0];
+      const srcB = wvs[(k + 1) % 3] || wvs[0];
+      const dc = document.createElement('canvas'); dc.width = 32; dc.height = 32;
+      const dctx = dc.getContext('2d'); dctx.imageSmoothingEnabled = false;
+      const flipH = (k & 1) ? -1 : 1;
+      const flipV = (k & 2) ? -1 : 1;
+      dctx.save();
+      dctx.translate(flipH < 0 ? 32 : 0, flipV < 0 ? 32 : 0);
+      dctx.scale(flipH, flipV);
+      const shiftY = (k * 11) % 32;
+      dctx.drawImage(srcA, 6, 0, 20, 32, 0, shiftY, 20, 32);
+      dctx.drawImage(srcA, 6, 0, 20, 32, 0, shiftY - 32, 20, 32);
+      dctx.drawImage(srcB, 10, 0, 12, 32, 20, (shiftY + 13) % 32, 12, 32);
+      dctx.drawImage(srcB, 10, 0, 12, 32, 20, ((shiftY + 13) % 32) - 32, 12, 32);
+      dctx.restore();
+      deck.push(dc);
+    }
+    fortWallPartsCache = { edgeL, edgeR, edgeT, edgeB, deck };
+    return fortWallPartsCache;
+  }
+
+  function drawFortCornerCap(cx, cy, isOuterTL, isOuterTR, isOuterBL, isOuterBR) {
+    box('#181410', cx, cy, 4, 4);
+    box('#c89c46', cx + 1, cy + 1, 2, 2);
+    box('#fae298',
+      cx + (isOuterTR || isOuterBR ? 2 : 1),
+      cy + (isOuterBL || isOuterBR ? 2 : 1),
+      1, 1);
+  }
+
+  // Pekoland Dressed Sandstone, Gold & Sapphire Fortress Wall (6.3 seamless + Unified 4-Way Coping!)
   function drawFortWallTile(x, y) {
     const px = x * tile, py = y * tile;
-    const wN = PekoSnake.isWall(cellAt(x, y - 1));
-    const wS = PekoSnake.isWall(cellAt(x, y + 1));
-    const wW = PekoSnake.isWall(cellAt(x - 1, y));
-    const wE = PekoSnake.isWall(cellAt(x + 1, y));
+    const isWall = (nx, ny) => PekoSnake.isWall(cellAt(nx, ny));
+    const wN = isWall(x, y - 1);
+    const wS = isWall(x, y + 1);
+    const wW = isWall(x - 1, y);
+    const wE = isWall(x + 1, y);
+
+    const wp = getFortWallParts();
+    if (wp) {
+      const vidx = ((y % 3) + 3) % 3;
+      const hidx = ((x % 3) + 3) % 3;
+      const didx = hash2(x, y, 613) % 6;
+
+      if (wS) {
+        paint.drawImage(wp.deck[didx], px, py);
+        if (!wN) paint.drawImage(wp.edgeT[hidx], px, py);
+        if (!wW) paint.drawImage(wp.edgeL[vidx], px, py);
+        if (!wE) paint.drawImage(wp.edgeR[vidx], px + 28, py);
+        if (!wN && !wW) drawFortCornerCap(px, py, true, false, false, false);
+        if (!wN && !wE) drawFortCornerCap(px + 28, py, false, true, false, false);
+        if (wN && wW && !isWall(x - 1, y - 1)) drawFortCornerCap(px, py, false, false, false, true);
+        if (wN && wE && !isWall(x + 1, y - 1)) drawFortCornerCap(px + 28, py, false, false, true, false);
+        if (wS && wW && !isWall(x - 1, y + 1)) drawFortCornerCap(px, py + 28, false, true, false, false);
+        if (wS && wE && !isWall(x + 1, y + 1)) drawFortCornerCap(px + 28, py + 28, true, false, false, false);
+        return;
+      }
+
+      // South-facing Pekoland fortress wall: 6px bronze-gold parapet coping + 26px seamless 6.3 sapphire-sandstone masonry!
+      paint.drawImage(wp.deck[didx], 0, 0, 32, FORT_WALL_TOP, px, py, 32, FORT_WALL_TOP);
+      if (!wN) paint.drawImage(wp.edgeT[hidx], px, py);
+      if (!wW) paint.drawImage(wp.edgeL[vidx], 0, 0, 4, FORT_WALL_TOP, px, py, 4, FORT_WALL_TOP);
+      if (!wE) paint.drawImage(wp.edgeR[vidx], 0, 0, 4, FORT_WALL_TOP, px + 28, py, 4, FORT_WALL_TOP);
+      if (!wN && !wW) drawFortCornerCap(px, py, true, false, false, false);
+      if (!wN && !wE) drawFortCornerCap(px + 28, py, false, true, false, false);
+      if (wN && wW && !isWall(x - 1, y - 1)) drawFortCornerCap(px, py, false, false, false, true);
+      if (wN && wE && !isWall(x + 1, y - 1)) drawFortCornerCap(px + 28, py, false, false, true, false);
+
+      const faceImg = getPekoForge(`wall_fort_${hidx}`) || getPekoForge('wall_fort_0');
+      if (faceImg) {
+        paint.drawImage(faceImg, px, py + FORT_WALL_TOP);
+      } else {
+        box('#766044', px, py + FORT_WALL_TOP, 32, FORT_WALL_H);
+      }
+
+      if (!wW) box('#181410', px, py + FORT_WALL_TOP, 1, FORT_WALL_H);
+      if (!wE) box('#181410', px + 31, py + FORT_WALL_TOP, 1, FORT_WALL_H);
+      return;
+    }
 
     if (wS) {
       // Warm dark bronze-sandstone dressed parapet top (NO cold navy contrast jump!)
@@ -373,11 +478,17 @@
     box('#3d3021', px + 24, py + 24, 2, 8);
   }
 
-  // Flush 1-tile Warm Sandstone-Framed Antique-Bronze Fortress Double Door (+)
+  // Flush 1-tile 6.3 Warm Sandstone-Framed Antique-Bronze Fortress Double Door (+)
   function drawDoorTile(x, y) {
     drawVaultFloorTile(x, y);
     const px = x * tile, py = y * tile;
-    // Carved warm sandstone outer doorjamb + weathered bronze-iron fortress double leaves (zero color clash!)
+    const doorImg = getPekoForge('peko_fort_door');
+    if (doorImg) {
+      paint.imageSmoothingEnabled = false;
+      paint.drawImage(doorImg, px, py, 32, 32);
+      return;
+    }
+    // Code fallback double leaves
     box('#282017', px + 2, py + 2, 28, 29);
     box('#8a7252', px + 3, py + 3, 26, 27);
     box('#b89246', px + 4, py + 4, 24, 25);
@@ -406,30 +517,30 @@
     }
   }
 
-  // Exact pixel-measured foot segments (22/22 pure-1x sprites!)
+  // Exact pixel-measured foot segments from install_all29.py (22 pure-1x 6.3 props + 2x 50px SD Pekora!)
   const FORGE_SPECS = {
-    rune_altar:        { key: 'peko_rune_altar',        foot: [[0, 46]], by: 30, spanW: 1, runeAura: true },
-    golden_statue:     { key: 'peko_golden_statue',     foot: [[3, 43]], by: 30, spanW: 1 },
-    pekora_bust:       { key: 'peko_pekora_bust',       foot: [[6, 37]], by: 30, spanW: 1 },
-    megami_portrait:   { key: 'peko_megami_portrait',   foot: [], by: 27, spanW: 3, wallMount: true, glow: 'rgba(255, 224, 138, 0.24)', glowY: -29, glowR: 54 },
-    throne:            { key: 'peko_throne',            foot: [[0, 52]], by: 30, spanW: 3 },
-    fortress_gate:     { key: 'peko_fortress_gate',     foot: [[1, 13], [41, 54]], by: 30, spanW: 3 },
-    tnt_cannon:        { key: 'peko_tnt_cannon',        foot: [[0, 19], [41, 49]], by: 30, spanW: 2 },
-    nousagi_statue:    { key: 'peko_nousagi_statue',    foot: [[0, 38]], by: 30, spanW: 1 },
-    nousagi_smug:      { key: 'peko_nousagi_smug',      foot: [[0, 32]], by: 30, spanW: 1 },
-    nousagi_stack:     { key: 'peko_nousagi_stack',     foot: [[0, 25]], by: 30, spanW: 1 },
-    tnt_crate:         { key: 'peko_tnt_crate',         foot: [[1, 41]], by: 30, spanW: 1 },
-    carrot_brazier:    { key: 'peko_carrot_brazier',    foot: [[3, 7], [14, 18], [25, 29]], by: 30, spanW: 1, glow: 'rgba(255, 168, 64, 0.34)', glowY: -30, glowR: 34 },
-    banner_stand:      { key: 'peko_banner_stand',      foot: [[4, 16]], by: 30, spanW: 1 },
-    war_table:         { key: 'peko_war_table',         foot: [[2, 8], [15, 20], [35, 41], [48, 54]], by: 30, spanW: 2 },
-    spear_rack:        { key: 'peko_spear_rack',        foot: [[0, 45]], by: 30, spanW: 2 },
-    treasure_chest:    { key: 'peko_treasure_chest',    foot: [[1, 42]], by: 30, spanW: 1 },
-    trap_plate:        { key: 'peko_trap_plate',        foot: [], by: 26, spanW: 1, flatFloor: true },
-    poison_vat:        { key: 'peko_poison_vat',        foot: [[2, 10], [25, 33]], by: 30, spanW: 1, glow: 'rgba(92, 224, 130, 0.22)', glowY: -20, glowR: 24 },
-    minecart:          { key: 'peko_minecart',          foot: [[5, 10], [13, 19], [22, 27], [31, 36]], by: 30, spanW: 2 },
-    carrot_pillar:     { key: 'peko_carrot_pillar',     foot: [[0, 25]], by: 30, spanW: 1 },
-    caution_barricade: { key: 'peko_caution_barricade', foot: [[0, 5], [11, 15], [34, 38], [43, 49]], by: 30, spanW: 2, glow: 'rgba(250, 198, 72, 0.24)', glowY: -22, glowR: 22 },
-    rubble_pile:       { key: 'peko_rubble_pile',       foot: [[8, 46]], by: 30, spanW: 1 },
+    rune_altar:        { key: 'peko_rune_altar',        foot: [[0, 72]], by: 30, spanW: 1, runeAura: true },
+    golden_statue:     { key: 'peko_golden_statue',     foot: [[7, 34]], by: 30, spanW: 1 },
+    pekora_bust:       { key: 'peko_pekora_bust',       foot: [[5, 34]], by: 30, spanW: 1 },
+    megami_portrait:   { key: 'peko_megami_portrait',   foot: [], by: 21, spanW: 3, wallMount: true, glow: 'rgba(255, 224, 138, 0.24)', glowY: -36, glowR: 56 },
+    throne:            { key: 'peko_throne',            foot: [[0, 61]], by: 30, spanW: 3 },
+    fortress_gate:     { key: 'peko_fortress_gate',     foot: [[0, 24], [54, 79]], by: 30, spanW: 3 },
+    tnt_cannon:        { key: 'peko_tnt_cannon',        foot: [[6, 18], [43, 55]], by: 30, spanW: 2 },
+    nousagi_statue:    { key: 'peko_nousagi_statue',    foot: [[1, 28]], by: 30, spanW: 1 },
+    nousagi_smug:      { key: 'peko_nousagi_smug',      foot: [[1, 28]], by: 30, spanW: 1 },
+    nousagi_stack:     { key: 'peko_nousagi_stack',     foot: [[2, 30]], by: 30, spanW: 1 },
+    tnt_crate:         { key: 'peko_tnt_crate',         foot: [[0, 38]], by: 30, spanW: 1 },
+    carrot_brazier:    { key: 'peko_carrot_brazier',    foot: [[0, 5], [13, 17], [24, 29]], by: 30, spanW: 1, glow: 'rgba(255, 168, 64, 0.34)', glowY: -30, glowR: 34 },
+    banner_stand:      { key: 'peko_banner_stand',      foot: [[4, 20]], by: 30, spanW: 1 },
+    war_table:         { key: 'peko_war_table',         foot: [[2, 12], [30, 35], [52, 62]], by: 30, spanW: 2 },
+    spear_rack:        { key: 'peko_spear_rack',        foot: [[0, 6], [18, 27], [39, 45]], by: 30, spanW: 2 },
+    treasure_chest:    { key: 'peko_treasure_chest',    foot: [[0, 37]], by: 30, spanW: 1 },
+    trap_plate:        { key: 'peko_trap_plate',        foot: [], by: 27, spanW: 1, flatFloor: true },
+    poison_vat:        { key: 'peko_poison_vat',        foot: [[2, 37]], by: 30, spanW: 1, glow: 'rgba(92, 224, 130, 0.22)', glowY: -22, glowR: 26 },
+    minecart:          { key: 'peko_minecart',          foot: [[9, 16], [20, 27], [32, 39], [44, 51]], by: 30, spanW: 2 },
+    carrot_pillar:     { key: 'peko_carrot_pillar',     foot: [[0, 26]], by: 30, spanW: 1 },
+    caution_barricade: { key: 'peko_caution_barricade', foot: [[0, 6], [13, 18], [34, 40], [46, 52]], by: 30, spanW: 2, glow: 'rgba(250, 198, 72, 0.24)', glowY: -20, glowR: 22 },
+    rubble_pile:       { key: 'peko_rubble_pile',       foot: [[0, 53]], by: 30, spanW: 1 },
   };
 
   function drawCodeFallbackProp(p) {
@@ -477,7 +588,7 @@
     box('#3d6ec0', x + 7, y + 8, Math.min(sw - 14, 18), 5);
   }
 
-  function drawProp(p) {
+  function drawProp(p, useComputedLight = false) {
     if (!pekoForgeActive()) {
       drawCodeFallbackProp(p);
       return;
@@ -496,22 +607,22 @@
     const cx = p.x * tile + (spanW * tile) / 2;
     const by = p.y * tile + spec.by;
 
-    if (spec.runeAura) {
+    if (spec.runeAura && !useComputedLight) {
       if (typeof HoloPixelLight !== 'undefined') {
-        HoloPixelLight.drawGlow(paint, cx, by - 28, 66, 66, [
+        HoloPixelLight.drawGlow(paint, cx, by - 34, 68, 68, [
           'rgba(146, 240, 158, 0.46)',
           'rgba(240, 194, 88, 0.24)',
           'rgba(84, 152, 240, 0.12)',
         ]);
       } else {
-        const aura = paint.createRadialGradient(cx, by - 30, 4, cx, by - 28, 66);
+        const aura = paint.createRadialGradient(cx, by - 34, 4, cx, by - 34, 68);
         aura.addColorStop(0, 'rgba(146, 240, 158, 0.46)');
         aura.addColorStop(0.4, 'rgba(240, 194, 88, 0.24)');
         aura.addColorStop(0.75, 'rgba(84, 152, 240, 0.12)');
         aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
         paint.fillStyle = aura;
         paint.beginPath();
-        paint.arc(cx, by - 28, 66, 0, Math.PI * 2);
+        paint.arc(cx, by - 34, 68, 0, Math.PI * 2);
         paint.fill();
       }
     }
@@ -527,7 +638,7 @@
     }
     drawPekoForgeGrounded(paint, spec.key, cx, by, Boolean(p.flipX));
 
-    if (spec.glow) {
+    if (spec.glow && !useComputedLight) {
       const gy = by + (spec.glowY || -24);
       const gr = spec.glowR || 28;
       if (typeof HoloPixelLight !== 'undefined') {
@@ -563,9 +674,12 @@
       }
     }
 
+    const useComputedLight = typeof HoloPixelLight !== 'undefined'
+      && typeof HoloPixelLight.applyComputedLightMap === 'function';
+
     // 2. Flat walkable floor pressure-plate traps (under stairs & standing props!)
     for (const p of map.props) {
-      if (p.kind === 'trap_plate') drawProp(p);
+      if (p.kind === 'trap_plate') drawProp(p, useComputedLight);
     }
 
     // 3. Stairs
@@ -574,9 +688,118 @@
       paint.drawImage(stairs[1], map.exit.x * tile, map.exit.y * tile);
     }
 
-    // 4. Y-sorted standing pure-1x Pekoland Fortress landmarks & props
+    // 4. Y-sorted standing pure-1x 6.3 Pekoland Fortress landmarks & props
     const standing = map.props.filter(p => p.kind !== 'trap_plate').sort((a, b) => a.y - b.y || a.x - b.x);
-    for (const p of standing) drawProp(p);
+    for (const p of standing) drawProp(p, useComputedLight);
+
+    // 5. PixelCore 2D Computed Subterranean Lava & Torchlight Map!
+    if (useComputedLight) {
+      const w = map.w, h = map.h;
+      const tileMask = new Uint8Array(w * h);
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const isW = PekoSnake.isWall(map.cells[y * w + x]);
+          if (!isW) {
+            tileMask[y * w + x] = 2;
+          } else {
+            const sW = PekoSnake.isWall(cellAt(x, y + 1));
+            tileMask[y * w + x] = sW ? 0 : 1;
+          }
+        }
+      }
+
+      const points = [];
+      const additiveGlows = [];
+
+      // Subtle stair markers
+      points.push({
+        x: (map.upstairs.x + 0.5) * tile,
+        y: (map.upstairs.y + 0.5) * tile,
+        rx: 78, ry: 64, color: [244, 212, 148], intensity: 0.34, soft: true,
+      });
+      if (level < 3) {
+        points.push({
+          x: (map.exit.x + 0.5) * tile,
+          y: (map.exit.y + 0.5) * tile,
+          rx: 82, ry: 68, color: [132, 198, 255], intensity: 0.36, soft: true,
+        });
+      }
+
+      // Dynamic molten lava radiance (stride-sampled on lava pools so magma warmly lights nearby banks!)
+      for (let y = 1; y < h - 1; y += 2) {
+        for (let x = 1; x < w - 1; x += 2) {
+          if (map.cells[y * w + x] === PekoSnake.LAVA) {
+            points.push({
+              x: (x + 0.5) * tile,
+              y: (y + 0.5) * tile,
+              rx: 84, ry: 70, color: [255, 118, 38], intensity: 0.34, soft: true,
+            });
+          }
+        }
+      }
+
+      for (const p of standing) {
+        const spec = FORGE_SPECS[p.kind];
+        const spanW = p.spanW || (spec && spec.spanW) || 1;
+        const cx = p.x * tile + (spanW * tile) / 2;
+        const by = p.y * tile + (spec ? spec.by : 30);
+
+        if (p.kind === 'rune_altar') {
+          points.push({ x: cx, y: by - 28, rx: 162, ry: 138, color: [98, 232, 152], intensity: 0.78, soft: true });
+          points.push({ x: cx, y: by - 16, rx: 112, ry: 92, color: [252, 206, 98], intensity: 0.44, soft: true });
+          additiveGlows.push([cx, by - 36, 40, 36, ['rgba(196,255,214,0.34)', 'rgba(104,226,154,0.16)', 'rgba(248,202,94,0.08)']]);
+        } else if (p.kind === 'megami_portrait') {
+          points.push({ x: cx, y: by - 30, rx: 128, ry: 102, color: [164, 214, 255], intensity: 0.50, soft: true });
+          points.push({ x: cx, y: by - 24, rx: 92, ry: 74, color: [255, 224, 138], intensity: 0.38, soft: true });
+          additiveGlows.push([cx, by - 36, 46, 36, ['rgba(222,242,255,0.22)', 'rgba(255,222,138,0.10)']]);
+        } else if (p.kind === 'throne') {
+          points.push({ x: cx, y: by - 26, rx: 106, ry: 88, color: [255, 214, 132], intensity: 0.42, soft: true });
+        } else if (p.kind === 'golden_statue' || p.kind === 'pekora_bust') {
+          points.push({ x: cx, y: by - 22, rx: 84, ry: 70, color: [255, 222, 152], intensity: 0.44, soft: true });
+        } else if (p.kind === 'carrot_brazier') {
+          points.push({ x: cx, y: by - 28, rx: 112, ry: 94, color: [255, 174, 74], intensity: 0.62, soft: true });
+          additiveGlows.push([cx, by - 32, 26, 24, ['rgba(255,224,130,0.34)', 'rgba(255,154,54,0.14)']]);
+        } else if (p.kind === 'poison_vat') {
+          points.push({ x: cx, y: by - 22, rx: 72, ry: 60, color: [88, 218, 136], intensity: 0.36, soft: true });
+          additiveGlows.push([cx, by - 26, 18, 16, ['rgba(120,236,158,0.26)', 'rgba(72,188,118,0.10)']]);
+        } else if (p.kind === 'caution_barricade') {
+          points.push({ x: cx + 22, y: by - 14, rx: 70, ry: 58, color: [255, 198, 86], intensity: 0.38, soft: true });
+          additiveGlows.push([cx + 22, by - 15, 14, 14, ['rgba(255,222,126,0.28)', 'rgba(255,176,68,0.10)']]);
+        } else if (p.kind === 'war_table') {
+          points.push({ x: cx - 18, y: by - 20, rx: 78, ry: 64, color: [255, 206, 118], intensity: 0.38, soft: true });
+          additiveGlows.push([cx - 18, by - 22, 14, 14, ['rgba(255,226,144,0.26)', 'rgba(136,198,255,0.10)']]);
+        } else if (p.kind === 'treasure_chest') {
+          points.push({ x: cx, y: by - 14, rx: 58, ry: 48, color: [255, 214, 118], intensity: 0.28, soft: true });
+        }
+      }
+
+      const ambient = level === 1
+        ? [0.74, 0.70, 0.66]
+        : level === 2
+          ? [0.71, 0.67, 0.64]
+          : [0.67, 0.64, 0.63];
+
+      HoloPixelLight.applyComputedLightMap(paint, {
+        bounds: { x: 0, y: 0, w: w * tile, h: h * tile },
+        ambient,
+        tileMask,
+        tileCols: w,
+        tileRows: h,
+        tileSize: tile,
+        wallLightGain: 0.78,
+        bayerSteps: 5,
+        landBloom: 0.14,
+        maxAdd: 0.88,
+        points,
+      });
+
+      for (const [gx, gy, grx, gry, stops] of additiveGlows) {
+        HoloPixelLight.drawGlow(paint, gx, gy, grx, gry, stops, { blend: 'lighter' });
+      }
+    }
+
+    window.PEKO_FULL_CANVAS = layer;
+    window.PEKO_CURRENT_MAP = map;
   }
 
   function show(point) {
@@ -613,7 +836,7 @@
     const forgeCnt = Object.keys(window.PEKO_FORGE_LOADED_MAP || {}).length;
     const modeTag = window.PEKO_FORGE_ENABLED === false
       ? '코드 폴백'
-      : `Astra 순정 1× ${forgeCnt}/${(window.PEKO_FORGE_NAMES || []).length}종`;
+      : `Astra 6.3 순정 1× ${forgeCnt}/${(window.PEKO_FORGE_NAMES || []).length}종`;
     const layoutTag = {
       chambers: 'layout_chambers (S자 굴곡 회랑)',
       onion: 'layout_onion (동심원 굴곡 회랑)',

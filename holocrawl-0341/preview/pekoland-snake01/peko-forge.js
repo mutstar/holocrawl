@@ -1,5 +1,5 @@
-// Shared Pure-1x Astra Sprite Loader for Pekoland Underground Fortress 1-3F
-// (Usada Pekora · DCSS 0.34.1 Snake Pit equivalent)
+// Shared Pure-1x Astra 6.3 Sprite Loader for Pekoland Underground Fortress 1-3F
+// (Usada Pekora · DCSS 0.34.1 Snake Pit equivalent · 29/29 Pure-1x)
 (() => {
   const ASSET_BASE = (() => {
     const s = document.currentScript && document.currentScript.src;
@@ -10,25 +10,33 @@
   const ENABLED = PARAMS.get('art') !== 'code';
 
   const NAMES = [
-    // Wave 1: Landmarks, Megami Portrait & Pekora / Nousagi Monuments (10)
-    'peko_rune_altar',
+    // Seamless 6.3 Pekoland Sandstone-Bronze-Sapphire Fortress Walls & Door (7)
+    'wall_fort_0',
+    'wall_fort_1',
+    'wall_fort_2',
+    'wall_fort_vert_0',
+    'wall_fort_vert_1',
+    'wall_fort_vert_2',
+    'peko_fort_door',
+    // Official 50px 2-Head SD Usada Pekora Statues (2) & 3F Monuments (4)
     'peko_golden_statue',
     'peko_pekora_bust',
+    'peko_rune_altar',
     'peko_megami_portrait',
     'peko_throne',
     'peko_fortress_gate',
-    'peko_tnt_cannon',
+    // Armless Nousagi Mascot Statues (3)
     'peko_nousagi_statue',
     'peko_nousagi_smug',
     'peko_nousagi_stack',
-    // Wave 2: Usada Construction Fortress Props & Armory (6)
+    // Usada Construction Fortress Props, Traps & Armory (13)
+    'peko_tnt_cannon',
     'peko_tnt_crate',
     'peko_carrot_brazier',
     'peko_banner_stand',
     'peko_war_table',
     'peko_spear_rack',
     'peko_treasure_chest',
-    // Wave 3: Traps, Alchemy & Subterranean Construction Details (6)
     'peko_trap_plate',
     'peko_poison_vat',
     'peko_minecart',
@@ -45,7 +53,7 @@
       const im = new Image();
       im.onload = () => { CACHE[name] = im; resolve(im); };
       im.onerror = () => resolve(null);
-      im.src = `${ASSET_BASE}${name}.png?v=4`;
+      im.src = `${ASSET_BASE}${name}.png?v=peko63v1`;
     });
   }
 

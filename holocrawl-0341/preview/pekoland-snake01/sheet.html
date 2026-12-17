@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<title>페코랜드 지하 요새 (돌죽 뱀굴 / Snake Pit 대응) 순정 1× 스프라이트 시트 (22종)</title>
+<title>페코랜드 지하 요새 (돌죽 뱀굴 / Snake Pit 대응) · Astra 6.3 순정 1× 시트 (29종)</title>
 <style>
   *{box-sizing:border-box}
   body{margin:0;background:#191612;color:#f1ebe0;font:14px/1.5 system-ui,sans-serif;padding:20px}
@@ -12,28 +12,35 @@
   a{color:#f5b04c;text-decoration:none;border:1px solid #6b5a42;padding:4px 10px;border-radius:4px;background:#26211b}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
   .card{background:#24201a;border:1px solid #594b38;border-radius:6px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px}
-  .stage{width:196px;height:148px;background:#484239;border:1px solid #6e5f48;border-radius:4px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-  .stage img{image-rendering:pixelated;transform:scale(2);transform-origin:center}
+  .stage{width:206px;height:164px;background:#484239;border:1px solid #6e5f48;border-radius:4px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .stage img{image-rendering:pixelated}
   .name{font-family:ui-monospace,monospace;font-size:12px;color:#f3e9d8}
-  .meta{font-size:12px;color:#cbbba0}
+  .meta{font-size:12px;color:#cbbba0;text-align:center}
 </style>
-<h1>페코랜드 지하 요새 (우사다 페코라 · 돌죽 뱀굴 / Snake Pit 대응) 순정 1× 스프라이트 시트 (22종)</h1>
+<h1>페코랜드 지하 요새 (우사다 페코라 · 돌죽 뱀굴 / Snake Pit 대응) · Astra 6.3 순정 1× 시트 (29종)</h1>
 <p><a href="index.html">← 페코랜드 지하 요새 1–3층 지도로 돌아가기</a></p>
 <div class="grid" id="grid"></div>
-<script src="peko-forge.js?v=4"></script>
+<script src="peko-forge.js?v=peko63v1"></script>
 <script>
 (async () => {
   const LABELS = {
-    peko_rune_altar: '3층 당근 룬 제단 (초안)',
-    peko_golden_statue: '황금 우사다 페코라 동상',
-    peko_pekora_bust: '사암 조각 우사다 페코라 동상',
+    wall_fort_0: '6.3 심리스 페코랜드 요새 벽 A (32×26)',
+    wall_fort_1: '6.3 심리스 페코랜드 요새 벽 B (32×26)',
+    wall_fort_2: '6.3 심리스 페코랜드 요새 벽 C (32×26)',
+    wall_fort_vert_0: '6.3 심리스 요새 파라펫 A (32×32)',
+    wall_fort_vert_1: '6.3 심리스 요새 파라펫 B (32×32)',
+    wall_fort_vert_2: '6.3 심리스 요새 파라펫 C (32×32)',
+    peko_fort_door: '6.3 페코랜드 청동·사파이어 양개문 (32×32)',
+    peko_golden_statue: '공식 50px 2등신 SD 우사다 페코라 동상 (기본)',
+    peko_pekora_bust: '공식 50px 2등신 SD 여신(MEGAMI) 페코라 동상',
+    peko_rune_altar: '3층 당근·뱀굴 룬 제단 (초안)',
     peko_megami_portrait: '3층 옥좌 벽걸이 Megami 페코라 초상화',
-    peko_throne: '페코랜드 지하 옥좌',
+    peko_throne: '페코랜드 여제 지하 옥좌',
     peko_fortress_gate: '페코랜드 요새 아치문 (통과형)',
-    peko_tnt_cannon: '우사다 TNT 박격포',
     peko_nousagi_statue: '노우사기 석상 (미소)',
     peko_nousagi_smug: '노우사기 석상 (거만·한쪽 귀 접힘)',
     peko_nousagi_stack: '노우사기 석상 (2단 모찌 쌓기)',
+    peko_tnt_cannon: '우사다 TNT 박격포',
     peko_tnt_crate: '우사다 TNT 화약 상자',
     peko_carrot_brazier: '요새 청동 화로',
     peko_banner_stand: '페코랜드 왕실 군기',
@@ -42,7 +49,7 @@
     peko_treasure_chest: '페코랜드 보물 상자',
     peko_trap_plate: '바닥 매복 압력판 함정',
     peko_poison_vat: '연금 독액 배럴 탱크',
-    peko_minecart: '우사다 광산 금광·TNT 수레',
+    peko_minecart: '우사다 건설 금광·TNT 수레',
     peko_carrot_pillar: '사암·청동 요새 기둥',
     peko_caution_barricade: '우사다 건설 경고 바리케이드',
     peko_rubble_pile: '부서진 사암 잔해',
@@ -57,13 +64,19 @@
     stage.className = 'stage';
     const img = document.createElement('img');
     img.alt = name;
-    img.src = `assets/forge/${name}.png?v=4`;
     const meta = document.createElement('div');
     meta.className = 'meta';
     proms.push(new Promise(res => {
-      img.onload = () => { meta.textContent = `${LABELS[name] || name} · ${img.naturalWidth}×${img.naturalHeight}px (순정 1×)`; res(); };
+      img.onload = () => {
+        const sc = Math.max(img.naturalWidth, img.naturalHeight) > 58 ? 2 : 3;
+        img.style.width = `${img.naturalWidth * sc}px`;
+        img.style.height = `${img.naturalHeight * sc}px`;
+        meta.textContent = `${LABELS[name] || name} · ${img.naturalWidth}×${img.naturalHeight}px (×${sc})`;
+        res();
+      };
       img.onerror = () => { meta.textContent = '로드 실패'; res(); };
     }));
+    img.src = `assets/forge/${name}.png?v=peko63v1`;
     stage.appendChild(img);
     const lbl = document.createElement('div');
     lbl.className = 'name';

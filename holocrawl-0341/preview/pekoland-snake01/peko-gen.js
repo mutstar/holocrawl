@@ -564,13 +564,13 @@ const PekoSnake = (() => {
     // Ported from grunt_snake_rune_serpentine_throne (snake.des:3167 · 23x31, ORIENT: north)
     // Winding S-shaped subterranean ambush tunnel -> grand oval pillared Pekoland Empress Throne Hall -> back Rune Vault!
     const rawBp = [
-      '      xxxxxxxxxxx      ',
-      '     xxcccccccccxx     ',
-      '    xccc,,,,,,,cccx    ',
-      '   xcc,,,,,,,,,,,ccx   ',
-      '  xcc,,,,,,,,,,,,,ccx  ',
-      '  xc,,,,,,ccc,,,,,,cx  ',
-      ' xcc,,,,,,ccc,,,,,,ccx ',
+      '  xxxxxxxxxxxxxxxxxxx  ',
+      '  xxcccccccccccccccxx  ',
+      '  xxcccccccccccccccxx  ',
+      '  xxcccccccccccccccxx  ',
+      '  xc,,,,,,,,,,,,,,,cx  ',
+      ' xcc,,,,,,,,,,,,,,,ccx ',
+      ' xc,,,,,,,,,,,,,,,,,cx ',
       ' xc,,,,,,,,,,,,,,,,,cx ',
       'xc,,,,,,,=====,,,,,,,cx',
       'xc,,,,,,,=====,,,,,,,cx',
@@ -604,7 +604,7 @@ const PekoSnake = (() => {
       anchorMode: 'north',
       center: { x: 11, y: 13 },
       chambers: [
-        { x: 11, y: 3, name: '옥좌 뒤 룬 보관실' },
+        { x: 11, y: 5, name: '옥좌 뒤 룬 보관실' },
       ],
       entries: [
         { x: 11, y: 31 },
@@ -613,22 +613,23 @@ const PekoSnake = (() => {
         { x: 10, y: 21, spanW: 3 },
       ],
       fixedProps: [
-        // Framed "Usagi the MEGAMI!!" Goddess Pekora royal portrait hung flush on the 3-wide wall behind the Throne!
-        { x: 10, y: 6, kind: 'megami_portrait', spanW: 3, wallMount: true },
-        // Royal Empress Throne on the raised dais (row 8), flanked by golden Pekora statues!
-        { x: 10, y: 8, kind: 'throne', spanW: 3 },
-        { x: 7, y: 8, kind: 'golden_statue', spanW: 1 },
-        { x: 15, y: 8, kind: 'golden_statue', spanW: 1 },
+        // Framed "Usagi the MEGAMI!!" royal portraits hung flush on the straightened NORTH outer back wall flanking the Rune Altar!
+        { x: 5, y: 3, kind: 'megami_portrait', spanW: 3, wallMount: true },
+        { x: 15, y: 3, kind: 'megami_portrait', spanW: 3, wallMount: true },
+        // Royal Empress Throne centered cleanly on the raised dais, flanked by BOTH 50px SD Pekora statues aligned beneath the north portraits!
+        { x: 10, y: 9, kind: 'throne', spanW: 3 },
+        { x: 6, y: 9, kind: 'golden_statue', spanW: 1 },
+        { x: 16, y: 9, kind: 'pekora_bust', spanW: 1 },
         // Symmetrical grand throne hall colonnade (varied armless Nousagi guards + braziers + banners!)
-        { x: 6, y: 11, kind: 'nousagi_statue', spanW: 1 },
-        { x: 16, y: 11, kind: 'nousagi_smug', spanW: 1, flipX: true },
-        { x: 6, y: 14, kind: 'carrot_brazier', spanW: 1 },
-        { x: 16, y: 14, kind: 'carrot_brazier', spanW: 1 },
-        { x: 7, y: 17, kind: 'banner_stand', spanW: 1 },
-        { x: 15, y: 17, kind: 'banner_stand', spanW: 1 },
-        // Back rune sanctum twin flanking braziers
-        { x: 8, y: 3, kind: 'carrot_brazier', spanW: 1 },
-        { x: 14, y: 3, kind: 'carrot_brazier', spanW: 1 },
+        { x: 6, y: 12, kind: 'nousagi_statue', spanW: 1 },
+        { x: 16, y: 12, kind: 'nousagi_smug', spanW: 1, flipX: true },
+        { x: 6, y: 15, kind: 'carrot_brazier', spanW: 1 },
+        { x: 16, y: 15, kind: 'carrot_brazier', spanW: 1 },
+        { x: 7, y: 18, kind: 'banner_stand', spanW: 1 },
+        { x: 15, y: 18, kind: 'banner_stand', spanW: 1 },
+        // North rune sanctum twin flanking braziers
+        { x: 9, y: 5, kind: 'carrot_brazier', spanW: 1 },
+        { x: 13, y: 5, kind: 'carrot_brazier', spanW: 1 },
         // Floor pressure-plate traps tucked along the winding S-approach tunnel!
         { x: 11, y: 25, kind: 'trap_plate', spanW: 1, walkable: true },
         { x: 11, y: 28, kind: 'trap_plate', spanW: 1, walkable: true },
