@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>이나의 고대 심연 1–3층 (니노마에 이나니스 · 돌죽 Abyss 실시간 변이)</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#120d22;color:#efeaff;font:15px/1.5 system-ui,sans-serif}
+  main{max-width:1200px;margin:auto;padding:18px}
+  h1{font-size:1.35rem;margin:0 0 10px;color:#f5cf6b}
+  nav,form,#arch-bar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+  button,input,a{font:inherit;color:inherit;background:#21183d;border:1px solid #634fa6;border-radius:4px;padding:5px 10px;text-decoration:none}
+  button{cursor:pointer}
+  button[aria-pressed=true]{color:#fff;background:#683cb8;border-color:#f5cf6b}
+  #morph-1,#morph-10,#morph-auto{border-color:#9e78ff;background:#2c1e54}
+  #status{color:#d5caf5;margin:6px 0 10px}
+  canvas{display:block;max-width:100%;max-height:78vh;width:auto;height:auto;image-rendering:pixelated;cursor:zoom-in;border:1px solid #5a468f}
+  canvas[data-zoom=detail]{cursor:zoom-out}
+</style>
+<main>
+  <h1>이나의 고대 심연 1–3층 (니노마에 이나니스 · 돌죽 0.34.1 Abyss 실시간 변이 · 1룬)</h1>
+  <nav aria-label="층 선택">
+    <button type="button" data-floor="1">1층 표층 심연 (Abyss:1–2 · 잉크·촉수 & 탈출 균열)</button>
+    <button type="button" data-floor="2">2층 심층 심연 (Abyss:3–4 · 뒤틀린 화실 & 가짜 출구)</button>
+    <button type="button" data-floor="3">3층 최심부 (Abyss:5–7 · 고대 존재의 심연 룬 성소)</button>
+  </nav>
+  <form>
+    <label>시드 <input id="seed" value="ina-01" maxlength="64"></label>
+    <button>시드 적용</button>
+    <button type="button" id="random">랜덤 시드</button>
+    <button type="button" id="morph-1">+1턴 심연 변이</button>
+    <button type="button" id="morph-10">+10턴 급격 변이</button>
+    <button type="button" id="shift-world">무한 심연 좌표 이동</button>
+    <button type="button" id="morph-auto" aria-pressed="false">실시간 심연 변이 재생</button>
+    <button type="button" id="overview">전체 보기</button>
+    <button type="button" id="focus-main">심연의 룬 성소 2× 확대</button>
+    <button type="button" id="focus-alt">심연 탈출 균열 2× 확대</button>
+    <button type="button" id="toggle-doors">석문 열기</button>
+    <a href="sheet.html">순정 1× 시트 (40종)</a>
+    <a href="../curtain-call01/">커튼콜로</a>
+    <a href="../city-street-dcss01/">잔향도시 메인으로</a>
+  </form>
+  <div id="arch-bar" hidden></div>
+  <p id="status" role="status">이나의 고대 심연 지도를 불러오는 중…</p>
+  <canvas aria-label="이나의 고대 심연 지도"></canvas>
+</main>
+<script src="../water-16bit.js?v=12"></script>
+<script src="../pixel-light-16bit.js?v=5"></script>
+<script src="../portal-door-fit.js?v=2"></script>
+<script src="ina-abyss-forge.js?v=1"></script>
+<script src="ina-abyss-gen.js?v=1"></script>
+<script src="ina-abyss-art.js?v=1"></script>
+</html>

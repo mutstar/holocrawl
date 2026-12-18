@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>이나의 고대 심연 (니노마에 이나니스 · DCSS Abyss) · Full Astra 6.3 순정 1× 시트</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#120d22;color:#efeaff;font:14px/1.45 system-ui,sans-serif}
+  main{max-width:1240px;padding:20px;margin:auto}
+  header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px}
+  h1{margin:0;font-size:22px;color:#f5cf6b}
+  a{color:#9ef0ff;text-decoration:none;border:1px solid #5b4999;padding:4px 10px;border-radius:4px;background:#21183d}
+  h2{margin:22px 0 10px;font-size:16px;color:#dfd4ff;border-bottom:1px solid #413370;padding-bottom:5px}
+  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  figure{margin:0;background:#1d1536;border:1px solid #423370;border-radius:4px;overflow:hidden}
+  .stage{display:grid;place-items:center;min-height:118px;padding:8px;background:#291f4a}
+  img{display:block;image-rendering:pixelated}
+  figcaption{padding:7px 10px;font-size:13px}
+  code{color:#9ee8ff;font-size:12px}
+  small{display:block;color:#aba0cf;margin-top:2px}
+  #summary{color:#cfc4f0;margin:4px 0 14px}
+  @media (max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main>
+  <header>
+    <h1>이나의 고대 심연 (니노마에 이나니스 · 돌죽 Abyss) · Full Astra 6.3 순정 1× 시트</h1>
+    <a href="index.html">← 심연 지도로 돌아가기</a>
+  </header>
+  <p id="summary">불러오는 중…</p>
+  <div id="sections"></div>
+</main>
+<script src="ina-abyss-forge.js?v=1"></script>
+<script>
+  const LABELS = {
+    wall_abyss_0: '1–2F 심연 잉크·촉수 암석벽 A (32×26)',
+    wall_abyss_1: '1–2F 심연 잉크·촉수 암석벽 B (32×26)',
+    wall_abyss_2: '1–2F 심연 잉크·촉수 암석벽 C (32×26)',
+    wall_abyss_vert_0: '1–2F 심연 촉수 파라펫 능선 A (32×32)',
+    wall_abyss_vert_1: '1–2F 심연 촉수 파라펫 능선 B (32×32)',
+    wall_abyss_vert_2: '1–2F 심연 촉수 파라펫 능선 C (32×32)',
+    wall_eldritch_0: '3F·볼트 고대 존재 성전벽 A (32×26)',
+    wall_eldritch_1: '3F·볼트 고대 존재 성전벽 B (32×26)',
+    wall_eldritch_2: '3F·볼트 고대 존재 성전벽 C (32×26)',
+    wall_eldritch_vert_0: '3F·볼트 광륜·성전 파라펫 A (32×32)',
+    wall_eldritch_vert_1: '3F·볼트 광륜·성전 파라펫 B (32×32)',
+    wall_eldritch_vert_2: '3F·볼트 광륜·성전 파라펫 C (32×32)',
+    wall_rift_0: '반투명 보이드 차원 수정벽 A (32×26)',
+    wall_rift_1: '반투명 보이드 차원 수정벽 B (32×26)',
+    wall_rift_2: '반투명 보이드 차원 수정벽 C (32×26)',
+    wall_rift_vert_0: '세로 보이드 차원 수정벽 A (32×32)',
+    wall_rift_vert_1: '세로 보이드 차원 수정벽 B (32×32)',
+    wall_rift_vert_2: '세로 보이드 차원 수정벽 C (32×32)',
+    abyss_door_closed: '1–2F 심연 광륜 봉인 석문 (닫힘)',
+    abyss_door_open: '1–2F 심연 광륜 봉인 석문 (열림)',
+    eldritch_door_closed: '3F 고대 존재 AO-chan 성소 대문 (닫힘)',
+    eldritch_door_open: '3F 고대 존재 AO-chan 성소 대문 (열림)',
+    ina_statue_default: '공식 50px SD 니노마에 이나니스 (기본 사제 의상)',
+    ina_statue_artist: '공식 50px SD 니노마에 이나니스 (화가 베레모 의상)',
+    takodachi_statue: '공식 타코다치 (hBP08-110 · 광륜 WAH) 석상',
+    takodachi_cookie_shrine: '공식 타코다치 & 거대 초코칩 쿠키 제단',
+    aochan_altar: '고대의 서 AO-chan 부유 마도서 제단',
+    ina_abyssal_rune_shrine: '3F 심연의 룬 제단 (Abyssal Rune of Zot)',
+    abyss_exit_rift: '심연 탈출 대균열 (DNGN_EXIT_ABYSS)',
+    abyss_descent_fissure: '심연 하강 어둠 균열 (DNGN_ABYSSAL_STAIR · 탈출구 쌍둥이)',
+    abyss_fake_exit: '가짜 심연 출구 미믹 함정 (abyss_fake_exit)',
+    void_tentacle_pillar: '고대 존재 보라 촉수 기둥 (황금 빨판)',
+    abyss_eye_obelisk: '광륜·감시안 부유 오벨리스크',
+    abyss_void_trap: '바닥 차원 왜곡·순간이동 함정 (^)',
+    ina_art_easel: '심연에 떠도는 이나의 화실 이젤',
+    ina_crowbar_rack: '전설의 WAH 크로우바(빠루) & 잉크 받침대',
+    tako_cookie_jar: '타코다치 초코칩 쿠키 항아리',
+    abyss_ink_brazier: '보이드 잉크 화염 청동 화로',
+    abyss_halo_brazier: '황금 광륜 별빛 화염 청동 화로',
+    ina_floor_crest: '심연 바닥 광륜·촉수·감시안 모자이크',
+  };
+
+  const SECTION_META = [
+    ['arch', '건축 타일 · 심연 촉수 암석벽 · 고대 존재 성전벽 · 차원 수정벽 · 석문 (22종)'],
+    ['statues', '공식 50px 2등신 SD 니노마에 이나니스 2종 · 공식 타코다치 2종 · AO-chan · 심연의 룬 제단 (6종)'],
+    ['portals', '심연 탈출 균열 · 하강 어둠 균열 · 가짜 출구 함정 · 촉수 기둥 · 오벨리스크 · 왜곡 함정 (6종)'],
+    ['studio', '기억의 파편(화실 이젤 · WAH 크로우바 · 쿠키 항아리) · 쌍둥이 화로 · 바닥 모자이크 (6종)'],
+  ];
+
+  (async () => {
+    const map = await loadInaAbyssForgeSprites();
+    const loaded = Object.keys(map).length;
+    document.getElementById('summary').textContent =
+      `총 ${loaded} / ${INA_ABYSS_FORGE_NAMES.length}종 순정 1× (gpt-6.3-astra · 32색 · 반투명 0px · SD 동상 48–51px 고정 · 무보간 2× 확대)`;
+    const host = document.getElementById('sections');
+    for (const [key, title] of SECTION_META) {
+      const h2 = document.createElement('h2');
+      h2.textContent = title;
+      const grid = document.createElement('div');
+      grid.className = 'grid';
+      for (const name of INA_ABYSS_FORGE_GROUPS[key]) {
+        const fig = document.createElement('figure');
+        const box = document.createElement('div');
+        box.className = 'stage';
+        const img = map[name];
+        const cap = document.createElement('figcaption');
+        if (img) {
+          const el = img.cloneNode();
+          const zoom = img.naturalWidth > 110 ? 1 : 2;
+          el.style.width = img.naturalWidth * zoom + 'px';
+          el.style.height = img.naturalHeight * zoom + 'px';
+          box.append(el);
+          cap.innerHTML = `${LABELS[name] || name}<br><code>${name}.png</code><small>${img.naturalWidth}×${img.naturalHeight}px (표시 ${zoom}×)</small>`;
+        } else {
+          box.textContent = 'MISSING';
+          cap.innerHTML = `<code>${name}.png</code>`;
+        }
+        fig.append(box, cap);
+        grid.append(fig);
+      }
+      host.append(h2, grid);
+    }
+    window.INA_ABYSS_SHEET_READY = true;
+  })();
+</script>
+</html>

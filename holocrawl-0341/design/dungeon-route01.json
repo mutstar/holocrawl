@@ -607,7 +607,7 @@
   },
   "specialBranches": {
     "role": "DCSS Vaults / Abyss / Tomb (Crypt merged) equivalents (Holo versions, optional)",
-    "status": "in-progress-vaults-and-tomb-approved-2026-12-18",
+    "status": "all-3-special-branches-approved-2026-12-18",
     "branches": [
       {
         "dcssEquivalent": "Vaults",
@@ -622,10 +622,15 @@
       },
       {
         "dcssEquivalent": "Abyss",
-        "provisionalName": "미정 (홀로 심연)",
+        "provisionalName": "이나의 고대 심연 (니노마에 이나니스 · 실시간 변이 심연)",
+        "status": "user-approved-browser-preview-2026-12-18",
+        "motif": "니노마에 이나니스(EN Myth · 고대 존재 사제) 단독 · 돌죽 0.34.1 abyss.cc 실시간 변이 심연(외벽 0개 무한 슬라이드 + WorleyLayout 보로노이 패치워크 + abyss_morph 위상 펄스 실시간 지형 변이 + 변이 보라/청록 안개 + MMT_VAULT 고정지형 보호) · 딥 인디고·보라 촉수 석조·황금 광륜·AO-chan 마도서·타코다치 쿠키 제단·화실 기억 파편·밝은 탈출 대균열 vs 칠흑 쌍둥이 하강 균열(45×54) · 3층 비정형 심연의 룬 성역 3종(별빛 5각 성좌·톱니 촉수 발톱·부서진 별빛 나선) · C++ 0.34.1 엔진 이식 시 원조 abyss.des 90종 볼트 리스킨 + 이나 시그니처 볼트 추가 예정",
         "entryFrom": "커튼콜 및 추방(Banishment)",
         "floors": 3,
-        "runes": 1
+        "runes": 1,
+        "browserPreview": "preview/ina-abyss01/index.html",
+        "spriteSheet": "preview/ina-abyss01/sheet.html",
+        "artStandard": "gpt-6.3-astra pure-1x (40/40: triple 6.3 seamless wall suites [abyssal tentacle rock + eldritch gold-trimmed sanctuary + translucent purple-cyan dimensional rift crystal H/V with 0px coping/rail fusion] + 4 arched 28x31 doors + locked 50px 2-head SD Ninomae Ina'nis x2 [default 39x51, artist beret 34x50] + official Takodachi hBP08-110 x2 [statue + giant cookie shrine] + AO-chan floating grimoire altar + 3F Abyssal Rune Shrine + matching bright Exit Rift & dark ink-violet Twin Descent Rift [both 45x54] + Fake Exit Mimic + tentacle pillar + floating eye obelisk + void warp trap + Ina art easel/WAH crowbar/cookie jar/twin braziers/halo floor mosaic, DCSS abyss.cc borderless infinite Worley patchwork + live morphing + shiftWorld + non-rectangular abyss.des 3F rune vaults, HoloWater starwater, PixelCore 2D void light, 120/120 init & post-morph12 BFS verified, v6 approved)"
       },
       {
         "dcssEquivalent": "Tomb (Crypt merged)",
@@ -691,7 +696,7 @@
       "allRunes": 10
     }
   ],
-  "currentArtTask": "10룬 확장 3/6 완료: ① 홀로그라 상점가 (b53c9427) · ② 백귀성 나키리 아야메 (e5787a21) · ③ 미오의 황천 고대 능묘 1–3층 (오오카미 미오 · 40/40 · SD 미오 37×50 & 40×50 · 미오파 숲 석회암 + 황금 사암 · v5 승인)! 잔여 10룬 확장 지형 3곳: 홀로 심연(Abyss 3F·1룬) · ID 지옥(5F·2룬) · EN 판데모니움(5F·2룬).",
+  "currentArtTask": "10룬 확장 4/6 완료 (특수 3대 분기 전원 완주!): ① 홀로그라 상점가 (b53c9427) · ② 백귀성 나키리 아야메 (e5787a21) · ③ 미오의 황천 고대 능묘 (7b32b0ea) · ④ 이나의 고대 심연 1–3층 (니노마에 이나니스 · 40/40 · SD 이나 39×51 & 34×50 · 외벽 0개 무한 실시간 변이 + 쌍둥이 탈출/하강 균열 · v6 승인)! 전 지형 잔여 딱 2곳: ID 지옥(5F·2룬) · EN 판데모니움(5F·2룬).",
   "portalDungeons": {
     "role": "DCSS 0.34.1 optional single-floor timed/tolled portal vaults (11 confirmed; Ziggurat intentionally excluded)",
     "status": "user-approved-concepts-2026-12-15",
