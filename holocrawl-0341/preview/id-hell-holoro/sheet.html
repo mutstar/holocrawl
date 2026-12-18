@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>ID 2기 holoro 망자·칼날 지옥 — 순정 1× 스프라이트 시트 (40종)</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#161018;color:#f5ebf0;font:14px/1.5 system-ui,sans-serif}
+  main{max-width:1060px;margin:auto;padding:18px}
+  h1{font-size:1.3rem;margin:0 0 6px;color:#ff7288}
+  h2{font-size:1.05rem;margin:18px 0 8px;color:#f0c458;border-bottom:1px solid #59384a;padding-bottom:4px}
+  #summary{color:#e0ced8;margin:0 0 12px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  figure{margin:0;background:#211724;border:1px solid #59384a;border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+  .stage{min-height:118px;display:flex;align-items:center;justify-content:center;padding:10px;background:#1b131e}
+  .stage img{image-rendering:pixelated;display:block}
+  figcaption{padding:7px 9px;background:#1e1522;border-top:1px solid #452b39;font-size:12px;line-height:1.35}
+  figcaption code{color:#ff8fa3;display:block;font-size:11px;margin-top:2px}
+  figcaption small{color:#bca8b4;display:block;font-size:11px}
+</style>
+<main>
+  <h1>ID 2기 holoro 망자·칼날 지옥 — 순정 1× 스프라이트 시트 (40종)</h1>
+  <p id="summary">불러오는 중…</p>
+  <div id="sections"></div>
+</main>
+<script src="id-hell-holoro-forge.js?v=1"></script>
+<script>
+  const LABELS = {
+    wall_tartarus_0: '타르타로스 진홍 고딕 묘지 가로벽 A',
+    wall_tartarus_1: '타르타로스 진홍 고딕 묘지 가로벽 B',
+    wall_tartarus_2: '타르타로스 진홍 고딕 묘지 가로벽 C',
+    wall_tartarus_vert_0: '타르타로스 진홍 고딕 묘지 세로벽 A',
+    wall_tartarus_vert_1: '타르타로스 진홍 고딕 묘지 세로벽 B',
+    wall_tartarus_vert_2: '타르타로스 진홍 고딕 묘지 세로벽 C',
+    wall_dis_0: '디스 강철 · 안야 크리스 문양 가로벽 A',
+    wall_dis_1: '디스 강철 · 안야 크리스 문양 가로벽 B',
+    wall_dis_2: '디스 강철 · 안야 크리스 문양 가로벽 C',
+    wall_dis_vert_0: '디스 강철 · 안야 크리스 문양 세로벽 A',
+    wall_dis_vert_1: '디스 강철 · 안야 크리스 문양 세로벽 B',
+    wall_dis_vert_2: '디스 강철 · 안야 크리스 문양 세로벽 C',
+    wall_peacock_glass_0: '레이네 공작 폭풍 수정 가로벽 A',
+    wall_peacock_glass_1: '레이네 공작 폭풍 수정 가로벽 B',
+    wall_peacock_glass_2: '레이네 공작 폭풍 수정 가로벽 C',
+    wall_peacock_glass_vert_0: '레이네 공작 폭풍 수정 세로벽 A',
+    wall_peacock_glass_vert_1: '레이네 공작 폭풍 수정 세로벽 B',
+    wall_peacock_glass_vert_2: '레이네 공작 폭풍 수정 세로벽 C',
+    tartarus_door_closed: '타르타로스 진홍 리본 묘지 아치문 (닫힘)',
+    tartarus_door_open: '타르타로스 진홍 리본 묘지 아치문 (열림)',
+    dis_door_closed: '디스 황금 크리스 강철 아치문 (닫힘)',
+    dis_door_open: '디스 황금 크리스 강철 아치문 (열림)',
+    ollie_statue: '공식 50px SD 쿠레이지 올리 동상',
+    anya_statue: '공식 50px SD 아냐 멜핏사 동상',
+    reine_statue: '공식 50px SD 파볼리아 레이네 동상',
+    holoro_rune_shrine: '3F 망자·칼날의 룬 성소 (Tartarus-Dis Rune)',
+    udin_zombie_shrine: '올리 공식 우딘(Udin) 좀비 곰인형 석상',
+    anya_kris_monolith: '안야 고대 황금 크리스 단검 성물 제단',
+    holoro_exit_portal: '지옥 탈출 성광 귀환 포탈 (DNGN_EXIT_HELL)',
+    holoro_descent_stair: '일방통행 타르타로스/디스 하강 계단 (>)',
+    ollie_sword_gravestone: '올리 검 꽂힌 진홍 리본 고딕 묘비',
+    dis_iron_blade_pillar: '디스 강철 칼날 · 황금 크리스 기둥',
+    reine_peacock_harpshrine: '레이네 공작 깃털 폭풍 수정 제단',
+    tartarus_soul_trap: '타르타로스 의지 감쇠 바닥 함정 (^)',
+    ollie_chess_pedestal: '올리 진홍 좀비 퀸 체스 기물 석상',
+    tartarus_crimson_brazier: '타르타로스 진홍 지옥불 철제 화로',
+    reine_teal_brazier: '레이네 공작 청록 폭풍 화염 화로',
+    dis_blade_rack: '디스 강철 · 황금 크리스 무기고 거치대',
+    holoro_treasury_coffer: 'Hell:$ 최심부 강철·루비 보스 보물함',
+    holoro_floor_mosaic: 'holoro 삼위일체 체스·크리스·공작 모자이크',
+  };
+
+  const SECTION_META = [
+    ['arch', '건축 타일 · 타르타로스 고딕 묘지벽 · 디스 강철 크리스벽 · 레이네 공작 수정벽 · 아치문 (22종)'],
+    ['statues', '공식 50px 2등신 SD ID 2기 전원(올리 · 안야 · 레이네) · 망자·칼날의 룬 · 우딘 · 안야 크리스 (6종)'],
+    ['portals', '지옥 탈출 포탈 · 일방통행 하강 계단 · 검 꽂힌 묘비 · 강철 칼날 기둥 · 공작 제단 · 의지 함정 (6종)'],
+    ['props', '올리 체스 퀸 · 쌍둥이 진홍/청록 화로 · 크리스 무기고 · Hell:$ 보물함 · 바닥 모자이크 (6종)'],
+  ];
+
+  (async () => {
+    const map = await loadIdHoloroForgeSprites();
+    const loaded = Object.keys(map).length;
+    document.getElementById('summary').textContent =
+      `총 ${loaded} / ${ID_HOLORO_FORGE_NAMES.length}종 순정 1× (gpt-6.3-astra · 32색 · 반투명 0px · SD 동상 48–51px 고정 · 무보간 2× 확대)`;
+    const host = document.getElementById('sections');
+    for (const [key, title] of SECTION_META) {
+      const h2 = document.createElement('h2');
+      h2.textContent = title;
+      const grid = document.createElement('div');
+      grid.className = 'grid';
+      for (const name of ID_HOLORO_FORGE_GROUPS[key]) {
+        const fig = document.createElement('figure');
+        const box = document.createElement('div');
+        box.className = 'stage';
+        const img = map[name];
+        const cap = document.createElement('figcaption');
+        if (img) {
+          const el = img.cloneNode();
+          const zoom = img.naturalWidth > 110 ? 1 : 2;
+          el.style.width = img.naturalWidth * zoom + 'px';
+          el.style.height = img.naturalHeight * zoom + 'px';
+          box.append(el);
+          cap.innerHTML = `${LABELS[name] || name}<br><code>${name}.png</code><small>${img.naturalWidth}×${img.naturalHeight}px (표시 ${zoom}×)</small>`;
+        } else {
+          box.textContent = 'MISSING';
+          cap.innerHTML = `<code>${name}.png</code>`;
+        }
+        fig.append(box, cap);
+        grid.append(fig);
+      }
+      host.append(h2, grid);
+    }
+    window.ID_HOLORO_SHEET_READY = true;
+  })();
+</script>
+</html>

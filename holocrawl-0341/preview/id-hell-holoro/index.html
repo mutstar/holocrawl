@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>ID 2기 holoro 망자·칼날 지옥 1–3층 (올리·안야·레이네 · 돌죽 Tartarus + Dis)</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#161018;color:#f5ebf0;font:15px/1.5 system-ui,sans-serif}
+  main{max-width:1200px;margin:auto;padding:18px}
+  h1{font-size:1.35rem;margin:0 0 10px;color:#ff7288}
+  nav,form,#arch-bar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+  button,input,a{font:inherit;color:inherit;background:#281d2b;border:1px solid #6e455c;border-radius:4px;padding:5px 10px;text-decoration:none}
+  button{cursor:pointer}
+  button[aria-pressed=true]{color:#fff;background:#78223a;border-color:#f0c458}
+  #status{color:#e0ced8;margin:6px 0 10px}
+  canvas{display:block;max-width:100%;max-height:78vh;width:auto;height:auto;image-rendering:pixelated;cursor:zoom-in;border:1px solid #8a4b63}
+  canvas[data-zoom=detail]{cursor:zoom-out}
+</style>
+<main>
+  <h1>ID 2기 holoro 망자·칼날 지옥 1–3층 (쿠레이지 올리 · 아냐 멜핏사 · 파볼리아 레이네 · 80×70 풀 스케일 · 1룬)</h1>
+  <nav aria-label="층 선택">
+    <button type="button" data-floor="1">1층 올리의 진홍 묘지 &amp; 체스 카타콤 (80×70 · Tartarus · 일방통행 하강)</button>
+    <button type="button" data-floor="2">2층 안야·레이네의 강철 칼날 도시 (80×70 · Dis · 공작 수정 킬홀)</button>
+    <button type="button" data-floor="3">3층 holoro 망자·칼날 대성전 최심부 (80×70 · Hell:$ · 3인 SD 동상 &amp; 망자·칼날의 룬)</button>
+  </nav>
+  <form>
+    <label>시드 <input id="seed" value="holoro-01" maxlength="64"></label>
+    <button>시드 적용</button>
+    <button type="button" id="random">랜덤 시드</button>
+    <button type="button" id="overview">전체 보기</button>
+    <button type="button" id="focus-main">핵심 성소 2× 확대</button>
+    <button type="button" id="focus-alt">관문/금고 2× 확대</button>
+    <button type="button" id="toggle-doors">철문 열기</button>
+    <a href="sheet.html">순정 1× 시트 (40종)</a>
+    <a href="../id-hell-area15/?floor=0">지옥 전실(서쪽 관문)로</a>
+    <a href="../city-street-dcss01/">잔향도시 메인으로</a>
+  </form>
+  <div id="arch-bar" hidden></div>
+  <p id="status" role="status">ID 2기 holoro 망자·칼날 지옥을 불러오는 중…</p>
+  <canvas aria-label="ID 2기 holoro 망자·칼날 지옥 지도"></canvas>
+</main>
+<script src="../water-16bit.js?v=12"></script>
+<script src="../pixel-light-16bit.js?v=5"></script>
+<script src="../portal-door-fit.js?v=2"></script>
+<script src="id-hell-holoro-forge.js?v=1"></script>
+<script src="id-hell-holoro-gen.js?v=1"></script>
+<script src="id-hell-holoro-art.js?v=1"></script>
+</html>

@@ -677,9 +677,12 @@
         "members": ["쿠레이지 올리", "아냐 멜핏사", "파볼리아 레이네"],
         "dcssEquivalent": "Tartarus + Dis (Undead Crimson & Blade Hell)",
         "provisionalName": "ID 2기 holoro 망자·칼날 지옥",
-        "status": "in-progress-2026-12-18",
+        "status": "user-approved-browser-preview-2026-12-18",
         "floors": 3,
-        "runes": 1
+        "runes": 1,
+        "browserPreview": "preview/id-hell-holoro/index.html",
+        "spriteSheet": "preview/id-hell-holoro/sheet.html",
+        "artStandard": "gpt-6.3-astra pure-1x (40/40: triple 6.3 seamless wall suites [1F Tartarus Gothic crimson-stitched catacomb + 2-3F Dis blackened steel & Anya golden Kris batik + translucent Reine Peacock Wind-Glass H/V with 0px coping/rail fusion] + 4 arched 28x31 doors + locked 50px 2-head SD ID Gen 2 x3 [Ollie 34x50, Anya 40x50, Reine 34x50] + 3F Tartarus-Dis Rune Shrine [85x84] + Udin zombie bear shrine + Anya floating Kris monolith + Exit Portal + one-way Descent Stair + Ollie sword gravestone + Dis blade pillar + Reine peacock wind shrine + Tartarus soul trap + Ollie chess queen + twin crimson/teal braziers + Dis blade rack + Hell:$ boss coffer + holoro floor mosaic, full 80x70 DCSS scale [1F layout_catacombs/chess_grid_maze/honeycomb, 2F varied asymmetric 1-tile-wall Dis fortress wards, 3F 80x70 outer labyrinth + central Boss Citadel], HoloWater moat, PixelCore 2D light, 120/120 BFS verified, v2 approved)"
       },
       {
         "id": "holoh3ro",
@@ -687,7 +690,7 @@
         "members": ["카엘라 코발스키아", "코보 카나에루", "베스티아 제타"],
         "dcssEquivalent": "Gehenna + Cocytus (Lava Forge & Storm Ice Hell)",
         "provisionalName": "ID 3기 holoh3ro 용암·폭우 지옥",
-        "status": "planned",
+        "status": "in-progress-2026-12-18",
         "floors": 3,
         "runes": 1
       }
@@ -728,7 +731,7 @@
       "allRunes": 12
     }
   ],
-  "currentArtTask": "12룬 체계 확정 (총 67층 · ID 3기수×3F + EN 3기수×3F)! 확장 5/10 완료: ① 홀로그라 상점가 (b53c9427) · ② 백귀성 (e5787a21) · ③ 미오 능묘 (7b32b0ea) · ④ 이나 심연 (69fd347e) · ⑤ ID 지옥 전실 & ID 1기 AREA 15 1–3층 (무나 38×50 · 리수 34×51 · 이오피 37×50 · 40/40 · 76×64 전실 + 80×70 1–3F 풀 스케일 · v5 승인)! 다음 작업: ID 지옥 ② ID 2기 holoro (올리·안야·레이네 1–3F · 80×70)!",
+  "currentArtTask": "12룬 체계 확장 6/10 완료 (ID 지옥 2/3 완료!): ① 홀로그라 상점가 (b53c9427) · ② 백귀성 (e5787a21) · ③ 미오 능묘 (7b32b0ea) · ④ 이나 심연 (69fd347e) · ⑤ ID 지옥 전실 & 1기 AREA 15 (6f61067a) · ⑥ ID 지옥 ② 2기 holoro 1–3층 (올리 34×50 · 안야 40×50 · 레이네 34×50 · 40/40 · 80×70 풀 스케일 · v2 승인)! 다음 작업: ID 지옥 ③ 3기 holoh3ro (카엘라·코보·제타 1–3F · 80×70)!",
   "portalDungeons": {
     "role": "DCSS 0.34.1 optional single-floor timed/tolled portal vaults (11 confirmed; Ziggurat intentionally excluded)",
     "status": "user-approved-concepts-2026-12-15",
