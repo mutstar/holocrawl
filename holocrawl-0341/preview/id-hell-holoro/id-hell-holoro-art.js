@@ -445,7 +445,7 @@
       for (const p of map.props) {
         const lx = p.x * tile + 16, ly = p.y * tile + 12;
         if (p.kind === 'holoro_rune_shrine') points.push({ x: lx, y: ly - 4, rx: 165, ry: 135, color: [1.0, 0.42, 0.52], intensity: 0.58, soft: true });
-        else if (p.kind === 'holoro_exit_portal') points.push({ x: lx, y: ly, rx: 125, ry: 105, color: [1.0, 0.94, 0.72], intensity: 0.50, soft: true });
+        else if (p.kind === 'hell_return_vestibule') points.push({ x: lx, y: ly, rx: 125, ry: 105, color: [1.0, 0.48, 0.24], intensity: 0.50, soft: true });
         else if (p.kind === 'tartarus_crimson_brazier') points.push({ x: lx, y: ly - 4, rx: 94, ry: 82, color: [1.0, 0.34, 0.42], intensity: 0.44, soft: true });
         else if (p.kind === 'reine_teal_brazier') points.push({ x: lx, y: ly - 4, rx: 94, ry: 82, color: [0.34, 0.94, 0.86], intensity: 0.44, soft: true });
         else if (p.kind === 'reine_peacock_harpshrine') points.push({ x: lx, y: ly, rx: 100, ry: 86, color: [0.38, 0.92, 0.88], intensity: 0.42, soft: true });

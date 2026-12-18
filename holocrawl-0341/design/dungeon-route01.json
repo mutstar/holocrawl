@@ -690,9 +690,12 @@
         "members": ["카엘라 코발스키아", "코보 카나에루", "베스티아 제타"],
         "dcssEquivalent": "Gehenna + Cocytus (Lava Forge & Storm Ice Hell)",
         "provisionalName": "ID 3기 holoh3ro 용암·폭우 지옥",
-        "status": "in-progress-2026-12-18",
+        "status": "user-approved-browser-preview-2026-12-18",
         "floors": 3,
-        "runes": 1
+        "runes": 1,
+        "browserPreview": "preview/id-hell-h3ro/index.html",
+        "spriteSheet": "preview/id-hell-h3ro/sheet.html",
+        "artStandard": "gpt-6.3-astra pure-1x (40/40: triple 6.3 seamless wall suites [1F Gehenna volcanic basalt forge + 2F Cocytus faceted cobalt storm-ice + translucent Zeta brushed-silver Storm-Laser Observation Glass H/V] + 4 arched 28x31 doors + locked 50px 2-head SD ID Gen 3 x3 [Kaela 38x50, Kobo 42x50, Zeta 40x50] + 3F Gehenna-Cocytus Rune Shrine [101x57] + Kaela golden anvil altar + Kobo raincloud-umbrella mascot shrine + canonical 1-tile Hell Vestibule Return Arch [37x33, unified across ID Hell 1-3 alongside 35x32 Vestibule Main Exit] + one-way Descent Stair + Zeta cat-ear spy radar terminal + magma/glacier pillars + thermal shock trap + smelter pot + twin lava/storm braziers + Zeta classified spy case + Hell:$ coffer + holoh3ro tri-emblem floor mosaic, full 80x70 DCSS scale [1F layout_gehenna_lava_caves/pools_triple/foundry_grid, 2F layout_cocytus_water_paths/ice_bergs_spy/glacier_spy_bastion, 3F true West-Lava vs East-Glacial split with neutral Zeta silver meridian & central Convergence Boss Citadel], HoloWater lava+glacial, PixelCore 2D light, 120/120 BFS verified, v3/1-tile portal approved)"
       }
     ]
   },
@@ -731,7 +734,7 @@
       "allRunes": 12
     }
   ],
-  "currentArtTask": "12룬 체계 확장 6/10 완료 (ID 지옥 2/3 완료!): ① 홀로그라 상점가 (b53c9427) · ② 백귀성 (e5787a21) · ③ 미오 능묘 (7b32b0ea) · ④ 이나 심연 (69fd347e) · ⑤ ID 지옥 전실 & 1기 AREA 15 (6f61067a) · ⑥ ID 지옥 ② 2기 holoro 1–3층 (올리 34×50 · 안야 40×50 · 레이네 34×50 · 40/40 · 80×70 풀 스케일 · v2 승인)! 다음 작업: ID 지옥 ③ 3기 holoh3ro (카엘라·코보·제타 1–3F · 80×70)!",
+  "currentArtTask": "12룬 체계 확장 7/10 완료 (ID 지옥 3/3 100% 완공 + 전실/메인 1칸 귀환 아치 고정 통일!): ① 홀로그라 상점가 (b53c9427) · ② 백귀성 (e5787a21) · ③ 미오 능묘 (7b32b0ea) · ④ 이나 심연 (69fd347e) · ⑤ ID 지옥 전실 & 1기 AREA 15 (6f61067a) · ⑥ ID 지옥 ② 2기 holoro (9ac1a1d1) · ⑦ ID 지옥 ③ 3기 holoh3ro 1–3층 (카엘라 38×50 · 코보 42×50 · 제타 40×50 · 40/40 · 80×70 풀 스케일 · 승인)! 다음 작업: EN 판데모니움 ① Promise (IRyS·크로니·벨즈 1–3F · 80×70)!",
   "portalDungeons": {
     "role": "DCSS 0.34.1 optional single-floor timed/tolled portal vaults (11 confirmed; Ziggurat intentionally excluded)",
     "status": "user-approved-concepts-2026-12-15",

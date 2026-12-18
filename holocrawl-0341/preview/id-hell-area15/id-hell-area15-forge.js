@@ -19,7 +19,7 @@ const ID_AREA15_FORGE_GROUPS = {
   ],
   portals: [
     'hell_gate_area15', 'hell_gate_holoro', 'hell_gate_h3ro',
-    'hell_exit_portal', 'hell_descent_stair', 'eclipse_curse_trap',
+    'hell_exit_portal', 'hell_return_vestibule', 'hell_descent_stair', 'eclipse_curse_trap',
   ],
   props: [
     'lunar_crescent_pillar', 'risu_acorn_brazier', 'moona_eclipse_brazier',
@@ -35,7 +35,7 @@ const ID_AREA15_FORGE_NAMES = [
 ];
 
 function loadIdArea15ForgeSprites(basePath = 'assets/forge') {
-  const ver = 'area15v1';
+  const ver = 'area15v2';
   const out = {};
   return Promise.all(ID_AREA15_FORGE_NAMES.map(name => new Promise(resolve => {
     const img = new Image();

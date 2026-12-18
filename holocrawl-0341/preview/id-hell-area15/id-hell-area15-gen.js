@@ -530,7 +530,7 @@ window.HoloIdArea15 = (() => {
         addProp('moona_eclipse_brazier', d2.x + 3, d2.y);
         addProp('hell_descent_stair', d3.x, d3.y);
         addProp('moona_eclipse_brazier', d3.x - 3, d3.y);
-        addProp('hell_exit_portal', ex.x, ex.y);
+        addProp('hell_return_vestibule', ex.x, ex.y);
         addProp('moona_eclipse_brazier', ex.x - 3, ex.y);
 
         mainFocus = { x: centerIsl.x, y: centerIsl.y };
@@ -554,7 +554,7 @@ window.HoloIdArea15 = (() => {
         addProp('hell_descent_stair', rD1.cx, rD1.cy);
         addProp('hell_descent_stair', rD2.cx, rD2.cy);
         addProp('hell_descent_stair', rD3.cx, rD3.cy);
-        addProp('hell_exit_portal', rExit.cx, rExit.cy);
+        addProp('hell_return_vestibule', rExit.cx, rExit.cy);
         addProp('area15_floor_mosaic', rMid.cx, rMid.cy, { flat: true });
         addProp('moonabito_shrine', rMid.cx - 2, rMid.cy - 1);
         addProp('iofi_ufo_beacon', rMid.cx + 2, rMid.cy - 1);
@@ -640,7 +640,7 @@ window.HoloIdArea15 = (() => {
         addProp('hell_descent_stair', rD1.cx, rD1.cy);
         addProp('hell_descent_stair', rD2.cx, rD2.cy);
         if (rD3 !== rD1 && rD3 !== rD2) addProp('hell_descent_stair', rD3.cx, rD3.cy);
-        addProp('hell_exit_portal', rExit.cx, rExit.cy);
+        addProp('hell_return_vestibule', rExit.cx, rExit.cy);
 
         for (let i = 0; i < rooms.length; i++) {
           const r = rooms[i];
@@ -688,7 +688,7 @@ window.HoloIdArea15 = (() => {
         addProp('hell_descent_stair', hubs[0].x, hubs[0].y);
         addProp('hell_descent_stair', hubs[3].x, hubs[3].y);
         addProp('hell_descent_stair', hubs[7].x, hubs[7].y);
-        addProp('hell_exit_portal', hubs[11].x, hubs[11].y);
+        addProp('hell_return_vestibule', hubs[11].x, hubs[11].y);
         for (let i = 0; i < hubs.length; i++) {
           addProp(i % 2 === 0 ? 'moona_eclipse_brazier' : 'risu_acorn_brazier', hubs[i].x + 3, hubs[i].y - 2);
           addProp('eclipse_curse_trap', hubs[i].x - 3, hubs[i].y + 2, { flat: true });
@@ -869,7 +869,7 @@ window.HoloIdArea15 = (() => {
 
       // South Arrival Quay & Direct Exit Portal back to Vestibule on the outer southern rim!
       fillOctagon(cx, h - 7, 9, 4, PLAZA, THEME_AREA15);
-      addProp('hell_exit_portal', cx, h - 7);
+      addProp('hell_return_vestibule', cx, h - 7);
       addProp('moona_eclipse_brazier', cx - 4, h - 7);
       addProp('risu_acorn_brazier', cx + 4, h - 7);
       addProp('eclipse_curse_trap', cx - 2, h - 12, { flat: true });

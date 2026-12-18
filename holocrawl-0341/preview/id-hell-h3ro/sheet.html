@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>ID 3기 holoh3ro 용암·폭우 지옥 — 순정 1× 스프라이트 시트 (40종)</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#12151e;color:#eef3fa;font:14px/1.5 system-ui,sans-serif}
+  main{max-width:1060px;margin:auto;padding:18px}
+  h1{font-size:1.3rem;margin:0 0 6px;color:#ffaa4c}
+  h2{font-size:1.05rem;margin:18px 0 8px;color:#7cd8ff;border-bottom:1px solid #354c6b;padding-bottom:4px}
+  #summary{color:#c9d6e8;margin:0 0 12px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  figure{margin:0;background:#1a2130;border:1px solid #354c6b;border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+  .stage{min-height:118px;display:flex;align-items:center;justify-content:center;padding:10px;background:#141a26}
+  .stage img{image-rendering:pixelated;display:block}
+  figcaption{padding:7px 9px;background:#171e2b;border-top:1px solid #2b3c54;font-size:12px;line-height:1.35}
+  figcaption code{color:#ffba66;display:block;font-size:11px;margin-top:2px}
+  figcaption small{color:#9eb5cf;display:block;font-size:11px}
+</style>
+<main>
+  <h1>ID 3기 holoh3ro 용암·폭우 지옥 — 순정 1× 스프라이트 시트 (40종)</h1>
+  <p id="summary">불러오는 중…</p>
+  <div id="sections"></div>
+</main>
+<script src="id-hell-h3ro-forge.js?v=1"></script>
+<script>
+  const LABELS = {
+    wall_forge_0: '게헨나 용암 대장간 현무암 가로벽 A',
+    wall_forge_1: '게헨나 용암 대장간 현무암 가로벽 B',
+    wall_forge_2: '게헨나 용암 대장간 현무암 가로벽 C',
+    wall_forge_vert_0: '게헨나 용암 대장간 현무암 세로벽 A',
+    wall_forge_vert_1: '게헨나 용암 대장간 현무암 세로벽 B',
+    wall_forge_vert_2: '게헨나 용암 대장간 현무암 세로벽 C',
+    wall_glacier_0: '코키투스 폭우 빙하 수정 가로벽 A',
+    wall_glacier_1: '코키투스 폭우 빙하 수정 가로벽 B',
+    wall_glacier_2: '코키투스 폭우 빙하 수정 가로벽 C',
+    wall_glacier_vert_0: '코키투스 폭우 빙하 수정 세로벽 A',
+    wall_glacier_vert_1: '코키투스 폭우 빙하 수정 세로벽 B',
+    wall_glacier_vert_2: '코키투스 폭우 빙하 수정 세로벽 C',
+    wall_storm_glass_0: '제타 첩보 폭풍 레이저 유리 가로벽 A',
+    wall_storm_glass_1: '제타 첩보 폭풍 레이저 유리 가로벽 B',
+    wall_storm_glass_2: '제타 첩보 폭풍 레이저 유리 가로벽 C',
+    wall_storm_glass_vert_0: '제타 첩보 폭풍 레이저 유리 세로벽 A',
+    wall_storm_glass_vert_1: '제타 첩보 폭풍 레이저 유리 세로벽 B',
+    wall_storm_glass_vert_2: '제타 첩보 폭풍 레이저 유리 세로벽 C',
+    forge_door_closed: '게헨나 황금 모루 대장간 아치문 (닫힘)',
+    forge_door_open: '게헨나 황금 모루 대장간 아치문 (열림)',
+    glacier_door_closed: '코키투스 빙하·첩보 보안 아치문 (닫힘)',
+    glacier_door_open: '코키투스 빙하·첩보 보안 아치문 (열림)',
+    kaela_statue: '공식 50px SD 카엘라 코발스키아 동상',
+    kobo_statue: '공식 50px SD 코보 카나에루 동상',
+    zeta_statue: '공식 50px SD 베스티아 제타 동상',
+    h3ro_rune_shrine: '3F 용암·폭우의 룬 성소 (Gehenna-Cocytus Rune)',
+    kaela_anvil_altar: '카엘라 전설의 황금 대장장이 모루 제단',
+    kobo_rain_shrine: '코보 폭우 주술사 구름·우산 마스코트 석상',
+    hell_return_vestibule: '지옥 전실 공용 귀환 아치 (ID 1–3기 공통 고정 · DNGN_RETURN_VESTIBULE)',
+    h3ro_descent_stair: '일방통행 용암·폭우 지옥 하강 계단 (>)',
+    zeta_spy_terminal: '제타 고양이귀 홀로그램 첩보 레이더 콘솔',
+    forge_magma_pillar: '게헨나 용암 맥동 현무암 기둥',
+    glacier_storm_pillar: '코키투스 폭우 번개 빙하 수정 첨탑',
+    thermal_shock_trap: '용암·빙결 열충격 바닥 함정 (^)',
+    kaela_smelter_pot: '카엘라 용융 황금광석 도가니 화덕',
+    forge_lava_brazier: '게헨나 용암 불꽃 철제 화로',
+    kobo_storm_brazier: '코보 폭우 번개 빙하 화로',
+    zeta_agent_case: '제타 기밀 첩보 장비·레이저 브리프케이스',
+    h3ro_treasury_coffer: 'Hell:$ 최심부 용암·빙하 보스 보물함',
+    h3ro_floor_mosaic: 'holoh3ro 삼위일체 용암·폭우·첩보 모자이크',
+  };
+
+  const SECTION_META = [
+    ['arch', '건축 타일 · 게헨나 용암벽 · 코키투스 빙하벽 · 제타 첩보 레이저 유리벽 · 아치문 (22종)'],
+    ['statues', '공식 50px 2등신 SD ID 3기 전원(카엘라 · 코보 · 제타) · 용암·폭우의 룬 · 모루 · 우산 마스코트 (6종)'],
+    ['portals', '지옥 전실 공용 귀환 아치 · 일방통행 하강 계단 · 제타 첩보 콘솔 · 용암/빙하 기둥 · 열충격 함정 (6종)'],
+    ['props', '카엘라 도가니 · 쌍둥이 용암/폭우 화로 · 제타 기밀 장비 · Hell:$ 보물함 · 바닥 모자이크 (6종)'],
+  ];
+
+  (async () => {
+    const map = await loadIdH3roForgeSprites();
+    const loaded = Object.keys(map).length;
+    document.getElementById('summary').textContent =
+      `총 ${loaded} / ${ID_H3RO_FORGE_NAMES.length}종 순정 1× (gpt-6.3-astra · 32색 · 반투명 0px · SD 동상 48–51px 고정 · 무보간 2× 확대)`;
+    const host = document.getElementById('sections');
+    for (const [key, title] of SECTION_META) {
+      const h2 = document.createElement('h2');
+      h2.textContent = title;
+      const grid = document.createElement('div');
+      grid.className = 'grid';
+      for (const name of ID_H3RO_FORGE_GROUPS[key]) {
+        const fig = document.createElement('figure');
+        const box = document.createElement('div');
+        box.className = 'stage';
+        const img = map[name];
+        const cap = document.createElement('figcaption');
+        if (img) {
+          const el = img.cloneNode();
+          const zoom = img.naturalWidth > 110 ? 1 : 2;
+          el.style.width = img.naturalWidth * zoom + 'px';
+          el.style.height = img.naturalHeight * zoom + 'px';
+          box.append(el);
+          cap.innerHTML = `${LABELS[name] || name}<br><code>${name}.png</code><small>${img.naturalWidth}×${img.naturalHeight}px (표시 ${zoom}×)</small>`;
+        } else {
+          box.textContent = 'MISSING';
+          cap.innerHTML = `<code>${name}.png</code>`;
+        }
+        fig.append(box, cap);
+        grid.append(fig);
+      }
+      host.append(h2, grid);
+    }
+    window.ID_H3RO_SHEET_READY = true;
+  })();
+</script>
+</html>

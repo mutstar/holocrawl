@@ -575,6 +575,7 @@
         else if (p.kind === 'hell_gate_holoro') points.push({ x: lx, y: ly, rx: 120, ry: 100, color: [1.0, 0.30, 0.40], intensity: 0.48, soft: true });
         else if (p.kind === 'hell_gate_h3ro') points.push({ x: lx, y: ly, rx: 120, ry: 100, color: [0.58, 0.84, 1.0], intensity: 0.46, soft: true });
         else if (p.kind === 'hell_exit_portal') points.push({ x: lx, y: ly, rx: 125, ry: 105, color: [1.0, 0.94, 0.72], intensity: 0.50, soft: true });
+        else if (p.kind === 'hell_return_vestibule') points.push({ x: lx, y: ly, rx: 125, ry: 105, color: [1.0, 0.48, 0.24], intensity: 0.50, soft: true });
         else if (p.kind === 'risu_acorn_brazier') points.push({ x: lx, y: ly - 4, rx: 92, ry: 80, color: [1.0, 0.58, 0.24], intensity: 0.42, soft: true });
         else if (p.kind === 'moona_eclipse_brazier') points.push({ x: lx, y: ly - 4, rx: 92, ry: 80, color: [0.48, 0.90, 1.0], intensity: 0.42, soft: true });
         else if (p.kind === 'iofi_ufo_beacon') points.push({ x: lx, y: ly - 2, rx: 96, ry: 82, color: [0.46, 0.96, 0.80], intensity: 0.40, soft: true });
@@ -631,7 +632,7 @@
       '3층 AREA 15 개기월식 최심부 (Hell:$ · 월식의 룬)',
     ];
     const st = document.getElementById('status');
-    st.textContent = `${flNames[map.floor]} · ${map.archetypeLabel} · 시드=${map.seed} · 크기=${map.w}×${map.h} · 문=${map.doors}개 · BFS=${map.valid ? 'PASS' : 'FAIL'} · 에셋=${Object.keys(forgeMap).length}/40`;
+    st.textContent = `${flNames[map.floor]} · ${map.archetypeLabel} · 시드=${map.seed} · 크기=${map.w}×${map.h} · 문=${map.doors}개 · BFS=${map.valid ? 'PASS' : 'FAIL'} · 에셋=${Object.keys(forgeMap).length}/41`;
   }
 
   function syncArchBar() {

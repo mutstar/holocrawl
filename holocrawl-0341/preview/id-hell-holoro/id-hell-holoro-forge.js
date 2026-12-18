@@ -15,7 +15,7 @@ const ID_HOLORO_FORGE_GROUPS = {
     'holoro_rune_shrine', 'udin_zombie_shrine', 'anya_kris_monolith',
   ],
   portals: [
-    'holoro_exit_portal', 'holoro_descent_stair', 'ollie_sword_gravestone',
+    'hell_return_vestibule', 'holoro_descent_stair', 'ollie_sword_gravestone',
     'dis_iron_blade_pillar', 'reine_peacock_harpshrine', 'tartarus_soul_trap',
   ],
   props: [
@@ -32,7 +32,7 @@ const ID_HOLORO_FORGE_NAMES = [
 ];
 
 function loadIdHoloroForgeSprites(basePath = 'assets/forge') {
-  const ver = 'holorov1';
+  const ver = 'holorov2';
   const out = {};
   return Promise.all(ID_HOLORO_FORGE_NAMES.map(name => new Promise(resolve => {
     const img = new Image();

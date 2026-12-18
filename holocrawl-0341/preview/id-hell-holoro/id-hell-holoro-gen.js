@@ -314,7 +314,7 @@ window.HoloIdHoloro = (() => {
         addProp('holoro_descent_stair', rD1.cx, rD1.cy);
         addProp('holoro_descent_stair', rD2.cx, rD2.cy);
         if (rD3 !== rD1 && rD3 !== rD2) addProp('holoro_descent_stair', rD3.cx, rD3.cy);
-        addProp('holoro_exit_portal', rExit.cx, rExit.cy);
+        addProp('hell_return_vestibule', rExit.cx, rExit.cy);
 
         for (let i = 0; i < rooms.length; i++) {
           const r = rooms[i];
@@ -352,7 +352,7 @@ window.HoloIdHoloro = (() => {
         addProp('holoro_descent_stair', pods[0].x, pods[0].y);
         addProp('holoro_descent_stair', pods[4].x, pods[4].y);
         addProp('holoro_descent_stair', pods[9].x, pods[9].y);
-        addProp('holoro_exit_portal', pods[14].x, pods[14].y);
+        addProp('hell_return_vestibule', pods[14].x, pods[14].y);
         for (let i = 0; i < pods.length; i++) {
           addProp(i % 2 === 0 ? 'ollie_sword_gravestone' : 'ollie_chess_pedestal', pods[i].x - 3, pods[i].y);
           addProp('tartarus_crimson_brazier', pods[i].x + 3, pods[i].y - 2);
@@ -492,7 +492,7 @@ window.HoloIdHoloro = (() => {
         addProp('holoro_descent_stair', wD2.cx, wD2.cy);
         addProp('reine_teal_brazier', wD2.cx + 3, wD2.cy);
         addProp('holoro_descent_stair', wD3.cx, wD3.cy);
-        addProp('holoro_exit_portal', wExit.cx, wExit.cy);
+        addProp('hell_return_vestibule', wExit.cx, wExit.cy);
         addProp('reine_teal_brazier', wExit.cx - 3, wExit.cy);
 
         mainFocus = { x: wAnya.cx, y: wAnya.cy };
@@ -510,7 +510,7 @@ window.HoloIdHoloro = (() => {
         spawn = { x: rSpawn.cx, y: rSpawn.cy };
         addProp('holoro_descent_stair', rD1.cx, rD1.cy);
         addProp('holoro_descent_stair', rD2.cx, rD2.cy);
-        addProp('holoro_exit_portal', rExit.cx, rExit.cy);
+        addProp('hell_return_vestibule', rExit.cx, rExit.cy);
         addProp('anya_kris_monolith', rMid.cx - 2, rMid.cy);
         addProp('reine_peacock_harpshrine', rMid.cx + 2, rMid.cy);
         for (let i = 0; i < rooms.length; i++) {
@@ -684,7 +684,7 @@ window.HoloIdHoloro = (() => {
 
       // South Arrival Quay & Direct Exit Portal back to Vestibule
       fillOctagon(cx, h - 7, 9, 4, PLAZA);
-      addProp('holoro_exit_portal', cx, h - 7);
+      addProp('hell_return_vestibule', cx, h - 7);
       addProp('tartarus_crimson_brazier', cx - 4, h - 7);
       addProp('reine_teal_brazier', cx + 4, h - 7);
       addProp('tartarus_soul_trap', cx - 2, h - 12, { flat: true });
