@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>ID 지옥 전실 &amp; ID 1기 AREA 15 — 순정 1× 스프라이트 시트 (40종)</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#121626;color:#ecf2ff;font:14px/1.5 system-ui,sans-serif}
+  main{max-width:1060px;margin:auto;padding:18px}
+  h1{font-size:1.3rem;margin:0 0 6px;color:#9ed8ff}
+  h2{font-size:1.05rem;margin:18px 0 8px;color:#f5c852;border-bottom:1px solid #3c4e78;padding-bottom:4px}
+  #summary{color:#c9d8f5;margin:0 0 12px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  figure{margin:0;background:#1a2138;border:1px solid #3c4e78;border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+  .stage{min-height:118px;display:flex;align-items:center;justify-content:center;padding:10px;background:#151b30}
+  .stage img{image-rendering:pixelated;display:block}
+  figcaption{padding:7px 9px;background:#171d33;border-top:1px solid #2e3c60;font-size:12px;line-height:1.35}
+  figcaption code{color:#9ed8ff;display:block;font-size:11px;margin-top:2px}
+  figcaption small{color:#9db0d4;display:block;font-size:11px}
+</style>
+<main>
+  <h1>ID 지옥 전실 &amp; ID 1기 AREA 15 월식·차원 지옥 — 순정 1× 스프라이트 시트 (40종)</h1>
+  <p id="summary">불러오는 중…</p>
+  <div id="sections"></div>
+</main>
+<script src="id-hell-area15-forge.js?v=1"></script>
+<script>
+  const LABELS = {
+    wall_vestibule_0: '지옥 전실 화산 철갑 가로벽 A',
+    wall_vestibule_1: '지옥 전실 화산 철갑 가로벽 B',
+    wall_vestibule_2: '지옥 전실 화산 철갑 가로벽 C',
+    wall_vestibule_vert_0: '지옥 전실 화산 철갑 세로벽 A',
+    wall_vestibule_vert_1: '지옥 전실 화산 철갑 세로벽 B',
+    wall_vestibule_vert_2: '지옥 전실 화산 철갑 세로벽 C',
+    wall_eclipse_0: 'AREA 15 월식 문스톤 가로벽 A',
+    wall_eclipse_1: 'AREA 15 월식 문스톤 가로벽 B',
+    wall_eclipse_2: 'AREA 15 월식 문스톤 가로벽 C',
+    wall_eclipse_vert_0: 'AREA 15 월식 문스톤 세로벽 A',
+    wall_eclipse_vert_1: 'AREA 15 월식 문스톤 세로벽 B',
+    wall_eclipse_vert_2: 'AREA 15 월식 문스톤 세로벽 C',
+    wall_alien_glass_0: '외계 우주 프리즘 수정 가로벽 A',
+    wall_alien_glass_1: '외계 우주 프리즘 수정 가로벽 B',
+    wall_alien_glass_2: '외계 우주 프리즘 수정 가로벽 C',
+    wall_alien_glass_vert_0: '외계 우주 프리즘 수정 세로벽 A',
+    wall_alien_glass_vert_1: '외계 우주 프리즘 수정 세로벽 B',
+    wall_alien_glass_vert_2: '외계 우주 프리즘 수정 세로벽 C',
+    vestibule_door_closed: '지옥 전실 화산 철갑 아치문 (닫힘)',
+    vestibule_door_open: '지옥 전실 화산 철갑 아치문 (열림)',
+    eclipse_door_closed: 'AREA 15 개기월식 문스톤 아치문 (닫힘)',
+    eclipse_door_open: 'AREA 15 개기월식 문스톤 아치문 (열림)',
+    moona_statue: '공식 50px SD 무나 호시노바 동상',
+    risu_statue: '공식 50px SD 아윤다 리수 동상',
+    iofi_statue: '공식 50px SD 아이라니 이오피프틴 동상',
+    geryon_horn_altar: '전실 게리온의 뿔 · ID 3기 관문 제단',
+    area15_eclipse_rune_shrine: '3F 월식의 룬 성소 (Lunar Eclipse Rune)',
+    moonabito_shrine: '무나비토 · 황금 도토리 · 외계 별빛 석상',
+    hell_gate_area15: 'ID 1기 AREA 15 월식 지옥 입구 관문',
+    hell_gate_holoro: 'ID 2기 holoro 망자·칼날 지옥 입구 관문',
+    hell_gate_h3ro: 'ID 3기 holoh3ro 용암·폭우 지옥 입구 관문',
+    hell_exit_portal: '지옥 탈출 성광 귀환 포탈 (DNGN_EXIT_HELL)',
+    hell_descent_stair: '일방통행 지옥 하강 나선 계단 (>)',
+    eclipse_curse_trap: '개기월식 · 저주 도토리 바닥 함정 (^)',
+    lunar_crescent_pillar: '초승달 혼천의 문스톤 기둥',
+    risu_acorn_brazier: '저주 도토리 지옥불 청동 화로',
+    moona_eclipse_brazier: '개기월식 월광 냉염 은빛 화로',
+    iofi_ufo_beacon: '이오피 외계 UFO 우주 물감 비컨',
+    hell_treasury_chest: 'Hell:$ 최심부 개기월식 황금 보물함',
+    area15_floor_mosaic: 'AREA 15 삼위일체 월식 바닥 모자이크',
+  };
+
+  const SECTION_META = [
+    ['arch', '건축 타일 · 전실 화산 철갑벽 · AREA 15 월식 석조벽 · 외계 프리즘 수정벽 · 아치문 (22종)'],
+    ['statues', '공식 50px 2등신 SD ID 1기 전원(무나 · 리수 · 이오피) · 게리온 뿔 제단 · 월식의 룬 · 무나비토 (6종)'],
+    ['portals', 'ID 1·2·3기 지옥 입구 관문 3종 · 지옥 탈출 포탈 · 일방통행 하강 계단 · 저주 함정 (6종)'],
+    ['props', '초승달 기둥 · 쌍둥이 지옥/월광 화로 · 이오피 UFO 비컨 · Hell:$ 보물함 · 바닥 모자이크 (6종)'],
+  ];
+
+  (async () => {
+    const map = await loadIdArea15ForgeSprites();
+    const loaded = Object.keys(map).length;
+    document.getElementById('summary').textContent =
+      `총 ${loaded} / ${ID_AREA15_FORGE_NAMES.length}종 순정 1× (gpt-6.3-astra · 32색 · 반투명 0px · SD 동상 48–51px 고정 · 무보간 2× 확대)`;
+    const host = document.getElementById('sections');
+    for (const [key, title] of SECTION_META) {
+      const h2 = document.createElement('h2');
+      h2.textContent = title;
+      const grid = document.createElement('div');
+      grid.className = 'grid';
+      for (const name of ID_AREA15_FORGE_GROUPS[key]) {
+        const fig = document.createElement('figure');
+        const box = document.createElement('div');
+        box.className = 'stage';
+        const img = map[name];
+        const cap = document.createElement('figcaption');
+        if (img) {
+          const el = img.cloneNode();
+          const zoom = img.naturalWidth > 110 ? 1 : 2;
+          el.style.width = img.naturalWidth * zoom + 'px';
+          el.style.height = img.naturalHeight * zoom + 'px';
+          box.append(el);
+          cap.innerHTML = `${LABELS[name] || name}<br><code>${name}.png</code><small>${img.naturalWidth}×${img.naturalHeight}px (표시 ${zoom}×)</small>`;
+        } else {
+          box.textContent = 'MISSING';
+          cap.innerHTML = `<code>${name}.png</code>`;
+        }
+        fig.append(box, cap);
+        grid.append(fig);
+      }
+      host.append(h2, grid);
+    }
+    window.ID_AREA15_SHEET_READY = true;
+  })();
+</script>
+</html>

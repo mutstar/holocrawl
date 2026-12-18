@@ -3,9 +3,9 @@
   "engineImplemented": false,
   "story": "A fan travels to Japan for their oshi's3D live; the world distorts into JP,ID,EN dungeon regions.",
   "routeModel": "dcss-style-main-spine-plus-optional-extended-branches",
-  "floorCap": 60,
-  "runeTarget": 10,
-  "runeTotal": 10,
+  "floorCap": 68,
+  "runeTarget": 12,
+  "runeTotal": 12,
   "jp": {
     "main": {
       "name": "잔향도시",
@@ -649,34 +649,66 @@
     "runesTotal": 3
   },
   "id": {
-    "role": "DCSS Hell equivalent (compact 2-branch extended zone from Curtain Call)",
+    "role": "DCSS Hell equivalent (shared Vestibule 1F + 3 hololive ID generation branches x 3F = 10F, 3 runes; full 80x70 DCSS Hell scale)",
     "entryFromBranch": "depths",
     "entryFloors": 1,
-    "branches": 2,
-    "branchThemes": [
-      "ID 지옥 분기 1 (1-3기 테마 축 A)",
-      "ID 지옥 분기 2 (1-3기 테마 축 B)"
-    ],
-    "branchFloorsEach": 2,
+    "branches": 3,
+    "branchFloorsEach": 3,
     "branchRunesEach": 1,
-    "floorsTotal": 5,
-    "runesTotal": 2
+    "floorsTotal": 10,
+    "runesTotal": 3,
+    "branchList": [
+      {
+        "id": "area15",
+        "gen": "ID 1기 AREA 15",
+        "members": ["무나 호시노바", "아윤다 리수", "아이라니 이오피프틴"],
+        "dcssEquivalent": "Vestibule of Hell + Cocytus/Eclipse Hell",
+        "provisionalName": "ID 지옥 전실 & ID 1기 AREA 15 월식·차원 지옥",
+        "status": "user-approved-browser-preview-2026-12-18",
+        "floors": "전실 1F + 1-3F",
+        "runes": 1,
+        "browserPreview": "preview/id-hell-area15/index.html",
+        "spriteSheet": "preview/id-hell-area15/sheet.html",
+        "artStandard": "gpt-6.3-astra pure-1x (40/40: triple 6.3 seamless wall suites [Vestibule volcanic iron + AREA 15 lunar moonstone + translucent alien prism glass H/V with 0px coping/rail fusion] + 4 arched 28x31 doors + locked 50px 2-head SD ID Gen 1 x3 [Moona 38x50, Risu 34x51, Iofi 37x50] + Geryon Horn Altar + 3F Lunar Eclipse Rune Shrine + Moonabito & Golden Acorn Shrine + 3 ID Gen Hell Entry Gates [AREA 15 / holoro / holoh3ro] + Exit Portal + one-way Hell Descent Stair + Cursed Acorn Trap + crescent pillar/twin braziers/Iofi UFO beacon/Hell:$ boss treasury chest/AREA 15 floor mosaic, full DCSS scale 76x64 Vestibule + 80x70 1-3F [layout_cocytus_water_paths / layout_catacombs / layout_gehenna_pools / 80x70 outer labyrinth + central Boss Citadel], HoloWater starwater+lava, PixelCore 2D light, 160/160 BFS verified, v5 approved)"
+      },
+      {
+        "id": "holoro",
+        "gen": "ID 2기 holoro",
+        "members": ["쿠레이지 올리", "아냐 멜핏사", "파볼리아 레이네"],
+        "dcssEquivalent": "Tartarus + Dis (Undead Crimson & Blade Hell)",
+        "provisionalName": "ID 2기 holoro 망자·칼날 지옥",
+        "status": "in-progress-2026-12-18",
+        "floors": 3,
+        "runes": 1
+      },
+      {
+        "id": "holoh3ro",
+        "gen": "ID 3기 holoh3ro",
+        "members": ["카엘라 코발스키아", "코보 카나에루", "베스티아 제타"],
+        "dcssEquivalent": "Gehenna + Cocytus (Lava Forge & Storm Ice Hell)",
+        "provisionalName": "ID 3기 holoh3ro 용암·폭우 지옥",
+        "status": "planned",
+        "floors": 3,
+        "runes": 1
+      }
+    ]
   },
   "en": {
-    "role": "DCSS Pandemonium equivalent (compact 2-branch extended zone from Curtain Call)",
+    "role": "DCSS Pandemonium equivalent (3 unassigned hololive EN generation realms x 3F = 9F, 3 runes; no separate vestibule; full 80x70 scale; EN Myth active 3 members already featured in Abyss + Volcano + Desolation)",
     "entryFromBranch": "depths",
-    "entryFloors": 1,
-    "branches": 2,
+    "entryFloors": 0,
+    "branches": 3,
     "branchThemes": [
-      "Myth · Promise (신화·우주 축)",
-      "Advent · Justice (감옥·추격 축)"
+      "EN 2기 Promise (IRyS · 오로 크로니 · 하코스 벨즈 · 3F · 1룬)",
+      "EN 3기 Advent (코세키 비쥬 · 네리사 레이븐크로프트 · 후와모코 + 시오리 · 3F · 1룬)",
+      "EN 4기 Justice (엘리자베스 · 지지 무린 · 라오라 판테라 + 세실리아 · 3F · 1룬)"
     ],
-    "branchFloorsEach": 2,
+    "branchFloorsEach": 3,
     "branchRunesEach": 1,
-    "floorsTotal": 5,
-    "runesTotal": 2
+    "floorsTotal": 9,
+    "runesTotal": 3
   },
-  "finaleNote": "No separate sharedFinal; all runs finish at Endless Encore 3F (Zot:5 equivalent), with endings branching by runes collected (3-rune standard win up to 10-rune all-rune clear).",
+  "finaleNote": "No separate sharedFinal; all runs finish at Endless Encore 3F (Zot:5 equivalent), with endings branching by runes collected (3-rune standard win up to 12-rune all-rune clear).",
   "routes": [
     {
       "ending": "Standard (3-rune JP spine)",
@@ -687,16 +719,16 @@
     {
       "ending": "Extended (JP + optional branches)",
       "minimumRunes": 4,
-      "allRunes": 9
+      "allRunes": 11
     },
     {
-      "ending": "All-Rune (10-rune full clear)",
-      "allOptionalFloors": 58,
-      "minimumRunes": 10,
-      "allRunes": 10
+      "ending": "All-Rune (12-rune full clear)",
+      "allOptionalFloors": 67,
+      "minimumRunes": 12,
+      "allRunes": 12
     }
   ],
-  "currentArtTask": "10룬 확장 4/6 완료 (특수 3대 분기 전원 완주!): ① 홀로그라 상점가 (b53c9427) · ② 백귀성 나키리 아야메 (e5787a21) · ③ 미오의 황천 고대 능묘 (7b32b0ea) · ④ 이나의 고대 심연 1–3층 (니노마에 이나니스 · 40/40 · SD 이나 39×51 & 34×50 · 외벽 0개 무한 실시간 변이 + 쌍둥이 탈출/하강 균열 · v6 승인)! 전 지형 잔여 딱 2곳: ID 지옥(5F·2룬) · EN 판데모니움(5F·2룬).",
+  "currentArtTask": "12룬 체계 확정 (총 67층 · ID 3기수×3F + EN 3기수×3F)! 확장 5/10 완료: ① 홀로그라 상점가 (b53c9427) · ② 백귀성 (e5787a21) · ③ 미오 능묘 (7b32b0ea) · ④ 이나 심연 (69fd347e) · ⑤ ID 지옥 전실 & ID 1기 AREA 15 1–3층 (무나 38×50 · 리수 34×51 · 이오피 37×50 · 40/40 · 76×64 전실 + 80×70 1–3F 풀 스케일 · v5 승인)! 다음 작업: ID 지옥 ② ID 2기 holoro (올리·안야·레이네 1–3F · 80×70)!",
   "portalDungeons": {
     "role": "DCSS 0.34.1 optional single-floor timed/tolled portal vaults (11 confirmed; Ziggurat intentionally excluded)",
     "status": "user-approved-concepts-2026-12-15",
