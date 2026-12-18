@@ -607,7 +607,7 @@
   },
   "specialBranches": {
     "role": "DCSS Vaults / Abyss / Tomb (Crypt merged) equivalents (Holo versions, optional)",
-    "status": "in-progress-vaults-approved-2026-12-17",
+    "status": "in-progress-vaults-and-tomb-approved-2026-12-18",
     "branches": [
       {
         "dcssEquivalent": "Vaults",
@@ -629,12 +629,15 @@
       },
       {
         "dcssEquivalent": "Tomb (Crypt merged)",
-        "provisionalName": "미오의 황천 고대 능묘 (봉인 고분)",
-        "status": "user-approved-concept-2026-12-17-art-pending",
-        "motif": "오오카미 미오(흑랑 신사 · 타로/주술 · 하토타우로스 · 미오파 · 50px SD 미오 동상 예정) × 백귀성 2층 시메나와 봉인 석문 직결 · 1–2층 Crypt(봉인된 고대 석실 납골당 · 주술 부적 · 석관) → 3층 Tomb:$(황천의 고대 대묘실 · 함정·매복·황금의 룬)",
+        "provisionalName": "미오의 황천 고대 능묘 (미오파의 숲 고분 · 황금 사암 능묘)",
+        "status": "user-approved-browser-preview-2026-12-18",
+        "motif": "오오카미 미오 공식 컬러(미오파의 숲 초록/연두) × 돌죽 정통 고대 능묘 팔레트 · 백귀성 2층 시메나와 봉인 석문 직결 · 1–2F 미오파 숲 이끼 석회암 고분·신사 백석 참배로·삼도천 비취 영천(Crypt + Tomb:1-2) → 3F 돌죽 Tomb:$ 전방후원분 고대 황금 사암 대묘실·에메랄드 곡옥 상감·석판 음양 함정·흑랑의 황금 룬 성소",
         "entryFrom": "백귀성 2층 (시메나와 봉인 석문)",
         "floors": 3,
-        "runes": 1
+        "runes": 1,
+        "browserPreview": "preview/mio-tomb01/index.html",
+        "spriteSheet": "preview/mio-tomb01/sheet.html",
+        "artStandard": "gpt-6.3-astra pure-1x (40/40: dual MioFa Forest / DCSS Tomb wall suites [1-2F weathered pale mossy limestone & MioFa forest ivy + 3F authentic sunlit golden sandstone & emerald magatama] + 6 seamless translucent MioFa light-green ofuda spirit barriers with 0px coping/rail fusion + 4 arched 28x31 limestone/sandstone gates + locked 50px 2-head SD Ookami Mio x2 [default 37x50, miko 40x50] + official Hatotaurus Sphinx + Miofa Spirit Statue + Golden Rune Shrine + MioFa Evergreen Sacred Cedar + MioFa emerald-sandstone wolf floor mosaic + stone-matched Onmyoji curse seal trap + 11 sarcophagus/coffer/ritual props, DCSS tomb.des 1F Kofun procession / 2F 10-vault perimeter ambush / 3F 58x48 keyhole Kofun dome & diagonal treasury wings, HoloWater shrine spring, PixelCore 2D sunlit/forest light, 120/120 BFS verified, v5 approved)"
       }
     ],
     "floorsTotal": 9,
@@ -688,7 +691,7 @@
       "allRunes": 10
     }
   ],
-  "currentArtTask": "10룬 확장 2호 [백귀성 · 나키리 아야메 1–3층 (e5787a21)] 완료 & 3호 [미오의 황천 고대 능묘 (오오카미 미오 · DCSS Tomb+Crypt 통합 · 3층 · 1룬 · 백귀성 2층 봉인 석문 직결)] 컨셉 확정! 다음 세션에서 6.3 순정 1× 도트·맵 제작 착수.",
+  "currentArtTask": "10룬 확장 3/6 완료: ① 홀로그라 상점가 (b53c9427) · ② 백귀성 나키리 아야메 (e5787a21) · ③ 미오의 황천 고대 능묘 1–3층 (오오카미 미오 · 40/40 · SD 미오 37×50 & 40×50 · 미오파 숲 석회암 + 황금 사암 · v5 승인)! 잔여 10룬 확장 지형 3곳: 홀로 심연(Abyss 3F·1룬) · ID 지옥(5F·2룬) · EN 판데모니움(5F·2룬).",
   "portalDungeons": {
     "role": "DCSS 0.34.1 optional single-floor timed/tolled portal vaults (11 confirmed; Ziggurat intentionally excluded)",
     "status": "user-approved-concepts-2026-12-15",

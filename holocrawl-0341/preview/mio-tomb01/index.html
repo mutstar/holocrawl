@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>미오의 황천 고대 능묘 1–3층 (오오카미 미오 · 돌죽 Crypt + Tomb 통합)</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#161e18;color:#eff3eb;font:15px/1.5 system-ui,sans-serif}
+  main{max-width:1200px;margin:auto;padding:18px}
+  h1{font-size:1.35rem;margin:0 0 10px;color:#8ef096}
+  nav,form,#arch-bar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+  button,input,a{font:inherit;color:inherit;background:#202e24;border:1px solid #4e7859;border-radius:4px;padding:5px 10px;text-decoration:none}
+  button{cursor:pointer}
+  button[aria-pressed=true]{color:#fff;background:#267342;border-color:#e8c768}
+  #status{color:#d0dec9;margin:6px 0 10px}
+  canvas{display:block;max-width:100%;max-height:78vh;width:auto;height:auto;image-rendering:pixelated;cursor:zoom-in;border:1px solid #638262}
+  canvas[data-zoom=detail]{cursor:zoom-out}
+</style>
+<main>
+  <h1>미오의 황천 고대 능묘 1–3층 (오오카미 미오 · 돌죽 Crypt + Tomb 통합 · 1룬)</h1>
+  <nav aria-label="층 선택">
+    <button type="button" data-floor="1">1층 황천 고분 외곽 납골당 (Crypt + Tomb:1 · 석관 회랑)</button>
+    <button type="button" data-floor="2">2층 봉인된 황천 매복 석실 (Crypt:$ + Tomb:2 · 중앙 매복)</button>
+    <button type="button" data-floor="3">3층 황천 대고분 최심부 (Tomb:$ · 전방후원분 & 흑랑의 황금 룬)</button>
+  </nav>
+  <form>
+    <label>시드 <input id="seed" value="mio-01" maxlength="64"></label>
+    <button>시드 적용</button>
+    <button type="button" id="random">랜덤 시드</button>
+    <button type="button" id="overview">전체 보기</button>
+    <button type="button" id="focus-main">핵심 성소 2× 확대</button>
+    <button type="button" id="focus-south" hidden>남쪽 진입·보물익 2× 확대</button>
+    <button type="button" id="toggle-doors">석문 열기</button>
+    <a href="sheet.html">순정 1× 시트 (40종)</a>
+    <a href="../hyakki-vaults01/?floor=2">백귀성 2층 (진입 석문)으로</a>
+    <a href="../city-street-dcss01/">잔향도시 메인으로</a>
+  </form>
+  <div id="arch-bar" hidden></div>
+  <p id="status" role="status">미오의 황천 고대 능묘 지도를 불러오는 중…</p>
+  <canvas aria-label="미오의 황천 고대 능묘 지도"></canvas>
+</main>
+<script src="../water-16bit.js?v=12"></script>
+<script src="../pixel-light-16bit.js?v=5"></script>
+<script src="../portal-door-fit.js?v=2"></script>
+<script src="mio-tomb-forge.js?v=3"></script>
+<script src="mio-tomb-gen.js?v=2"></script>
+<script src="mio-tomb-art.js?v=3"></script>
+</html>

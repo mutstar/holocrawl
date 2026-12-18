@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>미오의 황천 고대 능묘 (오오카미 미오 · Crypt + Tomb) · Full Astra 6.3 순정 1× 시트</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#161e18;color:#eff3eb;font:14px/1.45 system-ui,sans-serif}
+  main{max-width:1240px;padding:20px;margin:auto}
+  header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px}
+  h1{margin:0;font-size:22px;color:#8ef096}
+  a{color:#9effb5;text-decoration:none;border:1px solid #488557;padding:4px 10px;border-radius:4px;background:#1e2e23}
+  h2{margin:22px 0 10px;font-size:16px;color:#e5e0cf;border-bottom:1px solid #3c5240;padding-bottom:5px}
+  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  figure{margin:0;background:#1e2921;border:1px solid #3c5442;border-radius:4px;overflow:hidden}
+  .stage{display:grid;place-items:center;min-height:118px;padding:8px;background:#324036}
+  img{display:block;image-rendering:pixelated}
+  figcaption{padding:7px 10px;font-size:13px}
+  code{color:#9ef0e6;font-size:12px}
+  small{display:block;color:#a0a3b2;margin-top:2px}
+  #summary{color:#c9c4bc;margin:4px 0 14px}
+  @media (max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main>
+  <header>
+    <h1>미오의 황천 고대 능묘 (오오카미 미오 · 돌죽 Crypt + Tomb) · Full Astra 6.3 순정 1× 시트</h1>
+    <a href="index.html">← 능묘 지도로 돌아가기</a>
+  </header>
+  <p id="summary">불러오는 중…</p>
+  <div id="sections"></div>
+</main>
+<script src="mio-tomb-forge.js?v=1"></script>
+<script>
+  const LABELS = {
+    wall_crypt_0: '1–2F 미오파 숲 이끼 석회암 벽 A (32×26)',
+    wall_crypt_1: '1–2F 미오파 숲 이끼 석회암 벽 B (32×26)',
+    wall_crypt_2: '1–2F 미오파 숲 이끼 석회암 벽 C (32×26)',
+    wall_crypt_vert_0: '1–2F 숲 비취·석회암 파라펫 A (32×32)',
+    wall_crypt_vert_1: '1–2F 숲 비취·석회암 파라펫 B (32×32)',
+    wall_crypt_vert_2: '1–2F 숲 비취·석회암 파라펫 C (32×32)',
+    wall_tomb_0: '3F 고대 황금 사암·에메랄드 곡옥벽 A (32×26)',
+    wall_tomb_1: '3F 고대 황금 사암·에메랄드 곡옥벽 B (32×26)',
+    wall_tomb_2: '3F 고대 황금 사암·에메랄드 곡옥벽 C (32×26)',
+    wall_tomb_vert_0: '3F 황금 사암·숲 비취 파라펫 A (32×32)',
+    wall_tomb_vert_1: '3F 황금 사암·숲 비취 파라펫 B (32×32)',
+    wall_tomb_vert_2: '3F 황금 사암·숲 비취 파라펫 C (32×32)',
+    wall_seal_0: '반투명 미오파 연두 영혼 결계벽 A (32×26)',
+    wall_seal_1: '반투명 미오파 연두 영혼 결계벽 B (32×26)',
+    wall_seal_2: '반투명 미오파 연두 영혼 결계벽 C (32×26)',
+    wall_seal_vert_0: '세로 미오파 연두 영혼 결계벽 A (32×32)',
+    wall_seal_vert_1: '세로 미오파 연두 영혼 결계벽 B (32×32)',
+    wall_seal_vert_2: '세로 미오파 연두 영혼 결계벽 C (32×32)',
+    crypt_door_closed: '1–2F 이끼 석회암·삼나무 신사 석문 (닫힘)',
+    crypt_door_open: '1–2F 이끼 석회암·삼나무 신사 석문 (열림)',
+    tomb_door_closed: '3F 고대 황금 사암·에메랄드 성소 대문 (닫힘)',
+    tomb_door_open: '3F 고대 황금 사암·에메랄드 성소 대문 (열림)',
+    mio_statue_default: '공식 50px SD 오오카미 미오 동상 (기본 흑랑 의상)',
+    mio_statue_miko: '공식 50px SD 오오카미 미오 동상 (신년 무녀·고헤이/타로)',
+    hatotaurus_sphinx: '하토타우로스 수호 스핑크스 석상 (Guardian Sphinx)',
+    miofa_spirit_statue: '공식 미오파(Miofa) 흑랑 수호 석상',
+    mio_golden_rune_shrine: '3F 흑랑의 황금 룬 제단 (Golden Rune of Zot)',
+    yomi_sarcophagus: '시메나와·부적 봉인 고분 석관 (닫힘)',
+    yomi_sarcophagus_open: '황천 안개 뿜는 각성 석관 (열림)',
+    yomi_gold_coffer: '황천 흑요석·황금 부장품 상자 (코반)',
+    ofuda_talisman_pillar: '시메나와·부적 봉인 석비 (Monolith)',
+    magatama_pedestal: '부유 비취 곡옥(勾玉) 유물 기둥',
+    yomi_wall_talisman: '벽걸이 청동 흑랑 문장 & 교차 부적',
+    curse_seal_trap: '고대 석판 음양 주술 함정 인장 (^)',
+    mio_tarot_altar: '오오카미 미오 타로 점술 제단',
+    mio_tarot_floor_crest: '미오파 숲 에메랄드·사암 흑랑 문장 모자이크',
+    ancient_torii_marker: '황천 주홍·흑석 고대 도리이 아치',
+    withered_shrine_tree: '미오파의 숲 고대 신목 (시메나와 상록 삼나무)',
+    spirit_brazier_jade: '황천 비취 도깨비불 청동 화로',
+    spirit_brazier_amber: '신사 주홍 정화불 청동 화로',
+  };
+
+  const SECTION_META = [
+    ['arch', '건축 타일 · 미오파 숲 이끼 석회암(1–2F) · 고대 황금 사암(3F) · 연두 결계벽 · 석문 (22종)'],
+    ['statues', '공식 50px 2등신 SD 오오카미 미오 2종 · 하토타우로스 스핑크스 · 미오파 · 황금 룬 제단 (5종)'],
+    ['burial', '고분 석관(봉인/각성) · 황금 부장품 · 봉인 석비 · 곡옥 · 저주 함정 인장 (7종)'],
+    ['ritual', '타로 점술 제단 · 미오파 숲 흑랑 문장 · 도리이 · 미오파 신목 · 쌍둥이 화로 (6종)'],
+  ];
+
+  (async () => {
+    const map = await loadMioTombForgeSprites();
+    const loaded = Object.keys(map).length;
+    document.getElementById('summary').textContent =
+      `총 ${loaded} / ${MIO_TOMB_FORGE_NAMES.length}종 순정 1× (gpt-6.3-astra · 32색 · 반투명 0px · SD 동상 48–51px 고정 · 무보간 2× 확대)`;
+    const host = document.getElementById('sections');
+    for (const [key, title] of SECTION_META) {
+      const h2 = document.createElement('h2');
+      h2.textContent = title;
+      const grid = document.createElement('div');
+      grid.className = 'grid';
+      for (const name of MIO_TOMB_FORGE_GROUPS[key]) {
+        const fig = document.createElement('figure');
+        const box = document.createElement('div');
+        box.className = 'stage';
+        const img = map[name];
+        const cap = document.createElement('figcaption');
+        if (img) {
+          const el = img.cloneNode();
+          const zoom = img.naturalWidth > 110 ? 1 : 2;
+          el.style.width = img.naturalWidth * zoom + 'px';
+          el.style.height = img.naturalHeight * zoom + 'px';
+          box.append(el);
+          cap.innerHTML = `${LABELS[name] || name}<br><code>${name}.png</code><small>${img.naturalWidth}×${img.naturalHeight}px (표시 ${zoom}×)</small>`;
+        } else {
+          box.textContent = 'MISSING';
+          cap.innerHTML = `<code>${name}.png</code>`;
+        }
+        fig.append(box, cap);
+        grid.append(fig);
+      }
+      host.append(h2, grid);
+    }
+    window.MIO_TOMB_SHEET_READY = true;
+  })();
+</script>
+</html>
