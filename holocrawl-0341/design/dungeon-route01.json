@@ -712,7 +712,23 @@
     "branchFloorsEach": 3,
     "branchRunesEach": 1,
     "floorsTotal": 9,
-    "runesTotal": 3
+    "runesTotal": 3,
+    "layoutStandard": "80x70 DCSS Pandemonium scale; dense 1-tile-walled multi-chamber BSP rooms (40-55 rooms/floor, zero hollow empty slabs or thick center dead-wall gaps); sculpted non-rectangular macro silhouettes (cathedral cross, crystal star, dual wings, 12-chamber clockface, octagonal tri-citadel, X-bastion); canonical 1-tile exit_pandemonium & transit_pandemonium portals",
+    "branchDetails": [
+      {
+        "id": "en-pan-promise",
+        "generation": "EN 2기 Promise",
+        "members": ["IRyS", "오로 크로니", "하코스 벨즈"],
+        "dcssEquivalent": "Pandemonium (Nephilim Cathedral · Clockwork Labyrinth · Tri-Realm Pan:$ Citadel)",
+        "provisionalName": "EN 판데모니움 ① Promise (IRyS · 크로니 · 벨즈)",
+        "status": "user-approved-browser-preview-2026-12-20",
+        "floors": 3,
+        "runes": 1,
+        "browserPreview": "preview/en-pan-promise/index.html",
+        "spriteSheet": "preview/en-pan-promise/sheet.html",
+        "artStandard": "gpt-6.3-astra pure-1x (45/45: 4 seamless 6.3 wall suites [1F Nephilim ivory-plum + 2F Kronii navy-brass clockwork + 3F Baelz obsidian-crimson chaos + shared translucent Prism-Glass H/V] + 4 arched 28x31 doors [outerDiffs=0, centerA=0] + locked 50px 2-head SD EN Promise x3 [IRyS 37x51, Kronii 29x50, Baelz 40x51] + 3F Promise Rune Shrine [103x95] + official Bloom & Gloom [hBP08-105] + official Boros [hBP07-107] + Mr. Squeaks Chaos Dice Altar + canonical 1-tile pan_exit_portal & pan_transit_portal + Kronii astronomical clock monolith + IRyS crystal pillar + 3 braziers + warp trap + coffer + floor mosaic; dense 1-tile-walled BSP multi-chambers [42-55 rooms/floor] + sculpted non-rectangular silhouettes across all 3F [cathedral cross, 5-lobe crystal star, asymmetric dual wings, 12-chamber clockface, octagonal chrono city, octagonal Tri-Realm Boss Citadel & diagonal X-bastion], HoloWater starwater+moat, HoloPortalDoorFit, PixelCore 2D light, 120/120 BFS & 3,443 doors 0px-sealed verified, v5 approved)"
+      }
+    ]
   },
   "finaleNote": "No separate sharedFinal; all runs finish at Endless Encore 3F (Zot:5 equivalent), with endings branching by runes collected (3-rune standard win up to 12-rune all-rune clear).",
   "routes": [
@@ -734,7 +750,7 @@
       "allRunes": 12
     }
   ],
-  "currentArtTask": "12룬 체계 확장 7/10 완료 (ID 지옥 3/3 100% 완공 + 전실/메인 1칸 귀환 아치 고정 통일!): ① 홀로그라 상점가 (b53c9427) · ② 백귀성 (e5787a21) · ③ 미오 능묘 (7b32b0ea) · ④ 이나 심연 (69fd347e) · ⑤ ID 지옥 전실 & 1기 AREA 15 (6f61067a) · ⑥ ID 지옥 ② 2기 holoro (9ac1a1d1) · ⑦ ID 지옥 ③ 3기 holoh3ro 1–3층 (카엘라 38×50 · 코보 42×50 · 제타 40×50 · 40/40 · 80×70 풀 스케일 · 승인)! 다음 작업: EN 판데모니움 ① Promise (IRyS·크로니·벨즈 1–3F · 80×70)!",
+  "currentArtTask": "12룬 체계 확장 8/10 완료 (EN 판데모니움 1/3 완공!): ① 홀로그라 상점가 (b53c9427) · ② 백귀성 (e5787a21) · ③ 미오 능묘 (7b32b0ea) · ④ 이나 심연 (69fd347e) · ⑤ ID 지옥 전실 & 1기 AREA 15 (6f61067a) · ⑥ ID 지옥 ② 2기 holoro (9ac1a1d1) · ⑦ ID 지옥 ③ 3기 holoh3ro (3cce1356) · ⑧ EN 판데모니움 ① EN 2기 Promise 1–3층 (IRyS 37×51 · 크로니 29×50 · 벨즈 40×51 · 45/45 · 오밀조밀 고밀도 1타일 벽 & 전 층 탈네모 실루엣 · 120/120 BFS · v5 승인)! 다음 작업: EN 판데모니움 ② Advent (코세키 비쥬 · 네리사 레이븐크로프트 · 후와모코 + 시오리 1–3F · 80×70)!",
   "portalDungeons": {
     "role": "DCSS 0.34.1 optional single-floor timed/tolled portal vaults (11 confirmed; Ziggurat intentionally excluded)",
     "status": "user-approved-concepts-2026-12-15",

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>EN 판데모니움 ① · EN Promise — 순정 1× 스프라이트 시트 (45종)</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#12101a;color:#eef3fa;font:14px/1.5 system-ui,sans-serif}
+  main{max-width:1100px;margin:auto;padding:18px}
+  h1{font-size:1.3rem;margin:0 0 6px;color:#ff8cc8}
+  h2{font-size:1.05rem;margin:18px 0 8px;color:#72d6ff;border-bottom:1px solid #453c66;padding-bottom:4px}
+  #summary{color:#d0c9e6;margin:0 0 12px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  figure{margin:0;background:#1b1829;border:1px solid #443b66;border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+  .stage{min-height:118px;display:flex;align-items:center;justify-content:center;padding:10px;background:#141220}
+  .stage img{image-rendering:pixelated;display:block}
+  figcaption{padding:7px 9px;background:#181526;border-top:1px solid #352e52;font-size:12px;line-height:1.35}
+  figcaption code{color:#f5d47a;display:block;font-size:11px;margin-top:2px}
+  figcaption small{color:#a8a0c7;display:block;font-size:11px}
+</style>
+<main>
+  <h1>EN 판데모니움 ① · EN Promise — 순정 1× 스프라이트 시트 (45종)</h1>
+  <p id="summary">불러오는 중…</p>
+  <div id="sections"></div>
+</main>
+<script src="en-pan-promise-forge.js?v=1"></script>
+<script>
+  const LABELS = {
+    wall_nephilim_0: '1F IRyS 네피림 대성당 가로벽 A',
+    wall_nephilim_1: '1F IRyS 네피림 대성당 가로벽 B',
+    wall_nephilim_2: '1F IRyS 네피림 대성당 가로벽 C',
+    wall_nephilim_vert_0: '1F IRyS 네피림 대성당 세로벽 A',
+    wall_nephilim_vert_1: '1F IRyS 네피림 대성당 세로벽 B',
+    wall_nephilim_vert_2: '1F IRyS 네피림 대성당 세로벽 C',
+    wall_chrono_0: '2F 크로니 영원 시계탑 가로벽 A',
+    wall_chrono_1: '2F 크로니 영원 시계탑 가로벽 B',
+    wall_chrono_2: '2F 크로니 영원 시계탑 가로벽 C',
+    wall_chrono_vert_0: '2F 크로니 영원 시계탑 세로벽 A',
+    wall_chrono_vert_1: '2F 크로니 영원 시계탑 세로벽 B',
+    wall_chrono_vert_2: '2F 크로니 영원 시계탑 세로벽 C',
+    wall_chaos_0: '3F 벨즈 혼돈 요새 가로벽 A',
+    wall_chaos_1: '3F 벨즈 혼돈 요새 가로벽 B',
+    wall_chaos_2: '3F 벨즈 혼돈 요새 가로벽 C',
+    wall_chaos_vert_0: '3F 벨즈 혼돈 요새 세로벽 A',
+    wall_chaos_vert_1: '3F 벨즈 혼돈 요새 세로벽 B',
+    wall_chaos_vert_2: '3F 벨즈 혼돈 요새 세로벽 C',
+    wall_prism_glass_0: '공용 반투명 프리즘 유리 가로벽 A',
+    wall_prism_glass_1: '공용 반투명 프리즘 유리 가로벽 B',
+    wall_prism_glass_2: '공용 반투명 프리즘 유리 가로벽 C',
+    wall_prism_glass_vert_0: '공용 반투명 프리즘 유리 세로벽 A',
+    wall_prism_glass_vert_1: '공용 반투명 프리즘 유리 세로벽 B',
+    wall_prism_glass_vert_2: '공용 반투명 프리즘 유리 세로벽 C',
+    promise_door_closed: '네피림·시계탑 아치 성문 (닫힘)',
+    promise_door_open: '네피림·시계탑 아치 성문 (열림)',
+    chaos_door_closed: '벨즈 혼돈 강철 아치문 (닫힘)',
+    chaos_door_open: '벨즈 혼돈 강철 아치문 (열림)',
+    irys_statue: '공식 50px SD IRyS 동상',
+    kronii_statue: '공식 50px SD 오로 크로니 동상',
+    baelz_statue: '공식 50px SD 하코스 벨즈 동상',
+    promise_rune_shrine: '3F 약속의 룬 성소 (Hope·Time·Chaos Rune)',
+    bloom_gloom_shrine: 'IRyS 공식 마스코트 Bloom & Gloom 성소 (hBP08-105)',
+    boros_clock_shrine: '크로니 공식 마스코트 Boros 회중시계 성소 (hBP07-107)',
+    pan_exit_portal: '1칸 판데모니움 탈출 아치 (exit_pandemonium)',
+    pan_transit_portal: '1칸 일방통행 영역 이동 게이트 (transit_pandemonium)',
+    kronii_clock_monolith: '크로니 대형 천문 괘종시계 석주',
+    baelz_dice_altar: '벨즈 부유 혼돈 주사위 & Mr. Squeaks 제단',
+    chaos_warp_trap: '시공·혼돈 왜곡 바닥 함정 (^)',
+    irys_crystal_pillar: 'IRyS 쌍색 네피림 수정 첨탑 기둥',
+    nephilim_brazier: 'IRyS 희망·절망 쌍색 화로',
+    chrono_gear_brazier: '크로니 톱니바퀴 시간 화로',
+    baelz_chaos_brazier: '벨즈 혼돈 주사위 철제 화로',
+    promise_treasury_coffer: 'Pan:$ 최심부 EN Promise 보물함',
+    promise_floor_mosaic: 'EN Promise 삼위일체 바닥 모자이크',
+  };
+
+  const SECTION_META = [
+    ['arch', '건축 타일 · 4대 심리스 벽 세트(네피림·시계탑·혼돈·프리즘 유리 24종) & 28×31 외곽 고정 아치문 (28종)'],
+    ['statues', '공식 50px 2등신 SD EN Promise 3인(IRyS · 크로니 · 벨즈) · 3F 약속의 룬 · Bloom&Gloom · Boros (6종)'],
+    ['portals', '1칸 판데모니움 탈출/이동 포탈 · 크로니 천문 시계탑 · 벨즈 주사위 & Mr. Squeaks · 왜곡 함정 (5종)'],
+    ['props', 'IRyS 수정 기둥 · 3인 전용 화로 3종 · Pan:$ 보물함 · 삼위일체 바닥 모자이크 (6종)'],
+  ];
+
+  (async () => {
+    const map = await loadEnPromiseForgeSprites();
+    const loaded = Object.keys(map).length;
+    document.getElementById('summary').textContent =
+      `총 ${loaded} / ${EN_PROMISE_FORGE_NAMES.length}종 순정 1× (gpt-6.3-astra · 32색 · 반투명 0px · SD 동상 48–51px 고정 · 무보간 2× 확대)`;
+    const host = document.getElementById('sections');
+    for (const [key, title] of SECTION_META) {
+      const h2 = document.createElement('h2');
+      h2.textContent = title;
+      const grid = document.createElement('div');
+      grid.className = 'grid';
+      for (const name of EN_PROMISE_FORGE_GROUPS[key]) {
+        const fig = document.createElement('figure');
+        const box = document.createElement('div');
+        box.className = 'stage';
+        const img = map[name];
+        const cap = document.createElement('figcaption');
+        if (img) {
+          const el = img.cloneNode();
+          const zoom = img.naturalWidth > 110 ? 1 : 2;
+          el.style.width = img.naturalWidth * zoom + 'px';
+          el.style.height = img.naturalHeight * zoom + 'px';
+          box.append(el);
+          cap.innerHTML = `${LABELS[name] || name}<br><code>${name}.png</code><small>${img.naturalWidth}×${img.naturalHeight}px (표시 ${zoom}×)</small>`;
+        } else {
+          box.textContent = 'MISSING';
+          cap.innerHTML = `<code>${name}.png</code>`;
+        }
+        fig.append(box, cap);
+        grid.append(fig);
+      }
+      host.append(h2, grid);
+    }
+    window.EN_PROMISE_SHEET_READY = true;
+  })();
+</script>
+</html>
