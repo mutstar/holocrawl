@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>EN 판데모니움 ② · EN Advent — 순정 1× 스프라이트 시트 (54종)</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#11101c;color:#eef3fa;font:14px/1.5 system-ui,sans-serif}
+  main{max-width:1100px;margin:auto;padding:18px}
+  h1{font-size:1.3rem;margin:0 0 6px;color:#cfa8ff}
+  h2{font-size:1.05rem;margin:18px 0 8px;color:#7cc8ff;border-bottom:1px solid #443d6b;padding-bottom:4px}
+  #summary{color:#d0cae8;margin:0 0 12px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  figure{margin:0;background:#1a182b;border:1px solid #443d6b;border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+  .stage{min-height:118px;display:flex;align-items:center;justify-content:center;padding:10px;background:#131221}
+  .stage img{image-rendering:pixelated;display:block}
+  figcaption{padding:7px 9px;background:#171526;border-top:1px solid #352f57;font-size:12px;line-height:1.35}
+  figcaption code{color:#f5d47a;display:block;font-size:11px;margin-top:2px}
+  figcaption small{color:#a8a2c9;display:block;font-size:11px}
+</style>
+<main>
+  <h1>EN 판데모니움 ② · EN Advent (더 셀) — 순정 1× 스프라이트 시트 (54종)</h1>
+  <p id="summary">불러오는 중…</p>
+  <div id="sections"></div>
+</main>
+<script src="en-pan-advent-forge.js?v=2"></script>
+<script>
+  const LABELS = {
+    wall_crystal_0: '1F 비쥬 자수정 수정 감옥 가로벽 A',
+    wall_crystal_1: '1F 비쥬 자수정 수정 감옥 가로벽 B',
+    wall_crystal_2: '1F 비쥬 자수정 수정 감옥 가로벽 C',
+    wall_crystal_vert_0: '1F 비쥬 자수정 수정 감옥 세로벽 A',
+    wall_crystal_vert_1: '1F 비쥬 자수정 수정 감옥 세로벽 B',
+    wall_crystal_vert_2: '1F 비쥬 자수정 수정 감옥 세로벽 C',
+    wall_raven_0: '2F 네리사 흑요석 종탑 대성당 가로벽 A',
+    wall_raven_1: '2F 네리사 흑요석 종탑 대성당 가로벽 B',
+    wall_raven_2: '2F 네리사 흑요석 종탑 대성당 가로벽 C',
+    wall_raven_vert_0: '2F 네리사 흑요석 종탑 대성당 세로벽 A',
+    wall_raven_vert_1: '2F 네리사 흑요석 종탑 대성당 세로벽 B',
+    wall_raven_vert_2: '2F 네리사 흑요석 종탑 대성당 세로벽 C',
+    wall_cell_0: '3F 더 셀(The Cell) 철제 감방 가로벽 A',
+    wall_cell_1: '3F 더 셀(The Cell) 철제 감방 가로벽 B',
+    wall_cell_2: '3F 더 셀(The Cell) 철제 감방 가로벽 C',
+    wall_cell_vert_0: '3F 더 셀(The Cell) 철제 감방 세로벽 A',
+    wall_cell_vert_1: '3F 더 셀(The Cell) 철제 감방 세로벽 B',
+    wall_cell_vert_2: '3F 더 셀(The Cell) 철제 감방 세로벽 C',
+    wall_advent_glass_0: '공용 반투명 자수정·사파이어 감시 유리 가로벽 A',
+    wall_advent_glass_1: '공용 반투명 자수정·사파이어 감시 유리 가로벽 B',
+    wall_advent_glass_2: '공용 반투명 자수정·사파이어 감시 유리 가로벽 C',
+    wall_advent_glass_vert_0: '공용 반투명 자수정·사파이어 감시 유리 세로벽 A',
+    wall_advent_glass_vert_1: '공용 반투명 자수정·사파이어 감시 유리 세로벽 B',
+    wall_advent_glass_vert_2: '공용 반투명 자수정·사파이어 감시 유리 세로벽 C',
+    wall_prison_bars_0: '3F 더 셀 철제 감옥 창살 가로벽 A (투과형)',
+    wall_prison_bars_1: '3F 더 셀 철제 감옥 창살 가로벽 B (투과형)',
+    wall_prison_bars_2: '3F 더 셀 철제 감옥 창살 가로벽 C (투과형)',
+    wall_prison_bars_vert_0: '3F 더 셀 철제 감옥 창살 세로벽 A (투과형)',
+    wall_prison_bars_vert_1: '3F 더 셀 철제 감옥 창살 세로벽 B (투과형)',
+    wall_prison_bars_vert_2: '3F 더 셀 철제 감옥 창살 세로벽 C (투과형)',
+    crystal_door_closed: '1–2F 수정·성당 아치 성문 (닫힘)',
+    crystal_door_open: '1–2F 수정·성당 아치 성문 (열림)',
+    prison_door_closed: '3F 더 셀 철격자 감방 아치문 (닫힘)',
+    prison_door_open: '3F 더 셀 철격자 감방 아치문 (열림)',
+    shiori_statue: '공식 50px SD 시오리 노벨라 동상 (4호 포탈 공용)',
+    bijou_statue: '공식 50px SD 코세키 비쥬 동상',
+    nerissa_statue: '공식 50px SD 네리사 레이븐크로프트 동상',
+    fuwawa_statue: '공식 50px SD 후와와 어비스가드 동상',
+    mococo_statue: '공식 50px SD 모코코 어비스가드 동상',
+    advent_rune_shrine: '3F 봉인 파쇄의 룬 성소 (Advent Seal-Breaker Rune)',
+    pebble_crystal_shrine: '1F 비쥬 마스코트 Pebble 수정 성소',
+    jailbird_organ_shrine: '2F 네리사 마스코트 Jailbird 성가대 오르간 성소',
+    pero_ruffian_shrine: '3F 후와모코 마스코트 Pero & Ruffian 쌍둥이 성소',
+    pan_exit_portal: '1칸 판데모니움 탈출 아치 (공용 exit_pandemonium)',
+    pan_transit_portal: '1칸 일방통행 영역 이동 게이트 (공용 transit_pandemonium)',
+    advent_chain_trap: '봉인 사슬·마력 구속 바닥 함정 (^)',
+    bijou_crystal_blade: '1F 비쥬 자수정 결정 대검 석주',
+    nerissa_tuning_pillar: '2F 네리사 흑요석 음차 공명 석주',
+    fuwamoco_cell_shackle: '3F 더 셀 끊어진 쌍둥이 구속 사슬 기둥',
+    bijou_gem_brazier: '1F 비쥬 자수정 보석 화로',
+    nerissa_sound_brazier: '2F 네리사 코발트 음파 불꽃 화로',
+    fuwamoco_twin_brazier: '3F 후와모코 스카이블루·사쿠라핑크 쌍둥이 화로',
+    advent_treasury_coffer: 'Pan:$ 탈옥단 압수품 보물함',
+    advent_floor_mosaic: 'EN Advent 5인 봉인 파쇄 바닥 모자이크',
+  };
+
+  const SECTION_META = [
+    ['arch', '건축 타일 · 5대 심리스 벽 세트(자수정·흑요석 종탑·철감방·감시 유리·철제 감옥 창살 30종) & 28×31 아치문 2쌍 (34종)'],
+    ['statues', '공식 50px 2등신 SD EN Advent 5인 전원(시오리 · 비쥬 · 네리사 · 후와와 · 모코코) & 3F 봉인 파쇄의 룬 (6종)'],
+    ['shrines', '마스코트 성소 3종(Pebble · Jailbird · Pero/Ruffian) · 공용 1칸 판데모니움 포탈 2종 · 구속 사슬 함정 (6종)'],
+    ['props', '3인 전용 석주 3종 · 전용 화로 3종 · Pan:$ 압수품 보물함 · Advent 봉인 파쇄 바닥 모자이크 (8종)'],
+  ];
+
+  (async () => {
+    const map = await loadEnAdventForgeSprites();
+    const loaded = Object.keys(map).length;
+    document.getElementById('summary').textContent =
+      `총 ${loaded} / ${EN_ADVENT_FORGE_NAMES.length}종 순정 1× (gpt-6.3-astra · 32색 · 반투명 0px · SD 동상 5인 48–51px 고정 · 무보간 2× 확대)`;
+    const host = document.getElementById('sections');
+    for (const [key, title] of SECTION_META) {
+      const h2 = document.createElement('h2');
+      h2.textContent = title;
+      const grid = document.createElement('div');
+      grid.className = 'grid';
+      for (const name of EN_ADVENT_FORGE_GROUPS[key]) {
+        const fig = document.createElement('figure');
+        const box = document.createElement('div');
+        box.className = 'stage';
+        const img = map[name];
+        const cap = document.createElement('figcaption');
+        if (img) {
+          const el = img.cloneNode();
+          const zoom = img.naturalWidth > 110 ? 1 : 2;
+          el.style.width = img.naturalWidth * zoom + 'px';
+          el.style.height = img.naturalHeight * zoom + 'px';
+          box.append(el);
+          cap.innerHTML = `${LABELS[name] || name}<br><code>${name}.png</code><small>${img.naturalWidth}×${img.naturalHeight}px (표시 ${zoom}×)</small>`;
+        } else {
+          box.textContent = 'MISSING';
+          cap.innerHTML = `<code>${name}.png</code>`;
+        }
+        fig.append(box, cap);
+        grid.append(fig);
+      }
+      host.append(h2, grid);
+    }
+    window.EN_ADVENT_SHEET_READY = true;
+  })();
+</script>
+</html>
