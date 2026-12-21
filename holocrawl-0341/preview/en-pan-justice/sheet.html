@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>EN 판데모니움 ③ · EN Justice — 순정 1× 스프라이트 시트 (47종)</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#13111c;color:#eef3fa;font:14px/1.5 system-ui,sans-serif}
+  main{max-width:1100px;margin:auto;padding:18px}
+  h1{font-size:1.3rem;margin:0 0 6px;color:#ff94c4}
+  h2{font-size:1.05rem;margin:18px 0 8px;color:#75d4ff;border-bottom:1px solid #4d3c66;padding-bottom:4px}
+  #summary{color:#ded2eb;margin:0 0 12px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  figure{margin:0;background:#1d192b;border:1px solid #4d3c66;border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+  .stage{min-height:118px;display:flex;align-items:center;justify-content:center;padding:10px;background:#151221}
+  .stage img{image-rendering:pixelated;display:block}
+  figcaption{padding:7px 9px;background:#191526;border-top:1px solid #3c2f54;font-size:12px;line-height:1.35}
+  figcaption code{color:#ffd978;display:block;font-size:11px;margin-top:2px}
+  figcaption small{color:#b8accf;display:block;font-size:11px}
+</style>
+<main>
+  <h1>EN 판데모니움 ③ · EN Justice (진홍의 대심판궁) — 순정 1× 스프라이트 시트 (47종)</h1>
+  <p id="summary">불러오는 중…</p>
+  <div id="sections"></div>
+</main>
+<script src="en-pan-justice-forge.js?v=1"></script>
+<script>
+  const LABELS = {
+    wall_atelier_0: '1F 라오라 피렌체 대리석 갤러리 가로벽 A',
+    wall_atelier_1: '1F 라오라 피렌체 대리석 갤러리 가로벽 B',
+    wall_atelier_2: '1F 라오라 피렌체 대리석 갤러리 가로벽 C',
+    wall_atelier_vert_0: '1F 라오라 피렌체 대리석 갤러리 세로벽 A',
+    wall_atelier_vert_1: '1F 라오라 피렌체 대리석 갤러리 세로벽 B',
+    wall_atelier_vert_2: '1F 라오라 피렌체 대리석 갤러리 세로벽 C',
+    wall_gremlin_0: '2F 지지 그렘린 앰버 추격장 가로벽 A',
+    wall_gremlin_1: '2F 지지 그렘린 앰버 추격장 가로벽 B',
+    wall_gremlin_2: '2F 지지 그렘린 앰버 추격장 가로벽 C',
+    wall_gremlin_vert_0: '2F 지지 그렘린 앰버 추격장 세로벽 A',
+    wall_gremlin_vert_1: '2F 지지 그렘린 앰버 추격장 세로벽 B',
+    wall_gremlin_vert_2: '2F 지지 그렘린 앰버 추격장 세로벽 C',
+    wall_scarlet_0: '3F 엘리자베스 진홍 대심판궁 가로벽 A',
+    wall_scarlet_1: '3F 엘리자베스 진홍 대심판궁 가로벽 B',
+    wall_scarlet_2: '3F 엘리자베스 진홍 대심판궁 가로벽 C',
+    wall_scarlet_vert_0: '3F 엘리자베스 진홍 대심판궁 세로벽 A',
+    wall_scarlet_vert_1: '3F 엘리자베스 진홍 대심판궁 세로벽 B',
+    wall_scarlet_vert_2: '3F 엘리자베스 진홍 대심판궁 세로벽 C',
+    wall_justice_glass_0: '공용 반투명 스테인드글라스 가로벽 A',
+    wall_justice_glass_1: '공용 반투명 스테인드글라스 가로벽 B',
+    wall_justice_glass_2: '공용 반투명 스테인드글라스 가로벽 C',
+    wall_justice_glass_vert_0: '공용 반투명 스테인드글라스 세로벽 A',
+    wall_justice_glass_vert_1: '공용 반투명 스테인드글라스 세로벽 B',
+    wall_justice_glass_vert_2: '공용 반투명 스테인드글라스 세로벽 C',
+    justice_door_closed: '1·3F 진홍·백대리석 대성당 아치문 (닫힘)',
+    justice_door_open: '1·3F 진홍·백대리석 대성당 아치문 (열림)',
+    gremlin_door_closed: '2F 지지 그렘린 강철 아치 방폭문 (닫힘)',
+    gremlin_door_open: '2F 지지 그렘린 강철 아치 방폭문 (열림)',
+    elizabeth_statue: '공식 50px SD 엘리자베스 로즈 블러드플레임 동상',
+    cecilia_statue: '공식 50px SD 세실리아 이머그린 동상 (태엽 서커스 공용)',
+    raora_statue: '공식 50px SD 라오라 판테라 동상',
+    gigi_statue: '공식 50px SD 지지 무린 동상',
+    justice_rune_shrine: '3F 정의의 룬 대성소 (Rune of Justice · Pan:$)',
+    chattini_easel_shrine: '1F 라오라 마스코트 Chattini 이젤 성소',
+    grem_gauntlet_shrine: '2F 지지 마스코트 Grem 건틀릿 성소',
+    rose_flame_shrine: '3F 엘리자베스 푸른 심장불꽃·가시장미 성소',
+    pan_exit_portal: '1칸 판데모니움 탈출 아치 (공용 exit_pandemonium)',
+    pan_transit_portal: '1칸 일방통행 영역 이동 게이트 (공용 transit_pandemonium)',
+    justice_seal_trap: '정의의 심판 인장 바닥 함정 (^)',
+    raora_canvas_pillar: '1F 라오라 피렌체 코린트 화가 석주',
+    gigi_chase_beacon: '2F 지지 그렘린 추격 비컨 석주',
+    thorn_blade_monolith: '3F 엘리자베스 푸른 불꽃 대검(Thorn) 석주',
+    raora_rose_brazier: '1F 라오라 장미 대리석 화로',
+    gigi_amber_brazier: '2F 지지 그렘린 앰버 철제 화로',
+    elizabeth_blue_brazier: '3F 엘리자베스 푸른 심장불꽃 화로',
+    justice_treasury_coffer: 'Pan:$ 정의의 증거물 보물함',
+    justice_floor_mosaic: 'EN Justice 4인 대심판 바닥 모자이크',
+  };
+
+  const SECTION_META = [
+    ['arch', '건축 타일 · 4대 심리스 벽 세트(아틀리에·그렘린·진홍 성채·스테인드글라스 24종) & 28×31 아치문 2쌍 (28종)'],
+    ['statues', '공식 50px 2등신 SD EN Justice 4인 전원(엘리자베스 · 세실리아 · 라오라 · 지지) & 3F 정의의 룬 대성소 (5종)'],
+    ['shrines', '마스코트·상징 성소 3종(Chattini · Grem · 푸른 심장불꽃) · 공용 1칸 판데모니움 포탈 2종 · 심판 인장 함정 (6종)'],
+    ['props', '3인 전용 석주 3종 · 전용 화로 3종 · Pan:$ 증거물 보물함 · Justice 4인 바닥 모자이크 (8종)'],
+  ];
+
+  (async () => {
+    const map = await loadEnJusticeForgeSprites();
+    const loaded = Object.keys(map).length;
+    document.getElementById('summary').textContent =
+      `총 ${loaded} / ${EN_JUSTICE_FORGE_NAMES.length}종 순정 1× (gpt-6.3-astra · 32색 · 반투명 0px · SD 동상 4인 48–51px 고정 · 무보간 2× 확대)`;
+    const host = document.getElementById('sections');
+    for (const [key, title] of SECTION_META) {
+      const h2 = document.createElement('h2');
+      h2.textContent = title;
+      const grid = document.createElement('div');
+      grid.className = 'grid';
+      for (const name of EN_JUSTICE_FORGE_GROUPS[key]) {
+        const fig = document.createElement('figure');
+        const box = document.createElement('div');
+        box.className = 'stage';
+        const img = map[name];
+        const cap = document.createElement('figcaption');
+        if (img) {
+          const el = img.cloneNode();
+          const zoom = img.naturalWidth > 110 ? 1 : 2;
+          el.style.width = img.naturalWidth * zoom + 'px';
+          el.style.height = img.naturalHeight * zoom + 'px';
+          box.append(el);
+          cap.innerHTML = `${LABELS[name] || name}<br><code>${name}.png</code><small>${img.naturalWidth}×${img.naturalHeight}px (표시 ${zoom}×)</small>`;
+        } else {
+          box.textContent = 'MISSING';
+          cap.innerHTML = `<code>${name}.png</code>`;
+        }
+        fig.append(box, cap);
+        grid.append(fig);
+      }
+      host.append(h2, grid);
+    }
+    window.EN_JUSTICE_SHEET_READY = true;
+  })();
+</script>
+</html>
