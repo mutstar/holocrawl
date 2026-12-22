@@ -35,11 +35,16 @@
     return map.cells[y * map.w + x];
   }
 
-  function zoneAt(x) {
+  function zoneAt(x, y = 35) {
     if (map.floor === 1) return 'nephilim';
     if (map.floor === 2) return 'chrono';
-    if (x < 23) return 'nephilim';
-    if (x > 56) return 'chrono';
+    if (Math.hypot((x - 40) / 14.2, (y - 35) / 12.2) <= 1.0) return 'chaos';
+    if (map.archetype === 'baelz_comet_maelstrom') {
+      if (y >= 54 && Math.abs(x - 40) <= 11) return 'chaos';
+      return x < 40 ? 'nephilim' : 'chrono';
+    }
+    if (x < 28 && y >= 15 && y <= 55) return 'nephilim';
+    if (x > 52 && y >= 15 && y <= 55) return 'chrono';
     return 'chaos';
   }
 
@@ -219,7 +224,7 @@
   function drawFloorTile(x, y, kind) {
     const px = x * tile, py = y * tile;
     const sx = (x * tile) & 127, sy = (y * tile) & 127;
-    const z = zoneAt(x);
+    const z = zoneAt(x, y);
     let atlas;
     if (kind === G.DIAMOND) atlas = diamondAtlas;
     else if (kind === G.PLAZA) atlas = z === 'nephilim' ? nephilimPlazaAtlas : (z === 'chrono' ? chronoPlazaAtlas : chaosPlazaAtlas);
@@ -269,7 +274,7 @@
 
   function drawBuiltBarrierTile(x, y, t) {
     const px = x * tile, py = y * tile;
-    const z = zoneAt(x);
+    const z = zoneAt(x, y);
     const isGlass = t === G.GLASS;
     const facePrefix = `wall_${z}`;
     const vertPrefix = `wall_${z}_vert`;
@@ -421,7 +426,7 @@
 
   function drawDoorTile(x, y) {
     drawFloorTile(x, y, G.WALK);
-    const z = zoneAt(x);
+    const z = zoneAt(x, y);
     const isChaos = z === 'chaos';
     const doorName = isChaos
       ? (doorsOpen ? 'chaos_door_open' : 'chaos_door_closed')

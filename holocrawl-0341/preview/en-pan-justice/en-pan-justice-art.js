@@ -35,11 +35,29 @@
     return map.cells[y * map.w + x];
   }
 
-  function zoneAt(x) {
+  function zoneAt(x, y = 35) {
     if (map.floor === 1) return 'atelier';
     if (map.floor === 2) return 'gremlin';
-    if (x < 23) return 'atelier';
-    if (x > 56) return 'gremlin';
+    const a = map.archetype;
+    if (a === 'scarlet_rose_blossom') {
+      if (Math.hypot((x - 40) / 13.5, (y - 35) / 12.0) > 1.0) {
+        if (Math.hypot((x - 20) / 11.8, (y - 25) / 10.6) <= 1.0 || Math.hypot((x - 20) / 11.8, (y - 45) / 10.6) <= 1.0) return 'atelier';
+        if (Math.hypot((x - 60) / 11.8, (y - 25) / 10.6) <= 1.0 || Math.hypot((x - 60) / 11.8, (y - 45) / 10.6) <= 1.0) return 'gremlin';
+      }
+      return 'scarlet';
+    }
+    if (a === 'justice_baroque_cathedral') {
+      if (Math.hypot((x - 40) / 18.0, (y - 35) / 16.5) > 1.0 && y >= 11 && y <= 59) {
+        if (x <= 22) return 'atelier';
+        if (x >= 58) return 'gremlin';
+      }
+      return 'scarlet';
+    }
+    // thorn_winding_citadel
+    if (y >= 27 && y <= 47) {
+      if (x <= 21) return 'atelier';
+      if (x >= 59) return 'gremlin';
+    }
     return 'scarlet';
   }
 
@@ -60,11 +78,11 @@
     return cv;
   }
 
-  // 1F Raora Florentine Warm Rose-Alabaster Gallery Flagstones (128x128)
+  // 1F Raora Sunlit Florentine Cream-Travertine & Warm Rose-Limestone Flagstones (128x128)
   const atelierStoneAtlas = makeAtlas(g => {
-    g.fillStyle = '#402939';
+    g.fillStyle = '#735e5c';
     g.fillRect(0, 0, 128, 128);
-    const tones = ['#4a3042', '#402939', '#54364b', '#36212f'];
+    const tones = ['#7d6764', '#735e5c', '#87706c', '#695554'];
     for (let r = 0; r < 4; r++) {
       const off = (r & 1) ? 16 : 0;
       for (let c = -1; c < 5; c++) {
@@ -72,23 +90,25 @@
         const h = hash2(c + 13, r + 5, 41);
         g.fillStyle = tones[h % tones.length];
         g.fillRect(x0 + 1, y0 + 1, 30, 30);
-        g.fillStyle = '#241620';
+        g.fillStyle = '#473638';
         g.fillRect(x0, y0, 32, 1); g.fillRect(x0, y0, 1, 32);
-        g.fillStyle = '#754e69';
+        g.fillStyle = '#a8908a';
         g.fillRect(x0 + 2, y0 + 1, 28, 1);
-        if (h % 5 === 0) {
-          g.fillStyle = (h & 1) ? '#ff9ec4' : '#7acbff';
-          g.fillRect(x0 + 15, y0 + 15, 2, 2);
+        // Subtle sunlit marble veining instead of Pandemonium neon dots
+        if (h % 4 === 0) {
+          g.fillStyle = '#99807c';
+          g.fillRect(x0 + 7 + (h % 10), y0 + 12, 8, 1);
+          g.fillRect(x0 + 12 + (h % 8), y0 + 13, 6, 1);
         }
       }
     }
   });
 
-  // 2F Gigi Industrial Charcoal-Iron & Amber-Rivet Chase Floor (128x128)
+  // 2F Gigi Sunlit Sandstone-Ochre & Riveted Brass Obstacle Track Floor (128x128)
   const gremlinStoneAtlas = makeAtlas(g => {
-    g.fillStyle = '#2b2426';
+    g.fillStyle = '#5e4835';
     g.fillRect(0, 0, 128, 128);
-    const tones = ['#332a2d', '#2b2426', '#3b3134', '#221c1e'];
+    const tones = ['#69513c', '#5e4835', '#735942', '#523e2d'];
     for (let r = 0; r < 4; r++) {
       const off = (r & 1) ? 16 : 0;
       for (let c = -1; c < 5; c++) {
@@ -96,23 +116,23 @@
         const h = hash2(c + 19, r + 11, 83);
         g.fillStyle = tones[h % tones.length];
         g.fillRect(x0 + 1, y0 + 1, 30, 30);
-        g.fillStyle = '#171214';
+        g.fillStyle = '#332419';
         g.fillRect(x0, y0, 32, 1); g.fillRect(x0, y0, 1, 32);
-        g.fillStyle = '#54464b';
+        g.fillStyle = '#967758';
         g.fillRect(x0 + 2, y0 + 1, 28, 1);
-        if (h % 5 === 0) {
-          g.fillStyle = '#f5952a';
-          g.fillRect(x0 + 14, y0 + 15, 4, 1);
-        }
+        // Warm corner brass rivets
+        g.fillStyle = '#d49a4c';
+        g.fillRect(x0 + 3, y0 + 3, 2, 2);
+        g.fillRect(x0 + 27, y0 + 27, 2, 2);
       }
     }
   });
 
-  // 3F Elizabeth Royal Obsidian-Slate & Silver Filigree Citadel Floor (128x128)
+  // 3F Elizabeth Royal Alabaster-Ivory & Silver-Ash Cathedral Marble Floor (128x128 — ZERO dark purple!)
   const scarletStoneAtlas = makeAtlas(g => {
-    g.fillStyle = '#252938';
+    g.fillStyle = '#6c707d';
     g.fillRect(0, 0, 128, 128);
-    const tones = ['#2c3145', '#252938', '#333952', '#1e212e'];
+    const tones = ['#777b8a', '#6c707d', '#828694', '#606470'];
     for (let r = 0; r < 4; r++) {
       const off = (r & 1) ? 16 : 0;
       for (let c = -1; c < 5; c++) {
@@ -120,87 +140,129 @@
         const h = hash2(c + 29, r + 17, 131);
         g.fillStyle = tones[h % tones.length];
         g.fillRect(x0 + 1, y0 + 1, 30, 30);
-        g.fillStyle = '#131621';
+        g.fillStyle = '#3c404d';
         g.fillRect(x0, y0, 32, 1); g.fillRect(x0, y0, 1, 32);
-        g.fillStyle = '#4e5678';
+        g.fillStyle = '#a3a8b8';
         g.fillRect(x0 + 2, y0 + 1, 28, 1);
-        if (h % 6 === 0) {
-          g.fillStyle = (h & 1) ? '#4cb2ff' : '#eb465c';
-          g.fillRect(x0 + 15, y0 + 15, 2, 2);
+        if (h % 4 === 0) {
+          g.fillStyle = '#8e93a3';
+          g.fillRect(x0 + 6 + (h % 11), y0 + 18, 9, 1);
         }
       }
     }
   });
 
-  // 1F Raora Alabaster-Cream & Berry-Rose Florentine Gallery Plaza (128x128)
+  // 1F Raora Sunlit Cream-Alabaster & Soft Rose Venetian Gallery Parquet Plaza (128x128)
   const atelierPlazaAtlas = makeAtlas(g => {
     for (let r = 0; r < 4; r++) {
       for (let c = 0; c < 4; c++) {
         const x0 = c * 32, y0 = r * 32;
         const alt = ((r + c) & 1) === 0;
-        g.fillStyle = alt ? '#6e455c' : '#4a2e40';
+        g.fillStyle = alt ? '#a38982' : '#856b69';
         g.fillRect(x0, y0, 32, 32);
-        g.fillStyle = '#261721';
+        g.fillStyle = '#523d3d';
         g.fillRect(x0, y0, 32, 1); g.fillRect(x0, y0, 1, 32);
-        g.fillStyle = alt ? '#ab7695' : '#734963';
+        g.fillStyle = alt ? '#ccb4ab' : '#ad908c';
         g.fillRect(x0 + 1, y0 + 1, 30, 1);
-        g.fillStyle = alt ? '#ffe6a3' : '#7dd6ff';
-        g.fillRect(x0 + 15, y0 + 15, 2, 2);
+        // Subtle diamond gold inlay border inside marble slab
+        g.fillStyle = alt ? '#e8cfa0' : '#735a5a';
+        g.fillRect(x0 + 4, y0 + 4, 24, 1);
+        g.fillRect(x0 + 4, y0 + 27, 24, 1);
       }
     }
   });
 
-  // 2F Gigi Industrial Steel & Amber-Gold Arena Plaza (128x128)
+  // 2F Gigi Warm Honey-Brass & Terracotta Checkered Chase-Arena Plaza (128x128)
   const gremlinPlazaAtlas = makeAtlas(g => {
     for (let r = 0; r < 4; r++) {
       for (let c = 0; c < 4; c++) {
         const x0 = c * 32, y0 = r * 32;
         const alt = ((r + c) & 1) === 0;
-        g.fillStyle = alt ? '#4d3726' : '#332520';
+        g.fillStyle = alt ? '#8c6538' : '#69492a';
         g.fillRect(x0, y0, 32, 32);
-        g.fillStyle = '#1a1210';
+        g.fillStyle = '#3b2716';
         g.fillRect(x0, y0, 32, 1); g.fillRect(x0, y0, 1, 32);
-        g.fillStyle = alt ? '#855c3c' : '#573d31';
+        g.fillStyle = alt ? '#bf9056' : '#946a3f';
         g.fillRect(x0 + 1, y0 + 1, 30, 1);
-        g.fillStyle = alt ? '#ffd147' : '#ff7b29';
-        g.fillRect(x0 + 15, y0 + 15, 2, 2);
+        // Racing-track chevrons / tread grooves
+        g.fillStyle = alt ? '#e0b065' : '#4f351d';
+        g.fillRect(x0 + 6, y0 + 15, 20, 2);
       }
     }
   });
 
-  // 3F Elizabeth Royal Crimson-Alabaster Court Plaza (128x128)
+  // 3F Elizabeth Royal Ivory-Marble & Soft Slate-Rose Palace Checkerboard Plaza (128x128)
   const scarletPlazaAtlas = makeAtlas(g => {
     for (let r = 0; r < 4; r++) {
       for (let c = 0; c < 4; c++) {
         const x0 = c * 32, y0 = r * 32;
         const alt = ((r + c) & 1) === 0;
-        g.fillStyle = alt ? '#4d2635' : '#2e2b42';
+        g.fillStyle = alt ? '#9e9296' : '#7a7280';
         g.fillRect(x0, y0, 32, 32);
-        g.fillStyle = '#171421';
+        g.fillStyle = '#47424f';
         g.fillRect(x0, y0, 32, 1); g.fillRect(x0, y0, 1, 32);
-        g.fillStyle = alt ? '#8c445c' : '#4f4a70';
+        g.fillStyle = alt ? '#c9bec2' : '#9e97a6';
         g.fillRect(x0 + 1, y0 + 1, 30, 1);
-        g.fillStyle = alt ? '#ffe082' : '#59c5ff';
-        g.fillRect(x0 + 15, y0 + 15, 2, 2);
+        g.fillStyle = alt ? '#e6c98a' : '#615a69';
+        g.fillRect(x0 + 5, y0 + 5, 22, 1);
+        g.fillRect(x0 + 5, y0 + 26, 22, 1);
       }
     }
   });
 
-  // Justice Royal Alabaster-Cobalt Sanctum Diamond Floor (128x128)
-  const diamondAtlas = makeAtlas(g => {
+  // Per-Floor Signature Sanctum Floor Atlases (NO shared dark purple diamond!)
+  // 1F Florentine Sunlit Ivory-Gold Fresco Gallery Floor
+  const atelierDiamondAtlas = makeAtlas(g => {
     for (let r = 0; r < 4; r++) {
       for (let c = 0; c < 4; c++) {
         const x0 = c * 32, y0 = r * 32;
         const light = ((r + c) & 1) === 0;
-        g.fillStyle = light ? '#4a3d5c' : '#2c263d';
+        g.fillStyle = light ? '#b8a18c' : '#998272';
         g.fillRect(x0, y0, 32, 32);
-        g.fillStyle = '#161321';
+        g.fillStyle = '#5e4c43';
         g.fillRect(x0, y0, 32, 1); g.fillRect(x0, y0, 1, 32);
-        g.fillStyle = light ? '#826da1' : '#4a4069';
+        g.fillStyle = light ? '#e0cbb4' : '#bfaa99';
         g.fillRect(x0 + 1, y0 + 1, 30, 1);
-        g.fillStyle = light ? '#75d6ff' : '#ffd978';
-        g.fillRect(x0 + 15, y0 + 14, 2, 4);
+        g.fillStyle = light ? '#ffdf8c' : '#f2a2bf';
+        g.fillRect(x0 + 14, y0 + 14, 4, 4);
+      }
+    }
+  });
+
+  // 2F Gigi Checkered Gold-Copper Finish-Line Arena Floor
+  const gremlinDiamondAtlas = makeAtlas(g => {
+    for (let r = 0; r < 4; r++) {
+      for (let c = 0; c < 4; c++) {
+        const x0 = c * 32, y0 = r * 32;
+        const light = ((r + c) & 1) === 0;
+        g.fillStyle = light ? '#b08245' : '#7a522a';
+        g.fillRect(x0, y0, 32, 32);
+        g.fillStyle = '#3d2712';
+        g.fillRect(x0, y0, 32, 1); g.fillRect(x0, y0, 1, 32);
+        g.fillStyle = light ? '#deb06a' : '#a8743e';
+        g.fillRect(x0 + 1, y0 + 1, 30, 1);
+        g.fillStyle = light ? '#ffe48f' : '#ff9938';
+        g.fillRect(x0 + 4, y0 + 4, 24, 1);
+        g.fillRect(x0 + 4, y0 + 27, 24, 1);
+      }
+    }
+  });
+
+  // 3F Elizabeth Radiant White-Alabaster & Gilded Royal Sanctum Marble Floor
+  const scarletDiamondAtlas = makeAtlas(g => {
+    for (let r = 0; r < 4; r++) {
+      for (let c = 0; c < 4; c++) {
+        const x0 = c * 32, y0 = r * 32;
+        const light = ((r + c) & 1) === 0;
+        g.fillStyle = light ? '#b5adb0' : '#918a94';
+        g.fillRect(x0, y0, 32, 32);
+        g.fillStyle = '#4f4a57';
+        g.fillRect(x0, y0, 32, 1); g.fillRect(x0, y0, 1, 32);
+        g.fillStyle = light ? '#ded8db' : '#b8b0bd';
+        g.fillRect(x0 + 1, y0 + 1, 30, 1);
+        g.fillStyle = light ? '#f5d27a' : '#7ac8ff';
         g.fillRect(x0 + 14, y0 + 15, 4, 2);
+        g.fillRect(x0 + 15, y0 + 14, 2, 4);
       }
     }
   });
@@ -219,9 +281,9 @@
   function drawFloorTile(x, y, kind) {
     const px = x * tile, py = y * tile;
     const sx = (x * tile) & 127, sy = (y * tile) & 127;
-    const z = zoneAt(x);
+    const z = zoneAt(x, y);
     let atlas;
-    if (kind === G.DIAMOND) atlas = diamondAtlas;
+    if (kind === G.DIAMOND) atlas = z === 'atelier' ? atelierDiamondAtlas : (z === 'gremlin' ? gremlinDiamondAtlas : scarletDiamondAtlas);
     else if (kind === G.PLAZA) atlas = z === 'atelier' ? atelierPlazaAtlas : (z === 'gremlin' ? gremlinPlazaAtlas : scarletPlazaAtlas);
     else atlas = z === 'atelier' ? atelierStoneAtlas : (z === 'gremlin' ? gremlinStoneAtlas : scarletStoneAtlas);
     paint.drawImage(atlas, sx, sy, 32, 32, px, py, 32, 32);
@@ -234,10 +296,10 @@
       const cE = isWalkConn(cellAt(x + 1, y));
       const x0 = cW ? 0 : 4, x1 = cE ? 32 : 28;
       const y0 = cN ? 0 : 4, y1 = cS ? 32 : 28;
-      const edgeDark = z === 'atelier' ? '#291522' : (z === 'gremlin' ? '#241610' : '#241118');
-      const edgeMid = z === 'atelier' ? '#b84074' : (z === 'gremlin' ? '#d96e1c' : '#b81d34');
-      const walkFill = z === 'atelier' ? '#5c2842' : (z === 'gremlin' ? '#4a2b18' : '#5e1828');
-      const trim = z === 'atelier' ? '#ffe099' : (z === 'gremlin' ? '#ffd24c' : '#70d2ff');
+      const edgeDark = z === 'atelier' ? '#42202e' : (z === 'gremlin' ? '#3d2210' : '#3d0e1a');
+      const edgeMid = z === 'atelier' ? '#d15687' : (z === 'gremlin' ? '#e88225' : '#cc223c');
+      const walkFill = z === 'atelier' ? '#8c3c5c' : (z === 'gremlin' ? '#7a4920' : '#8a1c30');
+      const trim = z === 'atelier' ? '#ffe8a8' : (z === 'gremlin' ? '#ffdf6b' : '#ffe285');
       box(edgeDark, px + x0, py + y0, x1 - x0, y1 - y0);
       box(walkFill, px + x0 + (cW ? 0 : 1), py + y0 + (cN ? 0 : 1), (x1 - x0) - (cW ? 0 : 1) - (cE ? 0 : 1), (y1 - y0) - (cN ? 0 : 1) - (cS ? 0 : 1));
       if (!cW) { box(edgeMid, px + x0 + 1, py + y0 + (cN ? 0 : 1), 2, (y1 - y0) - (cN ? 0 : 1) - (cS ? 0 : 1)); box(trim, px + x0 + 3, py + y0 + (cN ? 0 : 3), 1, (y1 - y0) - (cN ? 0 : 3) - (cS ? 0 : 3)); }
@@ -252,11 +314,11 @@
       const bS = cellAt(x, y + 1) === G.BRIDGE;
       box('#191721', px, py, 32, 32);
       for (let py2 = 0; py2 < 32; py2 += 8) {
-        box(z === 'atelier' ? '#7a576c' : (z === 'gremlin' ? '#5c463b' : '#5c5f78'), px + 1, py + py2 + 1, 30, 6);
-        box(z === 'atelier' ? '#d4b2c5' : (z === 'gremlin' ? '#ab8267' : '#b2bad6'), px + 1, py + py2 + 1, 30, 1);
-        box('#241f2b', px + 1, py + py2 + 7, 30, 1);
+        box(z === 'atelier' ? '#b89f96' : (z === 'gremlin' ? '#9e7346' : '#a8a6b5'), px + 1, py + py2 + 1, 30, 6);
+        box(z === 'atelier' ? '#ebd6cb' : (z === 'gremlin' ? '#e3b878' : '#e0dde8'), px + 1, py + py2 + 1, 30, 1);
+        box('#3d3438', px + 1, py + py2 + 7, 30, 1);
       }
-      const railCol = z === 'atelier' ? '#ffe099' : (z === 'gremlin' ? '#ffa63b' : '#75d6ff');
+      const railCol = z === 'atelier' ? '#ffe6a3' : (z === 'gremlin' ? '#ffd059' : '#ffe082');
       if (!bW && G.isLiquid(cellAt(x - 1, y))) { box('#12131f', px, py, 4, 32); box(railCol, px + 1, py, 2, 32); }
       if (!bE && G.isLiquid(cellAt(x + 1, y))) { box('#12131f', px + 28, py, 4, 32); box(railCol, px + 29, py, 2, 32); }
       if (!bN && G.isLiquid(cellAt(x, y - 1))) { box('#12131f', px, py, 32, 4); box(railCol, px, py + 1, 32, 2); }
@@ -267,13 +329,13 @@
 
   function drawBuiltBarrierTile(x, y, t) {
     const px = x * tile, py = y * tile;
-    const z = zoneAt(x);
+    const z = zoneAt(x, y);
     const isGlass = t === G.GLASS;
     const facePrefix = `wall_${z}`;
     const vertPrefix = `wall_${z}_vert`;
     const roofVoid = map.floor === 3
-      ? '#161724'
-      : (z === 'atelier' ? '#21141d' : '#1a1414');
+      ? '#21202b'
+      : (z === 'atelier' ? '#2c1e22' : '#261c15');
     const rimOut = '#0d0d14';
     const rimHi = isGlass ? '#e3f5ff' : (z === 'atelier' ? '#f7e6f0' : (z === 'gremlin' ? '#ffd261' : '#eef4ff'));
     const rimMid = isGlass ? '#73a8eb' : (z === 'atelier' ? '#cc88a6' : (z === 'gremlin' ? '#de6e1d' : '#cc334a'));
@@ -419,7 +481,7 @@
 
   function drawDoorTile(x, y) {
     drawFloorTile(x, y, G.WALK);
-    const z = zoneAt(x);
+    const z = zoneAt(x, y);
     const isGremlin = z === 'gremlin';
     const doorName = isGremlin
       ? (doorsOpen ? 'gremlin_door_open' : 'gremlin_door_closed')
@@ -473,7 +535,7 @@
     layer.width = map.w * tile;
     layer.height = map.h * tile;
     paint.imageSmoothingEnabled = false;
-    paint.fillStyle = map.floor === 1 ? '#1a1118' : (map.floor === 2 ? '#171110' : '#14141f');
+    paint.fillStyle = map.floor === 1 ? '#291c20' : (map.floor === 2 ? '#241a13' : '#1e1d29');
     paint.fillRect(0, 0, layer.width, layer.height);
 
     for (let y = 0; y < map.h; y++) {
@@ -546,15 +608,15 @@
       }
       HoloPixelLight.applyComputedLightMap(paint, {
         bounds: { x: 0, y: 0, w: map.w * tile, h: map.h * tile },
-        ambient: map.floor === 1 ? [0.90, 0.82, 0.88] : (map.floor === 2 ? [0.88, 0.80, 0.74] : [0.82, 0.82, 0.92]),
+        ambient: map.floor === 1 ? [0.98, 0.93, 0.92] : (map.floor === 2 ? [0.98, 0.92, 0.84] : [0.95, 0.94, 0.98]),
         tileMask,
         tileCols: map.w,
         tileRows: map.h,
         tileSize: tile,
-        wallLightGain: 0.80,
+        wallLightGain: 0.88,
         bayerSteps: 5,
-        landBloom: 0.15,
-        maxAdd: 0.86,
+        landBloom: 0.14,
+        maxAdd: 0.82,
         points,
       });
     }

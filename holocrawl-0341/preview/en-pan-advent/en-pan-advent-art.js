@@ -35,11 +35,16 @@
     return map.cells[y * map.w + x];
   }
 
-  function zoneAt(x) {
+  function zoneAt(x, y = 35) {
     if (map.floor === 1) return 'crystal';
     if (map.floor === 2) return 'raven';
-    if (x < 23) return 'crystal';
-    if (x > 56) return 'raven';
+    if (Math.hypot((x - 40) / 14.2, (y - 35) / 12.2) <= 1.0) return 'cell';
+    if (map.archetype === 'twin_kennel_rings') {
+      if (Math.abs(x - 40) <= 10 && (y <= 16 || y >= 54)) return 'cell';
+      return x < 40 ? 'crystal' : 'raven';
+    }
+    if (x < 28 && y >= 10 && y <= 60) return 'crystal';
+    if (x > 52 && y >= 10 && y <= 60) return 'raven';
     return 'cell';
   }
 
@@ -219,7 +224,7 @@
   function drawFloorTile(x, y, kind) {
     const px = x * tile, py = y * tile;
     const sx = (x * tile) & 127, sy = (y * tile) & 127;
-    const z = zoneAt(x);
+    const z = zoneAt(x, y);
     let atlas;
     if (kind === G.DIAMOND) atlas = diamondAtlas;
     else if (kind === G.PLAZA) atlas = z === 'crystal' ? crystalPlazaAtlas : (z === 'raven' ? ravenPlazaAtlas : cellPlazaAtlas);
@@ -267,7 +272,7 @@
 
   function drawBuiltBarrierTile(x, y, t) {
     const px = x * tile, py = y * tile;
-    const z = zoneAt(x);
+    const z = zoneAt(x, y);
     const isGlass = t === G.GLASS;
     const isBars = t === G.BARS;
     const facePrefix = `wall_${z}`;
@@ -439,7 +444,7 @@
 
   function drawDoorTile(x, y) {
     drawFloorTile(x, y, G.WALK);
-    const z = zoneAt(x);
+    const z = zoneAt(x, y);
     const isCell = z === 'cell';
     const doorName = isCell
       ? (doorsOpen ? 'prison_door_open' : 'prison_door_closed')

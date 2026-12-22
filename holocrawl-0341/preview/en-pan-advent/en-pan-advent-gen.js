@@ -1,33 +1,36 @@
-// EN Pandemonium II — EN Advent: The Cell (1-3F · FULL 80x70 DCSS PANDEMONIUM HIGH-DENSITY SCALE · 1 Rune)
-// Authentic DCSS 0.34.1 Pandemonium dense 1-tile-walled multi-chamber architecture (34-52 tight rooms/floor):
-//   - 1F Koseki Bijou (80x70):  bijou_crystal_star (6-pointed amethyst crystal star + layered Geode Sanctum)
-//                               / geode_crescent_labyrinth (swept amethyst crescent hugging eastern crystal lagoon)
-//                               / prism_fracture_divisions (faceted rhombus split by crystalline starwater fault-line)
-//   - 2F Nerissa (80x70):       nerissa_raven_wings (swept raven-wing gothic sound cathedral + pipe-organ belfry)
-//                               / soundwave_cathedral_cross (double-transept Lorraine Cross organ sanctuary)
-//                               / tuning_fork_citadel (U-shaped twin-prong resonance fortress around cobalt canal)
-//   - 3F Pan:$ The Cell (80x70): TRUE TRI-CELLBLOCK SPLIT (West Bijou Crystal · Center FuwaMoco/Shiori Iron Cell · East Nerissa Raven)
-//                               advent_cell_panopticon (8-spur panopticon prison + 5-Member Escape Sanctum)
-//                               / twin_kennel_bastion (H-shaped twin sky-blue/sakura-pink kennel fortress)
-//                               / shattered_x_penitentiary (diagonal X-wing breakout penitentiary)
+// EN Pandemonium II — EN Advent: The Cell (1-3F · FULL 80x70 · 1 Rune · Organic Curved Geode / Raven / Circular Panopticon Architecture!)
+// ZERO boxy BSP grids, ZERO octagonal moat donuts, ZERO 8-way diagonal wall leaks (diagLeaks === 0)!
+// Preserves ALL 54/54 pure-1x sprites + abundant see-through forged iron prison bars (BARS) across ALL 3F variations!
+//   - 1F Koseki Bijou (Faceted Amethyst Geode Caverns & Starwater Lagoons):
+//       bijou_geode_cavern     — Cracked-open Amethyst Geode mineral crust enclosing a shimmering Starwater lagoon & 6 crystal-shard islands
+//       pebble_crescent_atoll  — Sweeping amethyst crescent atoll hugging an eastern crystal lagoon + rounded Pebble islets
+//       prism_crystal_bloom    — 5 elongated quartz crystal-cluster lobes bursting radially over Starwater pools
+//   - 2F Nerissa Ravencroft (Sweeping Gothic Raven Wings & Acoustic Soundwaves):
+//       nerissa_raven_wings    — Dramatic swept-back curved Raven Wings with 6 feathered pinions over a Cobalt acoustic moat
+//       soundwave_ripples_hall — 3 sweeping concentric Acoustic Soundwave Ripple Galleries alternating with curved Cobalt sound channels
+//       tuning_fork_crescent   — Giant curved U-shaped Tuning-Fork Peninsula enclosing a central Cobalt Resonance Fjord
+//   - 3F Pan:$ The Cell (FuwaMoco + Shiori + Bijou + Nerissa · 5 SD Statues + Abundant See-Through Iron BARS!):
+//       advent_circular_panopticon — True Jeremy Bentham Circular Panopticon Prison with 8 radial iron-barred wedge cells & central watchtower!
+//       twin_kennel_rings          — Interlocking Twin Circular Kennel Containment Rings (Fuwawa/Mococo ∞) lined with iron prison bars
+//       shattered_chain_vortex     — 3 giant interlocking Shattered Chain-Link Oval Enclosures with breached iron-bar containment bulkheads
 window.HoloEnAdvent = (() => {
   const WALL = 0, FLOOR = 1, PLAZA = 2, WALK = 3, DIAMOND = 4, GLASS = 5, DOOR = 6, STARWATER = 7, MOAT = 8, BRIDGE = 9, BARS = 10;
 
   const FLOOR_ARCHETYPES = {
     1: [
-      { id: 'bijou_crystal_star', label: '비쥬 6각 자수정 별형 미궁 (80×70 · 6-Point Geode Star)' },
-      { id: 'geode_crescent_labyrinth', label: '초승달 자수정 정동 회랑 & 수정 석호 (80×70 · Crescent Geode)' },
-      { id: 'prism_fracture_divisions', label: '파쇄 수정 단층 마름모 대감옥 (80×70 · Prism Fracture)' },
+      { id: 'bijou_geode_cavern', label: '비쥬 자수정 정동(Geode) 천연 동굴 & 6결정 섬 (80×70 · Geode Cavern)' },
+      { id: 'pebble_crescent_atoll', label: '페블 초승달 수정 환초 & 동쪽 자수정 석호 (80×70 · Crescent Atoll)' },
+      { id: 'prism_crystal_bloom', label: '만개 자수정 결정 클러스터 & 방사형 교량 (80×70 · Crystal Bloom)' },
     ],
     2: [
-      { id: 'nerissa_raven_wings', label: '네리사 쌍익 까마귀 종탑 대성당 (80×70 · Swept Raven Wings)' },
-      { id: 'soundwave_cathedral_cross', label: '이중 익랑 파이프오르간 대성당 (80×70 · Double-Transept Cross)' },
-      { id: 'tuning_fork_citadel', label: '음차(Tuning Fork) 쌍각 공명 요새 (80×70 · Twin-Prong Citadel)' },
+      { id: 'nerissa_raven_wings', label: '네리사 거대 까마귀 쌍익 곡선 대성당 (80×70 · Swept Raven Wings)' },
+      { id: 'soundwave_ripples_hall', label: '공명 음파 3중 동심원 회랑 & 코발트 음로 (80×70 · Soundwave Ripples)' },
+      { id: 'tuning_fork_crescent', label: '거대 곡선 음차(Tuning Fork) 공명 만 & 협곡교 (80×70 · Tuning Fork)' },
     ],
     3: [
-      { id: 'advent_cell_panopticon', label: '더 셀(The Cell) 8방 파놉티콘 & 5인 탈옥 성소 (80×70 · Pan:$ · 1룬)' },
-      { id: 'twin_kennel_bastion', label: '후와모코 쌍둥이 견사(Kennel) H형 요새 (80×70 · Twin Bastion)' },
-      { id: 'shattered_x_penitentiary', label: '파쇄된 X자 탈옥 대감옥 (80×70 · Shattered X-Wing · 1룬)' },
+      { id: 'advent_circular_panopticon', label: '더 셀 원형 파놉티콘 감옥 & 8방 철창 독방 (80×70 · Circular Panopticon · 1룬)' },
+      { id: 'twin_kennel_rings', label: '후와모코 쌍둥이 원형 견사(∞) 철창 요새 (80×70 · Twin Kennel Rings · 1룬)' },
+      { id: 'shattered_chain_vortex', label: '끊어진 쇠사슬 3연 타원 탈옥 감옥 (80×70 · Shattered Chains · 1룬)' },
     ],
   };
 
@@ -91,31 +94,55 @@ window.HoloEnAdvent = (() => {
         for (let x = lx; x <= rx; x++) set(x, y, t);
       }
     };
-    const fillEllipse = (cx, cy, rx, ry, t) => {
-      for (let y = Math.floor(cy - ry); y <= Math.ceil(cy + ry); y++) {
-        for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++) {
+    const fillEllipse = (cx0, cy0, rx, ry, t, onlyIf = null) => {
+      for (let y = Math.floor(cy0 - ry); y <= Math.ceil(cy0 + ry); y++) {
+        for (let x = Math.floor(cx0 - rx); x <= Math.ceil(cx0 + rx); x++) {
           if (!inB(x, y)) continue;
-          const nx = (x - cx) / rx, ny = (y - cy) / ry;
-          if (nx * nx + ny * ny <= 1.0) set(x, y, t);
+          const nx = (x - cx0) / rx, ny = (y - cy0) / ry;
+          if (nx * nx + ny * ny <= 1.0) {
+            if (!onlyIf || onlyIf(get(x, y), x, y)) set(x, y, t);
+          }
         }
       }
     };
-    const fillOctagon = (cx, cy, rx, ry, t) => {
-      for (let y = Math.floor(cy - ry); y <= Math.ceil(cy + ry); y++) {
-        for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++) {
+    const fillOrganic = (cx0, cy0, rx, ry, t, amp = 0.13, freq = 5, phase = 0) => {
+      for (let y = Math.floor(cy0 - ry * (1 + amp + 0.1)); y <= Math.ceil(cy0 + ry * (1 + amp + 0.1)); y++) {
+        for (let x = Math.floor(cx0 - rx * (1 + amp + 0.1)); x <= Math.ceil(cx0 + rx * (1 + amp + 0.1)); x++) {
           if (!inB(x, y)) continue;
-          const ax = Math.abs(x - cx) / rx, ay = Math.abs(y - cy) / ry;
-          if (ax <= 1.0 && ay <= 1.0 && (ax + ay) <= 1.46) set(x, y, t);
+          const dx = (x - cx0) / rx, dy = (y - cy0) / ry;
+          const ang = Math.atan2(dy, dx);
+          const rad = Math.hypot(dx, dy);
+          const limit = 1.0 + amp * Math.sin(ang * freq + phase) + (amp * 0.5) * Math.cos(ang * (freq - 2) - phase * 1.2);
+          if (rad <= limit) set(x, y, t);
         }
       }
     };
-    const fillDiamond = (cx, cy, rx, ry, t) => {
-      for (let y = Math.floor(cy - ry); y <= Math.ceil(cy + ry); y++) {
-        for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++) {
-          if (!inB(x, y)) continue;
-          if (Math.abs(x - cx) / rx + Math.abs(y - cy) / ry <= 1.02) set(x, y, t);
+    const carveRibbon = (pts, radius, tile, bridgeLiquid = true) => {
+      for (let i = 0; i < pts.length - 1; i++) {
+        const [x0, y0] = pts[i], [x1, y1] = pts[i + 1];
+        const steps = Math.max(Math.ceil(Math.hypot(x1 - x0, y1 - y0) * 2.5), 1);
+        for (let s = 0; s <= steps; s++) {
+          const px = x0 + (x1 - x0) * (s / steps);
+          const py = y0 + (y1 - y0) * (s / steps);
+          for (let y = Math.floor(py - radius); y <= Math.ceil(py + radius); y++) {
+            for (let x = Math.floor(px - radius); x <= Math.ceil(px + radius); x++) {
+              if (!inB(x, y)) continue;
+              if (Math.hypot(x - px, y - py) <= radius + 0.2) {
+                const cur = get(x, y);
+                if (bridgeLiquid && isLiquid(cur)) set(x, y, BRIDGE);
+                else if (tile !== null) set(x, y, tile);
+              }
+            }
+          }
         }
       }
+    };
+    const carveRotunda = (rx0, ry0, radX, radY, floorTile = PLAZA) => {
+      fillEllipse(rx0, ry0, radX + 1.4, radY + 1.4, WALL);
+      fillEllipse(rx0, ry0, radX, radY, FLOOR);
+      if (radX >= 5 && radY >= 5) fillEllipse(rx0, ry0, radX - 1.3, radY - 1.3, floorTile);
+      else fillEllipse(rx0, ry0, radX, radY, floorTile);
+      return { cx: Math.round(rx0), cy: Math.round(ry0), rx: radX, ry: radY };
     };
 
     const addProp = (kind, x, y, opts = {}) => {
@@ -156,8 +183,6 @@ window.HoloEnAdvent = (() => {
       }
     };
 
-    // Guaranteed 0px-sealed D-1 arched door ONLY where straight opposite jambs are WALL/GLASS,
-    // horizontal doors have front-facing walls on BOTH left & right, and vertical doors have clean 1-tile piers!
     const placeCleanDoor = (x, y) => {
       if (!inB(x, y)) return false;
       const nB = isBarrier(get(x, y - 1)), sB = isBarrier(get(x, y + 1));
@@ -197,164 +222,32 @@ window.HoloEnAdvent = (() => {
       return placeCleanDoor(x, y);
     };
 
-    // High-Density 1-Tile-Walled BSP Chamber & Cellblock Subdivider
-    const carveBspRegion = (bx0, by0, bx1, by1, opts = {}) => {
-      const {
-        minLeafW = 7,
-        minLeafH = 7,
-        maxLeafW = 11,
-        maxLeafH = 10,
-        avoidBoxes = [],
-        leafFilter = null,
-        liquidTile = () => STARWATER,
-        liquidChance = 0.18,
-        glassChance = 0.48,
-        windowTile = GLASS,
-        doorChance = 0.78,
-        pillarChance = 0.30,
-        diamondChance = 0.24,
-        plazaChance = 0.40,
-      } = opts;
-
-      const overlapsAny = (x0, y0, x1, y1, pad = 1) =>
-        avoidBoxes.some(b => !(x1 + pad < b.x0 || x0 - pad > b.x1 || y1 + pad < b.y0 || y0 - pad > b.y1));
-
-      const leaves = [];
-      const splitNode = (x0, y0, x1, y1, depth = 0) => {
-        const bw = x1 - x0 + 1;
-        const bh = y1 - y0 + 1;
-        if (bw < minLeafW || bh < minLeafH) return;
-        const canSplitV = bw >= minLeafW * 2 - 1;
-        const canSplitH = bh >= minLeafH * 2 - 1;
-        const mustSplit = bw > maxLeafW || bh > maxLeafH || (depth < 2 && (canSplitV || canSplitH));
-        if (!mustSplit && rng() < 0.20) {
-          leaves.push({ x0, y0, x1, y1 });
-          return;
-        }
-        if (!canSplitV && !canSplitH) {
-          leaves.push({ x0, y0, x1, y1 });
-          return;
-        }
-        let splitV = canSplitV;
-        if (canSplitV && canSplitH) {
-          if (bw > bh * 1.25) splitV = true;
-          else if (bh > bw * 1.25) splitV = false;
-          else splitV = rng() < 0.5;
-        }
-        if (splitV) {
-          const sx = rInt(x0 + minLeafW - 1, x1 - minLeafW + 1);
-          splitNode(x0, y0, sx, y1, depth + 1);
-          splitNode(sx, y0, x1, y1, depth + 1);
-        } else {
-          const sy = rInt(y0 + minLeafH - 1, y1 - minLeafH + 1);
-          splitNode(x0, y0, x1, sy, depth + 1);
-          splitNode(x0, sy, x1, y1, depth + 1);
-        }
-      };
-
-      splitNode(bx0, by0, bx1, by1, 0);
-
-      const rooms = [];
-      for (const lf of leaves) {
-        const ix0 = lf.x0 + 1, iy0 = lf.y0 + 1, ix1 = lf.x1 - 1, iy1 = lf.y1 - 1;
-        const rw = ix1 - ix0 + 1, rh = iy1 - iy0 + 1;
-        if (rw < 4 || rh < 4) continue;
-        if (overlapsAny(lf.x0, lf.y0, lf.x1, lf.y1, 1)) continue;
-
-        const rcx = Math.floor((ix0 + ix1) / 2);
-        const rcy = Math.floor((iy0 + iy1) / 2);
-        if (leafFilter && !leafFilter(rcx, rcy, lf)) continue;
-        const fRoll = rng();
-        const floorType = fRoll < diamondChance ? DIAMOND : (fRoll < diamondChance + plazaChance ? PLAZA : FLOOR);
-
-        fillRect(lf.x0, lf.y0, lf.x1, lf.y1, WALL);
-        fillRect(ix0, iy0, ix1, iy1, FLOOR);
-        if (rw >= 6 && rh >= 5) fillRect(ix0 + 1, iy0 + 1, ix1 - 1, iy1 - 1, floorType);
-        else fillRect(ix0, iy0, ix1, iy1, floorType);
-
-        if (rw >= 7 && rh >= 6 && rng() < pillarChance) {
-          if (rng() < 0.5) {
-            set(ix0, iy0, WALL); set(ix1, iy0, WALL);
-            set(ix0, iy1, WALL); set(ix1, iy1, WALL);
-          } else if (rw >= 8 && rh >= 7) {
-            set(ix0 + 1, iy0 + 1, WALL); set(ix1 - 1, iy0 + 1, WALL);
-            set(ix0 + 1, iy1 - 1, WALL); set(ix1 - 1, iy1 - 1, WALL);
-          }
-        }
-
-        if (rw >= 7 && rh >= 6 && rng() < liquidChance) {
-          const lt = typeof liquidTile === 'function' ? liquidTile(rcx, rcy) : liquidTile;
-          fillRect(rcx - 1, rcy - 1, rcx + 1, rcy + 1, lt);
-          set(rcx, rcy, BRIDGE);
-        }
-
-        rooms.push({ x0: ix0, y0: iy0, x1: ix1, y1: iy1, wx0: lf.x0, wy0: lf.y0, wx1: lf.x1, wy1: lf.y1, cx: rcx, cy: rcy, rw, rh });
-      }
-
-      for (let i = 0; i < rooms.length; i++) {
-        for (let j = i + 1; j < rooms.length; j++) {
-          const a = rooms[i], b = rooms[j];
-          if (a.wx1 === b.wx0 || b.wx1 === a.wx0) {
-            const wallX = a.wx1 === b.wx0 ? a.wx1 : b.wx1;
-            const oy0 = Math.max(a.y0 + 1, b.y0 + 1);
-            const oy1 = Math.min(a.y1 - 1, b.y1 - 1);
-            if (oy1 >= oy0 + 1) {
-              const dy = Math.floor((oy0 + oy1) / 2);
-              if (rng() < doorChance) {
-                set(wallX - 1, dy, FLOOR); set(wallX + 1, dy, FLOOR);
-                if (!placeVertGate(wallX, dy, false, FLOOR)) set(wallX, dy, FLOOR);
-              } else {
-                set(wallX, dy, FLOOR);
-                if (oy1 - oy0 >= 2) set(wallX, dy + 1, FLOOR);
-              }
-              if (rng() < glassChance && oy1 - oy0 >= 3) {
-                const wt = typeof windowTile === 'function' ? windowTile(wallX, oy0) : windowTile;
-                for (let by = oy0; by <= oy1; by++) {
-                  if (Math.abs(by - dy) >= 2 && get(wallX, by) === WALL) set(wallX, by, wt);
-                }
-              }
-            }
-          }
-          if (a.wy1 === b.wy0 || b.wy1 === a.wy0) {
-            const wallY = a.wy1 === b.wy0 ? a.wy1 : b.wy1;
-            const ox0 = Math.max(a.x0 + 1, b.x0 + 1);
-            const ox1 = Math.min(a.x1 - 1, b.x1 - 1);
-            if (ox1 >= ox0 + 1) {
-              const dx = Math.floor((ox0 + ox1) / 2);
-              if (rng() < doorChance) {
-                set(dx, wallY - 1, FLOOR); set(dx, wallY + 1, FLOOR);
-                if (!placeHorizGate(dx, wallY, false, FLOOR)) set(dx, wallY, FLOOR);
-              } else {
-                set(dx, wallY, FLOOR);
-                if (ox1 - ox0 >= 2) set(dx + 1, wallY, FLOOR);
-              }
-              if (rng() < glassChance && ox1 - ox0 >= 3) {
-                const wt = typeof windowTile === 'function' ? windowTile(ox0, wallY) : windowTile;
-                for (let bx = ox0; bx <= ox1; bx++) {
-                  if (Math.abs(bx - dx) >= 2 && get(bx, wallY) === WALL) set(bx, wallY, wt);
-                }
-              }
-            }
+    // Convert straight thin interior wall spans cleanly into GLASS or forged iron BARS!
+    const decorateCurvedOpenings = (x0, y0, x1, y1, openTile = GLASS, stride = 3) => {
+      for (let y = Math.max(3, y0); y <= Math.min(h - 4, y1); y++) {
+        for (let x = Math.max(3, x0); x <= Math.min(w - 4, x1); x++) {
+          if (get(x, y) !== WALL) continue;
+          const nearDoor = get(x - 1, y) === DOOR || get(x + 1, y) === DOOR || get(x, y - 1) === DOOR || get(x, y + 1) === DOOR;
+          if (nearDoor) continue;
+          const hRun = isBarrier(get(x - 1, y)) && isBarrier(get(x + 1, y)) && !isBarrier(get(x, y - 1)) && !isBarrier(get(x, y + 1));
+          const vRun = isBarrier(get(x, y - 1)) && isBarrier(get(x, y + 1)) && !isBarrier(get(x - 1, y)) && !isBarrier(get(x + 1, y));
+          if ((hRun || vRun) && (stride <= 1 || ((x + y) % stride !== 0))) {
+            set(x, y, openTile);
           }
         }
       }
-
-      if (rooms.length > 1) {
-        rooms.sort((a, b) => (a.cx + a.cy * 0.4) - (b.cx + b.cy * 0.4));
-        for (let i = 1; i < rooms.length; i++) {
-          const a = rooms[i - 1], b = rooms[i];
-          if (Math.hypot(a.cx - b.cx, a.cy - b.cy) > 15) {
-            carveOrth(a.cx, a.cy, b.cx, b.cy, 2, FLOOR);
-          }
-        }
-      }
-      return rooms;
     };
 
-    const decorateBspRooms = (rooms, decorFn, skipSet = new Set()) => {
-      for (let i = 0; i < rooms.length; i++) {
-        if (skipSet.has(i)) continue;
-        decorFn(rooms[i], i);
+    // Place a dramatic curved wall ring of forged iron prison BARS around a circular cellblock!
+    const placePrisonBarFence = (bx0, by0, bx1, by1, isHoriz) => {
+      if (isHoriz) {
+        for (let x = bx0; x <= bx1; x++) {
+          if (get(x, by0) !== DOOR && isWalkable(get(x, by0 - 1)) && isWalkable(get(x, by0 + 1))) set(x, by0, BARS);
+        }
+      } else {
+        for (let y = by0; y <= by1; y++) {
+          if (get(bx0, y) !== DOOR && isWalkable(get(bx0 - 1, y)) && isWalkable(get(bx0 + 1, y))) set(bx0, y, BARS);
+        }
       }
     };
 
@@ -366,65 +259,51 @@ window.HoloEnAdvent = (() => {
     let roomCount = 0;
 
     // =========================================================================
-    // FLOOR 1: KOSEKI BIJOU'S AMETHYST GEODE PRISON (80x70 · wall_crystal)
+    // FLOOR 1: KOSEKI BIJOU — AMETHYST GEODE CAVERNS, CRESCENT ATOLL & CRYSTAL BLOOM
     // =========================================================================
     if (fl === 1) {
-      if (arch === 'bijou_crystal_star') {
-        // 6-Pointed Amethyst Crystal Star Silhouette packed with dense 1-tile-walled Geode Vaults!
-        const hexStarMask = (x, y) => {
-          const ang = Math.atan2((y - cy) / 31, (x - cx) / 36);
-          const rad = Math.hypot((x - cx) / 36, (y - cy) / 31);
-          return rad <= 0.80 + 0.21 * Math.cos(ang * 6);
-        };
-        const outerRooms = carveBspRegion(3, 3, w - 4, h - 4, {
-          minLeafW: 7, minLeafH: 7, maxLeafW: 11, maxLeafH: 10,
-          leafFilter: hexStarMask,
-          liquidTile: () => STARWATER,
-          liquidChance: 0.20,
-          glassChance: 0.54,
-          doorChance: 0.78,
-          pillarChance: 0.34,
-          diamondChance: 0.32,
-        });
-        const validOuter = outerRooms.filter(r => Math.hypot((r.cx - cx) / 16, (r.cy - cy) / 13) > 1.0);
-        roomCount += validOuter.length + 5;
+      // -----------------------------------------------------------------------
+      // 1F ARCHETYPE 1: bijou_geode_cavern — CRACKED AMETHYST GEODE & 6 CRYSTAL ISLANDS!
+      // -----------------------------------------------------------------------
+      if (arch === 'bijou_geode_cavern') {
+        const phase = rng() * Math.PI * 2;
+        // Organic Geode Mineral Crust enclosing a Glowing Starwater Crystal Lagoon!
+        fillOrganic(cx, cy, 35, 30, FLOOR, 0.11, 6, phase);
+        fillOrganic(cx, cy, 31, 26, STARWATER, 0.11, 6, phase);
 
-        // Faceted Diamond-Octagon Crystal Promenade + Shimmering Starwater Geode Moat + Double-Faceted Jewel Core!
-        fillOctagon(cx, cy, 16, 13, FLOOR);
-        fillOctagon(cx, cy, 14, 11, STARWATER);
-        fillOctagon(cx, cy, 12, 9, WALL);
-        fillOctagon(cx, cy, 11, 8, PLAZA);
-        fillDiamond(cx, cy, 7, 5, DIAMOND);
-
-        // 4 Faceted Crystal Observation Spurs inside the outer gem ring
-        for (const [bx, by] of [[cx - 7, cy - 4], [cx + 7, cy - 4], [cx - 7, cy + 4], [cx + 7, cy + 4]]) {
-          set(bx, by, WALL);
+        // 6 Jagged-Curved Crystal-Shard Islands jutting inward around the Geode Rim!
+        const shards = [];
+        for (let i = 0; i < 6; i++) {
+          const ang = -Math.PI / 2 + (i * Math.PI) / 3 + (rng() - 0.5) * 0.08;
+          const sx = Math.round(cx + Math.cos(ang) * 23.5);
+          const sy = Math.round(cy + Math.sin(ang) * 20.0);
+          fillOrganic(sx, sy, 8.2, 6.8, PLAZA, 0.16, 4, phase + i);
+          fillEllipse(sx, sy, 4.8, 4.0, DIAMOND);
+          shards.push({ cx: sx, cy: sy, ang, i });
+          goals.push({ x: sx, y: sy });
         }
-        for (const gx of [cx - 4, cx - 3, cx + 3, cx + 4]) {
-          if (get(gx, cy - 9) === WALL) set(gx, cy - 9, GLASS);
-          if (get(gx, cy + 9) === WALL) set(gx, cy + 9, GLASS);
-        }
-        for (const gy of [cy - 3, cy + 3]) {
-          if (get(cx - 12, gy) === WALL) set(cx - 12, gy, GLASS);
-          if (get(cx + 12, gy) === WALL) set(cx + 12, gy, GLASS);
+        // Outer Geode Rim Walkways & Radial Crystal Bridges into Center!
+        for (let i = 0; i < 6; i++) {
+          const a = shards[i], b = shards[(i + 1) % 6];
+          const midAng = (a.ang + (i === 5 ? a.ang + Math.PI / 3 : b.ang)) / 2;
+          const mx = cx + Math.cos(midAng) * 28.5;
+          const my = cy + Math.sin(midAng) * 24.0;
+          carveRibbon([[a.cx, a.cy], [mx, my], [b.cx, b.cy]], 1.6, null, true);
+          carveRibbon([[a.cx, a.cy], [cx, cy]], 1.5, WALK, true);
         }
 
-        // 4 Cardinal Crystal Bridges + Clean Arched Crystal Gates
-        carveTunnel(cx, cy - 16, cx, cy + 16, 1, WALK);
-        carveTunnel(cx - 18, cy, cx + 18, cy, 1, WALK);
-        for (const dy of [cy - 11, cy - 10, cy + 10, cy + 11]) {
-          set(cx - 1, dy, BRIDGE); set(cx, dy, BRIDGE); set(cx + 1, dy, BRIDGE);
-        }
-        for (const dx of [cx - 14, cx - 13, cx + 13, cx + 14]) {
-          set(dx, cy - 1, BRIDGE); set(dx, cy, BRIDGE); set(dx, cy + 1, BRIDGE);
-        }
+        // Bijou's Central Circular Crystal Geode Heart Rotunda!
+        fillEllipse(cx, cy, 11.4, 9.6, WALL);
+        fillEllipse(cx, cy, 10.0, 8.2, DIAMOND);
+        fillRect(cx - 1, cy - 8, cx + 1, cy + 8, WALK);
+        fillRect(cx - 9, cy - 1, cx + 9, cy + 1, WALK);
         placeHorizGate(cx, cy - 9, true, WALK);
         placeHorizGate(cx, cy + 9, true, WALK);
-        placeVertGate(cx - 12, cy, true, WALK);
-        placeVertGate(cx + 12, cy, true, WALK);
+        placeVertGate(cx - 10, cy, true, WALK);
+        placeVertGate(cx + 10, cy, true, WALK);
+        decorateCurvedOpenings(cx - 12, cy - 10, cx + 12, cy + 10, GLASS, 2);
 
-        // Central Bijou Amethyst Throne (tight, jewel-box 2x composition!)
-        addProp('advent_floor_mosaic', cx, cy + 2, { flat: true });
+        addProp('advent_floor_mosaic', cx, cy + 3, { flat: true });
         addProp('bijou_statue', cx, cy - 2);
         addProp('pebble_crystal_shrine', cx - 5, cy + 1);
         addProp('pebble_crystal_shrine', cx + 5, cy + 1);
@@ -432,228 +311,337 @@ window.HoloEnAdvent = (() => {
         addProp('bijou_crystal_blade', cx + 5, cy - 3);
         addProp('bijou_gem_brazier', cx - 3, cy + 4);
         addProp('bijou_gem_brazier', cx + 3, cy + 4);
-        addProp('advent_chain_trap', cx, cy + 5, { flat: true });
 
-        // Pick South-West entry lobe and North-East transit lobe
-        let rStart = validOuter[0] || { cx: 14, cy: h - 12 };
-        let rNext = validOuter[validOuter.length - 1] || { cx: w - 15, cy: 12 };
-        let bestS = 1e9, bestN = 1e9;
-        for (const r of validOuter) {
-          const ds = Math.hypot(r.cx - 18, r.cy - (h - 14));
-          const dn = Math.hypot(r.cx - (w - 19), r.cy - 14);
-          if (ds < bestS) { bestS = ds; rStart = r; }
-          if (dn < bestN) { bestN = dn; rNext = r; }
-        }
-        fillRect(rStart.x0, rStart.y0, rStart.x1, rStart.y1, PLAZA);
-        fillRect(rNext.x0, rNext.y0, rNext.x1, rNext.y1, DIAMOND);
-        addProp('pan_exit_portal', rStart.cx, rStart.cy);
-        addProp('bijou_gem_brazier', rStart.cx - 2, rStart.cy);
-        addProp('pan_transit_portal', rNext.cx, rNext.cy);
-        addProp('bijou_crystal_blade', rNext.cx - 2, rNext.cy);
+        addProp('pan_exit_portal', shards[3].cx, shards[3].cy);
+        addProp('bijou_gem_brazier', shards[3].cx - 3, shards[3].cy);
+        addProp('pan_transit_portal', shards[0].cx, shards[0].cy);
+        addProp('bijou_crystal_blade', shards[0].cx - 3, shards[0].cy);
+        shards.forEach((sh) => {
+          if (sh.i === 0 || sh.i === 3) return;
+          addProp(sh.i % 2 === 1 ? 'pebble_crystal_shrine' : 'advent_treasury_coffer', sh.cx, sh.cy);
+          addProp('bijou_gem_brazier', sh.cx + 2, sh.cy + 1);
+        });
 
-        const skip = new Set([validOuter.indexOf(rStart), validOuter.indexOf(rNext)]);
-        decorateBspRooms(validOuter, (r, i) => {
-          goals.push({ x: r.cx, y: r.cy });
-          if (i % 4 === 0) addProp('bijou_crystal_blade', r.cx, r.cy);
-          else if (i % 4 === 1) addProp('bijou_gem_brazier', r.cx, r.cy);
-          else if (i % 4 === 2) addProp('advent_treasury_coffer', r.cx, r.cy);
-          else addProp('advent_chain_trap', r.cx, r.cy, { flat: true });
-        }, skip);
-
-        spawn = { x: rStart.cx, y: Math.min(rStart.y1, rStart.cy + 1) };
+        roomCount = 10;
+        spawn = { x: shards[3].cx, y: shards[3].cy + 2 };
         mainFocus = { x: cx, y: cy };
-        altFocus = { x: rNext.cx, y: rNext.cy };
-        goals.push({ x: cx, y: cy }, { x: rStart.cx, y: rStart.cy }, { x: rNext.cx, y: rNext.cy });
-      } else if (arch === 'geode_crescent_labyrinth') {
-        // Sculpted Sweeping Amethyst Crescent Geode hugging a shimmering Eastern Crystal Lagoon!
-        const crescentMask = (x, y) => {
-          const outerR = Math.hypot((x - 36) / 36, (y - cy) / 31);
-          const biteR = Math.hypot((x - 56) / 21, (y - cy) / 18);
-          return outerR <= 1.0 && biteR >= 0.92;
-        };
-        const arcRooms = carveBspRegion(3, 3, w - 4, h - 4, {
-          minLeafW: 7, minLeafH: 7, maxLeafW: 11, maxLeafH: 10,
-          leafFilter: crescentMask,
-          liquidTile: () => STARWATER,
-          liquidChance: 0.16,
-          glassChance: 0.56,
-          doorChance: 0.78,
-          diamondChance: 0.34,
-        });
-        roomCount += arcRooms.length + 2;
+        altFocus = { x: shards[0].cx, y: shards[0].cy };
+        goals.push({ x: cx, y: cy });
+      }
 
-        // Shimmering Eastern Crystal Geode Lagoon + Island Geode Sanctum jutting into the cove!
-        fillEllipse(56, cy, 19, 16, STARWATER);
-        fillOctagon(54, cy, 11, 8, WALL);
-        fillOctagon(54, cy, 10, 7, DIAMOND);
-        fillDiamond(54, cy, 6, 4, PLAZA);
-        for (const gx of [50, 51, 57, 58]) {
-          if (get(gx, cy - 8) === WALL) set(gx, cy - 8, GLASS);
-          if (get(gx, cy + 8) === WALL) set(gx, cy + 8, GLASS);
-        }
-        // 3 Grand Crystal Bridges linking the Crescent Arc straight into the Lagoon Sanctum!
-        carveTunnel(30, cy, 54, cy, 2, WALK);
-        carveTunnel(54, 14, 54, cy, 2, WALK);
-        carveTunnel(54, h - 15, 54, cy, 2, WALK);
-        placeVertGate(43, cy, true, WALK);
-        placeHorizGate(54, cy - 8, true, WALK);
-        placeHorizGate(54, cy + 8, true, WALK);
+      // -----------------------------------------------------------------------
+      // 1F ARCHETYPE 2: pebble_crescent_atoll — SWEEPING AMETHYST CRESCENT & PEBBLE ISLETS!
+      // -----------------------------------------------------------------------
+      else if (arch === 'pebble_crescent_atoll') {
+        // Vast Shimmering Eastern Crystal Lagoon framed by a Sweeping West Amethyst Crescent Atoll!
+        fillOrganic(cx + 4, cy, 33, 28, STARWATER, 0.08, 4, 0.3);
 
-        addProp('advent_floor_mosaic', 54, cy + 2, { flat: true });
-        addProp('bijou_statue', 54, cy - 2);
-        addProp('pebble_crystal_shrine', 49, cy + 1);
-        addProp('pebble_crystal_shrine', 59, cy + 1);
-        addProp('bijou_crystal_blade', 49, cy - 3);
-        addProp('bijou_crystal_blade', 59, cy - 3);
-        addProp('bijou_gem_brazier', 51, cy + 3);
-        addProp('bijou_gem_brazier', 57, cy + 3);
-
-        const rStart = arcRooms.reduce((a, b) => (b.cy > a.cy ? b : a), arcRooms[0] || { cx: 18, cy: h - 12 });
-        const rNext = arcRooms.reduce((a, b) => (b.cy < a.cy ? b : a), arcRooms[0] || { cx: 18, cy: 12 });
-        addProp('pan_exit_portal', rStart.cx, rStart.cy);
-        addProp('pan_transit_portal', rNext.cx, rNext.cy);
-        decorateBspRooms(arcRooms, (r, i) => {
-          goals.push({ x: r.cx, y: r.cy });
-          if (i % 3 === 0) addProp('bijou_crystal_blade', r.cx, r.cy);
-          else if (i % 3 === 1) addProp('bijou_gem_brazier', r.cx, r.cy);
-          else addProp('advent_chain_trap', r.cx, r.cy, { flat: true });
-        }, new Set([arcRooms.indexOf(rStart), arcRooms.indexOf(rNext)]));
-
-        spawn = { x: rStart.cx, y: rStart.cy };
-        mainFocus = { x: 54, y: cy };
-        altFocus = { x: rNext.cx, y: rNext.cy };
-        goals.push({ x: 54, y: cy }, { x: rStart.cx, y: rStart.cy }, { x: rNext.cx, y: rNext.cy });
-      } else {
-        // prism_fracture_divisions: Bold Faceted Rhombus split by a Diagonal Crystalline Starwater Rift!
-        const rhombusMask = (x, y) => {
-          const ax = Math.abs(x - cx) / 37, ay = Math.abs(y - cy) / 32;
-          return (ax + ay <= 1.24) && !(Math.abs(x - cx) < 4 && Math.abs(y - cy) > 28);
-        };
-        const rooms = carveBspRegion(3, 3, w - 4, h - 4, {
-          minLeafW: 7, minLeafH: 7, maxLeafW: 11, maxLeafH: 10,
-          leafFilter: rhombusMask,
-          liquidTile: () => STARWATER,
-          liquidChance: 0.14,
-          glassChance: 0.56,
-          doorChance: 0.78,
-          diamondChance: 0.36,
-        });
-        roomCount += rooms.length + 1;
-
-        // Diagonal Starwater Crystal Fault-Line cutting SW-to-NE across the rhombus
-        for (let t = -28; t <= 28; t++) {
-          const fx = Math.round(cx + t * 0.92);
-          const fy = Math.round(cy - t * 0.76);
-          for (let dy = -2; dy <= 2; dy++) {
-            for (let dx = -2; dx <= 2; dx++) {
-              if (inB(fx + dx, fy + dy) && rhombusMask(fx + dx, fy + dy)) {
-                set(fx + dx, fy + dy, STARWATER);
-              }
-            }
+        for (let y = 5; y <= h - 6; y++) {
+          for (let x = 5; x <= w - 6; x++) {
+            const outerIn = Math.hypot((x - 38) / 34, (y - cy) / 29) <= 1.0;
+            const innerCut = Math.hypot((x - 53) / 25, (y - cy) / 21) <= 1.0;
+            if (outerIn && !innerCut) set(x, y, FLOOR);
+            const outerP = Math.hypot((x - 38) / 31.5, (y - cy) / 26.5) <= 1.0;
+            const innerP = Math.hypot((x - 53) / 27, (y - cy) / 23) <= 1.0;
+            if (outerP && !innerP) set(x, y, PLAZA);
           }
         }
-        // Central Diamond Jewel Vault straddling the fault-line!
-        fillOctagon(cx, cy, 11, 8, WALL);
-        fillOctagon(cx, cy, 10, 7, DIAMOND);
-        for (const [bx, by] of [[24, 48], [56, 22]]) {
-          carveTunnel(bx - 5, by - 4, bx + 5, by + 4, 2, WALK);
+        // 4 Rounded Pebble Islets stepping gracefully across the Eastern Crystal Lagoon!
+        const islets = [[44, 17], [58, 26], [58, 44], [44, 53]];
+        islets.forEach(([ix, iy], i) => {
+          fillOrganic(ix, iy, 6.2, 5.2, DIAMOND, 0.12, 4, i);
+          goals.push({ x: ix, y: iy });
+          addProp(i % 2 === 0 ? 'pebble_crystal_shrine' : 'advent_treasury_coffer', ix, iy);
+          addProp('bijou_gem_brazier', ix - 2, iy);
+        });
+        // Curved Stepping Bridges connecting Crescent Tips -> Pebble Islets -> Bijou Lagoon Sanctum!
+        carveRibbon([[30, 12], [44, 17], [58, 26], [58, 44], [44, 53], [30, h - 13]], 1.6, WALK, true);
+        carveRibbon([[14, cy], [26, cy], [44, cy], [58, 26]], 1.6, WALK, true);
+        carveRibbon([[44, cy], [58, 44]], 1.5, WALK, true);
+        carveRibbon([[44, 17], [44, cy], [44, 53]], 1.5, WALK, true);
+
+        // Bijou's Circular Lagoon Gem Sanctum anchored at (44, cy)!
+        const bcx = 44;
+        fillEllipse(bcx, cy, 10.6, 9.0, WALL);
+        fillEllipse(bcx, cy, 9.2, 7.6, DIAMOND);
+        fillRect(bcx - 1, cy - 8, bcx + 1, cy + 8, WALK);
+        fillRect(bcx - 9, cy - 1, bcx + 9, cy + 1, WALK);
+        placeHorizGate(bcx, cy - 8, true, WALK);
+        placeHorizGate(bcx, cy + 8, true, WALK);
+        placeVertGate(bcx - 10, cy, true, WALK);
+        placeVertGate(bcx + 10, cy, true, WALK);
+        decorateCurvedOpenings(bcx - 11, cy - 9, bcx + 11, cy + 9, GLASS, 2);
+
+        addProp('advent_floor_mosaic', bcx, cy + 3, { flat: true });
+        addProp('bijou_statue', bcx, cy - 2);
+        addProp('pebble_crystal_shrine', bcx - 5, cy + 1);
+        addProp('pebble_crystal_shrine', bcx + 5, cy + 1);
+        addProp('bijou_crystal_blade', bcx - 4, cy - 3);
+        addProp('bijou_crystal_blade', bcx + 4, cy - 3);
+        addProp('bijou_gem_brazier', bcx - 3, cy + 4);
+        addProp('bijou_gem_brazier', bcx + 3, cy + 4);
+
+        addProp('pan_exit_portal', 14, cy + 12);
+        addProp('bijou_gem_brazier', 14, cy + 9);
+        addProp('pan_transit_portal', 14, cy - 12);
+        addProp('bijou_crystal_blade', 14, cy - 9);
+        addProp('pebble_crystal_shrine', 14, cy);
+
+        roomCount = 10;
+        spawn = { x: 15, y: cy + 13 };
+        mainFocus = { x: bcx, y: cy };
+        altFocus = { x: 14, y: cy - 12 };
+        goals.push({ x: bcx, y: cy }, { x: 14, y: cy + 12 }, { x: 14, y: cy - 12 }, { x: 14, y: cy });
+      }
+
+      // -----------------------------------------------------------------------
+      // 1F ARCHETYPE 3: prism_crystal_bloom — 5 RADIAL QUARTZ CRYSTAL CLUSTER LOBES!
+      // -----------------------------------------------------------------------
+      else {
+        fillOrganic(cx, cy, 34, 28, STARWATER, 0.12, 5, 0.2);
+
+        // 5 Elongated Pointed-Oval Crystal Cluster Lobes bursting outward like a real Quartz Cluster!
+        const lobeTips = [];
+        for (let i = 0; i < 5; i++) {
+          const ang = -Math.PI / 2 + (i * Math.PI * 2) / 5;
+          const tx = Math.round(cx + Math.cos(ang) * 26);
+          const ty = Math.round(cy + Math.sin(ang) * 22);
+          const mx = cx + Math.cos(ang) * 15, my = cy + Math.sin(ang) * 13;
+          carveRibbon([[cx, cy], [mx, my], [tx, ty]], 5.4, FLOOR, false);
+          carveRibbon([[cx, cy], [mx, my], [tx, ty]], 3.8, PLAZA, false);
+          fillEllipse(tx, ty, 6.2, 5.4, DIAMOND);
+          carveRibbon([[cx, cy], [tx, ty]], 1.3, WALK, true);
+          lobeTips.push({ cx: tx, cy: ty, ang, i });
+          goals.push({ x: tx, y: ty });
         }
-        carveTunnel(cx - 17, cy, cx + 17, cy, 2, WALK);
-        carveTunnel(cx, cy - 14, cx, cy + 14, 2, WALK);
+        // Curved Starwater Bridges linking adjacent Crystal Cluster Tips
+        for (let i = 0; i < 5; i++) {
+          const a = lobeTips[i], b = lobeTips[(i + 1) % 5];
+          carveRibbon([[a.cx, a.cy], [b.cx, b.cy]], 1.4, null, true);
+        }
+
+        // Central Circular Quartz Core
+        fillEllipse(cx, cy, 11.0, 9.4, WALL);
+        fillEllipse(cx, cy, 9.6, 8.0, DIAMOND);
+        fillRect(cx - 1, cy - 8, cx + 1, cy + 8, WALK);
+        fillRect(cx - 9, cy - 1, cx + 9, cy + 1, WALK);
         placeHorizGate(cx, cy - 8, true, WALK);
         placeHorizGate(cx, cy + 8, true, WALK);
-        placeVertGate(cx - 11, cy, true, WALK);
-        placeVertGate(cx + 11, cy, true, WALK);
+        placeVertGate(cx - 10, cy, true, WALK);
+        placeVertGate(cx + 10, cy, true, WALK);
+        decorateCurvedOpenings(cx - 11, cy - 9, cx + 11, cy + 9, GLASS, 2);
 
-        addProp('advent_floor_mosaic', cx, cy + 2, { flat: true });
+        addProp('advent_floor_mosaic', cx, cy + 3, { flat: true });
         addProp('bijou_statue', cx, cy - 2);
-        addProp('pebble_crystal_shrine', cx - 5, cy);
-        addProp('pebble_crystal_shrine', cx + 5, cy);
-        addProp('bijou_crystal_blade', cx - 4, cy - 3);
-        addProp('bijou_crystal_blade', cx + 4, cy - 3);
-        addProp('bijou_gem_brazier', cx - 3, cy + 3);
-        addProp('bijou_gem_brazier', cx + 3, cy + 3);
+        addProp('pebble_crystal_shrine', cx - 5, cy + 1);
+        addProp('pebble_crystal_shrine', cx + 5, cy + 1);
+        addProp('bijou_crystal_blade', cx - 5, cy - 3);
+        addProp('bijou_crystal_blade', cx + 5, cy - 3);
+        addProp('bijou_gem_brazier', cx - 3, cy + 4);
+        addProp('bijou_gem_brazier', cx + 3, cy + 4);
 
-        const valid = rooms.filter(r => Math.abs(r.cx - cx) > 12 || Math.abs(r.cy - cy) > 9);
-        const rStart = valid[0] || { cx: 14, cy: cy };
-        const rNext = valid[valid.length - 1] || { cx: w - 15, cy: cy };
-        addProp('pan_exit_portal', rStart.cx, rStart.cy);
-        addProp('pan_transit_portal', rNext.cx, rNext.cy);
-        decorateBspRooms(valid, (r, i) => {
-          goals.push({ x: r.cx, y: r.cy });
-          if (i % 3 === 0) addProp('bijou_crystal_blade', r.cx, r.cy);
-          else if (i % 3 === 1) addProp('bijou_gem_brazier', r.cx, r.cy);
-          else addProp('advent_treasury_coffer', r.cx, r.cy);
-        }, new Set([0, valid.length - 1]));
+        addProp('pan_exit_portal', lobeTips[2].cx, lobeTips[2].cy);
+        addProp('pan_transit_portal', lobeTips[0].cx, lobeTips[0].cy);
+        lobeTips.forEach((lt) => {
+          if (lt.i === 0 || lt.i === 2) return;
+          addProp(lt.i % 2 === 1 ? 'pebble_crystal_shrine' : 'advent_treasury_coffer', lt.cx, lt.cy);
+          addProp('bijou_gem_brazier', lt.cx - 2, lt.cy);
+        });
 
-        spawn = { x: rStart.cx, y: rStart.cy };
+        roomCount = 9;
+        spawn = { x: lobeTips[2].cx, y: lobeTips[2].cy + 2 };
         mainFocus = { x: cx, y: cy };
-        altFocus = { x: rNext.cx, y: rNext.cy };
-        goals.push({ x: cx, y: cy }, { x: rStart.cx, y: rStart.cy }, { x: rNext.cx, y: rNext.cy });
+        altFocus = { x: lobeTips[0].cx, y: lobeTips[0].cy };
+        goals.push({ x: cx, y: cy });
       }
     }
 
     // =========================================================================
-    // FLOOR 2: NERISSA RAVENCROFT'S OBSIDIAN PIPE-ORGAN CATHEDRAL (80x70 · wall_raven)
+    // FLOOR 2: NERISSA RAVENCROFT — SWEPT RAVEN WINGS, SOUNDWAVE RIPPLES & TUNING FORK
     // =========================================================================
     else if (fl === 2) {
+      // -----------------------------------------------------------------------
+      // 2F ARCHETYPE 1: nerissa_raven_wings — DRAMATIC SWEPT RAVEN WINGS OVER COBALT MOAT!
+      // -----------------------------------------------------------------------
       if (arch === 'nerissa_raven_wings') {
-        // Dramatic Swept Raven-Wing Gothic Cathedral Silhouette!
-        // Tall gothic central spine + sweeping arched raven wings flaring wide across upper/mid map + tapering tail!
-        const ravenWingMask = (x, y) => {
-          const dx = Math.abs(x - cx);
-          const ny = (y - cy) / 31;
-          const spine = dx <= 15 && Math.abs(ny) <= 0.96;
-          // Sweeping wing curve arching highest at dx ~ 24, sweeping gently downward at tips
-          const wingCenterY = cy - 9 + Math.pow(dx / 36, 1.5) * 14;
-          const wingHalfH = Math.max(0, 17 - dx * 0.25);
-          const inWing = dx <= 37 && Math.abs(y - wingCenterY) <= wingHalfH;
-          // Southern gothic tail fan
-          const tailFan = y >= cy + 10 && dx <= Math.max(6, 22 - (y - (cy + 10)) * 0.72) && y <= h - 4;
-          return spine || inWing || tailFan;
-        };
-        const wingRooms = carveBspRegion(3, 3, w - 4, h - 4, {
-          minLeafW: 7, minLeafH: 7, maxLeafW: 11, maxLeafH: 10,
-          leafFilter: ravenWingMask,
-          liquidTile: () => MOAT,
-          liquidChance: 0.18,
-          glassChance: 0.52,
-          doorChance: 0.80,
-          pillarChance: 0.34,
-          diamondChance: 0.28,
+        fillOrganic(cx, cy, 35, 28, MOAT, 0.10, 4, 0.2);
+
+        // Swept Gothic Raven Wing Pinions fanning dramatically outward & upward!
+        const wFeathers = [
+          [[cx, cy - 4], [28, 22], [16, 13], [8, 10]],
+          [[cx, cy],     [26, 30], [14, 27], [7, 26]],
+          [[cx, cy + 4], [28, 41], [18, 46], [11, 51]],
+        ];
+        const eFeathers = [
+          [[cx, cy - 4], [52, 22], [64, 13], [72, 10]],
+          [[cx, cy],     [54, 30], [66, 27], [73, 26]],
+          [[cx, cy + 4], [52, 41], [62, 46], [69, 51]],
+        ];
+        for (const f of [...wFeathers, ...eFeathers]) {
+          carveRibbon(f, 3.8, FLOOR, false);
+          carveRibbon(f, 2.7, PLAZA, false);
+          carveRibbon(f, 0.9, WALK, false);
+        }
+        // Feathered Tip Belfry Alcoves + Curved Wing-Arch Bridges
+        const tipPts = [[10, 12], [9, 27], [13, 50], [70, 12], [71, 27], [67, 50]];
+        tipPts.forEach(([tx, ty], i) => {
+          fillEllipse(tx, ty, 5.0, 4.4, DIAMOND);
+          goals.push({ x: tx, y: ty });
+          addProp(i % 2 === 0 ? 'jailbird_organ_shrine' : 'nerissa_tuning_pillar', tx, ty);
+          addProp('nerissa_sound_brazier', tx - 2, ty + 1);
         });
-        const validOuter = wingRooms.filter(r => Math.abs(r.cx - cx) > 15 || Math.abs(r.cy - (cy - 4)) > 12);
-        roomCount += validOuter.length + 5;
+        carveRibbon([[18, 16], [15, 28], [19, 45]], 1.4, null, true);
+        carveRibbon([[62, 16], [65, 28], [61, 45]], 1.4, null, true);
 
-        // Central Acoustic Belfry Sanctum perched at the heart of the Raven Wings (cx, cy - 4)
-        const scy = cy - 4;
-        fillOctagon(cx, scy, 15, 12, FLOOR);
-        fillOctagon(cx, scy, 13, 10, MOAT);
-        fillOctagon(cx, scy, 11, 8, WALL);
-        fillOctagon(cx, scy, 10, 7, PLAZA);
-        fillOctagon(cx, scy, 6, 4, DIAMOND);
+        // Northern Raven Crest Dome & Southern Tail Belfry!
+        const nCrest = carveRotunda(cx, 10, 8.2, 4.8, DIAMOND);
+        const sTail = carveRotunda(cx, h - 10, 8.2, 4.8, PLAZA);
+        carveRibbon([[cx, nCrest.cy], [cx, cy], [cx, sTail.cy]], 1.8, WALK, true);
 
-        for (const [bx, by] of [[cx - 7, scy - 4], [cx + 7, scy - 4], [cx - 7, scy + 4], [cx + 7, scy + 4]]) {
-          set(bx, by, WALL);
+        // Central Circular Pipe-Organ Belfry Rotunda!
+        fillEllipse(cx, cy, 11.4, 9.6, WALL);
+        fillEllipse(cx, cy, 10.0, 8.2, DIAMOND);
+        fillRect(cx - 1, cy - 8, cx + 1, cy + 8, WALK);
+        fillRect(cx - 9, cy - 1, cx + 9, cy + 1, WALK);
+        placeHorizGate(cx, cy - 9, true, WALK);
+        placeHorizGate(cx, cy + 9, true, WALK);
+        placeVertGate(cx - 10, cy, true, WALK);
+        placeVertGate(cx + 10, cy, true, WALK);
+        decorateCurvedOpenings(cx - 12, cy - 10, cx + 12, cy + 10, GLASS, 2);
+
+        addProp('advent_floor_mosaic', cx, cy + 3, { flat: true });
+        addProp('nerissa_statue', cx, cy - 2);
+        addProp('jailbird_organ_shrine', cx - 5, cy + 1);
+        addProp('jailbird_organ_shrine', cx + 5, cy + 1);
+        addProp('nerissa_tuning_pillar', cx - 5, cy - 3);
+        addProp('nerissa_tuning_pillar', cx + 5, cy - 3);
+        addProp('nerissa_sound_brazier', cx - 3, cy + 4);
+        addProp('nerissa_sound_brazier', cx + 3, cy + 4);
+
+        addProp('pan_exit_portal', sTail.cx, sTail.cy);
+        addProp('nerissa_sound_brazier', sTail.cx - 4, sTail.cy);
+        addProp('pan_transit_portal', nCrest.cx, nCrest.cy);
+        addProp('nerissa_tuning_pillar', nCrest.cx - 4, nCrest.cy);
+
+        roomCount = 11;
+        spawn = { x: sTail.cx, y: sTail.cy + 2 };
+        mainFocus = { x: cx, y: cy };
+        altFocus = { x: nCrest.cx, y: nCrest.cy };
+        goals.push({ x: cx, y: cy }, { x: sTail.cx, y: sTail.cy }, { x: nCrest.cx, y: nCrest.cy });
+      }
+
+      // -----------------------------------------------------------------------
+      // 2F ARCHETYPE 2: soundwave_ripples_hall — 3 CONCENTRIC ACOUSTIC SOUNDWAVE RINGS!
+      // -----------------------------------------------------------------------
+      else if (arch === 'soundwave_ripples_hall') {
+        // Giant Concentric Soundwave Ripple Gallery Rings alternating with Curved Cobalt Sound-Channels!
+        fillEllipse(cx, cy, 35, 30, PLAZA);
+        fillEllipse(cx, cy, 29, 24.5, MOAT);
+        fillEllipse(cx, cy, 24.5, 20.5, FLOOR);
+        fillEllipse(cx, cy, 23, 19, PLAZA);
+        fillEllipse(cx, cy, 17, 14, MOAT);
+
+        // 4 Cardinal Organ Balcony Rotundas anchored along the Outer Soundwave Ring!
+        const balcs = [
+          carveRotunda(cx, 8, 7.2, 4.4, DIAMOND),
+          carveRotunda(cx, h - 9, 7.2, 4.4, PLAZA),
+          carveRotunda(9, cy, 5.2, 6.8, DIAMOND),
+          carveRotunda(w - 10, cy, 5.2, 6.8, DIAMOND),
+        ];
+        // 4 Cardinal Acoustic Staff Bridges + 4 Diagonal Harmonic Bridges linking all 3 Soundwave Rings!
+        carveRibbon([[cx, 8], [cx, h - 9]], 1.8, WALK, true);
+        carveRibbon([[9, cy], [w - 10, cy]], 1.8, WALK, true);
+        for (const a of [Math.PI * 0.25, Math.PI * 0.75, Math.PI * 1.25, Math.PI * 1.75]) {
+          carveRibbon([[cx + Math.cos(a) * 14, cy + Math.sin(a) * 12], [cx + Math.cos(a) * 32, cy + Math.sin(a) * 27]], 1.4, null, true);
+          const bx = Math.round(cx + Math.cos(a) * 20), by = Math.round(cy + Math.sin(a) * 17);
+          addProp('nerissa_tuning_pillar', bx, by);
+          goals.push({ x: bx, y: by });
         }
-        for (const gx of [cx - 4, cx - 3, cx + 3, cx + 4]) {
-          if (get(gx, scy - 8) === WALL) set(gx, scy - 8, GLASS);
-          if (get(gx, scy + 8) === WALL) set(gx, scy + 8, GLASS);
+
+        // Central Circular Harmonic Resonator Dome!
+        fillEllipse(cx, cy, 11.4, 9.6, WALL);
+        fillEllipse(cx, cy, 10.0, 8.2, DIAMOND);
+        fillRect(cx - 1, cy - 8, cx + 1, cy + 8, WALK);
+        fillRect(cx - 9, cy - 1, cx + 9, cy + 1, WALK);
+        placeHorizGate(cx, cy - 9, true, WALK);
+        placeHorizGate(cx, cy + 9, true, WALK);
+        placeVertGate(cx - 10, cy, true, WALK);
+        placeVertGate(cx + 10, cy, true, WALK);
+        decorateCurvedOpenings(cx - 12, cy - 10, cx + 12, cy + 10, GLASS, 2);
+
+        addProp('advent_floor_mosaic', cx, cy + 3, { flat: true });
+        addProp('nerissa_statue', cx, cy - 2);
+        addProp('jailbird_organ_shrine', cx - 5, cy + 1);
+        addProp('jailbird_organ_shrine', cx + 5, cy + 1);
+        addProp('nerissa_tuning_pillar', cx - 5, cy - 3);
+        addProp('nerissa_tuning_pillar', cx + 5, cy - 3);
+        addProp('nerissa_sound_brazier', cx - 3, cy + 4);
+        addProp('nerissa_sound_brazier', cx + 3, cy + 4);
+
+        addProp('pan_transit_portal', balcs[0].cx, balcs[0].cy);
+        addProp('pan_exit_portal', balcs[1].cx, balcs[1].cy);
+        addProp('jailbird_organ_shrine', balcs[2].cx, balcs[2].cy);
+        addProp('advent_treasury_coffer', balcs[3].cx, balcs[3].cy);
+        for (const b of balcs) goals.push({ x: b.cx, y: b.cy });
+
+        roomCount = 10;
+        spawn = { x: balcs[1].cx, y: balcs[1].cy + 2 };
+        mainFocus = { x: cx, y: cy };
+        altFocus = { x: balcs[0].cx, y: balcs[0].cy };
+        goals.push({ x: cx, y: cy });
+      }
+
+      // -----------------------------------------------------------------------
+      // 2F ARCHETYPE 3: tuning_fork_crescent — CURVED U-TUNING FORK & COBALT FJORD!
+      // -----------------------------------------------------------------------
+      else {
+        // Giant Curved U-Shaped Tuning-Fork Peninsula enclosing a Central Cobalt Resonance Fjord!
+        fillEllipse(cx, 30, 15, 22, MOAT);
+        // Sweeping West Prong & East Prong curving gracefully into a Rounded Southern Base!
+        const westProng = [[14, 10], [12, 24], [14, 38], [24, 49], [cx, 52]];
+        const eastProng = [[66, 10], [68, 24], [66, 38], [56, 49], [cx, 52]];
+        carveRibbon(westProng, 7.2, FLOOR, false);
+        carveRibbon(eastProng, 7.2, FLOOR, false);
+        carveRibbon(westProng, 5.5, PLAZA, false);
+        carveRibbon(eastProng, 5.5, PLAZA, false);
+        carveRibbon(westProng, 1.4, WALK, false);
+        carveRibbon(eastProng, 1.4, WALK, false);
+
+        // 3 Sweeping Harmonic Bridges resonating across the Central Cobalt Fjord!
+        for (const by of [14, 26, 38]) {
+          carveRibbon([[14, by], [cx, by + (by === 26 ? -2 : 0)], [66, by]], 1.6, WALK, true);
         }
-        carveTunnel(cx, scy - 15, cx, scy + 15, 1, WALK);
-        carveTunnel(cx - 17, scy, cx + 17, scy, 1, WALK);
-        for (const dy of [scy - 10, scy - 9, scy + 9, scy + 10]) {
-          set(cx - 1, dy, BRIDGE); set(cx, dy, BRIDGE); set(cx + 1, dy, BRIDGE);
-        }
-        for (const dx of [cx - 13, cx - 12, cx + 12, cx + 13]) {
-          set(dx, scy - 1, BRIDGE); set(dx, scy, BRIDGE); set(dx, scy + 1, BRIDGE);
-        }
-        placeHorizGate(cx, scy - 8, true, WALK);
-        placeHorizGate(cx, scy + 8, true, WALK);
+        // Central Fjord Island Resonator in middle of the Tuning Fork!
+        fillEllipse(cx, 25, 7.4, 6.2, DIAMOND);
+        addProp('jailbird_organ_shrine', cx, 25);
+        addProp('nerissa_sound_brazier', cx - 3, 25);
+        addProp('nerissa_sound_brazier', cx + 3, 25);
+        goals.push({ x: cx, y: 25 });
+
+        // North Prong Tip Rotundas
+        const wTip = carveRotunda(15, 11, 6.4, 5.2, DIAMOND);
+        const eTip = carveRotunda(65, 11, 6.4, 5.2, DIAMOND);
+        addProp('pan_transit_portal', wTip.cx, wTip.cy);
+        addProp('advent_treasury_coffer', eTip.cx, eTip.cy);
+        goals.push({ x: wTip.cx, y: wTip.cy }, { x: eTip.cx, y: eTip.cy });
+
+        // Southern Resonance Stem Rotunda (Nerissa's Cathedral Sanctuary!)
+        const scy = 51;
+        fillEllipse(cx, scy, 12.2, 9.6, WALL);
+        fillEllipse(cx, scy, 10.8, 8.2, DIAMOND);
+        fillRect(cx - 1, scy - 8, cx + 1, scy + 10, WALK);
+        fillRect(cx - 10, scy - 1, cx + 10, scy + 1, WALK);
+        placeHorizGate(cx, scy - 9, true, WALK);
         placeVertGate(cx - 11, scy, true, WALK);
         placeVertGate(cx + 11, scy, true, WALK);
+        decorateCurvedOpenings(cx - 13, scy - 10, cx + 13, scy + 10, GLASS, 2);
 
-        addProp('advent_floor_mosaic', cx, scy + 2, { flat: true });
+        // Southern Stem Handle Arrival Pod
+        const sHandle = carveRotunda(cx, h - 6, 7.0, 3.8, PLAZA);
+        carveRibbon([[cx, scy + 6], [cx, sHandle.cy]], 1.6, WALK, true);
+        addProp('pan_exit_portal', sHandle.cx, sHandle.cy);
+
+        addProp('advent_floor_mosaic', cx, scy + 3, { flat: true });
         addProp('nerissa_statue', cx, scy - 2);
         addProp('jailbird_organ_shrine', cx - 5, scy + 1);
         addProp('jailbird_organ_shrine', cx + 5, scy + 1);
@@ -661,397 +649,284 @@ window.HoloEnAdvent = (() => {
         addProp('nerissa_tuning_pillar', cx + 5, scy - 3);
         addProp('nerissa_sound_brazier', cx - 3, scy + 4);
         addProp('nerissa_sound_brazier', cx + 3, scy + 4);
-        addProp('advent_chain_trap', cx, scy + 5, { flat: true });
 
-        // South Tail arrival hall & North-East Wingtip transit chapel
-        let rStart = validOuter.reduce((a, b) => (b.cy > a.cy ? b : a), validOuter[0] || { cx, cy: h - 10 });
-        let rNext = validOuter.reduce((a, b) => (b.cx > a.cx ? b : a), validOuter[0] || { cx: w - 10, cy: 20 });
-        fillRect(rStart.x0, rStart.y0, rStart.x1, rStart.y1, PLAZA);
-        fillRect(rNext.x0, rNext.y0, rNext.x1, rNext.y1, DIAMOND);
-        addProp('pan_exit_portal', rStart.cx, rStart.cy);
-        addProp('nerissa_sound_brazier', rStart.cx - 2, rStart.cy);
-        addProp('pan_transit_portal', rNext.cx, rNext.cy);
-        addProp('nerissa_tuning_pillar', rNext.cx - 2, rNext.cy);
-
-        decorateBspRooms(validOuter, (r, i) => {
-          goals.push({ x: r.cx, y: r.cy });
-          if (i % 4 === 0) addProp('nerissa_tuning_pillar', r.cx, r.cy);
-          else if (i % 4 === 1) addProp('nerissa_sound_brazier', r.cx, r.cy);
-          else if (i % 4 === 2) addProp('jailbird_organ_shrine', r.cx, r.cy);
-          else addProp('advent_chain_trap', r.cx, r.cy, { flat: true });
-        }, new Set([validOuter.indexOf(rStart), validOuter.indexOf(rNext)]));
-
-        spawn = { x: rStart.cx, y: Math.min(rStart.y1, rStart.cy + 1) };
+        roomCount = 9;
+        spawn = { x: sHandle.cx, y: sHandle.cy + 1 };
         mainFocus = { x: cx, y: scy };
-        altFocus = { x: rNext.cx, y: rNext.cy };
-        goals.push({ x: cx, y: scy }, { x: rStart.cx, y: rStart.cy }, { x: rNext.cx, y: rNext.cy });
-      } else if (arch === 'soundwave_cathedral_cross') {
-        // Double-Transept Gothic Pipe-Organ Cathedral (Lorraine Cross Silhouette!)
-        const lorraineMask = (x, y) => {
-          const dx = Math.abs(x - cx);
-          const inNave = dx <= 15 && y >= 4 && y <= h - 5;
-          const inNorthTransept = y >= 13 && y <= 29 && dx <= 36;
-          const inSouthTransept = y >= 41 && y <= 57 && dx <= 31;
-          return inNave || inNorthTransept || inSouthTransept;
-        };
-        const crossRooms = carveBspRegion(3, 3, w - 4, h - 4, {
-          minLeafW: 7, minLeafH: 7, maxLeafW: 11, maxLeafH: 10,
-          leafFilter: lorraineMask,
-          liquidTile: () => MOAT,
-          liquidChance: 0.18,
-          glassChance: 0.56,
-          doorChance: 0.80,
-          diamondChance: 0.30,
-        });
-        const validCross = crossRooms.filter(r => Math.abs(r.cx - cx) > 12 || Math.abs(r.cy - 21) > 9);
-        roomCount += validCross.length + 2;
-
-        // Upper Choir Crossing Sanctum at (cx, 21)
-        const ncy = 21;
-        fillOctagon(cx, ncy, 12, 9, MOAT);
-        fillOctagon(cx, ncy, 10, 7, WALL);
-        fillOctagon(cx, ncy, 9, 6, DIAMOND);
-        carveTunnel(cx, 7, cx, h - 8, 2, WALK);
-        carveTunnel(10, ncy, w - 11, ncy, 2, WALK);
-        carveTunnel(14, 49, w - 15, 49, 2, WALK);
-        placeHorizGate(cx, ncy - 7, true, WALK);
-        placeHorizGate(cx, ncy + 7, true, WALK);
-        placeVertGate(cx - 10, ncy, true, WALK);
-        placeVertGate(cx + 10, ncy, true, WALK);
-
-        addProp('advent_floor_mosaic', cx, ncy + 2, { flat: true });
-        addProp('nerissa_statue', cx, ncy - 2);
-        addProp('jailbird_organ_shrine', cx - 4, ncy + 1);
-        addProp('jailbird_organ_shrine', cx + 4, ncy + 1);
-        addProp('nerissa_tuning_pillar', cx - 4, ncy - 3);
-        addProp('nerissa_tuning_pillar', cx + 4, ncy - 3);
-        addProp('nerissa_sound_brazier', cx - 3, ncy + 3);
-        addProp('nerissa_sound_brazier', cx + 3, ncy + 3);
-
-        // Lower Crossing Portal Hub at (cx, 49)
-        fillOctagon(cx, 49, 8, 5, PLAZA);
-        addProp('pan_exit_portal', cx, 50);
-        addProp('nerissa_sound_brazier', cx - 4, 49);
-        addProp('nerissa_sound_brazier', cx + 4, 49);
-
-        const rNext = validCross.reduce((a, b) => (b.cx > a.cx ? b : a), validCross[0] || { cx: w - 12, cy: ncy });
-        addProp('pan_transit_portal', rNext.cx, rNext.cy);
-        decorateBspRooms(validCross, (r, i) => {
-          if (Math.abs(r.cx - cx) <= 8 && Math.abs(r.cy - 49) <= 5) return;
-          goals.push({ x: r.cx, y: r.cy });
-          if (i % 3 === 0) addProp('nerissa_tuning_pillar', r.cx, r.cy);
-          else if (i % 3 === 1) addProp('nerissa_sound_brazier', r.cx, r.cy);
-          else addProp('advent_treasury_coffer', r.cx, r.cy);
-        }, new Set([validCross.indexOf(rNext)]));
-
-        spawn = { x: cx, y: 52 };
-        mainFocus = { x: cx, y: ncy };
-        altFocus = { x: rNext.cx, y: rNext.cy };
-        goals.push({ x: cx, y: ncy }, { x: cx, y: 49 }, { x: rNext.cx, y: rNext.cy });
-      } else {
-        // tuning_fork_citadel: Iconic U-Shaped Twin-Prong Tuning Fork Silhouette around a Deep Cobalt Acoustic Canal!
-        const forkMask = (x, y) => {
-          const dx = Math.abs(x - cx);
-          const inProngs = dx >= 12 && dx <= 36 && y >= 5 && y <= 54;
-          const inBase = y >= 42 && y <= h - 5 && dx <= 35;
-          const inStem = dx <= 12 && y >= 52 && y <= h - 4;
-          return inProngs || inBase || inStem;
-        };
-        const forkRooms = carveBspRegion(3, 3, w - 4, h - 4, {
-          minLeafW: 7, minLeafH: 7, maxLeafW: 11, maxLeafH: 10,
-          leafFilter: forkMask,
-          liquidTile: () => MOAT,
-          liquidChance: 0.14,
-          glassChance: 0.56,
-          doorChance: 0.78,
-          diamondChance: 0.30,
-        });
-        roomCount += forkRooms.length + 2;
-
-        // Deep Cobalt Resonance Canal between the two prongs + Floating Sound-Bridge Sanctum!
-        fillRect(cx - 11, 8, cx + 11, 41, MOAT);
-        fillOctagon(cx, 25, 10, 7, WALL);
-        fillOctagon(cx, 25, 9, 6, DIAMOND);
-        carveTunnel(cx - 18, 25, cx + 18, 25, 2, WALK);
-        carveTunnel(cx - 16, 13, cx + 16, 13, 2, WALK);
-        carveTunnel(cx, 25, cx, 50, 2, WALK);
-        placeVertGate(cx - 10, 25, true, WALK);
-        placeVertGate(cx + 10, 25, true, WALK);
-        placeHorizGate(cx, 32, true, WALK);
-
-        addProp('advent_floor_mosaic', cx, 27, { flat: true });
-        addProp('nerissa_statue', cx, 23);
-        addProp('jailbird_organ_shrine', cx - 4, 25);
-        addProp('jailbird_organ_shrine', cx + 4, 25);
-        addProp('nerissa_tuning_pillar', cx - 4, 22);
-        addProp('nerissa_tuning_pillar', cx + 4, 22);
-        addProp('nerissa_sound_brazier', cx - 3, 28);
-        addProp('nerissa_sound_brazier', cx + 3, 28);
-
-        // Southern Fork Stem Arrival & Northern East Prongtip Transit
-        const rStart = forkRooms.reduce((a, b) => (Math.hypot(b.cx - cx, b.cy - (h - 9)) < Math.hypot(a.cx - cx, a.cy - (h - 9)) ? b : a), forkRooms[0] || { cx, cy: h - 9 });
-        const rNext = forkRooms.reduce((a, b) => (Math.hypot(b.cx - (w - 14), b.cy - 10) < Math.hypot(a.cx - (w - 14), a.cy - 10) ? b : a), forkRooms[0] || { cx: w - 14, cy: 10 });
-        addProp('pan_exit_portal', rStart.cx, rStart.cy);
-        addProp('pan_transit_portal', rNext.cx, rNext.cy);
-        decorateBspRooms(forkRooms, (r, i) => {
-          goals.push({ x: r.cx, y: r.cy });
-          if (i % 3 === 0) addProp('nerissa_tuning_pillar', r.cx, r.cy);
-          else if (i % 3 === 1) addProp('nerissa_sound_brazier', r.cx, r.cy);
-          else addProp('advent_chain_trap', r.cx, r.cy, { flat: true });
-        }, new Set([forkRooms.indexOf(rStart), forkRooms.indexOf(rNext)]));
-
-        spawn = { x: rStart.cx, y: rStart.cy };
-        mainFocus = { x: cx, y: 25 };
-        altFocus = { x: rNext.cx, y: rNext.cy };
-        goals.push({ x: cx, y: 25 }, { x: rStart.cx, y: rStart.cy }, { x: rNext.cx, y: rNext.cy });
+        altFocus = { x: wTip.cx, y: wTip.cy };
+        goals.push({ x: cx, y: scy }, { x: sHandle.cx, y: sHandle.cy });
       }
     }
 
     // =========================================================================
-    // FLOOR 3: EN ADVENT PAN:$ — "THE CELL" TRI-CELLBLOCK & 5-MEMBER ESCAPE SANCTUM!
-    //   West (x < 23) = Bijou Crystal Block | Center = FuwaMoco/Shiori Iron Cell | East (x > 56) = Nerissa Raven Block
+    // FLOOR 3: EN ADVENT PAN:$ "THE CELL" — 3 CURVED HIGH-SECURITY PRISON CITADELS
+    //   WITH ABUNDANT SEE-THROUGH FORGED IRON PRISON BARS (BARS) & ALL 5 SD STATUES!
     // =========================================================================
     else {
-      mainFocus = { x: cx, y: cy };
-      altFocus = { x: cx, y: h - 7 };
-
-      const f3Mask = arch === 'twin_kennel_bastion'
-        ? (x, y) => {
-          // Iconic H-Shaped Twin Kennel Fortress (massive West Sky-Prison & East Pink-Prison towers + mid Escape Bridge!)
-          const dx = Math.abs(x - cx), dy = Math.abs(y - cy);
-          const inTowers = dx >= 14 && dx <= 37 && dy <= 31;
-          const inBridge = dy <= 18 && dx <= 37;
-          const southGate = dx <= 10 && y >= cy;
-          return inTowers || inBridge || southGate;
-        }
-        : (arch === 'shattered_x_penitentiary'
-          ? (x, y) => {
-            // Bold Broken-Chain X-Wing Penitentiary (4 angled high-security wings radiating from Breakout Core!)
-            const dx = Math.abs(x - cx), dy = Math.abs(y - cy);
-            const onWing = Math.abs(dx - dy * 1.12) <= 14;
-            const inCore = Math.hypot(dx / 26, dy / 21) <= 1.04;
-            const southGate = dx <= 10 && y >= cy;
-            return onWing || inCore || southGate;
-          }
-          : (x, y) => {
-            // Monumental 8-Spur Star-Panopticon Prison (8 projecting watchtower cellblock spurs!)
-            const ang = Math.atan2((y - cy) / 31, (x - cx) / 37);
-            const rad = Math.hypot((x - cx) / 37, (y - cy) / 32);
-            const southGate = Math.abs(x - cx) <= 10 && y >= cy;
-            return rad <= 0.85 + 0.16 * Math.cos(ang * 8) || southGate;
-          });
-
-      // Dense 1-tile-walled Tri-Cellblock Outer Districts sculpted cleanly by f3Mask — ALL 3F variations use Prison Iron Bars (BARS)!
-      const wRooms = carveBspRegion(3, 3, 21, h - 4, {
-        minLeafW: 7, minLeafH: 7, maxLeafW: 11, maxLeafH: 10,
-        leafFilter: f3Mask,
-        liquidTile: () => STARWATER,
-        liquidChance: 0.18,
-        glassChance: 0.78,
-        windowTile: () => (rng() < 0.72 ? BARS : GLASS),
-        doorChance: 0.82,
-        pillarChance: 0.28,
-      });
-      const eRooms = carveBspRegion(59, 3, w - 4, h - 4, {
-        minLeafW: 7, minLeafH: 7, maxLeafW: 11, maxLeafH: 10,
-        leafFilter: f3Mask,
-        liquidTile: () => MOAT,
-        liquidChance: 0.18,
-        glassChance: 0.78,
-        windowTile: () => (rng() < 0.72 ? BARS : GLASS),
-        doorChance: 0.82,
-        pillarChance: 0.28,
-      });
-      const nRooms = arch === 'twin_kennel_bastion' ? [] : carveBspRegion(21, 3, 59, cy - 15, {
-        minLeafW: 7, minLeafH: 7, maxLeafW: 11, maxLeafH: 10,
-        leafFilter: f3Mask,
-        liquidTile: (rx) => rx < cx ? STARWATER : MOAT,
-        liquidChance: 0.14,
-        glassChance: 0.90,
-        windowTile: BARS,
-        doorChance: 0.82,
-      });
-      const sRooms = carveBspRegion(21, cy + 15, 59, h - 4, {
-        minLeafW: 7, minLeafH: 7, maxLeafW: 11, maxLeafH: 10,
-        leafFilter: f3Mask,
-        liquidTile: (rx) => rx < cx ? STARWATER : MOAT,
-        liquidChance: 0.14,
-        glassChance: 0.90,
-        windowTile: BARS,
-        doorChance: 0.82,
-      });
-      roomCount += wRooms.length + eRooms.length + nRooms.length + sRooms.length;
-
-      // Crisp 1-tile cellblock gates joining West/East/North/South blocks!
-      for (const gy of [10, 17, h - 18, h - 11]) {
-        if (isWalkable(get(19, gy)) && isWalkable(get(23, gy))) {
-          set(20, gy, FLOOR); set(22, gy, FLOOR);
-          placeVertGate(21, gy, false, FLOOR);
-        }
-        if (isWalkable(get(57, gy)) && isWalkable(get(61, gy))) {
-          set(58, gy, FLOOR); set(60, gy, FLOOR);
-          placeVertGate(59, gy, false, FLOOR);
-        }
-      }
-
-      // Decorate all 3 Cellblocks with authentic member props!
-      decorateBspRooms(wRooms, (r, i) => {
-        goals.push({ x: r.cx, y: r.cy });
-        if (i % 4 === 0) addProp('pebble_crystal_shrine', r.cx, r.cy);
-        else if (i % 4 === 1) addProp('bijou_crystal_blade', r.cx, r.cy);
-        else if (i % 4 === 2) addProp('bijou_gem_brazier', r.cx, r.cy);
-        else addProp('advent_chain_trap', r.cx, r.cy, { flat: true });
-      });
-      decorateBspRooms(eRooms, (r, i) => {
-        goals.push({ x: r.cx, y: r.cy });
-        if (i % 4 === 0) addProp('jailbird_organ_shrine', r.cx, r.cy);
-        else if (i % 4 === 1) addProp('nerissa_tuning_pillar', r.cx, r.cy);
-        else if (i % 4 === 2) addProp('nerissa_sound_brazier', r.cx, r.cy);
-        else addProp('advent_chain_trap', r.cx, r.cy, { flat: true });
-      });
-      decorateBspRooms([...nRooms, ...sRooms], (r, i) => {
-        if (Math.abs(r.cx - cx) <= 8 && r.cy >= h - 12) return;
-        goals.push({ x: r.cx, y: r.cy });
-        if (i % 4 === 0) addProp('fuwamoco_cell_shackle', r.cx, r.cy);
-        else if (i % 4 === 1) addProp('fuwamoco_twin_brazier', r.cx, r.cy);
-        else if (i % 4 === 2) addProp('advent_treasury_coffer', r.cx, r.cy);
-        else addProp('advent_chain_trap', r.cx, r.cy, { flat: true });
-      });
-
-      // OCTAGONAL Guard Promenade + Tight 2-Tile Split Abyssal Moat (West Starwater / East Cobalt Moat)
-      fillOctagon(cx, cy, 21, 16, FLOOR);
-      for (let y = cy - 15; y <= cy + 15; y++) {
-        for (let x = cx - 19; x <= cx + 19; x++) {
-          if (!inB(x, y)) continue;
-          const ax = Math.abs(x - cx) / 19, ay = Math.abs(y - cy) / 15;
-          if (ax <= 1.0 && ay <= 1.0 && (ax + ay) <= 1.46) {
-            set(x, y, x < cx ? STARWATER : MOAT);
-          }
-        }
-      }
-      for (const gy of [cy - 8, cy, cy + 8]) {
-        if (isWalkable(get(19, gy))) {
-          set(20, gy, FLOOR); set(22, gy, FLOOR);
-          if (gy === cy) set(21, gy, WALK);
-          else placeVertGate(21, gy, false, FLOOR);
-        }
-        if (isWalkable(get(61, gy))) {
-          set(58, gy, FLOOR); set(60, gy, FLOOR);
-          if (gy === cy) set(59, gy, WALK);
-          else placeVertGate(59, gy, false, FLOOR);
-        }
-      }
-
-      // Helper: Populate the Tight 5-Member Advent Breakout Sanctum (ALL 5 50px SD Statues + Rune Shrine, ZERO clipping!)
-      const populateFiveMemberSanctum = () => {
-        addProp('advent_floor_mosaic', cx, cy + 3, { flat: true });
-        addProp('advent_rune_shrine', cx, cy + 1);
-        // Royal Semicircle of ALL 5 EN Advent 50px SD Statues!
-        addProp('shiori_statue', cx, cy - 4);
-        addProp('fuwawa_statue', cx - 3, cy - 3);
-        addProp('mococo_statue', cx + 3, cy - 3);
-        addProp('bijou_statue', cx - 6, cy - 1);
-        addProp('nerissa_statue', cx + 6, cy - 1);
-        // Mascot Shrines & Twin Shackles/Braziers (framed cleanly inside 2x closeup!)
-        addProp('pebble_crystal_shrine', cx - 6, cy + 2);
-        addProp('jailbird_organ_shrine', cx + 6, cy + 2);
-        addProp('pero_ruffian_shrine', cx - 4, cy + 4);
-        addProp('fuwamoco_cell_shackle', cx + 4, cy + 4);
-        addProp('bijou_gem_brazier', cx - 5, cy - 4);
-        addProp('nerissa_sound_brazier', cx + 5, cy - 4);
-        addProp('fuwamoco_twin_brazier', cx - 3, cy + 2);
-        addProp('fuwamoco_twin_brazier', cx + 3, cy + 2);
+      // Shared helper to place the 5-Member Advent Escape Quartet + Shiori cleanly inside a circular sanctum!
+      const placeAdvent5Cast = (scx, scy) => {
+        addProp('advent_floor_mosaic', scx, scy + 3, { flat: true });
+        addProp('advent_rune_shrine', scx, scy + 1);
+        addProp('shiori_statue', scx, scy - 4);
+        addProp('fuwawa_statue', scx - 4, scy - 3);
+        addProp('mococo_statue', scx + 4, scy - 3);
+        addProp('bijou_statue', scx - 6, scy + 1);
+        addProp('nerissa_statue', scx + 6, scy + 1);
+        addProp('pero_ruffian_shrine', scx - 5, scy + 4);
+        addProp('fuwamoco_cell_shackle', scx + 5, scy + 4);
+        addProp('fuwamoco_twin_brazier', scx - 3, scy + 3);
+        addProp('fuwamoco_twin_brazier', scx + 3, scy + 3);
       };
 
-      // Multi-Layered High-Security Octagonal Breakout Core + 4 Contraband Lockup Cells!
-      fillOctagon(cx, cy, 17, 13, WALL);
-      fillOctagon(cx, cy, 16, 12, FLOOR);
-      fillOctagon(cx, cy, 11, 8, WALL);
-      fillOctagon(cx, cy, 10, 7, arch === 'twin_kennel_bastion' ? PLAZA : DIAMOND);
-      fillRect(cx - 1, cy - 6, cx + 1, cy + 6, WALK);
-      fillRect(cx - 9, cy - 1, cx + 9, cy + 1, WALK);
-
-      const lockups = [
-        { x0: cx - 14, y0: cy - 6, x1: cx - 12, y1: cy - 3, door: [cx - 13, cy - 2] },
-        { x0: cx + 12, y0: cy - 6, x1: cx + 14, y1: cy - 3, door: [cx + 13, cy - 2] },
-        { x0: cx - 14, y0: cy + 3, x1: cx - 12, y1: cy + 6, door: [cx - 13, cy + 2] },
-        { x0: cx + 12, y0: cy + 3, x1: cx + 14, y1: cy + 6, door: [cx + 13, cy + 2] },
-      ];
-      roomCount += 5;
-      for (const v of lockups) {
-        fillRect(v.x0 - 1, v.y0 - 1, v.x1 + 1, v.y1 + 1, WALL);
-        fillRect(v.x0, v.y0, v.x1, v.y1, PLAZA);
-        // Iron prison cell bars along the corridor-facing side of EVERY contraband lockup cell!
-        const barY = v.door[1];
-        for (let bx = v.x0; bx <= v.x1; bx++) {
-          if (bx !== v.door[0]) set(bx, barY, BARS);
+      // -----------------------------------------------------------------------
+      // 3F ARCHETYPE 1: advent_circular_panopticon — REAL CIRCULAR PANOPTICON W/ 8 IRON-BARRED CELLS!
+      // -----------------------------------------------------------------------
+      if (arch === 'advent_circular_panopticon') {
+        // Giant Circular Panopticon Prison Drum (Outer Cell Ring -> Circular Yard & Moat -> Central Watchtower!)
+        fillEllipse(cx, cy, 35, 30, WALL);
+        fillEllipse(cx, cy, 33, 28, PLAZA);
+        // Inner Iron-Barred Cell Partition Ring separating Outer 8 Curved Cells from the Circular Yard!
+        fillEllipse(cx, cy, 24.5, 20.5, WALL);
+        fillEllipse(cx, cy, 23.0, 19.0, FLOOR);
+        // Circular Containment Moat encircling the Central Panopticon Watchtower!
+        fillEllipse(cx, cy, 19.2, 15.8, MOAT);
+        for (let y = 14; y <= h - 15; y++) {
+          for (let x = 14; x < cx; x++) {
+            if (get(x, y) === MOAT) set(x, y, STARWATER);
+          }
         }
-        const barSideX = v.x0 < cx ? v.x1 + 1 : v.x0 - 1;
-        for (let by = v.y0 + 1; by <= v.y1 - 1; by++) {
-          if (get(barSideX, by) === WALL) set(barSideX, by, BARS);
+        // Clean stone divider where STARWATER meets MOAT
+        for (let y = 14; y <= h - 15; y++) {
+          if (get(cx - 1, y) === STARWATER && get(cx, y) === MOAT) set(cx, y, WALL);
         }
-        const vcx = Math.floor((v.x0 + v.x1) / 2), vcy = Math.floor((v.y0 + v.y1) / 2);
-        addProp('advent_treasury_coffer', vcx, vcy - 1);
-        addProp('fuwamoco_cell_shackle', vcx, vcy + 1);
-        placeHorizGate(v.door[0], v.door[1], false, FLOOR);
-        goals.push({ x: vcx, y: vcy });
+
+        // Partition the Outer Circular Cellblock Ring into 8 Radial Wedge Cells (using straight radial walls + BARS!)
+        const cellAngles = [];
+        for (let i = 0; i < 8; i++) {
+          const wallAng = (i * Math.PI) / 4 + Math.PI / 8;
+          const x1 = cx + Math.cos(wallAng) * 23.8, y1 = cy + Math.sin(wallAng) * 19.8;
+          const x2 = cx + Math.cos(wallAng) * 33.5, y2 = cy + Math.sin(wallAng) * 28.5;
+          carveRibbon([[x1, y1], [x2, y2]], 0.7, WALL, false);
+          const midAng = (i * Math.PI) / 4;
+          const mx = Math.round(cx + Math.cos(midAng) * 28.5);
+          const my = Math.round(cy + Math.sin(midAng) * 24.0);
+          cellAngles.push({ cx: mx, cy: my, ang: midAng, i });
+          goals.push({ x: mx, y: my });
+        }
+
+        // 4 Cardinal Bridges + 4 Diagonal Cellblock Entrances punching into the Panopticon Courtyard!
+        for (const ca of cellAngles) {
+          const isCard = ca.i % 2 === 0;
+          const targetX = cx + Math.cos(ca.ang) * (isCard ? 0 : 20);
+          const targetY = cy + Math.sin(ca.ang) * (isCard ? 0 : 17);
+          carveRibbon([[ca.cx, ca.cy], [targetX, targetY]], isCard ? 1.8 : 1.3, WALK, true);
+        }
+
+        // Convert ALL thin curved cell-front & inner-yard wall runs into SEE-THROUGH IRON PRISON BARS!
+        decorateCurvedOpenings(6, 6, w - 7, h - 7, BARS, 1);
+
+        // Central Circular Maximum-Security Panopticon Watchtower Sanctum (BARS perimeter + 4 Iron Gates!)
+        fillEllipse(cx, cy, 13.4, 11.2, WALL);
+        fillEllipse(cx, cy, 12.0, 9.8, DIAMOND);
+        fillRect(cx - 1, cy - 9, cx + 1, cy + 9, WALK);
+        fillRect(cx - 11, cy - 1, cx + 11, cy + 1, WALK);
+        placeHorizGate(cx, cy - 10, true, WALK, BARS);
+        placeHorizGate(cx, cy + 10, true, WALK, BARS);
+        placeVertGate(cx - 12, cy, true, WALK, BARS);
+        placeVertGate(cx + 12, cy, true, WALK, BARS);
+        decorateCurvedOpenings(cx - 14, cy - 12, cx + 14, cy + 12, BARS, 1);
+
+        // Straight inner iron-bar security bulkheads flanking the 5-Member Escape Sanctum!
+        placePrisonBarFence(cx - 9, cy - 5, cx - 6, cy - 5, true);
+        placePrisonBarFence(cx + 6, cy - 5, cx + 9, cy - 5, true);
+        placePrisonBarFence(cx - 9, cy + 5, cx - 6, cy + 5, true);
+        placePrisonBarFence(cx + 6, cy + 5, cx + 9, cy + 5, true);
+
+        placeAdvent5Cast(cx, cy);
+
+        // Populate the 8 Circular Panopticon Wedge Cells (South = Escape Portal!)
+        cellAngles.forEach((ca) => {
+          if (ca.i === 2) {
+            // South Cell (ang = PI/2) = Arrival & Escape Portal
+            addProp('pan_exit_portal', ca.cx, ca.cy);
+            addProp('fuwamoco_twin_brazier', ca.cx - 3, ca.cy);
+            addProp('fuwamoco_twin_brazier', ca.cx + 3, ca.cy);
+          } else if (ca.i === 6) {
+            // North Cell = Warden Armory
+            addProp('advent_treasury_coffer', ca.cx, ca.cy);
+            addProp('fuwamoco_cell_shackle', ca.cx - 3, ca.cy);
+            addProp('fuwamoco_cell_shackle', ca.cx + 3, ca.cy);
+          } else if (ca.cx < cx - 8) {
+            addProp(ca.i % 2 === 0 ? 'pebble_crystal_shrine' : 'bijou_crystal_blade', ca.cx, ca.cy);
+            addProp('bijou_gem_brazier', ca.cx, ca.cy + 2);
+          } else {
+            addProp(ca.i % 2 === 0 ? 'jailbird_organ_shrine' : 'nerissa_tuning_pillar', ca.cx, ca.cy);
+            addProp('nerissa_sound_brazier', ca.cx, ca.cy + 2);
+          }
+        });
+
+        const sCell = cellAngles[2];
+        roomCount = 13;
+        spawn = { x: sCell.cx, y: sCell.cy + 2 };
+        mainFocus = { x: cx, y: cy };
+        altFocus = { x: sCell.cx, y: sCell.cy };
+        goals.push({ x: cx, y: cy });
       }
 
-      // Heavy Iron Prison Bar Bays (감옥 창살) wrapping Inner 5-Member Escape Sanctum & Outer Watch Wall across ALL 3F variations!
-      for (const gx of [cx - 6, cx - 5, cx - 4, cx - 3, cx + 3, cx + 4, cx + 5, cx + 6]) {
-        if (get(gx, cy - 8) === WALL) set(gx, cy - 8, BARS);
-        if (get(gx, cy + 8) === WALL) set(gx, cy + 8, BARS);
-        if (get(gx, cy - 13) === WALL) set(gx, cy - 13, BARS);
-        if (get(gx, cy + 13) === WALL) set(gx, cy + 13, BARS);
-      }
-      for (const gy of [cy - 4, cy - 3, cy + 3, cy + 4]) {
-        if (get(cx - 11, gy) === WALL) set(cx - 11, gy, BARS);
-        if (get(cx + 11, gy) === WALL) set(cx + 11, gy, BARS);
-      }
-      for (const gy of [cy - 6, cy - 5, cy + 5, cy + 6]) {
-        if (get(cx - 17, gy) === WALL) set(cx - 17, gy, BARS);
-        if (get(cx + 17, gy) === WALL) set(cx + 17, gy, BARS);
+      // -----------------------------------------------------------------------
+      // 3F ARCHETYPE 2: twin_kennel_rings — TWIN INTERLOCKING CIRCULAR KENNEL RINGS (∞) W/ BARS!
+      // -----------------------------------------------------------------------
+      else if (arch === 'twin_kennel_rings') {
+        const wCx = 21, eCx = 59;
+        // Two Giant Interlocking Circular Containment Rings (West Bijou/Fuwawa Ring + East Nerissa/Mococo Ring!)
+        fillEllipse(wCx, cy, 18.5, 25.5, WALL);
+        fillEllipse(eCx, cy, 18.5, 25.5, WALL);
+        fillEllipse(wCx, cy, 16.8, 23.5, PLAZA);
+        fillEllipse(eCx, cy, 16.8, 23.5, PLAZA);
+
+        // Twin Circular Security Moats inside Both Kennel Rings (West Starwater, East Cobalt Moat — ZERO clash!)
+        fillEllipse(wCx - 1, cy, 9.8, 13.8, STARWATER);
+        fillEllipse(eCx + 1, cy, 9.8, 13.8, MOAT);
+
+        // Circular Iron-Barred Detention Islands inside both Kennel Rings!
+        for (const [icx, isWest] of [[wCx - 1, true], [eCx + 1, false]]) {
+          carveRibbon([[icx, cy - 15], [icx, cy + 15]], 1.5, WALK, true);
+          carveRibbon([[icx - 11, cy], [icx + 11, cy]], 1.5, WALK, true);
+          fillEllipse(icx, cy, 6.2, 5.4, WALL);
+          fillEllipse(icx, cy, 4.8, 4.2, DIAMOND);
+          placeHorizGate(icx, cy - 5, true, WALK, BARS);
+          placeHorizGate(icx, cy + 5, true, WALK, BARS);
+          placeVertGate(icx - 6, cy, true, WALK, BARS);
+          placeVertGate(icx + 6, cy, true, WALK, BARS);
+          decorateCurvedOpenings(icx - 7, cy - 6, icx + 7, cy + 6, BARS, 1);
+          addProp(isWest ? 'pebble_crystal_shrine' : 'jailbird_organ_shrine', icx, cy - 1);
+          addProp('advent_treasury_coffer', icx, cy + 2);
+          goals.push({ x: icx, y: cy });
+        }
+
+        // North & South Iron-Barred Guardhouse Rotundas linking Both Kennel Rings!
+        const nGuard = carveRotunda(cx, 10, 8.8, 5.0, DIAMOND);
+        const sGuard = carveRotunda(cx, h - 10, 8.8, 5.0, PLAZA);
+        carveRibbon([[nGuard.cx - 6, nGuard.cy], [wCx, 14]], 1.8, WALK, true);
+        carveRibbon([[nGuard.cx + 6, nGuard.cy], [eCx, 14]], 1.8, WALK, true);
+        carveRibbon([[sGuard.cx - 6, sGuard.cy], [wCx, h - 15]], 1.8, WALK, true);
+        carveRibbon([[sGuard.cx + 6, sGuard.cy], [eCx, h - 15]], 1.8, WALK, true);
+        carveRibbon([[cx, nGuard.cy], [cx, sGuard.cy]], 1.8, WALK, true);
+
+        // Central Oval 5-Member Escape Hub fusing Both Kennel Rings — Ringed with Forged Iron BARS!
+        fillEllipse(cx, cy, 13.2, 11.4, WALL);
+        fillEllipse(cx, cy, 11.8, 10.0, DIAMOND);
+        fillRect(cx - 1, cy - 9, cx + 1, cy + 9, WALK);
+        fillRect(cx - 11, cy - 1, cx + 11, cy + 1, WALK);
+        placeHorizGate(cx, cy - 11, true, WALK, BARS);
+        placeHorizGate(cx, cy + 11, true, WALK, BARS);
+        placeVertGate(cx - 12, cy, true, WALK, BARS);
+        placeVertGate(cx + 12, cy, true, WALK, BARS);
+        decorateCurvedOpenings(cx - 14, cy - 12, cx + 14, cy + 12, BARS, 1);
+
+        // Horizontal & vertical forged iron cage-bar galleries inside the Kennel Rings!
+        placePrisonBarFence(cx - 8, cy - 6, cx - 4, cy - 6, true);
+        placePrisonBarFence(cx + 4, cy - 6, cx + 8, cy - 6, true);
+        placePrisonBarFence(cx - 8, cy + 6, cx - 4, cy + 6, true);
+        placePrisonBarFence(cx + 4, cy + 6, cx + 8, cy + 6, true);
+        placePrisonBarFence(wCx - 14, cy - 6, wCx - 14, cy + 6, false);
+        placePrisonBarFence(eCx + 14, cy - 6, eCx + 14, cy + 6, false);
+
+        placeAdvent5Cast(cx, cy);
+        addProp('pan_exit_portal', sGuard.cx, sGuard.cy);
+        addProp('fuwamoco_twin_brazier', sGuard.cx - 4, sGuard.cy);
+        addProp('fuwamoco_twin_brazier', sGuard.cx + 4, sGuard.cy);
+        addProp('fuwamoco_cell_shackle', nGuard.cx, nGuard.cy);
+        addProp('advent_treasury_coffer', nGuard.cx - 4, nGuard.cy);
+        addProp('advent_treasury_coffer', nGuard.cx + 4, nGuard.cy);
+
+        roomCount = 11;
+        spawn = { x: sGuard.cx, y: sGuard.cy + 2 };
+        mainFocus = { x: cx, y: cy };
+        altFocus = { x: sGuard.cx, y: sGuard.cy };
+        goals.push({ x: cx, y: cy }, { x: nGuard.cx, y: nGuard.cy }, { x: sGuard.cx, y: sGuard.cy });
       }
 
-      // 4 Cardinal Prison Drawbridges + Double Reinforced Cell Gates flanked by Iron Prison Bars!
-      carveTunnel(cx, cy - 16, cx, cy + 16, 1, WALK);
-      carveTunnel(cx - 21, cy, cx + 21, cy, 1, WALK);
-      for (const dy of [cy - 15, cy - 14, cy + 14, cy + 15]) {
-        set(cx - 1, dy, BRIDGE); set(cx, dy, BRIDGE); set(cx + 1, dy, BRIDGE);
-      }
-      for (const dx of [cx - 19, cx - 18, cx + 18, cx + 19]) {
-        set(dx, cy - 1, BRIDGE); set(dx, cy, BRIDGE); set(dx, cy + 1, BRIDGE);
-      }
-      for (const dy of [cy - 13, cy - 8, cy + 8, cy + 13]) placeHorizGate(cx, dy, true, WALK, BARS);
-      for (const dx of [cx - 17, cx - 11, cx + 11, cx + 17]) placeVertGate(dx, cy, true, WALK, BARS);
+      // -----------------------------------------------------------------------
+      // 3F ARCHETYPE 3: shattered_chain_vortex — 3 INTERLOCKING SHATTERED CHAIN-LINK OVALS W/ BARS!
+      // -----------------------------------------------------------------------
+      else {
+        // 3 Giant Diagonal/Stepped Interlocking Chain-Link Oval Enclosures floating over Starwater/Moat!
+        fillEllipse(18, 22, 14, 15, STARWATER);
+        fillEllipse(62, 48, 14, 15, MOAT);
+        fillEllipse(18, 49, 13, 12, STARWATER);
+        fillEllipse(62, 21, 13, 12, MOAT);
 
-      populateFiveMemberSanctum();
-      goals.push({ x: cx, y: cy });
+        // Link 1 (West-North Bijou Crystal Chain-Link), Link 2 (Center Maximum-Security Cell Link), Link 3 (East-South Nerissa Chain-Link)
+        const links = [
+          { lx: 18, ly: 25, rx: 12.2, ry: 15.0, isWest: true },
+          { lx: 62, ly: 45, rx: 12.2, ry: 15.0, isWest: false },
+          { lx: 18, ly: 50, rx: 10.2, ry: 9.8, isWest: true },
+          { lx: 62, ly: 20, rx: 10.2, ry: 9.8, isWest: false },
+        ];
+        for (const lk of links) {
+          fillEllipse(lk.lx, lk.ly, lk.rx + 1.4, lk.ry + 1.4, WALL);
+          fillEllipse(lk.lx, lk.ly, lk.rx, lk.ry, PLAZA);
+          fillEllipse(lk.lx, lk.ly, lk.rx - 4.2, lk.ry - 4.2, DIAMOND);
+          goals.push({ x: lk.lx, y: lk.ly });
+        }
 
-      // Clean Barrier Seam where West STARWATER meets East MOAT at x = cx!
-      for (let y = 3; y < h - 3; y++) {
-        if (get(cx - 1, y) === STARWATER && get(cx, y) === MOAT) set(cx, y, WALL);
+        // Sweeping Broken Chain-Bridge Corridors linking all 4 Chain-Link Ovals into the Central Cell!
+        carveRibbon([[18, 25], [cx, cy], [62, 45]], 2.2, WALK, true);
+        carveRibbon([[18, 50], [cx, cy], [62, 20]], 2.2, WALK, true);
+        carveRibbon([[18, 25], [18, 50]], 1.8, WALK, true);
+        carveRibbon([[62, 20], [62, 45]], 1.8, WALK, true);
+
+        // Convert Link Perimeter Walls into SEE-THROUGH IRON BARS!
+        decorateCurvedOpenings(5, 8, w - 6, h - 9, BARS, 2);
+
+        // Central Maximum-Security Oval Cell Link (5-Member Breakout Sanctum ringed with Iron BARS!)
+        fillEllipse(cx, cy, 13.6, 11.4, WALL);
+        fillEllipse(cx, cy, 12.2, 10.0, DIAMOND);
+        fillRect(cx - 1, cy - 9, cx + 1, cy + 9, WALK);
+        fillRect(cx - 11, cy - 1, cx + 11, cy + 1, WALK);
+        placeHorizGate(cx, cy - 10, true, WALK, BARS);
+        placeHorizGate(cx, cy + 10, true, WALK, BARS);
+        placeVertGate(cx - 13, cy, true, WALK, BARS);
+        placeVertGate(cx + 13, cy, true, WALK, BARS);
+        decorateCurvedOpenings(cx - 15, cy - 12, cx + 15, cy + 12, BARS, 1);
+
+        // Double Iron-Bar Containment Bulkheads inside the Central Cell & Side Links
+        placePrisonBarFence(cx - 8, cy - 6, cx - 4, cy - 6, true);
+        placePrisonBarFence(cx + 4, cy - 6, cx + 8, cy - 6, true);
+        placePrisonBarFence(cx - 8, cy + 6, cx - 4, cy + 6, true);
+        placePrisonBarFence(cx + 4, cy + 6, cx + 8, cy + 6, true);
+        placePrisonBarFence(14, 25, 22, 25, true);
+        placePrisonBarFence(58, 45, 66, 45, true);
+
+        // South Breakout Escape Rotunda
+        const sEsc = carveRotunda(cx, h - 8, 8.2, 4.6, PLAZA);
+        carveRibbon([[cx, cy + 9], [cx, sEsc.cy]], 1.8, WALK, true);
+        addProp('pan_exit_portal', sEsc.cx, sEsc.cy);
+        addProp('fuwamoco_twin_brazier', sEsc.cx - 4, sEsc.cy);
+        addProp('fuwamoco_twin_brazier', sEsc.cx + 4, sEsc.cy);
+
+        placeAdvent5Cast(cx, cy);
+        addProp('pebble_crystal_shrine', 18, 22);
+        addProp('bijou_crystal_blade', 18, 28);
+        addProp('advent_treasury_coffer', 18, 50);
+        addProp('jailbird_organ_shrine', 62, 42);
+        addProp('nerissa_tuning_pillar', 62, 48);
+        addProp('advent_treasury_coffer', 62, 20);
+
+        roomCount = 11;
+        spawn = { x: sEsc.cx, y: sEsc.cy + 2 };
+        mainFocus = { x: cx, y: cy };
+        altFocus = { x: sEsc.cx, y: sEsc.cy };
+        goals.push({ x: cx, y: cy }, { x: sEsc.cx, y: sEsc.cy });
       }
-
-      // South Octagonal Arrival & Direct Pandemonium Escape Watchhouse (< exit_pandemonium)
-      fillOctagon(cx, h - 7, 7, 4, WALL);
-      fillOctagon(cx, h - 7, 6, 3, PLAZA);
-      carveTunnel(cx, cy + 14, cx, h - 8, 1, WALK);
-      placeHorizGate(cx, h - 11, true, WALK, BARS);
-      addProp('pan_exit_portal', cx, h - 7);
-      addProp('fuwamoco_twin_brazier', cx - 3, h - 7);
-      addProp('fuwamoco_twin_brazier', cx + 3, h - 7);
-      spawn = { x: cx, y: h - 6 };
-      goals.push({ x: cx, y: h - 7 });
-      roomCount += 1;
     }
 
     const ensureOpen = (pt) => { if (!isWalkable(get(pt.x, pt.y))) set(pt.x, pt.y, PLAZA); };
     ensureOpen(spawn);
     for (const g of goals) ensureOpen(g);
 
-    // Strictly eliminate ALL 8-way roguelike diagonal wall leaks ([B, !B / !B, B]) so every wall/glass/bars
-    // seam is strictly 4-connected (impossible to diagonally squeeze past prison walls or octagon bevels!).
+    // Permanent 4-connected diagonal wall leak sealer (diagLeaks=0 for 8-way DCSS movement!)
     const sealDiagonalWallLeaks = () => {
       const protectedSet = new Set([`${spawn.x},${spawn.y}`]);
       for (const g of goals) protectedSet.add(`${g.x},${g.y}`);
@@ -1075,7 +950,7 @@ window.HoloEnAdvent = (() => {
         s += Math.hypot(x - cx, y - cy) * 0.5;
         return s;
       };
-      for (let pass = 0; pass < 10; pass++) {
+      for (let pass = 0; pass < 12; pass++) {
         let changed = 0;
         for (let y = 2; y < h - 3; y++) {
           for (let x = 2; x < w - 3; x++) {
@@ -1129,7 +1004,6 @@ window.HoloEnAdvent = (() => {
         vis = runBfs();
       }
     }
-    // Re-seal any diagonal wall corner created by emergency tunnel or pocket sealing, then re-verify BFS!
     for (let y = 2; y < h - 2; y++) {
       for (let x = 2; x < w - 2; x++) {
         const idx = y * w + x;
@@ -1149,7 +1023,6 @@ window.HoloEnAdvent = (() => {
     const valid = goals.every(g => vis[g.y * w + g.x] === 1);
     const cleanProps = props.filter(p => p.allowOnWall || isWalkable(get(p.x, p.y)));
 
-    // Strictly audit EVERY door for 0px-sealed wall jambs!
     let doors = 0;
     for (let y = 2; y < h - 2; y++) {
       for (let x = 2; x < w - 2; x++) {

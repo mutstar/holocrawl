@@ -1,33 +1,36 @@
-// EN Pandemonium III — EN Justice: The Scarlet Court (1-3F · FULL 80x70 DCSS PANDEMONIUM HIGH-DENSITY SCALE · 1 Rune · 10/10 FINAL!)
-// Authentic DCSS 0.34.1 Pandemonium dense 1-tile-walled multi-chamber architecture (30-56 rooms/floor, 0 diagonal wall leaks):
-//   - 1F Raora Panthera (80x70):  raora_palette_gallery (artist's curved palette + thumb-hole sapphire canal)
-//                                 / florentine_bridge_canals (Ponte Vecchio twin-canal gallery)
-//                                 / god_eyes_oculus (Vesica Piscis almond-eye iris cathedral)
-//   - 2F Gigi Murin (80x70):      gigi_gauntlet_maze (5-knuckle oversized gremlin gauntlet chase-arena)
-//                                 / gremlin_pinball_track (asymmetric S-curve chase circuit)
-//                                 / chaser_gear_clover (4-tooth industrial cogwheel arena)
-//   - 3F Pan:$ Scarlet Court:     TRUE TRI-WING SPLIT (West Raora Atelier · Center Elizabeth+Cecilia Scarlet Court · East Gigi Gremlin)
-//                                 justice_scales_citadel (Scales of Justice balanced twin-pan T-citadel)
-//                                 / scarlet_rose_keep (6-petal heraldic Tudor rose fortress)
-//                                 / thorn_sword_bastion (Thorn greatsword crossguard bastion)
+// EN Pandemonium III — EN Justice: The Ivory & Scarlet Court (1-3F · FULL 80x70 · 1 Rune · 10/10 GRAND FINALE!)
+// Organic, Flowing, Curved European Renaissance / Chase-Circuit / Baroque Royal Architecture:
+//   ZERO boxy rectangular grids, ZERO cramped BSP cubicles, ZERO octagonal moat donuts, ZERO dark-purple floors, ZERO water-vs-lava splits!
+//   - 1F Raora Panthera (Sunlit Florentine Marble Lagoon & Curved Galleries):
+//       venetian_lagoon_archipelago — Organic curved Venetian azure lagoon with 8 rounded marble piazza islands & winding arched bridges
+//       florentine_crescent_gallery — Twin sweeping semicircular amphitheater museum arcs wrapping a curved terraced fountain garden
+//       god_eyes_stained_basilica   — Sweeping almond-eye curved cathedral with teardrop water bays & arched oval fresco nave
+//   - 2F Gigi Murin (Warm Sandstone & Brass Organic Chase Circuits):
+//       gremlin_figure8_circuit     — 100% pure flowing Figure-8 raceway loops, curved oval pit-stop pods & central circular overpass
+//       gremlin_spiral_gauntlet     — Sweeping Nautilus spiral chase canyon weaving around a jagged winding magma river
+//       gremlin_crater_pinball      — Organic curved pinball crater arena with rounded bumper pods, crescent lava hazards & corner bonus bubbles
+//   - 3F EN Justice Pan:$ (Radiant White-Marble & Velvet-Crimson Curved Baroque Royal Palaces · 4 SD Statues + Justice Rune):
+//       justice_baroque_cathedral   — Curved Baroque Trefoil Cathedral (3 rounded apse rotundas) & sweeping crescent sapphire reflecting pools
+//       scarlet_rose_blossom        — True blooming 6-Petal Tudor Rose Palace (6 rounded floral chambers radiating around a circular Rose Sanctum)
+//       thorn_winding_citadel       — Organic curved Briar-Wall & Winding Lava-Canyon Siege Fortress leading up to a curved Spearhead Sanctum
 window.HoloEnJustice = (() => {
   const WALL = 0, FLOOR = 1, PLAZA = 2, WALK = 3, DIAMOND = 4, GLASS = 5, DOOR = 6, MOAT = 7, LAVA = 8, BRIDGE = 9;
 
   const FLOOR_ARCHETYPES = {
     1: [
-      { id: 'raora_palette_gallery', label: '라오라 화가 팔레트 대갤러리 & 베네치아 수로 (80×70 · Palette Curve)' },
-      { id: 'florentine_bridge_canals', label: '피렌체 쌍운하 아틀리에 대교 (80×70 · Ponte Vecchio)' },
-      { id: 'god_eyes_oculus', label: '신의 눈(God Eyes) 아몬드 홍채 대성당 (80×70 · Oculus Cathedral)' },
+      { id: 'venetian_lagoon_archipelago', label: '베네치아 석호 군도 & 8개 원형 대리석 섬 (80×70 · Lagoon Islands)' },
+      { id: 'florentine_crescent_gallery', label: '피렌체 초승달 원형극장 화랑 & 곡선 분수정원 (80×70 · Crescent Arc)' },
+      { id: 'god_eyes_stained_basilica', label: '신의 눈(God Eyes) 타원 홍채 대성당 & 눈물 석호 (80×70 · Eye Basilica)' },
     ],
     2: [
-      { id: 'gigi_gauntlet_maze', label: '지지 5관절 거대 건틀릿 추격 미궁 (80×70 · Gremlin Gauntlet)' },
-      { id: 'gremlin_pinball_track', label: '그렘린 S자 추격 레이스 회로 (80×70 · Chase Circuit)' },
-      { id: 'chaser_gear_clover', label: '추격자 4엽 톱니바퀴 용암 아레나 (80×70 · 4-Tooth Cogwheel)' },
+      { id: 'gremlin_figure8_circuit', label: '그렘린 순수 곡선 8자 고속 추격 서킷 (80×70 · Pure Figure-8)' },
+      { id: 'gremlin_spiral_gauntlet', label: '그렘린 나우틸러스 나선 미궁 & 용암 협곡 (80×70 · Spiral Canyon)' },
+      { id: 'gremlin_crater_pinball', label: '그렘린 원형 분화구 핀볼 아레나 & 범퍼 군도 (80×70 · Crater Pinball)' },
     ],
     3: [
-      { id: 'justice_scales_citadel', label: '정의의 천칭(Scales of Justice) 대성채 & 4인 대심판궁 (80×70 · Pan:$ · 1룬)' },
-      { id: 'scarlet_rose_keep', label: '진홍 장미 성관(Rose Keep) 6화판 요새 (80×70 · Tudor Rose)' },
-      { id: 'thorn_sword_bastion', label: '가시 대검(Thorn) 십자 대성채 (80×70 · Thorn Bastion · 1룬)' },
+      { id: 'justice_baroque_cathedral', label: '바로크 3엽 원형 백아 대성당 & 초승달 수로 (80×70 · Baroque Trefoil · 1룬)' },
+      { id: 'scarlet_rose_blossom', label: '진홍 튜더 장미 만개 6화판 원형 궁전 (80×70 · Blooming Rose · 1룬)' },
+      { id: 'thorn_winding_citadel', label: '가시넝쿨 곡선 용암협곡 요새 & 창끝 성소 (80×70 · Briar Citadel · 1룬)' },
     ],
   };
 
@@ -91,23 +94,63 @@ window.HoloEnJustice = (() => {
         for (let x = lx; x <= rx; x++) set(x, y, t);
       }
     };
-    const fillEllipse = (cx, cy, rx, ry, t) => {
-      for (let y = Math.floor(cy - ry); y <= Math.ceil(cy + ry); y++) {
-        for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++) {
+    const fillEllipse = (cx0, cy0, rx, ry, t, onlyIf = null) => {
+      for (let y = Math.floor(cy0 - ry); y <= Math.ceil(cy0 + ry); y++) {
+        for (let x = Math.floor(cx0 - rx); x <= Math.ceil(cx0 + rx); x++) {
           if (!inB(x, y)) continue;
-          const nx = (x - cx) / rx, ny = (y - cy) / ry;
-          if (nx * nx + ny * ny <= 1.0) set(x, y, t);
+          const nx = (x - cx0) / rx, ny = (y - cy0) / ry;
+          if (nx * nx + ny * ny <= 1.0) {
+            if (!onlyIf || onlyIf(get(x, y), x, y)) set(x, y, t);
+          }
         }
       }
     };
-    const fillOctagon = (cx, cy, rx, ry, t) => {
-      for (let y = Math.floor(cy - ry); y <= Math.ceil(cy + ry); y++) {
-        for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++) {
+    // Organic wobbly blob (smooth harmonic noise, zero straight box edges!)
+    const fillOrganic = (cx0, cy0, rx, ry, t, amp = 0.14, freq = 5, phase = 0) => {
+      for (let y = Math.floor(cy0 - ry * (1 + amp + 0.1)); y <= Math.ceil(cy0 + ry * (1 + amp + 0.1)); y++) {
+        for (let x = Math.floor(cx0 - rx * (1 + amp + 0.1)); x <= Math.ceil(cx0 + rx * (1 + amp + 0.1)); x++) {
           if (!inB(x, y)) continue;
-          const ax = Math.abs(x - cx) / rx, ay = Math.abs(y - cy) / ry;
-          if (ax <= 1.0 && ay <= 1.0 && (ax + ay) <= 1.46) set(x, y, t);
+          const dx = (x - cx0) / rx, dy = (y - cy0) / ry;
+          const ang = Math.atan2(dy, dx);
+          const rad = Math.hypot(dx, dy);
+          const limit = 1.0 + amp * Math.sin(ang * freq + phase) + (amp * 0.5) * Math.cos(ang * (freq - 2) - phase * 1.3);
+          if (rad <= limit) set(x, y, t);
         }
       }
+    };
+    // Carve a sweeping curved ribbon/road/bridge along a polyline or curve!
+    const carveRibbon = (pts, radius, tile, bridgeLiquid = true) => {
+      for (let i = 0; i < pts.length - 1; i++) {
+        const [x0, y0] = pts[i], [x1, y1] = pts[i + 1];
+        const steps = Math.max(Math.ceil(Math.hypot(x1 - x0, y1 - y0) * 2.5), 1);
+        for (let s = 0; s <= steps; s++) {
+          const px = x0 + (x1 - x0) * (s / steps);
+          const py = y0 + (y1 - y0) * (s / steps);
+          for (let y = Math.floor(py - radius); y <= Math.ceil(py + radius); y++) {
+            for (let x = Math.floor(px - radius); x <= Math.ceil(px + radius); x++) {
+              if (!inB(x, y)) continue;
+              if (Math.hypot(x - px, y - py) <= radius + 0.2) {
+                const cur = get(x, y);
+                if (bridgeLiquid && isLiquid(cur)) set(x, y, BRIDGE);
+                else if (tile !== null) set(x, y, tile);
+              }
+            }
+          }
+        }
+      }
+    };
+    // Carve an arched elliptical pavilion with crisp stone rim & stained-glass alcoves!
+    const carveRotunda = (rx0, ry0, radX, radY, floorTile = PLAZA, opts = {}) => {
+      fillEllipse(rx0, ry0, radX + 1.4, radY + 1.4, WALL);
+      fillEllipse(rx0, ry0, radX, radY, FLOOR);
+      if (radX >= 5 && radY >= 5) fillEllipse(rx0, ry0, radX - 1.3, radY - 1.3, floorTile);
+      else fillEllipse(rx0, ry0, radX, radY, floorTile);
+      if (opts.glassRing) {
+        for (const [gx, gy] of [[rx0 - 2, ry0 - radY], [rx0 + 2, ry0 - radY], [rx0 - 2, ry0 + radY], [rx0 + 2, ry0 + radY]]) {
+          if (get(Math.round(gx), Math.round(gy)) === WALL) set(Math.round(gx), Math.round(gy), GLASS);
+        }
+      }
+      return { cx: Math.round(rx0), cy: Math.round(ry0), rx: radX, ry: radY };
     };
 
     const addProp = (kind, x, y, opts = {}) => {
@@ -187,161 +230,17 @@ window.HoloEnJustice = (() => {
       return placeCleanDoor(x, y);
     };
 
-    // High-Density 1-Tile-Walled BSP Multi-Chamber Subdivider
-    const carveBspRegion = (bx0, by0, bx1, by1, opts = {}) => {
-      const {
-        minLeafW = 7,
-        minLeafH = 7,
-        maxLeafW = 11,
-        maxLeafH = 10,
-        avoidBoxes = [],
-        leafFilter = null,
-        liquidTile = () => MOAT,
-        liquidChance = 0.16,
-        glassChance = 0.50,
-        doorChance = 0.78,
-        pillarChance = 0.28,
-        diamondChance = 0.26,
-        plazaChance = 0.40,
-      } = opts;
-
-      const overlapsAny = (x0, y0, x1, y1, pad = 1) =>
-        avoidBoxes.some(b => !(x1 + pad < b.x0 || x0 - pad > b.x1 || y1 + pad < b.y0 || y0 - pad > b.y1));
-
-      const leaves = [];
-      const splitNode = (x0, y0, x1, y1, depth = 0) => {
-        const bw = x1 - x0 + 1;
-        const bh = y1 - y0 + 1;
-        if (bw < minLeafW || bh < minLeafH) return;
-        const canSplitV = bw >= minLeafW * 2 - 1;
-        const canSplitH = bh >= minLeafH * 2 - 1;
-        const mustSplit = bw > maxLeafW || bh > maxLeafH || (depth < 2 && (canSplitV || canSplitH));
-        if (!mustSplit && rng() < 0.20) {
-          leaves.push({ x0, y0, x1, y1 });
-          return;
-        }
-        if (!canSplitV && !canSplitH) {
-          leaves.push({ x0, y0, x1, y1 });
-          return;
-        }
-        let splitV = canSplitV;
-        if (canSplitV && canSplitH) {
-          if (bw > bh * 1.25) splitV = true;
-          else if (bh > bw * 1.25) splitV = false;
-          else splitV = rng() < 0.5;
-        }
-        if (splitV) {
-          const sx = rInt(x0 + minLeafW - 1, x1 - minLeafW + 1);
-          splitNode(x0, y0, sx, y1, depth + 1);
-          splitNode(sx, y0, x1, y1, depth + 1);
-        } else {
-          const sy = rInt(y0 + minLeafH - 1, y1 - minLeafH + 1);
-          splitNode(x0, y0, x1, sy, depth + 1);
-          splitNode(x0, sy, x1, y1, depth + 1);
-        }
-      };
-
-      splitNode(bx0, by0, bx1, by1, 0);
-
-      const rooms = [];
-      for (const lf of leaves) {
-        const ix0 = lf.x0 + 1, iy0 = lf.y0 + 1, ix1 = lf.x1 - 1, iy1 = lf.y1 - 1;
-        const rw = ix1 - ix0 + 1, rh = iy1 - iy0 + 1;
-        if (rw < 4 || rh < 4) continue;
-        if (overlapsAny(lf.x0, lf.y0, lf.x1, lf.y1, 1)) continue;
-
-        const rcx = Math.floor((ix0 + ix1) / 2);
-        const rcy = Math.floor((iy0 + iy1) / 2);
-        if (leafFilter && !leafFilter(rcx, rcy, lf)) continue;
-        const fRoll = rng();
-        const floorType = fRoll < diamondChance ? DIAMOND : (fRoll < diamondChance + plazaChance ? PLAZA : FLOOR);
-
-        fillRect(lf.x0, lf.y0, lf.x1, lf.y1, WALL);
-        fillRect(ix0, iy0, ix1, iy1, FLOOR);
-        if (rw >= 6 && rh >= 5) fillRect(ix0 + 1, iy0 + 1, ix1 - 1, iy1 - 1, floorType);
-        else fillRect(ix0, iy0, ix1, iy1, floorType);
-
-        if (rw >= 7 && rh >= 6 && rng() < pillarChance) {
-          if (rng() < 0.5) {
-            set(ix0, iy0, WALL); set(ix1, iy0, WALL);
-            set(ix0, iy1, WALL); set(ix1, iy1, WALL);
-          } else if (rw >= 8 && rh >= 7) {
-            set(ix0 + 1, iy0 + 1, WALL); set(ix1 - 1, iy0 + 1, WALL);
-            set(ix0 + 1, iy1 - 1, WALL); set(ix1 - 1, iy1 - 1, WALL);
+    // Place curved ring of stained-glass gallery windows along a rotunda's straight wall runs
+    const decorateCurvedGlass = (x0, y0, x1, y1) => {
+      for (let y = y0; y <= y1; y++) {
+        for (let x = x0; x <= x1; x++) {
+          if (get(x, y) !== WALL) continue;
+          const hRun = get(x - 1, y) === WALL && get(x + 1, y) === WALL && !isBarrier(get(x, y - 1)) && !isBarrier(get(x, y + 1));
+          const vRun = get(x, y - 1) === WALL && get(x, y + 1) === WALL && !isBarrier(get(x - 1, y)) && !isBarrier(get(x + 1, y));
+          if ((hRun && ((x + y) % 3 === 0)) || (vRun && ((x + y) % 3 === 0))) {
+            set(x, y, GLASS);
           }
         }
-
-        if (rw >= 7 && rh >= 6 && rng() < liquidChance) {
-          const lt = typeof liquidTile === 'function' ? liquidTile(rcx, rcy) : liquidTile;
-          fillRect(rcx - 1, rcy - 1, rcx + 1, rcy + 1, lt);
-          set(rcx, rcy, BRIDGE);
-        }
-
-        rooms.push({ x0: ix0, y0: iy0, x1: ix1, y1: iy1, wx0: lf.x0, wy0: lf.y0, wx1: lf.x1, wy1: lf.y1, cx: rcx, cy: rcy, rw, rh });
-      }
-
-      for (let i = 0; i < rooms.length; i++) {
-        for (let j = i + 1; j < rooms.length; j++) {
-          const a = rooms[i], b = rooms[j];
-          if (a.wx1 === b.wx0 || b.wx1 === a.wx0) {
-            const wallX = a.wx1 === b.wx0 ? a.wx1 : b.wx1;
-            const oy0 = Math.max(a.y0 + 1, b.y0 + 1);
-            const oy1 = Math.min(a.y1 - 1, b.y1 - 1);
-            if (oy1 >= oy0 + 1) {
-              const dy = Math.floor((oy0 + oy1) / 2);
-              if (rng() < doorChance) {
-                set(wallX - 1, dy, FLOOR); set(wallX + 1, dy, FLOOR);
-                if (!placeVertGate(wallX, dy, false, FLOOR)) set(wallX, dy, FLOOR);
-              } else {
-                set(wallX, dy, FLOOR);
-                if (oy1 - oy0 >= 2) set(wallX, dy + 1, FLOOR);
-              }
-              if (rng() < glassChance && oy1 - oy0 >= 3) {
-                for (let by = oy0; by <= oy1; by++) {
-                  if (Math.abs(by - dy) >= 2 && get(wallX, by) === WALL) set(wallX, by, GLASS);
-                }
-              }
-            }
-          }
-          if (a.wy1 === b.wy0 || b.wy1 === a.wy0) {
-            const wallY = a.wy1 === b.wy0 ? a.wy1 : b.wy1;
-            const ox0 = Math.max(a.x0 + 1, b.x0 + 1);
-            const ox1 = Math.min(a.x1 - 1, b.x1 - 1);
-            if (ox1 >= ox0 + 1) {
-              const dx = Math.floor((ox0 + ox1) / 2);
-              if (rng() < doorChance) {
-                set(dx, wallY - 1, FLOOR); set(dx, wallY + 1, FLOOR);
-                if (!placeHorizGate(dx, wallY, false, FLOOR)) set(dx, wallY, FLOOR);
-              } else {
-                set(dx, wallY, FLOOR);
-                if (ox1 - ox0 >= 2) set(dx + 1, wallY, FLOOR);
-              }
-              if (rng() < glassChance && ox1 - ox0 >= 3) {
-                for (let bx = ox0; bx <= ox1; bx++) {
-                  if (Math.abs(bx - dx) >= 2 && get(bx, wallY) === WALL) set(bx, wallY, GLASS);
-                }
-              }
-            }
-          }
-        }
-      }
-
-      if (rooms.length > 1) {
-        rooms.sort((a, b) => (a.cx + a.cy * 0.4) - (b.cx + b.cy * 0.4));
-        for (let i = 1; i < rooms.length; i++) {
-          const a = rooms[i - 1], b = rooms[i];
-          if (Math.hypot(a.cx - b.cx, a.cy - b.cy) > 15) {
-            carveOrth(a.cx, a.cy, b.cx, b.cy, 2, FLOOR);
-          }
-        }
-      }
-      return rooms;
-    };
-
-    const decorateBspRooms = (rooms, decorFn, skipSet = new Set()) => {
-      for (let i = 0; i < rooms.length; i++) {
-        if (skipSet.has(i)) continue;
-        decorFn(rooms[i], i);
       }
     };
 
@@ -353,600 +252,807 @@ window.HoloEnJustice = (() => {
     let roomCount = 0;
 
     // =========================================================================
-    // FLOOR 1: RAORA PANTHERA'S FLORENTINE ATELIER GALLERY (80x70 · wall_atelier)
+    // FLOOR 1: RAORA PANTHERA — SUNLIT FLORENTINE MARBLE LAGOONS & CURVED ARCADES
     // =========================================================================
     if (fl === 1) {
-      if (arch === 'raora_palette_gallery') {
-        // Sculpted Artist's Curved Palette Silhouette with a Thumb-Hole Sapphire Fountain Court!
-        const paletteMask = (x, y) => {
-          const mainOval = Math.hypot((x - 41) / 36, (y - cy) / 31) <= 1.0;
-          const thumbNotch = Math.hypot((x - 16) / 14, (y - (cy + 16)) / 13) <= 0.88;
-          const northEar = Math.hypot((x - 24) / 14, (y - 14) / 11) <= 1.0;
-          return (mainOval && !thumbNotch) || northEar;
-        };
-        const rooms = carveBspRegion(3, 3, w - 4, h - 4, {
-          minLeafW: 7, minLeafH: 7, maxLeafW: 11, maxLeafH: 10,
-          leafFilter: paletteMask,
-          liquidTile: () => MOAT,
-          liquidChance: 0.16,
-          glassChance: 0.56,
-          doorChance: 0.80,
-          diamondChance: 0.30,
+      // -----------------------------------------------------------------------
+      // 1F ARCHETYPE 1: venetian_lagoon_archipelago — SHIMMERING LAGOON & 8 ROUNDED MARBLE ISLANDS!
+      // -----------------------------------------------------------------------
+      if (arch === 'venetian_lagoon_archipelago') {
+        const phase = rng() * Math.PI * 2;
+        // Vast Organic Venetian Azure Lagoon filling a curving natural coastline (ZERO outer rectangle!)
+        fillOrganic(cx, cy, 34, 29, MOAT, 0.10, 4, phase);
+
+        // 7 Organic Rounded Marble Piazza Islands orbiting Raora's Central Grand Rotunda Island!
+        const islands = [];
+        const islandSpecs = [
+          { ang: -Math.PI * 0.85, distX: 25, distY: 20, rx: 8.5, ry: 7.0, ft: PLAZA },
+          { ang: -Math.PI * 0.50, distX: 24, distY: 21, rx: 9.0, ry: 6.5, ft: DIAMOND },
+          { ang: -Math.PI * 0.15, distX: 25, distY: 20, rx: 8.5, ry: 7.0, ft: PLAZA },
+          { ang:  Math.PI * 0.15, distX: 25, distY: 20, rx: 8.5, ry: 7.0, ft: PLAZA },
+          { ang:  Math.PI * 0.50, distX: 24, distY: 21, rx: 9.0, ry: 6.5, ft: PLAZA },
+          { ang:  Math.PI * 0.85, distX: 25, distY: 20, rx: 8.5, ry: 7.0, ft: DIAMOND },
+          { ang:  Math.PI * 1.00, distX: 28, distY: 18, rx: 7.5, ry: 6.5, ft: PLAZA },
+          { ang:  0.00,           distX: 28, distY: 18, rx: 7.5, ry: 6.5, ft: PLAZA },
+        ];
+        // Clean outer stone harbor ring & curved waterfront plazas
+        islandSpecs.forEach((sp, idx) => {
+          const jx = rInt(-1, 1), jy = rInt(-1, 1);
+          const ix = Math.max(11, Math.min(w - 12, Math.round(cx + Math.cos(sp.ang) * sp.distX + jx)));
+          const iy = Math.max(10, Math.min(h - 11, Math.round(cy + Math.sin(sp.ang) * sp.distY + jy)));
+          fillOrganic(ix, iy, sp.rx, sp.ry, FLOOR, 0.12, 3, phase + idx);
+          fillOrganic(ix, iy, sp.rx - 1.5, sp.ry - 1.4, sp.ft, 0.10, 3, phase + idx);
+          // Graceful small arched marble pavilion wall arc on the far outer side of each island
+          if (idx % 2 === 0) {
+            fillEllipse(ix, iy, 3.2, 2.6, DIAMOND);
+          }
+          islands.push({ cx: ix, cy: iy, rx: sp.rx, ry: sp.ry });
         });
-        const validOuter = rooms.filter(r => Math.hypot((r.cx - 44) / 15, (r.cy - (cy - 2)) / 12) > 1.0);
-        roomCount += validOuter.length + 3;
 
-        // Luminous Palette Thumb-Hole Venetian Canal Court (SW) & Central Raora Atelier Rotunda!
-        const scx = 44, scy = cy - 2;
-        fillOctagon(scx, scy, 15, 12, FLOOR);
-        fillOctagon(scx, scy, 13, 10, MOAT);
-        fillOctagon(scx, scy, 11, 8, WALL);
-        fillOctagon(scx, scy, 10, 7, PLAZA);
-        fillOctagon(scx, scy, 6, 4, DIAMOND);
-
-        for (const gx of [scx - 4, scx - 3, scx + 3, scx + 4]) {
-          if (get(gx, scy - 8) === WALL) set(gx, scy - 8, GLASS);
-          if (get(gx, scy + 8) === WALL) set(gx, scy + 8, GLASS);
+        // Winding Curved Ponte Vecchio Bridges looping around the Archipelago & radiating to Center!
+        for (let i = 0; i < islands.length; i++) {
+          const a = islands[i];
+          const b = islands[(i + 1) % islands.length];
+          const mx = (a.cx + b.cx) / 2 + (a.cx + b.cx - 2 * cx) * 0.08;
+          const my = (a.cy + b.cy) / 2 + (a.cy + b.cy - 2 * cy) * 0.08;
+          carveRibbon([[a.cx, a.cy], [mx, my], [b.cx, b.cy]], 1.4, null, true);
         }
-        carveTunnel(scx, scy - 15, scx, scy + 15, 1, WALK);
-        carveTunnel(scx - 17, scy, scx + 17, scy, 1, WALK);
-        for (const dy of [scy - 10, scy - 9, scy + 9, scy + 10]) {
-          set(scx - 1, dy, BRIDGE); set(scx, dy, BRIDGE); set(scx + 1, dy, BRIDGE);
+        // 4 Grand Arched Bridges from Cardinal Islands straight into Raora's Central Palazzo Island!
+        for (const idx of [1, 4, 6, 7]) {
+          const isl = islands[idx];
+          carveRibbon([[isl.cx, isl.cy], [cx, cy]], 1.7, WALK, true);
         }
-        for (const dx of [scx - 13, scx - 12, scx + 12, scx + 13]) {
-          set(dx, scy - 1, BRIDGE); set(dx, scy, BRIDGE); set(dx, scy + 1, BRIDGE);
+
+        // Raora's Central Curved Marble Rotunda Island (True Smooth Oval, ZERO corners!)
+        fillEllipse(cx, cy, 12.2, 10.2, WALL);
+        fillEllipse(cx, cy, 10.8, 8.8, FLOOR);
+        fillEllipse(cx, cy, 9.5, 7.6, DIAMOND);
+        fillRect(cx - 1, cy - 8, cx + 1, cy + 8, WALK);
+        fillRect(cx - 9, cy - 1, cx + 9, cy + 1, WALK);
+        // Clean cardinal arched doorways on the Rotunda
+        for (const [gx, gy, vert] of [[cx, cy - 10, false], [cx, cy + 10, false], [cx - 11, cy, true], [cx + 11, cy, true]]) {
+          if (vert) {
+            fillRect(gx - 2, gy - 1, gx + 2, gy + 1, WALK);
+            placeVertGate(gx, gy, true, WALK);
+          } else {
+            fillRect(gx - 1, gy - 2, gx + 1, gy + 2, WALK);
+            placeHorizGate(gx, gy, true, WALK);
+          }
         }
-        placeHorizGate(scx, scy - 8, true, WALK);
-        placeHorizGate(scx, scy + 8, true, WALK);
-        placeVertGate(scx - 11, scy, true, WALK);
-        placeVertGate(scx + 11, scy, true, WALK);
+        decorateCurvedGlass(cx - 12, cy - 10, cx + 12, cy + 10);
 
-        addProp('justice_floor_mosaic', scx, scy + 2, { flat: true });
-        addProp('raora_statue', scx, scy - 2);
-        addProp('chattini_easel_shrine', scx - 5, scy + 1);
-        addProp('chattini_easel_shrine', scx + 5, scy + 1);
-        addProp('raora_canvas_pillar', scx - 5, scy - 3);
-        addProp('raora_canvas_pillar', scx + 5, scy - 3);
-        addProp('raora_rose_brazier', scx - 3, scy + 4);
-        addProp('raora_rose_brazier', scx + 3, scy + 4);
-        addProp('justice_seal_trap', scx, scy + 5, { flat: true });
-
-        const rStart = validOuter.reduce((a, b) => (Math.hypot(b.cx - 32, b.cy - (h - 10)) < Math.hypot(a.cx - 32, a.cy - (h - 10)) ? b : a), validOuter[0] || { cx: 34, cy: h - 10 });
-        const rNext = validOuter.reduce((a, b) => (Math.hypot(b.cx - 22, b.cy - 12) < Math.hypot(a.cx - 22, a.cy - 12) ? b : a), validOuter[0] || { cx: 22, cy: 12 });
-        fillRect(rStart.x0, rStart.y0, rStart.x1, rStart.y1, PLAZA);
-        fillRect(rNext.x0, rNext.y0, rNext.x1, rNext.y1, DIAMOND);
-        addProp('pan_exit_portal', rStart.cx, rStart.cy);
-        addProp('raora_rose_brazier', rStart.cx - 2, rStart.cy);
-        addProp('pan_transit_portal', rNext.cx, rNext.cy);
-        addProp('raora_canvas_pillar', rNext.cx - 2, rNext.cy);
-
-        decorateBspRooms(validOuter, (r, i) => {
-          goals.push({ x: r.cx, y: r.cy });
-          if (i % 4 === 0) addProp('raora_canvas_pillar', r.cx, r.cy);
-          else if (i % 4 === 1) addProp('raora_rose_brazier', r.cx, r.cy);
-          else if (i % 4 === 2) addProp('chattini_easel_shrine', r.cx, r.cy);
-          else addProp('justice_seal_trap', r.cx, r.cy, { flat: true });
-        }, new Set([validOuter.indexOf(rStart), validOuter.indexOf(rNext)]));
-
-        spawn = { x: rStart.cx, y: Math.min(rStart.y1, rStart.cy + 1) };
-        mainFocus = { x: scx, y: scy };
-        altFocus = { x: rNext.cx, y: rNext.cy };
-        goals.push({ x: scx, y: scy }, { x: rStart.cx, y: rStart.cy }, { x: rNext.cx, y: rNext.cy });
-      } else if (arch === 'florentine_bridge_canals') {
-        // Ponte Vecchio Florentine Gallery spanning twin shimmering Venetian azure canals!
-        const bridgeMask = (x, y) => {
-          const northBank = y >= 4 && y <= 23 && Math.abs(x - cx) <= 35;
-          const southBank = y >= h - 24 && y <= h - 5 && Math.abs(x - cx) <= 35;
-          const grandSpan = y >= 21 && y <= h - 22 && Math.abs(x - cx) <= 22;
-          return northBank || southBank || grandSpan;
-        };
-        const rooms = carveBspRegion(3, 3, w - 4, h - 4, {
-          minLeafW: 7, minLeafH: 7, maxLeafW: 11, maxLeafH: 10,
-          leafFilter: bridgeMask,
-          liquidTile: () => MOAT,
-          liquidChance: 0.14,
-          glassChance: 0.62,
-          doorChance: 0.80,
-          diamondChance: 0.30,
-        });
-        const validOuter = rooms.filter(r => Math.abs(r.cx - cx) > 12 || Math.abs(r.cy - cy) > 9);
-        roomCount += validOuter.length + 1;
-
-        // Flanking Venetian Canals east & west of the Ponte Vecchio Gallery!
-        fillRect(6, 25, 17, h - 26, MOAT);
-        fillRect(w - 18, 25, w - 7, h - 26, MOAT);
-        fillOctagon(cx, cy, 11, 8, WALL);
-        fillOctagon(cx, cy, 10, 7, DIAMOND);
-        carveTunnel(cx, 10, cx, h - 11, 2, WALK);
-        carveTunnel(20, cy, w - 21, cy, 2, WALK);
-        placeHorizGate(cx, cy - 8, true, WALK);
-        placeHorizGate(cx, cy + 8, true, WALK);
-        placeVertGate(cx - 11, cy, true, WALK);
-        placeVertGate(cx + 11, cy, true, WALK);
-
-        addProp('justice_floor_mosaic', cx, cy + 2, { flat: true });
+        // Raora Masterpiece Props inside Central Rotunda
+        addProp('justice_floor_mosaic', cx, cy + 3, { flat: true });
         addProp('raora_statue', cx, cy - 2);
         addProp('chattini_easel_shrine', cx - 5, cy + 1);
         addProp('chattini_easel_shrine', cx + 5, cy + 1);
         addProp('raora_canvas_pillar', cx - 5, cy - 3);
         addProp('raora_canvas_pillar', cx + 5, cy - 3);
-        addProp('raora_rose_brazier', cx - 3, cy + 3);
-        addProp('raora_rose_brazier', cx + 3, cy + 3);
+        addProp('raora_rose_brazier', cx - 3, cy + 4);
+        addProp('raora_rose_brazier', cx + 3, cy + 4);
 
-        const rStart = validOuter.reduce((a, b) => (b.cy > a.cy ? b : a), validOuter[0] || { cx, cy: h - 10 });
-        const rNext = validOuter.reduce((a, b) => (b.cy < a.cy ? b : a), validOuter[0] || { cx, cy: 10 });
+        // Populate the 8 Orbiting Marble Islands
+        const rStart = islands[4]; // South Grand Harbor Island
+        const rNext = islands[1];  // North Gallery Island
         addProp('pan_exit_portal', rStart.cx, rStart.cy);
+        addProp('raora_rose_brazier', rStart.cx - 3, rStart.cy);
+        addProp('raora_rose_brazier', rStart.cx + 3, rStart.cy);
         addProp('pan_transit_portal', rNext.cx, rNext.cy);
-        decorateBspRooms(validOuter, (r, i) => {
-          goals.push({ x: r.cx, y: r.cy });
-          if (i % 3 === 0) addProp('raora_canvas_pillar', r.cx, r.cy);
-          else if (i % 3 === 1) addProp('raora_rose_brazier', r.cx, r.cy);
-          else addProp('justice_treasury_coffer', r.cx, r.cy);
-        }, new Set([validOuter.indexOf(rStart), validOuter.indexOf(rNext)]));
+        addProp('raora_canvas_pillar', rNext.cx - 3, rNext.cy);
+        addProp('raora_canvas_pillar', rNext.cx + 3, rNext.cy);
 
-        spawn = { x: rStart.cx, y: rStart.cy };
-        mainFocus = { x: cx, y: cy };
-        altFocus = { x: rNext.cx, y: rNext.cy };
-        goals.push({ x: cx, y: cy }, { x: rStart.cx, y: rStart.cy }, { x: rNext.cx, y: rNext.cy });
-      } else {
-        // god_eyes_oculus: Almond-Shaped Vesica Piscis Eye Cathedral pointing East-West!
-        const eyeMask = (x, y) => {
-          const upperArc = Math.hypot((x - cx) / 38, (y - (cy + 14)) / 42) <= 1.0;
-          const lowerArc = Math.hypot((x - cx) / 38, (y - (cy - 14)) / 42) <= 1.0;
-          return upperArc && lowerArc;
-        };
-        const rooms = carveBspRegion(3, 3, w - 4, h - 4, {
-          minLeafW: 7, minLeafH: 7, maxLeafW: 11, maxLeafH: 10,
-          leafFilter: eyeMask,
-          liquidTile: () => MOAT,
-          liquidChance: 0.16,
-          glassChance: 0.62,
-          doorChance: 0.80,
-          diamondChance: 0.32,
+        islands.forEach((isl, i) => {
+          goals.push({ x: isl.cx, y: isl.cy });
+          if (isl === rStart || isl === rNext) return;
+          if (i % 3 === 0) addProp('chattini_easel_shrine', isl.cx, isl.cy);
+          else if (i % 3 === 1) addProp('raora_canvas_pillar', isl.cx, isl.cy);
+          else addProp('justice_treasury_coffer', isl.cx, isl.cy);
+          addProp('raora_rose_brazier', isl.cx - 3, isl.cy + 1);
+          addProp('raora_rose_brazier', isl.cx + 3, isl.cy - 1);
         });
-        const validOuter = rooms.filter(r => Math.hypot((r.cx - cx) / 14, (r.cy - cy) / 11) > 1.0);
-        roomCount += validOuter.length + 2;
 
-        // Concentric Iris Moat & Pupil Sanctum
-        fillOctagon(cx, cy, 14, 11, FLOOR);
-        fillOctagon(cx, cy, 12, 9, MOAT);
-        fillOctagon(cx, cy, 10, 7, WALL);
-        fillOctagon(cx, cy, 9, 6, DIAMOND);
-        carveTunnel(cx - 17, cy, cx + 17, cy, 2, WALK);
-        carveTunnel(cx, cy - 14, cx, cy + 14, 2, WALK);
-        placeHorizGate(cx, cy - 7, true, WALK);
-        placeHorizGate(cx, cy + 7, true, WALK);
-        placeVertGate(cx - 10, cy, true, WALK);
-        placeVertGate(cx + 10, cy, true, WALK);
-
-        addProp('justice_floor_mosaic', cx, cy + 2, { flat: true });
-        addProp('raora_statue', cx, cy - 2);
-        addProp('chattini_easel_shrine', cx - 4, cy + 1);
-        addProp('chattini_easel_shrine', cx + 4, cy + 1);
-        addProp('raora_canvas_pillar', cx - 4, cy - 3);
-        addProp('raora_canvas_pillar', cx + 4, cy - 3);
-
-        const rStart = validOuter.reduce((a, b) => (b.cx < a.cx ? b : a), validOuter[0] || { cx: 12, cy });
-        const rNext = validOuter.reduce((a, b) => (b.cx > a.cx ? b : a), validOuter[0] || { cx: w - 13, cy });
-        addProp('pan_exit_portal', rStart.cx, rStart.cy);
-        addProp('pan_transit_portal', rNext.cx, rNext.cy);
-        decorateBspRooms(validOuter, (r, i) => {
-          goals.push({ x: r.cx, y: r.cy });
-          if (i % 3 === 0) addProp('raora_canvas_pillar', r.cx, r.cy);
-          else if (i % 3 === 1) addProp('raora_rose_brazier', r.cx, r.cy);
-          else addProp('justice_seal_trap', r.cx, r.cy, { flat: true });
-        }, new Set([validOuter.indexOf(rStart), validOuter.indexOf(rNext)]));
-
-        spawn = { x: rStart.cx, y: rStart.cy };
+        roomCount = 10;
+        spawn = { x: rStart.cx, y: rStart.cy + 2 };
         mainFocus = { x: cx, y: cy };
         altFocus = { x: rNext.cx, y: rNext.cy };
-        goals.push({ x: cx, y: cy }, { x: rStart.cx, y: rStart.cy }, { x: rNext.cx, y: rNext.cy });
+        goals.push({ x: cx, y: cy });
+      }
+
+      // -----------------------------------------------------------------------
+      // 1F ARCHETYPE 2: florentine_crescent_gallery — SWEEPING AMPHITHEATER ARCS & FOUNTAIN GARDEN!
+      // -----------------------------------------------------------------------
+      else if (arch === 'florentine_crescent_gallery') {
+        const arcCy = 44;
+        // Giant Concentric Semicircular Renaissance Amphitheater Museum Arcs!
+        for (let y = 5; y <= h - 6; y++) {
+          for (let x = 5; x <= w - 6; x++) {
+            const dx = (x - cx) / 34, dy = (y - arcCy) / 34;
+            const r = Math.hypot(dx, dy);
+            const ang = Math.atan2(y - arcCy, x - cx);
+            // Upper symmetric 210-degree sweeping amphitheater fan!
+            if (ang <= 0.26 || ang >= Math.PI - 0.26) {
+              if (r <= 1.02 && r >= 0.76) set(x, y, PLAZA);       // Outer Grand Crescent Gallery
+              else if (r < 0.76 && r >= 0.68) set(x, y, WALL);    // Curved Stained-Glass Arcade Wall
+              else if (r < 0.68 && r >= 0.44) set(x, y, FLOOR);   // Inner Curved Promenade
+              else if (r < 0.44 && r >= 0.24) set(x, y, MOAT);    // Sweeping Crescent Reflection Lagoon!
+            }
+          }
+        }
+        // Central Curved Semicircular Garden Stage facing the Amphitheater!
+        fillEllipse(cx, arcCy + 4, 15, 11, FLOOR);
+        fillEllipse(cx, arcCy + 4, 13, 9, DIAMOND);
+
+        // 5 Radial Stained-Glass Exhibition Alcoves & Bridges slicing through the Amphitheater!
+        const radAngles = [-Math.PI * 0.88, -Math.PI * 0.68, -Math.PI * 0.50, -Math.PI * 0.32, -Math.PI * 0.12];
+        const alcovePts = [];
+        for (const a of radAngles) {
+          const ox = Math.round(cx + Math.cos(a) * 30);
+          const oy = Math.round(arcCy + Math.sin(a) * 30);
+          const ix = Math.round(cx + Math.cos(a) * 18);
+          const iy = Math.round(arcCy + Math.sin(a) * 18);
+          const tx = Math.round(cx + Math.cos(a) * 8);
+          const ty = Math.round(arcCy + Math.sin(a) * 8);
+          // Curved dome alcove on the outer rim
+          fillEllipse(ox, oy, 5.5, 5.0, DIAMOND);
+          carveRibbon([[ox, oy], [ix, iy], [tx, ty]], 1.5, WALK, true);
+          alcovePts.push({ x: ox, y: oy });
+          goals.push({ x: ox, y: oy }, { x: ix, y: iy });
+        }
+        // Smooth circular South Entrance Terrace
+        fillEllipse(cx, h - 9, 10, 6, PLAZA);
+        carveRibbon([[cx, h - 9], [cx, arcCy + 4]], 2.0, WALK, true);
+        decorateCurvedGlass(8, 8, w - 9, h - 14);
+
+        // Raora Grand Stage Props
+        addProp('justice_floor_mosaic', cx, arcCy + 6, { flat: true });
+        addProp('raora_statue', cx, arcCy + 1);
+        addProp('chattini_easel_shrine', cx - 6, arcCy + 3);
+        addProp('chattini_easel_shrine', cx + 6, arcCy + 3);
+        addProp('raora_canvas_pillar', cx - 8, arcCy + 7);
+        addProp('raora_canvas_pillar', cx + 8, arcCy + 7);
+        addProp('raora_rose_brazier', cx - 4, arcCy + 8);
+        addProp('raora_rose_brazier', cx + 4, arcCy + 8);
+
+        addProp('pan_exit_portal', cx, h - 9);
+        addProp('raora_rose_brazier', cx - 4, h - 9);
+        addProp('raora_rose_brazier', cx + 4, h - 9);
+        addProp('pan_transit_portal', alcovePts[2].x, alcovePts[2].y);
+        alcovePts.forEach((pt, idx) => {
+          if (idx === 2) return;
+          addProp(idx % 2 === 0 ? 'chattini_easel_shrine' : 'justice_treasury_coffer', pt.x, pt.y);
+          addProp('raora_canvas_pillar', pt.x - 2, pt.y + 1);
+        });
+
+        roomCount = 11;
+        spawn = { x: cx, y: h - 7 };
+        mainFocus = { x: cx, y: arcCy + 3 };
+        altFocus = { x: alcovePts[2].x, y: alcovePts[2].y };
+        goals.push({ x: cx, y: arcCy + 4 }, { x: cx, y: h - 9 });
+      }
+
+      // -----------------------------------------------------------------------
+      // 1F ARCHETYPE 3: god_eyes_stained_basilica — ALMOND-EYE CATHEDRAL & TEARDROP LAGOONS!
+      // -----------------------------------------------------------------------
+      else {
+        // True Curved Vesica Piscis (Almond Eye) Outer Cathedral Shell — ZERO straight walls!
+        for (let y = 4; y <= h - 5; y++) {
+          for (let x = 4; x <= w - 5; x++) {
+            const topArc = Math.hypot((x - cx) / 37, (y - (cy + 15)) / 41) <= 1.0;
+            const botArc = Math.hypot((x - cx) / 37, (y - (cy - 15)) / 41) <= 1.0;
+            if (topArc && botArc) set(x, y, FLOOR);
+            const topIn = Math.hypot((x - cx) / 34, (y - (cy + 15)) / 38) <= 1.0;
+            const botIn = Math.hypot((x - cx) / 34, (y - (cy - 15)) / 38) <= 1.0;
+            if (topIn && botIn) set(x, y, PLAZA);
+          }
+        }
+        // Twin Curved Teardrop Sapphire Bays inside the West & East corners of the Eye!
+        fillOrganic(19, cy, 7.5, 6.5, MOAT, 0.10, 3, 0.4);
+        fillOrganic(w - 20, cy, 7.5, 6.5, MOAT, 0.10, 3, 2.5);
+        // Sculpted Island Plinths inside both Teardrop Bays + Bridges
+        for (const bx of [19, w - 20]) {
+          fillEllipse(bx, cy, 3.0, 2.5, DIAMOND);
+          carveRibbon([[bx - 9, cy], [bx + 9, cy]], 1.3, WALK, true);
+          carveRibbon([[bx, cy - 8], [bx, cy + 8]], 1.2, null, true);
+          addProp('chattini_easel_shrine', bx, cy);
+          goals.push({ x: bx, y: cy });
+        }
+
+        // Smooth Circular Iris Canal & Pupil Rotunda (True Circles, NOT octagons!)
+        fillEllipse(cx, cy, 15.2, 13.0, MOAT);
+        fillEllipse(cx, cy, 11.4, 9.6, WALL);
+        fillEllipse(cx, cy, 10.0, 8.2, DIAMOND);
+        fillRect(cx - 1, cy - 16, cx + 1, cy + 16, WALK);
+        fillRect(cx - 17, cy - 1, cx + 17, cy + 1, WALK);
+        // Restore bridges cleanly over the circular iris canal
+        for (let y = cy - 15; y <= cy + 15; y++) {
+          for (let x = cx - 16; x <= cx + 16; x++) {
+            const nr = Math.hypot((x - cx) / 15.2, (y - cy) / 13.0);
+            const ir = Math.hypot((x - cx) / 11.4, (y - cy) / 9.6);
+            if (nr <= 1.0 && ir > 1.0 && (Math.abs(x - cx) <= 1 || Math.abs(y - cy) <= 1)) {
+              set(x, y, BRIDGE);
+            }
+          }
+        }
+        placeHorizGate(cx, cy - 9, true, WALK);
+        placeHorizGate(cx, cy + 9, true, WALK);
+        placeVertGate(cx - 11, cy, true, WALK);
+        placeVertGate(cx + 11, cy, true, WALK);
+        decorateCurvedGlass(cx - 12, cy - 10, cx + 12, cy + 10);
+
+        // Curved North & South Eyelid Gallery Alcoves
+        const nAlc = carveRotunda(cx, 12, 7.5, 4.5, DIAMOND);
+        const sAlc = carveRotunda(cx, h - 13, 7.5, 4.5, DIAMOND);
+        carveRibbon([[cx, 12], [cx, cy - 10]], 1.5, WALK, true);
+        carveRibbon([[cx, h - 13], [cx, cy + 10]], 1.5, WALK, true);
+        addProp('justice_treasury_coffer', nAlc.cx, nAlc.cy);
+        addProp('raora_canvas_pillar', sAlc.cx, sAlc.cy);
+        goals.push({ x: nAlc.cx, y: nAlc.cy }, { x: sAlc.cx, y: sAlc.cy });
+
+        addProp('justice_floor_mosaic', cx, cy + 3, { flat: true });
+        addProp('raora_statue', cx, cy - 2);
+        addProp('chattini_easel_shrine', cx - 5, cy + 1);
+        addProp('chattini_easel_shrine', cx + 5, cy + 1);
+        addProp('raora_canvas_pillar', cx - 5, cy - 3);
+        addProp('raora_canvas_pillar', cx + 5, cy - 3);
+        addProp('raora_rose_brazier', cx - 3, cy + 4);
+        addProp('raora_rose_brazier', cx + 3, cy + 4);
+
+        addProp('pan_exit_portal', 10, cy);
+        addProp('pan_transit_portal', w - 11, cy);
+        addProp('raora_rose_brazier', 12, cy - 3);
+        addProp('raora_rose_brazier', w - 13, cy - 3);
+
+        roomCount = 9;
+        spawn = { x: 11, y: cy + 1 };
+        mainFocus = { x: cx, y: cy };
+        altFocus = { x: w - 11, y: cy };
+        goals.push({ x: cx, y: cy }, { x: 10, y: cy }, { x: w - 11, y: cy });
       }
     }
 
     // =========================================================================
-    // FLOOR 2: GIGI MURIN'S GREMLIN CHASE-ARENA & GAUNTLET LABYRINTH (80x70 · wall_gremlin)
+    // FLOOR 2: GIGI MURIN — WARM SANDSTONE & BRASS ORGANIC CHASE CIRCUITS
     // =========================================================================
     else if (fl === 2) {
-      if (arch === 'gigi_gauntlet_maze') {
-        // Iconic 5-Knuckle Oversized Gremlin Gauntlet / Paw-Fist Silhouette!
-        const gauntletMask = (x, y) => {
-          // Dense armored palm & wrist base
-          const inPalm = Math.hypot((x - 42) / 26, (y - 44) / 21) <= 1.0;
-          const inWrist = y >= 52 && y <= h - 4 && Math.abs(x - 42) <= 18;
-          // 4 projecting upper armored finger/knuckle towers + 1 jutting west thumb tower!
-          const f1 = Math.abs(x - 21) <= 7 && y >= 10 && y <= 38;
-          const f2 = Math.abs(x - 35) <= 7 && y >= 4 && y <= 34;
-          const f3 = Math.abs(x - 49) <= 7 && y >= 5 && y <= 34;
-          const f4 = Math.abs(x - 63) <= 7 && y >= 11 && y <= 38;
-          const thumb = Math.hypot((x - 11) / 9, (y - 44) / 11) <= 1.0;
-          return inPalm || inWrist || f1 || f2 || f3 || f4 || thumb;
-        };
-        const rooms = carveBspRegion(3, 3, w - 4, h - 4, {
-          minLeafW: 7, minLeafH: 7, maxLeafW: 11, maxLeafH: 10,
-          leafFilter: gauntletMask,
-          liquidTile: () => LAVA,
-          liquidChance: 0.16,
-          glassChance: 0.50,
-          doorChance: 0.80,
-          diamondChance: 0.28,
+      // -----------------------------------------------------------------------
+      // 2F ARCHETYPE 1: gremlin_figure8_circuit — 100% PURE FLOWING FIGURE-8 RACEWAY!
+      // -----------------------------------------------------------------------
+      if (arch === 'gremlin_figure8_circuit') {
+        const wCx = 21, eCx = 59;
+        // Two Giant Sweeping Oval Racing Loops forming a pure Figure-8 (ZERO square boxes!)
+        fillEllipse(wCx, cy, 18.5, 26.5, FLOOR);
+        fillEllipse(eCx, cy, 18.5, 26.5, FLOOR);
+        fillEllipse(wCx, cy, 16.2, 23.5, PLAZA);
+        fillEllipse(eCx, cy, 16.2, 23.5, PLAZA);
+
+        // Sunken Curved Magma Infield Bowls inside Both Loops
+        fillEllipse(wCx - 1, cy, 9.2, 14.2, LAVA);
+        fillEllipse(eCx + 1, cy, 9.2, 14.2, LAVA);
+
+        // Rounded Circular Pit-Stop Trophy Islands inside Both Magma Infields + Shortcut Bridges!
+        for (const icx of [wCx - 1, eCx + 1]) {
+          fillRect(icx - 1, cy - 15, icx + 1, cy + 15, BRIDGE);
+          fillRect(icx - 10, cy - 1, icx + 10, cy + 1, BRIDGE);
+          fillEllipse(icx, cy, 4.2, 4.0, DIAMOND);
+          addProp('grem_gauntlet_shrine', icx, cy - 1);
+          addProp('justice_treasury_coffer', icx, cy + 2);
+          addProp('gigi_amber_brazier', icx - 2, cy);
+          addProp('gigi_amber_brazier', icx + 2, cy);
+          goals.push({ x: icx, y: cy });
+        }
+
+        // 4 Curved Oval Pit-Stop Pods tucked organically along the outer Figure-8 bends!
+        const podPts = [
+          [14, 10], [w - 15, 10], [14, h - 11], [w - 15, h - 11],
+        ];
+        podPts.forEach(([px, py], i) => {
+          carveRotunda(px, py, 6.2, 4.8, DIAMOND);
+          carveRibbon([[px, py], [px < cx ? wCx : eCx, py < cy ? 16 : h - 17]], 1.8, WALK, true);
+          addProp(i % 2 === 0 ? 'gigi_chase_beacon' : 'justice_treasury_coffer', px, py);
+          addProp('gigi_amber_brazier', px - 3, py);
+          addProp('gigi_amber_brazier', px + 3, py);
+          goals.push({ x: px, y: py });
         });
-        const scx = 42, scy = 43;
-        const validOuter = rooms.filter(r => Math.abs(r.cx - scx) > 13 || Math.abs(r.cy - scy) > 11);
-        roomCount += validOuter.length + 4;
 
-        // Central Palm Chase-Pit Arena with glowing Lava Ring & Gigi Throne!
-        fillOctagon(scx, scy, 14, 11, FLOOR);
-        fillOctagon(scx, scy, 12, 9, LAVA);
-        fillOctagon(scx, scy, 10, 7, WALL);
-        fillOctagon(scx, scy, 9, 6, PLAZA);
-        fillOctagon(scx, scy, 6, 4, DIAMOND);
+        // Curved Oval South Starting Grid & North Checkered Flag Paddock!
+        const sGrid = carveRotunda(cx, h - 9, 9.0, 5.2, PLAZA);
+        const nGrid = carveRotunda(cx, 8, 9.0, 5.2, DIAMOND);
+        carveRibbon([[sGrid.cx - 7, sGrid.cy], [wCx, h - 13]], 2.0, WALK, true);
+        carveRibbon([[sGrid.cx + 7, sGrid.cy], [eCx, h - 13]], 2.0, WALK, true);
+        carveRibbon([[nGrid.cx - 7, nGrid.cy], [wCx, 12]], 2.0, WALK, true);
+        carveRibbon([[nGrid.cx + 7, nGrid.cy], [eCx, 12]], 2.0, WALK, true);
 
-        for (const gx of [scx - 4, scx - 3, scx + 3, scx + 4]) {
-          if (get(gx, scy - 7) === WALL) set(gx, scy - 7, GLASS);
-          if (get(gx, scy + 7) === WALL) set(gx, scy + 7, GLASS);
-        }
-        carveTunnel(scx, scy - 14, scx, scy + 14, 1, WALK);
-        carveTunnel(scx - 16, scy, scx + 16, scy, 1, WALK);
-        for (const dy of [scy - 9, scy - 8, scy + 8, scy + 9]) {
-          set(scx - 1, dy, BRIDGE); set(scx, dy, BRIDGE); set(scx + 1, dy, BRIDGE);
-        }
-        for (const dx of [scx - 12, scx - 11, scx + 11, scx + 12]) {
-          set(dx, scy - 1, BRIDGE); set(dx, scy, BRIDGE); set(dx, scy + 1, BRIDGE);
-        }
-        placeHorizGate(scx, scy - 7, true, WALK);
-        placeHorizGate(scx, scy + 7, true, WALK);
-        placeVertGate(scx - 10, scy, true, WALK);
-        placeVertGate(scx + 10, scy, true, WALK);
-
-        addProp('justice_floor_mosaic', scx, scy + 2, { flat: true });
-        addProp('gigi_statue', scx, scy - 2);
-        addProp('grem_gauntlet_shrine', scx - 5, scy + 1);
-        addProp('grem_gauntlet_shrine', scx + 5, scy + 1);
-        addProp('gigi_chase_beacon', scx - 5, scy - 3);
-        addProp('gigi_chase_beacon', scx + 5, scy - 3);
-        addProp('gigi_amber_brazier', scx - 3, scy + 3);
-        addProp('gigi_amber_brazier', scx + 3, scy + 3);
-
-        const rStart = validOuter.reduce((a, b) => (b.cy > a.cy ? b : a), validOuter[0] || { cx: scx, cy: h - 9 });
-        const rNext = validOuter.reduce((a, b) => (b.cy < a.cy ? b : a), validOuter[0] || { cx: 35, cy: 9 });
-        fillRect(rStart.x0, rStart.y0, rStart.x1, rStart.y1, PLAZA);
-        fillRect(rNext.x0, rNext.y0, rNext.x1, rNext.y1, DIAMOND);
-        addProp('pan_exit_portal', rStart.cx, rStart.cy);
-        addProp('gigi_amber_brazier', rStart.cx - 2, rStart.cy);
-        addProp('pan_transit_portal', rNext.cx, rNext.cy);
-        addProp('gigi_chase_beacon', rNext.cx - 2, rNext.cy);
-
-        decorateBspRooms(validOuter, (r, i) => {
-          goals.push({ x: r.cx, y: r.cy });
-          if (i % 4 === 0) addProp('gigi_chase_beacon', r.cx, r.cy);
-          else if (i % 4 === 1) addProp('gigi_amber_brazier', r.cx, r.cy);
-          else if (i % 4 === 2) addProp('grem_gauntlet_shrine', r.cx, r.cy);
-          else addProp('justice_seal_trap', r.cx, r.cy, { flat: true });
-        }, new Set([validOuter.indexOf(rStart), validOuter.indexOf(rNext)]));
-
-        spawn = { x: rStart.cx, y: Math.min(rStart.y1, rStart.cy + 1) };
-        mainFocus = { x: scx, y: scy };
-        altFocus = { x: rNext.cx, y: rNext.cy };
-        goals.push({ x: scx, y: scy }, { x: rStart.cx, y: rStart.cy }, { x: rNext.cx, y: rNext.cy });
-      } else if (arch === 'gremlin_pinball_track') {
-        // Asymmetric S-Curve Chase Circuit!
-        const sCurveMask = (x, y) => {
-          const topBar = y >= 5 && y <= 25 && x >= 10 && x <= w - 6;
-          const midBar = y >= 24 && y <= 46 && x >= 6 && x <= w - 7;
-          const botBar = y >= 45 && y <= h - 6 && x >= 5 && x <= w - 11;
-          const cutLeft = y >= 4 && y <= 23 && x <= 20;
-          const cutRight = y >= 47 && y <= h - 5 && x >= w - 21;
-          return (topBar || midBar || botBar) && !cutLeft && !cutRight;
-        };
-        const rooms = carveBspRegion(3, 3, w - 4, h - 4, {
-          minLeafW: 7, minLeafH: 7, maxLeafW: 11, maxLeafH: 10,
-          leafFilter: sCurveMask,
-          liquidTile: () => LAVA,
-          liquidChance: 0.16,
-          glassChance: 0.50,
-          doorChance: 0.80,
-        });
-        const validOuter = rooms.filter(r => Math.abs(r.cx - cx) > 12 || Math.abs(r.cy - cy) > 9);
-        roomCount += validOuter.length + 1;
-
-        fillOctagon(cx, cy, 12, 9, LAVA);
-        fillOctagon(cx, cy, 10, 7, WALL);
-        fillOctagon(cx, cy, 9, 6, DIAMOND);
-        carveTunnel(cx - 17, cy, cx + 17, cy, 2, WALK);
-        carveTunnel(cx, cy - 14, cx, cy + 14, 2, WALK);
-        placeHorizGate(cx, cy - 7, true, WALK);
-        placeHorizGate(cx, cy + 7, true, WALK);
+        // Central Circular Overpass Winner's Arena (True Smooth Ellipse, ZERO boxy corners!)
+        fillEllipse(cx, cy, 10.6, 9.6, WALL);
+        fillEllipse(cx, cy, 9.2, 8.2, DIAMOND);
+        fillRect(cx - 1, 13, cx + 1, h - 14, WALK);
+        fillRect(cx - 10, cy - 1, cx + 10, cy + 1, WALK);
+        placeHorizGate(cx, cy - 9, true, WALK);
+        placeHorizGate(cx, cy + 9, true, WALK);
         placeVertGate(cx - 10, cy, true, WALK);
         placeVertGate(cx + 10, cy, true, WALK);
+        decorateCurvedGlass(cx - 11, cy - 10, cx + 11, cy + 10);
 
-        addProp('justice_floor_mosaic', cx, cy + 2, { flat: true });
+        addProp('justice_floor_mosaic', cx, cy + 3, { flat: true });
         addProp('gigi_statue', cx, cy - 2);
-        addProp('grem_gauntlet_shrine', cx - 4, cy + 1);
-        addProp('grem_gauntlet_shrine', cx + 4, cy + 1);
-        addProp('gigi_chase_beacon', cx - 4, cy - 3);
-        addProp('gigi_chase_beacon', cx + 4, cy - 3);
+        addProp('grem_gauntlet_shrine', cx - 5, cy + 1);
+        addProp('grem_gauntlet_shrine', cx + 5, cy + 1);
+        addProp('gigi_chase_beacon', cx - 5, cy - 3);
+        addProp('gigi_chase_beacon', cx + 5, cy - 3);
+        addProp('gigi_amber_brazier', cx - 3, cy + 4);
+        addProp('gigi_amber_brazier', cx + 3, cy + 4);
 
-        const rStart = validOuter.reduce((a, b) => (Math.hypot(b.cx - 14, b.cy - (h - 10)) < Math.hypot(a.cx - 14, a.cy - (h - 10)) ? b : a), validOuter[0] || { cx: 14, cy: h - 10 });
-        const rNext = validOuter.reduce((a, b) => (Math.hypot(b.cx - (w - 14), b.cy - 10) < Math.hypot(a.cx - (w - 14), a.cy - 10) ? b : a), validOuter[0] || { cx: w - 14, cy: 10 });
-        addProp('pan_exit_portal', rStart.cx, rStart.cy);
-        addProp('pan_transit_portal', rNext.cx, rNext.cy);
-        decorateBspRooms(validOuter, (r, i) => {
-          goals.push({ x: r.cx, y: r.cy });
-          if (i % 3 === 0) addProp('gigi_chase_beacon', r.cx, r.cy);
-          else if (i % 3 === 1) addProp('gigi_amber_brazier', r.cx, r.cy);
-          else addProp('justice_treasury_coffer', r.cx, r.cy);
-        }, new Set([validOuter.indexOf(rStart), validOuter.indexOf(rNext)]));
+        addProp('pan_exit_portal', sGrid.cx, sGrid.cy);
+        addProp('gigi_amber_brazier', sGrid.cx - 4, sGrid.cy);
+        addProp('gigi_amber_brazier', sGrid.cx + 4, sGrid.cy);
+        addProp('pan_transit_portal', nGrid.cx, nGrid.cy);
+        addProp('gigi_chase_beacon', nGrid.cx - 4, nGrid.cy);
+        addProp('gigi_chase_beacon', nGrid.cx + 4, nGrid.cy);
 
-        spawn = { x: rStart.cx, y: rStart.cy };
+        for (const pt of [[7, 26], [7, 44], [72, 26], [72, 44]]) {
+          addProp('gigi_chase_beacon', pt[0], pt[1]);
+        }
+
+        roomCount = 10;
+        spawn = { x: sGrid.cx, y: sGrid.cy + 2 };
         mainFocus = { x: cx, y: cy };
-        altFocus = { x: rNext.cx, y: rNext.cy };
-        goals.push({ x: cx, y: cy }, { x: rStart.cx, y: rStart.cy }, { x: rNext.cx, y: rNext.cy });
-      } else {
-        // chaser_gear_clover: Sculpted 4-Tooth Industrial Cogwheel Arena!
-        const gearMask = (x, y) => {
-          const ang = Math.atan2((y - cy) / 31, (x - cx) / 36);
-          const rad = Math.hypot((x - cx) / 36, (y - cy) / 31);
-          const tooth = Math.cos(ang * 4) > 0.22 ? 0.98 : 0.72;
-          return rad <= tooth;
-        };
-        const rooms = carveBspRegion(3, 3, w - 4, h - 4, {
-          minLeafW: 7, minLeafH: 7, maxLeafW: 11, maxLeafH: 10,
-          leafFilter: gearMask,
-          liquidTile: () => LAVA,
-          liquidChance: 0.16,
-          glassChance: 0.52,
-          doorChance: 0.80,
+        altFocus = { x: nGrid.cx, y: nGrid.cy };
+        goals.push({ x: cx, y: cy }, { x: sGrid.cx, y: sGrid.cy }, { x: nGrid.cx, y: nGrid.cy });
+      }
+
+      // -----------------------------------------------------------------------
+      // 2F ARCHETYPE 2: gremlin_spiral_gauntlet — NAUTILUS SPIRAL CANYON & WINDING MAGMA RIVER!
+      // -----------------------------------------------------------------------
+      else if (arch === 'gremlin_spiral_gauntlet') {
+        const dir = rng() < 0.5 ? 1 : -1;
+        // Organic Outer Crater Canyon filled with Molten Lava Gorge!
+        fillOrganic(cx, cy, 35, 30, LAVA, 0.08, 5, rng() * 6);
+
+        // Carve a Giant Sweeping 2-Turn Nautilus Spiral Sandstone-Brass Road Winding from Outer Rim to Center!
+        const spiralPts = [];
+        const totalSteps = 120;
+        for (let i = 0; i <= totalSteps; i++) {
+          const t = i / totalSteps; // 0 = outer rim, 1 = center
+          const ang = dir * (t * Math.PI * 3.7 + 0.4);
+          const rx = 31 * (1 - t * 0.86);
+          const ry = 26 * (1 - t * 0.86);
+          spiralPts.push([cx + Math.cos(ang) * rx, cy + Math.sin(ang) * ry]);
+        }
+        // Wide Sandstone Canyon Track along the Nautilus Spiral!
+        carveRibbon(spiralPts, 3.6, FLOOR, false);
+        carveRibbon(spiralPts, 2.4, PLAZA, false);
+        carveRibbon(spiralPts, 0.9, WALK, false);
+
+        // 6 Rounded Ambush & Shortcut Waypoint Islands along the Spiral Curves!
+        const wayIdxs = [6, 26, 48, 70, 92];
+        const wayPts = [];
+        wayIdxs.forEach((si, idx) => {
+          const [wx, wy] = spiralPts[si];
+          const ix = Math.round(wx), iy = Math.round(wy);
+          fillEllipse(ix, iy, 5.2, 4.6, DIAMOND);
+          wayPts.push({ x: ix, y: iy });
+          goals.push({ x: ix, y: iy });
+          if (idx > 0 && idx < wayIdxs.length - 1) {
+            addProp(idx % 2 === 0 ? 'grem_gauntlet_shrine' : 'justice_treasury_coffer', ix, iy);
+            addProp('gigi_amber_brazier', ix - 2, iy);
+            addProp('gigi_amber_brazier', ix + 2, iy);
+          }
         });
-        const validOuter = rooms.filter(r => Math.hypot((r.cx - cx) / 14, (r.cy - cy) / 11) > 1.0);
-        roomCount += validOuter.length + 2;
 
-        fillOctagon(cx, cy, 14, 11, FLOOR);
-        fillOctagon(cx, cy, 12, 9, LAVA);
-        fillOctagon(cx, cy, 10, 7, WALL);
-        fillOctagon(cx, cy, 9, 6, DIAMOND);
-        carveTunnel(cx - 17, cy, cx + 17, cy, 2, WALK);
-        carveTunnel(cx, cy - 14, cx, cy + 14, 2, WALK);
-        placeHorizGate(cx, cy - 7, true, WALK);
-        placeHorizGate(cx, cy + 7, true, WALK);
-        placeVertGate(cx - 10, cy, true, WALK);
-        placeVertGate(cx + 10, cy, true, WALK);
+        // 4 Daring Radial Shortcut Jump-Bridges leaping straight across the Spiral Magma Gorge!
+        for (const a of [0, Math.PI * 0.5, Math.PI, Math.PI * 1.5]) {
+          const ex = cx + Math.cos(a) * 29;
+          const ey = cy + Math.sin(a) * 24;
+          carveRibbon([[cx, cy], [ex, ey]], 1.1, null, true);
+        }
 
-        addProp('justice_floor_mosaic', cx, cy + 2, { flat: true });
+        // Gigi's Central Circular Spiral Core Arena!
+        fillEllipse(cx, cy, 10.2, 8.8, WALL);
+        fillEllipse(cx, cy, 8.8, 7.5, DIAMOND);
+        fillRect(cx - 1, cy - 8, cx + 1, cy + 8, WALK);
+        fillRect(cx - 9, cy - 1, cx + 9, cy + 1, WALK);
+        placeHorizGate(cx, cy - 8, true, WALK);
+        placeHorizGate(cx, cy + 8, true, WALK);
+        placeVertGate(cx - 9, cy, true, WALK);
+        placeVertGate(cx + 9, cy, true, WALK);
+        decorateCurvedGlass(cx - 10, cy - 9, cx + 10, cy + 9);
+
+        addProp('justice_floor_mosaic', cx, cy + 3, { flat: true });
         addProp('gigi_statue', cx, cy - 2);
-        addProp('grem_gauntlet_shrine', cx - 4, cy + 1);
-        addProp('grem_gauntlet_shrine', cx + 4, cy + 1);
+        addProp('grem_gauntlet_shrine', cx - 5, cy + 1);
+        addProp('grem_gauntlet_shrine', cx + 5, cy + 1);
         addProp('gigi_chase_beacon', cx - 4, cy - 3);
         addProp('gigi_chase_beacon', cx + 4, cy - 3);
+        addProp('gigi_amber_brazier', cx - 3, cy + 4);
+        addProp('gigi_amber_brazier', cx + 3, cy + 4);
 
-        const rStart = validOuter.reduce((a, b) => (b.cy > a.cy ? b : a), validOuter[0] || { cx, cy: h - 10 });
-        const rNext = validOuter.reduce((a, b) => (b.cy < a.cy ? b : a), validOuter[0] || { cx, cy: 10 });
-        addProp('pan_exit_portal', rStart.cx, rStart.cy);
-        addProp('pan_transit_portal', rNext.cx, rNext.cy);
-        decorateBspRooms(validOuter, (r, i) => {
-          goals.push({ x: r.cx, y: r.cy });
-          if (i % 3 === 0) addProp('gigi_chase_beacon', r.cx, r.cy);
-          else if (i % 3 === 1) addProp('gigi_amber_brazier', r.cx, r.cy);
-          else addProp('justice_seal_trap', r.cx, r.cy, { flat: true });
-        }, new Set([validOuter.indexOf(rStart), validOuter.indexOf(rNext)]));
+        const pStart = wayPts[0];
+        const pNext = wayPts[wayPts.length - 1];
+        addProp('pan_exit_portal', pStart.x, pStart.y);
+        addProp('gigi_amber_brazier', pStart.x - 2, pStart.y);
+        addProp('pan_transit_portal', pNext.x, pNext.y);
+        addProp('gigi_chase_beacon', pNext.x - 2, pNext.y);
 
-        spawn = { x: rStart.cx, y: rStart.cy };
+        roomCount = 9;
+        spawn = { x: pStart.x, y: pStart.y + 1 };
         mainFocus = { x: cx, y: cy };
-        altFocus = { x: rNext.cx, y: rNext.cy };
-        goals.push({ x: cx, y: cy }, { x: rStart.cx, y: rStart.cy }, { x: rNext.cx, y: rNext.cy });
+        altFocus = { x: pNext.x, y: pNext.y };
+        goals.push({ x: cx, y: cy });
+      }
+
+      // -----------------------------------------------------------------------
+      // 2F ARCHETYPE 3: gremlin_crater_pinball — CURVED PINBALL CRATER & ROUNDED BUMPER PODS!
+      // -----------------------------------------------------------------------
+      else {
+        const phase = rng() * Math.PI * 2;
+        // Vast Organic Curved Crater Pinball Bowl (ZERO square outer box!)
+        fillOrganic(cx, cy, 35, 30, FLOOR, 0.06, 6, phase);
+        fillOrganic(cx, cy, 32, 27, PLAZA, 0.06, 6, phase);
+
+        // Twin Sweeping Crescent Magma Gutters curving along West & East Crater Walls!
+        for (let y = 14; y <= h - 15; y++) {
+          for (let x = 6; x <= w - 7; x++) {
+            const dx = (x - cx) / 31, dy = (y - cy) / 26;
+            const r = Math.hypot(dx, dy);
+            if (r >= 0.78 && r <= 0.94 && Math.abs(x - cx) >= 18) set(x, y, LAVA);
+          }
+        }
+        // Curved Flipper Launch Bridges leaping over both Magma Gutters!
+        for (const fy of [24, 35, 46]) {
+          carveRibbon([[8, fy], [19, fy]], 1.4, WALK, true);
+          carveRibbon([[w - 20, fy], [w - 9, fy]], 1.4, WALK, true);
+        }
+
+        // 4 Rounded Bonus Jackpot Bubble Alcoves around the Crater Rim!
+        const bonusPts = [[16, 13], [w - 17, 13], [16, h - 14], [w - 17, h - 14]];
+        bonusPts.forEach(([bx, by], i) => {
+          carveRotunda(bx, by, 5.8, 4.8, DIAMOND);
+          carveRibbon([[bx, by], [cx + (bx < cx ? -10 : 10), cy + (by < cy ? -8 : 8)]], 1.7, WALK, true);
+          addProp(i % 2 === 0 ? 'justice_treasury_coffer' : 'grem_gauntlet_shrine', bx, by);
+          addProp('gigi_amber_brazier', bx - 2, by);
+          addProp('gigi_amber_brazier', bx + 2, by);
+          goals.push({ x: bx, y: by });
+        });
+
+        // 7 Rounded Circular Stone-and-Glass Pinball Bumper Pods scattered across the Arena!
+        const jx = rInt(-1, 1);
+        const bumperPods = [
+          [26 + jx, 22, 2.8], [54 - jx, 22, 2.8],
+          [22, 36, 3.0], [58, 36, 3.0],
+          [29 + jx, 48, 2.6], [51 - jx, 48, 2.6],
+          [40, 42, 3.2],
+        ];
+        for (const [bx, by, br] of bumperPods) {
+          fillEllipse(bx, by, br, br, WALL);
+          fillEllipse(bx, by, br - 1.2, br - 1.2, GLASS);
+          addProp('gigi_chase_beacon', bx, Math.round(by - br - 2));
+        }
+        // Twin Curved Magma Bumper Pockets mid-arena
+        fillEllipse(31, 33, 3.2, 2.6, LAVA);
+        fillEllipse(49, 33, 3.2, 2.6, LAVA);
+        carveRibbon([[27, 33], [35, 33]], 1.0, null, true);
+        carveRibbon([[45, 33], [53, 33]], 1.0, null, true);
+
+        // Raised Circular High-Score Stage in Upper Arena!
+        fillEllipse(cx, 23, 8.5, 6.2, DIAMOND);
+        carveRibbon([[cx, 11], [cx, 58]], 1.6, WALK, true);
+        carveRibbon([[24, 23], [56, 23]], 1.3, WALK, true);
+        addProp('justice_floor_mosaic', cx, 26, { flat: true });
+        addProp('gigi_statue', cx, 21);
+        addProp('grem_gauntlet_shrine', cx - 5, 23);
+        addProp('grem_gauntlet_shrine', cx + 5, 23);
+        addProp('gigi_chase_beacon', cx - 5, 19);
+        addProp('gigi_chase_beacon', cx + 5, 19);
+        addProp('gigi_amber_brazier', cx - 3, 27);
+        addProp('gigi_amber_brazier', cx + 3, 27);
+
+        addProp('pan_exit_portal', cx, 57);
+        addProp('gigi_amber_brazier', cx - 4, 57);
+        addProp('gigi_amber_brazier', cx + 4, 57);
+        addProp('pan_transit_portal', cx, 11);
+        addProp('gigi_chase_beacon', cx - 4, 11);
+        addProp('gigi_chase_beacon', cx + 4, 11);
+
+        roomCount = 10;
+        spawn = { x: cx, y: 59 };
+        mainFocus = { x: cx, y: 23 };
+        altFocus = { x: cx, y: 54 };
+        goals.push({ x: cx, y: 23 }, { x: cx, y: 11 }, { x: cx, y: 57 });
       }
     }
 
     // =========================================================================
-    // FLOOR 3: EN JUSTICE PAN:$ — "THE SCARLET COURT" TRI-WING & 4-MEMBER GRAND FINALE!
-    //   West (x < 23) = Raora Atelier | Center = Elizabeth+Cecilia Scarlet Court | East (x > 56) = Gigi Gremlin
+    // FLOOR 3: EN JUSTICE PAN:$ — CURVED BAROQUE WHITE-MARBLE & CRIMSON ROYAL PALACES!
+    //   ZERO boxy rectangles, ZERO octagons, ZERO dark-purple, ZERO water-vs-lava split!
     // =========================================================================
     else {
-      mainFocus = { x: cx, y: cy };
-      altFocus = { x: cx, y: h - 7 };
+      // -----------------------------------------------------------------------
+      // 3F ARCHETYPE 1: justice_baroque_cathedral — CURVED BAROQUE TREFOIL CATHEDRAL & CRESCENT MOATS!
+      // -----------------------------------------------------------------------
+      if (arch === 'justice_baroque_cathedral') {
+        // Grand Curved Outer Baroque Palace Garden & Sweeping Crescent Sapphire Reflecting Pools!
+        fillOrganic(cx, cy, 34, 29, FLOOR, 0.08, 4, 0.3);
+        fillOrganic(cx, cy, 31, 26, PLAZA, 0.08, 4, 0.3);
 
-      const f3Mask = arch === 'scarlet_rose_keep'
-        ? (x, y) => {
-          // 6-Petal Heraldic Tudor Rose Fortress!
-          const ang = Math.atan2((y - cy) / 31, (x - cx) / 37);
-          const rad = Math.hypot((x - cx) / 37, (y - cy) / 32);
-          const southGate = Math.abs(x - cx) <= 10 && y >= cy;
-          return rad <= 0.84 + 0.17 * Math.cos(ang * 6) || southGate;
-        }
-        : (arch === 'thorn_sword_bastion'
-          ? (x, y) => {
-            // Dramatic Thorn Greatsword Crossguard Bastion!
-            const dx = Math.abs(x - cx);
-            const bladeSpire = dx <= 15 && y >= 4 && y <= 24;
-            const crossguard = y >= 22 && y <= 46 && dx <= 37;
-            const hiltPommel = dx <= 17 && y >= 44 && y <= h - 4;
-            return bladeSpire || crossguard || hiltPommel;
-          }
-          : (x, y) => {
-            // Monumental Balanced Scales of Justice Silhouette (West Raora Scale-Pan + East Gigi Scale-Pan + Royal T-Beam & Pillar!)
-            const dx = Math.abs(x - cx);
-            const topBeam = y >= 6 && y <= 21 && dx <= 36;
-            const westPan = Math.hypot((x - 13) / 11, (y - 43) / 16) <= 1.05;
-            const eastPan = Math.hypot((x - (w - 14)) / 11, (y - 43) / 16) <= 1.05;
-            const centerPillar = dx <= 21 && y >= 15 && y <= h - 4;
-            return topBeam || westPan || eastPan || centerPillar;
-          });
-
-      const wRooms = carveBspRegion(3, 3, 21, h - 4, {
-        minLeafW: 7, minLeafH: 7, maxLeafW: 11, maxLeafH: 10,
-        leafFilter: f3Mask,
-        liquidTile: () => MOAT,
-        liquidChance: 0.18,
-        glassChance: 0.60,
-        doorChance: 0.82,
-        pillarChance: 0.28,
-      });
-      const eRooms = carveBspRegion(59, 3, w - 4, h - 4, {
-        minLeafW: 7, minLeafH: 7, maxLeafW: 11, maxLeafH: 10,
-        leafFilter: f3Mask,
-        liquidTile: () => LAVA,
-        liquidChance: 0.18,
-        glassChance: 0.60,
-        doorChance: 0.82,
-        pillarChance: 0.28,
-      });
-      const nRooms = carveBspRegion(21, 3, 59, cy - 15, {
-        minLeafW: 7, minLeafH: 7, maxLeafW: 11, maxLeafH: 10,
-        leafFilter: f3Mask,
-        liquidTile: (rx) => rx < cx ? MOAT : LAVA,
-        liquidChance: 0.14,
-        glassChance: 0.56,
-        doorChance: 0.80,
-      });
-      const sRooms = carveBspRegion(21, cy + 15, 59, h - 4, {
-        minLeafW: 7, minLeafH: 7, maxLeafW: 11, maxLeafH: 10,
-        leafFilter: f3Mask,
-        liquidTile: (rx) => rx < cx ? MOAT : LAVA,
-        liquidChance: 0.14,
-        glassChance: 0.56,
-        doorChance: 0.80,
-      });
-      roomCount += wRooms.length + eRooms.length + nRooms.length + sRooms.length;
-
-      for (const gy of [10, 17, h - 18, h - 11]) {
-        if (isWalkable(get(19, gy)) && isWalkable(get(23, gy))) {
-          set(20, gy, FLOOR); set(22, gy, FLOOR);
-          placeVertGate(21, gy, false, FLOOR);
-        }
-        if (isWalkable(get(57, gy)) && isWalkable(get(61, gy))) {
-          set(58, gy, FLOOR); set(60, gy, FLOOR);
-          placeVertGate(59, gy, false, FLOOR);
-        }
-      }
-
-      decorateBspRooms(wRooms, (r, i) => {
-        goals.push({ x: r.cx, y: r.cy });
-        if (i % 4 === 0) addProp('chattini_easel_shrine', r.cx, r.cy);
-        else if (i % 4 === 1) addProp('raora_canvas_pillar', r.cx, r.cy);
-        else if (i % 4 === 2) addProp('raora_rose_brazier', r.cx, r.cy);
-        else addProp('justice_seal_trap', r.cx, r.cy, { flat: true });
-      });
-      decorateBspRooms(eRooms, (r, i) => {
-        goals.push({ x: r.cx, y: r.cy });
-        if (i % 4 === 0) addProp('grem_gauntlet_shrine', r.cx, r.cy);
-        else if (i % 4 === 1) addProp('gigi_chase_beacon', r.cx, r.cy);
-        else if (i % 4 === 2) addProp('gigi_amber_brazier', r.cx, r.cy);
-        else addProp('justice_seal_trap', r.cx, r.cy, { flat: true });
-      });
-      decorateBspRooms([...nRooms, ...sRooms], (r, i) => {
-        if (Math.abs(r.cx - cx) <= 8 && r.cy >= h - 12) return;
-        goals.push({ x: r.cx, y: r.cy });
-        if (i % 4 === 0) addProp('thorn_blade_monolith', r.cx, r.cy);
-        else if (i % 4 === 1) addProp('elizabeth_blue_brazier', r.cx, r.cy);
-        else if (i % 4 === 2) addProp('justice_treasury_coffer', r.cx, r.cy);
-        else addProp('justice_seal_trap', r.cx, r.cy, { flat: true });
-      });
-
-      // OCTAGONAL Royal Promenade + Tight Split Venetian-Moat (West) & Gremlin-Lava (East) Canal!
-      fillOctagon(cx, cy, 21, 16, FLOOR);
-      for (let y = cy - 15; y <= cy + 15; y++) {
-        for (let x = cx - 19; x <= cx + 19; x++) {
-          if (!inB(x, y)) continue;
-          const ax = Math.abs(x - cx) / 19, ay = Math.abs(y - cy) / 15;
-          if (ax <= 1.0 && ay <= 1.0 && (ax + ay) <= 1.46) {
-            set(x, y, x < cx ? MOAT : LAVA);
+        // Twin Sweeping Crescent Sapphire Reflecting Lakes framing the Cathedral Nave (MOAT ONLY!)
+        for (let y = 16; y <= 54; y++) {
+          for (let x = 18; x <= 62; x++) {
+            const nr = Math.hypot((x - cx) / 21, (y - cy) / 18);
+            if (nr >= 0.72 && nr <= 0.98 && Math.abs(x - cx) >= 10) set(x, y, MOAT);
           }
         }
-      }
-      for (const gy of [cy - 8, cy, cy + 8]) {
-        if (isWalkable(get(19, gy))) {
-          set(20, gy, FLOOR); set(22, gy, FLOOR);
-          if (gy === cy) set(21, gy, WALK);
-          else placeVertGate(21, gy, false, FLOOR);
+
+        // West Curved Raora Rose-Marble Rotunda Wing & East Curved Gigi Brass Rotunda Wing!
+        const wRot = carveRotunda(12, cy, 8.2, 11.5, PLAZA);
+        const eRot = carveRotunda(w - 13, cy, 8.2, 11.5, PLAZA);
+        const wSubN = carveRotunda(16, 17, 6.2, 5.2, DIAMOND);
+        const wSubS = carveRotunda(16, h - 18, 6.2, 5.2, DIAMOND);
+        const eSubN = carveRotunda(w - 17, 17, 6.2, 5.2, DIAMOND);
+        const eSubS = carveRotunda(w - 17, h - 18, 6.2, 5.2, DIAMOND);
+        carveRibbon([[wRot.cx, wRot.cy], [wSubN.cx, wSubN.cy]], 1.8, WALK, true);
+        carveRibbon([[wRot.cx, wRot.cy], [wSubS.cx, wSubS.cy]], 1.8, WALK, true);
+        carveRibbon([[eRot.cx, eRot.cy], [eSubN.cx, eSubN.cy]], 1.8, WALK, true);
+        carveRibbon([[eRot.cx, eRot.cy], [eSubS.cx, eSubS.cy]], 1.8, WALK, true);
+
+        // Sweeping Curved North Royal Promenade linking North Sub-Rotundas!
+        const nDome = carveRotunda(cx, 11, 10.5, 5.8, DIAMOND);
+        carveRibbon([[wSubN.cx, wSubN.cy], [nDome.cx, nDome.cy], [eSubN.cx, eSubN.cy]], 1.8, WALK, true);
+        addProp('thorn_blade_monolith', nDome.cx, nDome.cy);
+        addProp('elizabeth_blue_brazier', nDome.cx - 5, nDome.cy);
+        addProp('elizabeth_blue_brazier', nDome.cx + 5, nDome.cy);
+        goals.push({ x: nDome.cx, y: nDome.cy });
+
+        for (const r of [wRot, wSubN, wSubS]) {
+          addProp(r === wRot ? 'chattini_easel_shrine' : 'raora_canvas_pillar', r.cx, r.cy);
+          addProp('raora_rose_brazier', r.cx - 3, r.cy);
+          addProp('raora_rose_brazier', r.cx + 3, r.cy);
+          goals.push({ x: r.cx, y: r.cy });
         }
-        if (isWalkable(get(61, gy))) {
-          set(58, gy, FLOOR); set(60, gy, FLOOR);
-          if (gy === cy) set(59, gy, WALK);
-          else placeVertGate(59, gy, false, FLOOR);
+        for (const r of [eRot, eSubN, eSubS]) {
+          addProp(r === eRot ? 'grem_gauntlet_shrine' : 'gigi_chase_beacon', r.cx, r.cy);
+          addProp('gigi_amber_brazier', r.cx - 3, r.cy);
+          addProp('gigi_amber_brazier', r.cx + 3, r.cy);
+          goals.push({ x: r.cx, y: r.cy });
         }
+
+        // Central Baroque Trefoil White-Marble Cathedral (3 overlapping smooth rounded lobes — ZERO rectangles!)
+        // Outer shell
+        fillEllipse(cx, cy - 6, 12.2, 9.2, WALL);   // Rounded North Royal Apse
+        fillEllipse(cx, cy + 5, 11.2, 9.5, WALL);   // Rounded South Nave Lobe
+        fillEllipse(cx - 8, cy, 7.5, 6.5, WALL);    // West Transept Apse
+        fillEllipse(cx + 8, cy, 7.5, 6.5, WALL);    // East Transept Apse
+        // Unified luminous interior
+        fillEllipse(cx, cy - 6, 10.8, 7.8, DIAMOND);
+        fillEllipse(cx, cy + 5, 9.8, 8.1, PLAZA);
+        fillEllipse(cx - 8, cy, 6.1, 5.1, PLAZA);
+        fillEllipse(cx + 8, cy, 6.1, 5.1, PLAZA);
+
+        // Sweeping Crimson Velvet Carpet Cross & Arched Bridges across the Crescent Lakes!
+        carveRibbon([[wRot.cx, cy], [cx, cy], [eRot.cx, cy]], 1.6, WALK, true);
+        carveRibbon([[cx, nDome.cy], [cx, h - 9]], 1.6, WALK, true);
+        // Clean cathedral gates at the 4 cardinal apse thresholds
+        placeHorizGate(cx, cy - 14, true, WALK);
+        placeHorizGate(cx, cy + 14, true, WALK);
+        placeVertGate(cx - 15, cy, true, WALK);
+        placeVertGate(cx + 15, cy, true, WALK);
+        decorateCurvedGlass(cx - 16, cy - 15, cx + 16, cy + 15);
+
+        // Twin Baroque Choir Vaults inside the South Nave curve
+        addProp('justice_treasury_coffer', cx - 6, cy + 7);
+        addProp('justice_treasury_coffer', cx + 6, cy + 7);
+        addProp('elizabeth_blue_brazier', cx - 4, cy + 10);
+        addProp('elizabeth_blue_brazier', cx + 4, cy + 10);
+
+        // 4-Member EN Justice Quartet in the Curved Baroque Apse (100% framed in 2x zoom!)
+        addProp('justice_floor_mosaic', cx, cy + 2, { flat: true });
+        addProp('justice_rune_shrine', cx, cy - 1);
+        addProp('elizabeth_statue', cx - 2, cy - 5);
+        addProp('cecilia_statue', cx + 2, cy - 5);
+        addProp('raora_statue', cx - 5, cy - 1);
+        addProp('gigi_statue', cx + 5, cy - 1);
+        addProp('chattini_easel_shrine', cx - 7, cy + 2);
+        addProp('grem_gauntlet_shrine', cx + 7, cy + 2);
+        addProp('rose_flame_shrine', cx - 6, cy - 4);
+        addProp('thorn_blade_monolith', cx + 6, cy - 4);
+        addProp('elizabeth_blue_brazier', cx - 3, cy + 2);
+        addProp('elizabeth_blue_brazier', cx + 3, cy + 2);
+
+        // Curved Oval South Royal Portico Arrival Hall
+        const sPort = carveRotunda(cx, h - 9, 8.2, 4.8, PLAZA);
+        addProp('pan_exit_portal', sPort.cx, sPort.cy);
+        addProp('elizabeth_blue_brazier', sPort.cx - 4, sPort.cy);
+        addProp('elizabeth_blue_brazier', sPort.cx + 4, sPort.cy);
+
+        roomCount = 13;
+        spawn = { x: sPort.cx, y: sPort.cy + 2 };
+        mainFocus = { x: cx, y: cy - 1 };
+        altFocus = { x: sPort.cx, y: sPort.cy };
+        goals.push({ x: cx, y: cy - 1 }, { x: sPort.cx, y: sPort.cy });
       }
 
-      // Multi-Layered Scarlet Court Octagonal Citadel + 4 Royal Evidence Vaults!
-      fillOctagon(cx, cy, 17, 13, WALL);
-      fillOctagon(cx, cy, 16, 12, FLOOR);
-      fillOctagon(cx, cy, 11, 8, WALL);
-      fillOctagon(cx, cy, 10, 7, arch === 'scarlet_rose_keep' ? PLAZA : DIAMOND);
-      fillRect(cx - 1, cy - 6, cx + 1, cy + 6, WALK);
-      fillRect(cx - 9, cy - 1, cx + 9, cy + 1, WALK);
+      // -----------------------------------------------------------------------
+      // 3F ARCHETYPE 2: scarlet_rose_blossom — TRUE BLOOMING 6-PETAL TUDOR ROSE PALACE!
+      // -----------------------------------------------------------------------
+      else if (arch === 'scarlet_rose_blossom') {
+        // Serene Circular Reflecting Rose-Lake framing the Blooming 6-Petal Palace (100% MOAT ONLY!)
+        fillEllipse(cx, cy, 31, 27, MOAT);
 
-      const vaults = [
-        { x0: cx - 14, y0: cy - 6, x1: cx - 12, y1: cy - 3, door: [cx - 13, cy - 2] },
-        { x0: cx + 12, y0: cy - 6, x1: cx + 14, y1: cy - 3, door: [cx + 13, cy - 2] },
-        { x0: cx - 14, y0: cy + 3, x1: cx - 12, y1: cy + 6, door: [cx - 13, cy + 2] },
-        { x0: cx + 12, y0: cy + 3, x1: cx + 14, y1: cy + 6, door: [cx + 13, cy + 2] },
-      ];
-      roomCount += 5;
-      for (const v of vaults) {
-        fillRect(v.x0 - 1, v.y0 - 1, v.x1 + 1, v.y1 + 1, WALL);
-        fillRect(v.x0, v.y0, v.x1, v.y1, PLAZA);
-        const vcx = Math.floor((v.x0 + v.x1) / 2), vcy = Math.floor((v.y0 + v.y1) / 2);
-        addProp('justice_treasury_coffer', vcx, vcy - 1);
-        addProp('thorn_blade_monolith', vcx, vcy + 1);
-        placeHorizGate(v.door[0], v.door[1], false, FLOOR);
-        goals.push({ x: vcx, y: vcy });
+        // 6 TRUE ROUNDED ROSE-PETAL CHAMBERS radiating around the Central Circular Rose Sanctum!
+        const petals = [];
+        for (let i = 0; i < 6; i++) {
+          const ang = -Math.PI / 2 + (i * Math.PI) / 3; // N, NE, SE, S, SW, NW
+          const px = Math.round(cx + Math.cos(ang) * 23.5);
+          const py = Math.round(cy + Math.sin(ang) * 20.5);
+          const rx = Math.abs(Math.cos(ang)) > 0.5 ? 10.2 : 9.2;
+          const ry = Math.abs(Math.sin(ang)) > 0.5 ? 8.2 : 9.0;
+          fillEllipse(px, py, rx + 1.4, ry + 1.4, WALL);
+          fillEllipse(px, py, rx, ry, PLAZA);
+          fillEllipse(px, py, rx - 2.6, ry - 2.2, DIAMOND);
+          petals.push({ cx: px, cy: py, ang, i });
+        }
+
+        // Outer Curved Rose-Garland Bridges linking all 6 Petals in a Circular Floral Ring!
+        for (let i = 0; i < 6; i++) {
+          const a = petals[i], b = petals[(i + 1) % 6];
+          const midAng = (a.ang + ((i === 5 ? a.ang + Math.PI / 3 : b.ang))) / 2;
+          const mx = cx + Math.cos(midAng) * 25.5;
+          const my = cy + Math.sin(midAng) * 22.0;
+          carveRibbon([[a.cx, a.cy], [mx, my], [b.cx, b.cy]], 1.5, null, true);
+        }
+        // 6 Radial Crimson-Carpet Bridges converging from Every Rose Petal into the Central Rose Heart!
+        for (const pt of petals) {
+          carveRibbon([[pt.cx, pt.cy], [cx, cy]], 1.5, WALK, true);
+        }
+
+        // Central Circular White-Marble Scarlet Rose Heart Sanctum (True Smooth Circle!)
+        fillEllipse(cx, cy, 12.2, 10.6, WALL);
+        fillEllipse(cx, cy, 10.8, 9.2, DIAMOND);
+        fillRect(cx - 1, cy - 9, cx + 1, cy + 9, WALK);
+        fillRect(cx - 10, cy - 1, cx + 10, cy + 1, WALK);
+        placeHorizGate(cx, cy - 10, true, WALK);
+        placeHorizGate(cx, cy + 10, true, WALK);
+        placeVertGate(cx - 11, cy, true, WALK);
+        placeVertGate(cx + 11, cy, true, WALK);
+        decorateCurvedGlass(cx - 12, cy - 11, cx + 12, cy + 11);
+
+        // Decorate the 6 Blooming Rose Petals (N=Throne Crest, S=Escape Gate, W=Raora, E=Gigi)
+        petals.forEach((pt) => {
+          goals.push({ x: pt.cx, y: pt.cy });
+          if (pt.i === 3) {
+            // South Petal = Arrival & Pandemonium Escape Gate
+            addProp('pan_exit_portal', pt.cx, pt.cy);
+            addProp('elizabeth_blue_brazier', pt.cx - 4, pt.cy);
+            addProp('elizabeth_blue_brazier', pt.cx + 4, pt.cy);
+          } else if (pt.i === 0) {
+            // North Petal = Royal Rose Conservatory
+            addProp('rose_flame_shrine', pt.cx, pt.cy - 1);
+            addProp('justice_treasury_coffer', pt.cx - 4, pt.cy + 1);
+            addProp('justice_treasury_coffer', pt.cx + 4, pt.cy + 1);
+            addProp('elizabeth_blue_brazier', pt.cx, pt.cy + 3);
+          } else if (pt.i === 4 || pt.i === 5) {
+            // West Petals = Raora Rose-Marble Atelier Blossoms
+            addProp(pt.i === 5 ? 'chattini_easel_shrine' : 'raora_canvas_pillar', pt.cx, pt.cy);
+            addProp('raora_rose_brazier', pt.cx - 3, pt.cy - 2);
+            addProp('raora_rose_brazier', pt.cx + 3, pt.cy + 2);
+          } else {
+            // East Petals = Gigi Brass Chaser Blossoms
+            addProp(pt.i === 1 ? 'grem_gauntlet_shrine' : 'gigi_chase_beacon', pt.cx, pt.cy);
+            addProp('gigi_amber_brazier', pt.cx - 3, pt.cy - 2);
+            addProp('gigi_amber_brazier', pt.cx + 3, pt.cy + 2);
+          }
+        });
+
+        // 4-Member EN Justice Quartet inside the Circular Rose Heart!
+        addProp('justice_floor_mosaic', cx, cy + 3, { flat: true });
+        addProp('justice_rune_shrine', cx, cy);
+        addProp('elizabeth_statue', cx - 2, cy - 4);
+        addProp('cecilia_statue', cx + 2, cy - 4);
+        addProp('raora_statue', cx - 5, cy + 1);
+        addProp('gigi_statue', cx + 5, cy + 1);
+        addProp('rose_flame_shrine', cx - 6, cy - 3);
+        addProp('thorn_blade_monolith', cx + 6, cy - 3);
+        addProp('elizabeth_blue_brazier', cx - 4, cy + 4);
+        addProp('elizabeth_blue_brazier', cx + 4, cy + 4);
+
+        const sPetal = petals[3];
+        roomCount = 11;
+        spawn = { x: sPetal.cx, y: sPetal.cy + 2 };
+        mainFocus = { x: cx, y: cy };
+        altFocus = { x: sPetal.cx, y: sPetal.cy };
+        goals.push({ x: cx, y: cy });
       }
 
-      // Stained-Glass Cathedral Observation Windows along Inner Scarlet Court & Outer Citadel
-      for (const gx of [cx - 5, cx - 4, cx - 3, cx + 3, cx + 4, cx + 5]) {
-        if (get(gx, cy - 8) === WALL) set(gx, cy - 8, GLASS);
-        if (get(gx, cy + 8) === WALL) set(gx, cy + 8, GLASS);
-        if (get(gx, cy - 13) === WALL) set(gx, cy - 13, GLASS);
-        if (get(gx, cy + 13) === WALL) set(gx, cy + 13, GLASS);
-      }
-      for (const gy of [cy - 3, cy + 3]) {
-        if (get(cx - 11, gy) === WALL) set(cx - 11, gy, GLASS);
-        if (get(cx + 11, gy) === WALL) set(cx + 11, gy, GLASS);
-      }
+      // -----------------------------------------------------------------------
+      // 3F ARCHETYPE 3: thorn_winding_citadel — BRIAR-CURVE LAVA CANYON & SPEARHEAD SANCTUM!
+      // -----------------------------------------------------------------------
+      else {
+        const wave = rng() < 0.5 ? 1 : -1;
+        // Organic Sculpted Thorn-Briar Fortress Plateau (flowing spearhead + swept crescent crossguard!)
+        fillOrganic(cx, 20, 17, 15, FLOOR, 0.08, 3, 0.0);    // Northern Spearhead Blade Plateau
+        fillOrganic(cx, 37, 34, 12, FLOOR, 0.09, 4, 0.5);    // Sweeping Curved Crossguard Wings
+        fillOrganic(cx, 54, 17, 12, FLOOR, 0.08, 3, 1.0);    // Southern Hilt & Pommel Approach
 
-      carveTunnel(cx, cy - 16, cx, cy + 16, 1, WALK);
-      carveTunnel(cx - 21, cy, cx + 21, cy, 1, WALK);
-      for (const dy of [cy - 15, cy - 14, cy + 14, cy + 15]) {
-        set(cx - 1, dy, BRIDGE); set(cx, dy, BRIDGE); set(cx + 1, dy, BRIDGE);
-      }
-      for (const dx of [cx - 19, cx - 18, cx + 18, cx + 19]) {
-        set(dx, cy - 1, BRIDGE); set(dx, cy, BRIDGE); set(dx, cy + 1, BRIDGE);
-      }
-      for (const dy of [cy - 13, cy - 8, cy + 8, cy + 13]) placeHorizGate(cx, dy, true, WALK);
-      for (const dx of [cx - 17, cx - 11, cx + 11, cx + 17]) placeVertGate(dx, cy, true, WALK);
+        fillOrganic(cx, 20, 14, 12, PLAZA, 0.07, 3, 0.0);
+        fillOrganic(cx, 37, 31, 9.5, PLAZA, 0.08, 4, 0.5);
+        fillOrganic(cx, 54, 14, 9.5, PLAZA, 0.07, 3, 1.0);
 
-      // Symmetrical 4-Member EN Justice Royal Quartet Sanctum (ZERO overlap at 2x zoom!)
-      addProp('justice_floor_mosaic', cx, cy + 3, { flat: true });
-      addProp('justice_rune_shrine', cx, cy + 1);
-      addProp('elizabeth_statue', cx - 2, cy - 4);
-      addProp('cecilia_statue', cx + 2, cy - 4);
-      addProp('raora_statue', cx - 6, cy - 1);
-      addProp('gigi_statue', cx + 6, cy - 1);
-      addProp('chattini_easel_shrine', cx - 6, cy + 2);
-      addProp('grem_gauntlet_shrine', cx + 6, cy + 2);
-      addProp('rose_flame_shrine', cx - 4, cy + 4);
-      addProp('thorn_blade_monolith', cx + 4, cy + 4);
-      addProp('raora_rose_brazier', cx - 5, cy - 4);
-      addProp('gigi_amber_brazier', cx + 5, cy - 4);
-      addProp('elizabeth_blue_brazier', cx - 3, cy + 2);
-      addProp('elizabeth_blue_brazier', cx + 3, cy + 2);
-      goals.push({ x: cx, y: cy });
+        // Winding S-Curve Molten Lava Siege Gorge slashing organically across the Southern Approach!
+        const gorgePts = [];
+        for (let x = 22; x <= 58; x += 2) {
+          const gy = 48 + Math.round(Math.sin((x - cx) * 0.16 * wave) * 2.5);
+          gorgePts.push([x, gy]);
+        }
+        carveRibbon(gorgePts, 2.3, LAVA, false);
 
-      // Clean Barrier Seam where West MOAT meets East LAVA at x = cx!
-      for (let y = 3; y < h - 3; y++) {
-        if (get(cx - 1, y) === MOAT && get(cx, y) === LAVA) set(cx, y, WALL);
+        // Twin Sweeping Curved Lava Blade-Forges hugging the West & East Spearhead Flanks!
+        const wForgePts = [[24, 28], [23, 21], [27, 14], [33, 9]];
+        const eForgePts = [[56, 28], [57, 21], [53, 14], [47, 9]];
+        carveRibbon(wForgePts, 2.2, LAVA, false);
+        carveRibbon(eForgePts, 2.2, LAVA, false);
+
+        // 3 Sweeping Curved Assault Bridges vaulting over the Winding Lava Siege Gorge!
+        carveRibbon([[cx, 62], [cx, 17]], 1.8, WALK, true);
+        carveRibbon([[31, 56], [30, 41]], 1.2, WALK, true);
+        carveRibbon([[49, 56], [50, 41]], 1.2, WALK, true);
+
+        // Sweeping Curved Crossguard War-Arc linking West Raora Crescent Keep & East Gigi Crescent Keep!
+        const wKeep = carveRotunda(12, 37, 8.2, 8.5, DIAMOND);
+        const eKeep = carveRotunda(w - 13, 37, 8.2, 8.5, DIAMOND);
+        carveRibbon([[wKeep.cx, 37], [26, 35], [cx, 34], [54, 35], [eKeep.cx, 37]], 1.9, WALK, true);
+        addProp('chattini_easel_shrine', wKeep.cx, wKeep.cy);
+        addProp('raora_canvas_pillar', wKeep.cx - 3, wKeep.cy - 2);
+        addProp('raora_rose_brazier', wKeep.cx + 3, wKeep.cy + 2);
+        addProp('grem_gauntlet_shrine', eKeep.cx, eKeep.cy);
+        addProp('gigi_chase_beacon', eKeep.cx + 3, eKeep.cy - 2);
+        addProp('gigi_amber_brazier', eKeep.cx - 3, eKeep.cy + 2);
+        goals.push({ x: wKeep.cx, y: wKeep.cy }, { x: eKeep.cx, y: eKeep.cy });
+
+        // Twin Curved Siege Armory Pods tucked along the Crossguard Curves
+        const swArm = carveRotunda(27, 41, 4.4, 3.8, PLAZA);
+        const seArm = carveRotunda(53, 41, 4.4, 3.8, PLAZA);
+        carveRibbon([[swArm.cx, swArm.cy], [cx - 4, 36]], 1.4, WALK, true);
+        carveRibbon([[seArm.cx, seArm.cy], [cx + 4, 36]], 1.4, WALK, true);
+        addProp('justice_treasury_coffer', swArm.cx, swArm.cy);
+        addProp('justice_treasury_coffer', seArm.cx, seArm.cy);
+        goals.push({ x: swArm.cx, y: swArm.cy }, { x: seArm.cx, y: seArm.cy });
+
+        // Northern Curved Spearhead Blade-Tip Sanctum (Pointed Organic Tear-Drop Dome!)
+        fillEllipse(cx, 20, 12.0, 9.2, WALL);
+        fillEllipse(cx, 12, 6.8, 5.8, WALL);
+        fillEllipse(cx, 20, 10.6, 7.8, DIAMOND);
+        fillEllipse(cx, 12, 5.4, 4.5, DIAMOND);
+        fillRect(cx - 1, 10, cx + 1, 29, WALK);
+        fillRect(cx - 8, 19, cx + 8, 20, WALK);
+        placeHorizGate(cx, 29, true, WALK);
+        decorateCurvedGlass(cx - 12, 9, cx + 12, 29);
+
+        // 4-Member EN Justice Quartet in the Curved Spearhead Sanctum (100% framed in 2x zoom!)
+        addProp('justice_floor_mosaic', cx, 23, { flat: true });
+        addProp('justice_rune_shrine', cx, 19);
+        addProp('elizabeth_statue', cx - 2, 15);
+        addProp('cecilia_statue', cx + 2, 15);
+        addProp('raora_statue', cx - 5, 20);
+        addProp('gigi_statue', cx + 5, 20);
+        addProp('chattini_easel_shrine', cx - 7, 23);
+        addProp('grem_gauntlet_shrine', cx + 7, 23);
+        addProp('rose_flame_shrine', cx - 6, 17);
+        addProp('thorn_blade_monolith', cx + 6, 17);
+        addProp('elizabeth_blue_brazier', cx - 3, 23);
+        addProp('elizabeth_blue_brazier', cx + 3, 23);
+        addProp('elizabeth_blue_brazier', cx, 10);
+
+        // Curved Oval Pommel Gatehouse
+        const sPom = carveRotunda(cx, 60, 8.2, 4.8, PLAZA);
+        addProp('pan_exit_portal', sPom.cx, sPom.cy);
+        addProp('elizabeth_blue_brazier', sPom.cx - 4, sPom.cy);
+        addProp('elizabeth_blue_brazier', sPom.cx + 4, sPom.cy);
+
+        roomCount = 11;
+        spawn = { x: sPom.cx, y: sPom.cy + 2 };
+        mainFocus = { x: cx, y: 19 };
+        altFocus = { x: cx, y: 46 };
+        goals.push({ x: cx, y: 19 }, { x: cx, y: 35 }, { x: sPom.cx, y: sPom.cy });
       }
-
-      // South Octagonal Arrival & Direct Pandemonium Escape Gatehouse (< exit_pandemonium)
-      fillOctagon(cx, h - 7, 7, 4, WALL);
-      fillOctagon(cx, h - 7, 6, 3, PLAZA);
-      carveTunnel(cx, cy + 14, cx, h - 8, 1, WALK);
-      placeHorizGate(cx, h - 11, true, WALK);
-      addProp('pan_exit_portal', cx, h - 7);
-      addProp('elizabeth_blue_brazier', cx - 3, h - 7);
-      addProp('elizabeth_blue_brazier', cx + 3, h - 7);
-      spawn = { x: cx, y: h - 6 };
-      goals.push({ x: cx, y: h - 7 });
-      roomCount += 1;
     }
 
     const ensureOpen = (pt) => { if (!isWalkable(get(pt.x, pt.y))) set(pt.x, pt.y, PLAZA); };
@@ -977,7 +1083,7 @@ window.HoloEnJustice = (() => {
         s += Math.hypot(x - cx, y - cy) * 0.5;
         return s;
       };
-      for (let pass = 0; pass < 10; pass++) {
+      for (let pass = 0; pass < 12; pass++) {
         let changed = 0;
         for (let y = 2; y < h - 3; y++) {
           for (let x = 2; x < w - 3; x++) {

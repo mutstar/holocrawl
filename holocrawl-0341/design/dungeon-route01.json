@@ -713,33 +713,46 @@
     "branchRunesEach": 1,
     "floorsTotal": 9,
     "runesTotal": 3,
-    "layoutStandard": "80x70 DCSS Pandemonium scale; dense 1-tile-walled multi-chamber BSP rooms (30-55 rooms/floor, zero hollow empty slabs or thick center dead-wall gaps); sculpted non-rectangular macro silhouettes (cathedral cross, crystal star, dual wings, 12-chamber clockface, octagonal tri-citadel, X-bastion, 8-spur panopticon, H-shaped twin kennel, swept raven wings); strict 4-connected diagonal wall leak sealing (diagLeaks=0 for 8-way DCSS movement); canonical 1-tile exit_pandemonium & transit_pandemonium portals",
+    "layoutStandard": "80x70 DCSS Pandemonium scale; 100% organic curved & sculpted non-rectangular architectures across ALL 27 Pandemonium maps (zero boxy BSP grids, zero repeated octagonal moat donuts, zero water-vs-lava splits); Promise (Seraph Wings/Yin-Yang/Aurora, 12-Hour Clock Face/Hourglass/3 Cogwheels, Tri-Orrery/6-Wedge Roulette/Twin Spiral Comet), Advent (Amethyst Geode/Crescent Atoll/Crystal Bloom, Raven Wings/Soundwave Ripples/Tuning-Fork Fjord, Circular Panopticon/Twin Kennel Rings/Shattered Chain Links with see-through iron prison BARS), Justice (Bright Florentine Venetian Lagoon/Crescent Amphitheater/God Eyes, Brass Figure-8/Nautilus Spiral/Crater Pinball, Radiant Ivory-Marble Baroque Trefoil/Blooming 6-Petal Rose/Briar Spearhead Citadel); strict 4-connected diagonal wall leak sealing (diagLeaks=0 for 8-way DCSS movement); canonical 1-tile exit_pandemonium & transit_pandemonium portals",
     "branchDetails": [
       {
         "id": "en-pan-promise",
         "generation": "EN 2기 Promise",
         "members": ["IRyS", "오로 크로니", "하코스 벨즈"],
-        "dcssEquivalent": "Pandemonium (Nephilim Cathedral · Clockwork Labyrinth · Tri-Realm Pan:$ Citadel)",
+        "dcssEquivalent": "Pandemonium (Nephilim Seraph Nebula · Clockwork Dial & Gears · Tri-Orbital Chaos Pan:$)",
         "provisionalName": "EN 판데모니움 ① Promise (IRyS · 크로니 · 벨즈)",
-        "status": "user-approved-browser-preview-2026-12-20",
+        "status": "user-approved-browser-preview-2026-12-22-curved-v6",
         "floors": 3,
         "runes": 1,
         "browserPreview": "preview/en-pan-promise/index.html",
         "spriteSheet": "preview/en-pan-promise/sheet.html",
-        "artStandard": "gpt-6.3-astra pure-1x (45/45: 4 seamless 6.3 wall suites [1F Nephilim ivory-plum + 2F Kronii navy-brass clockwork + 3F Baelz obsidian-crimson chaos + shared translucent Prism-Glass H/V] + 4 arched 28x31 doors [outerDiffs=0, centerA=0] + locked 50px 2-head SD EN Promise x3 [IRyS 37x51, Kronii 29x50, Baelz 40x51] + 3F Promise Rune Shrine [103x95] + official Bloom & Gloom [hBP08-105] + official Boros [hBP07-107] + Mr. Squeaks Chaos Dice Altar + canonical 1-tile pan_exit_portal & pan_transit_portal + Kronii astronomical clock monolith + IRyS crystal pillar + 3 braziers + warp trap + coffer + floor mosaic; dense 1-tile-walled BSP multi-chambers [42-55 rooms/floor] + sculpted non-rectangular silhouettes across all 3F [cathedral cross, 5-lobe crystal star, asymmetric dual wings, 12-chamber clockface, octagonal chrono city, octagonal Tri-Realm Boss Citadel & diagonal X-bastion], HoloWater starwater+moat, HoloPortalDoorFit, PixelCore 2D light, 120/120 BFS & 3,443 doors 0px-sealed verified, v5 approved)"
+        "artStandard": "gpt-6.3-astra pure-1x (45/45: 4 seamless 6.3 wall suites [1F Nephilim ivory-plum + 2F Kronii navy-brass clockwork + 3F Baelz obsidian-crimson chaos + shared translucent Prism-Glass H/V] + 4 arched 28x31 doors + locked 50px 2-head SD EN Promise x3 [IRyS 37x51, Kronii 29x50, Baelz 40x51] + 3F Promise Rune Shrine [103x95] + official Bloom & Gloom [hBP08-105] + official Boros [hBP07-107] + Mr. Squeaks Chaos Dice Altar + canonical 1-tile pan_exit_portal & pan_transit_portal; 9 organic curved non-boxy layouts [1F Seraph Wings/Yin-Yang Disc/Triple Aurora Arches, 2F 12-Hour Clock Face/Ouroboros Hourglass/3 Interlocking Cogwheels, 3F Tri-Orbital Orrery/6-Wedge Chaos Roulette/Twin Spiral Comet Arms] + strict 4-connected sealDiagonalWallLeaks [diagLeaks=0], HoloWater starwater+moat, HoloPortalDoorFit, PixelCore 2D light, 120/120 BFS & 467 doors 0px-sealed verified, v6 approved)"
       },
       {
         "id": "en-pan-advent",
         "generation": "EN 3기 Advent",
         "members": ["코세키 비쥬", "네리사 레이븐크로프트", "후와와 어비스가드", "모코코 어비스가드", "시오리 노벨라"],
-        "dcssEquivalent": "Pandemonium (The Cell — Amethyst Geode Prison · Raven Pipe-Organ Cathedral · Tri-Cellblock Pan:$ Breakout Citadel)",
+        "dcssEquivalent": "Pandemonium (The Cell — Amethyst Geode Cavern · Raven Soundwave Cathedral · Circular Panopticon Pan:$)",
         "provisionalName": "EN 판데모니움 ② Advent — 더 셀 (비쥬 · 네리사 · 후와모코 + 시오리)",
-        "status": "user-approved-browser-preview-2026-12-21",
+        "status": "user-approved-browser-preview-2026-12-22-curved-v4",
         "floors": 3,
         "runes": 1,
         "browserPreview": "preview/en-pan-advent/index.html",
         "spriteSheet": "preview/en-pan-advent/sheet.html",
-        "artStandard": "gpt-6.3-astra pure-1x (54/54: 5 seamless 6.3 wall suites [1F Bijou amethyst crystal geode + 2F Nerissa obsidian-cobalt pipe-organ + 3F The Cell gunmetal iron cellblock + shared translucent Advent observation glass + see-through forged iron prison bars H/V (33.3%/83.2% alpha=0 transparency)] + 4 arched 28x31 doors [crystal & iron prison] + locked 50px 2-head SD ALL 5 EN Advent members [Bijou 40x50, Nerissa 36x51, Fuwawa 36x50, Mococo 31x50 + canonical Shiori 34x50] + 3F Advent Seal-Breaker Rune Shrine [116x107] + Pebble crystal shrine + Jailbird organ shrine + Pero & Ruffian shrine + canonical 1-tile pan_exit_portal & pan_transit_portal [40x33] + 3 member pillars + 3 member braziers + chain trap + contraband coffer + 5-member floor mosaic [80x78]; dense 1-tile-walled BSP multi-chambers [30-72 rooms/floor] + 9 new sculpted non-rectangular silhouettes [1F 6-point geode star/crescent lagoon/fracture rhombus, 2F swept raven wings/double-transept organ cross/U-shaped tuning fork, 3F 8-spur panopticon/H-shaped twin kennel bastion/shattered X-wing penitentiary] with prison iron bars on ALL 3F variations [>=73 bar tiles/map] + strict 4-connected sealDiagonalWallLeaks [diagLeaks=0 for 8-way DCSS movement], HoloWater starwater+moat, HoloPortalDoorFit, PixelCore 2D light, 120/120 BFS & 2,756 doors 0px-sealed verified, v3 approved)"
+        "artStandard": "gpt-6.3-astra pure-1x (54/54: 5 seamless 6.3 wall suites [1F Bijou amethyst crystal geode + 2F Nerissa obsidian-cobalt pipe-organ + 3F The Cell gunmetal iron cellblock + shared translucent Advent observation glass + see-through forged iron prison bars H/V (33.3%/83.2% alpha=0 transparency)] + 4 arched 28x31 doors + locked 50px 2-head SD ALL 5 EN Advent members [Bijou 40x50, Nerissa 36x51, Fuwawa 36x50, Mococo 31x50 + canonical Shiori 34x50] + 3F Advent Seal-Breaker Rune Shrine [116x107] + Pebble/Jailbird/Pero shrines + canonical 1-tile pan portals; 9 organic curved non-boxy layouts [1F Amethyst Geode Cavern/Pebble Crescent Atoll/Quartz Crystal Bloom, 2F Swept Raven Wings/3-Ring Soundwave Ripples/Curved Tuning-Fork Fjord, 3F Circular Panopticon/Twin Kennel Rings/Shattered Chain Links] with forged iron prison bars across ALL 3F variations [64-94 bar tiles/map] + strict 4-connected sealDiagonalWallLeaks [diagLeaks=0], HoloWater starwater+moat, HoloPortalDoorFit, PixelCore 2D light, 120/120 BFS & 558 doors 0px-sealed verified, v4 approved)"
+      },
+      {
+        "id": "en-pan-justice",
+        "generation": "EN 4기 Justice",
+        "members": ["엘리자베스 로즈 블러드플레임", "지지 무린", "라오라 판테라", "세실리아 이머그린"],
+        "dcssEquivalent": "Pandemonium (The Ivory & Scarlet Court — Florentine Marble Lagoon · Sandstone-Brass Chase Circuit · Curved Baroque Royal Palace Pan:$)",
+        "provisionalName": "EN 판데모니움 ③ Justice — 진홍과 백아의 대심판궁 (엘리자베스 · 지지 · 라오라 + 세실리아)",
+        "status": "user-approved-browser-preview-2026-12-22-curved-v4",
+        "floors": 3,
+        "runes": 1,
+        "browserPreview": "preview/en-pan-justice/index.html",
+        "spriteSheet": "preview/en-pan-justice/sheet.html",
+        "artStandard": "gpt-6.3-astra pure-1x (47/47: 4 seamless 6.3 wall suites [1F Raora Florentine rose-gold marble + 2F Gigi sandstone-amber gremlin chase + 3F Elizabeth royal crimson-silver scarlet court + shared translucent stained rose-cobalt glass H/V] + 4 arched 28x31 doors [justice & gremlin] + locked 50px 2-head SD ALL 4 EN Justice members [Elizabeth 39x50, Gigi 36x50, Raora 38x51 + canonical Cecilia 27x51] + 3F Scales of Justice Rune Shrine + Chattini easel shrine + Grem gauntlet shrine + Rose flame shrine + Thorn blade monolith + canonical 1-tile pan portals + floor mosaic; bright sunlit European marble/sandstone-brass/white-alabaster royal palettes distinct from dark Pandemonium + 9 organic curved non-boxy layouts [1F Venetian Lagoon Archipelago/Florentine Crescent Amphitheater/God Eyes Stained Basilica, 2F Pure Figure-8 Chase Circuit/Nautilus Spiral Canyon/Curved Crater Pinball, 3F Baroque Trefoil Cathedral/Blooming 6-Petal Tudor Rose/Briar & Spearhead Citadel] + strict 4-connected sealDiagonalWallLeaks [diagLeaks=0] + zero water-vs-lava clash, HoloWater moat+lava, HoloPortalDoorFit, PixelCore 2D light, 120/120 BFS & 290 doors 0px-sealed verified, v4 approved)"
       }
     ]
   },
@@ -763,7 +776,7 @@
       "allRunes": 12
     }
   ],
-  "currentArtTask": "12룬 체계 확장 9/10 완료 (EN 판데모니움 2/3 완공!): ① 홀로그라 상점가 (b53c9427) · ② 백귀성 (e5787a21) · ③ 미오 능묘 (7b32b0ea) · ④ 이나 심연 (69fd347e) · ⑤ ID 지옥 전실 & 1기 AREA 15 (6f61067a) · ⑥ ID 지옥 ② 2기 holoro (9ac1a1d1) · ⑦ ID 지옥 ③ 3기 holoh3ro (3cce1356) · ⑧ EN 판데모니움 ① Promise (da80d749) · ⑨ EN 판데모니움 ② EN 3기 Advent 더 셀 1–3층 (5인 전원 50px SD [비쥬 40×50 · 네리사 36×51 · 후와와 36×50 · 모코코 31×50 + 시오리 34×50] · 54/54 · 투과형 감옥 창살 3F 전 베리에이션 적용 · 4연결 대각선 벽 밀폐 diagLeaks=0 · 120/120 BFS · v3 승인)! 마지막 10번째 확장 구역: EN 판데모니움 ③ EN 4기 Justice (엘리자베스 · 지지 무린 · 라오라 판테라 + 세실리아 1–3F · 80×70)!",
+  "currentArtTask": "🎉 12룬 체계 확장 10/10 그랜드 피날레 100% 완료! (67층 · 12룬 · 특수 포탈 11/11 · 50px SD 동상 52/52 · EN 판데모니움 3부작 27/27 전 맵 유기적 곡선 대개편 & 4연결 diagLeaks=0 완료!): ① 홀로그라 상점가 (b53c9427) · ② 백귀성 (e5787a21) · ③ 미오 능묘 (7b32b0ea) · ④ 이나 심연 (69fd347e) · ⑤ ID 지옥 전실 & AREA 15 (6f61067a) · ⑥ ID 지옥 holoro (9ac1a1d1) · ⑦ ID 지옥 holoh3ro (3cce1356) · ⑧ EN 판데모니움 ① Promise (45/45 · 곡선 v6) · ⑨ EN 판데모니움 ② Advent 더 셀 (54/54 · 투시 철창 64–94칸 · 곡선 v4) · ⑩ EN 판데모니움 ③ Justice 진홍과 백아의 대심판궁 (47/47 · 4인 전원 SD · 밝은 대리석/황동/백아 팔레트 · 곡선 v4 승인)!",
   "portalDungeons": {
     "role": "DCSS 0.34.1 optional single-floor timed/tolled portal vaults (11 confirmed; Ziggurat intentionally excluded)",
     "status": "user-approved-concepts-2026-12-15",
