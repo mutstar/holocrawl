@@ -1,0 +1,328 @@
+{
+  "standard": "C-v2 2.0-Head Golden Ratio (32x32 Pure-1x RGBA)",
+  "version": "1.1.0",
+  "center_x": 15.5,
+  "hand1_grip": [
+    6,
+    21
+  ],
+  "hand2_grip": [
+    25,
+    21
+  ],
+  "base_count": 15,
+  "equip_count": 13,
+  "bases": {
+    "human": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 15,
+      "mirror_ymax": 32,
+      "mirror_mismatches": 0,
+      "path": "assets/base/human.png"
+    },
+    "watamate": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 12,
+      "mirror_ymax": 32,
+      "mirror_mismatches": 0,
+      "path": "assets/base/watamate.png"
+    },
+    "danin": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 12,
+      "mirror_ymax": 32,
+      "mirror_mismatches": 0,
+      "path": "assets/base/danin.png"
+    },
+    "pebble": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 11,
+      "mirror_ymax": 32,
+      "mirror_mismatches": 0,
+      "path": "assets/base/pebble.png"
+    },
+    "sukonbu": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 9,
+      "mirror_ymax": 32,
+      "mirror_mismatches": 0,
+      "path": "assets/base/sukonbu.png"
+    },
+    "35p": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 12,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "path": "assets/base/35p.png"
+    },
+    "duck": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 12,
+      "mirror_ymax": 32,
+      "mirror_mismatches": 0,
+      "path": "assets/base/duck.png"
+    },
+    "nousagi": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 11,
+      "mirror_ymax": 32,
+      "mirror_mismatches": 0,
+      "path": "assets/base/nousagi.png"
+    },
+    "poyoyo": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 12,
+      "mirror_ymax": 32,
+      "mirror_mismatches": 0,
+      "path": "assets/base/poyoyo.png"
+    },
+    "boros": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 9,
+      "mirror_ymax": 22,
+      "mirror_mismatches": 0,
+      "path": "assets/base/boros.png"
+    },
+    "otomo": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 16,
+      "mirror_ymax": 32,
+      "mirror_mismatches": 0,
+      "path": "assets/base/otomo.png"
+    },
+    "takodachi": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 10,
+      "mirror_ymax": 32,
+      "mirror_mismatches": 0,
+      "path": "assets/base/takodachi.png"
+    },
+    "chattini": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 11,
+      "mirror_ymax": 32,
+      "mirror_mismatches": 0,
+      "path": "assets/base/chattini.png"
+    },
+    "yorick": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 7,
+      "mirror_ymax": 32,
+      "mirror_mismatches": 0,
+      "path": "assets/base/yorick.png"
+    },
+    "nekko": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 10,
+      "mirror_ymax": 32,
+      "mirror_mismatches": 0,
+      "path": "assets/base/nekko.png"
+    }
+  },
+  "equips": {
+    "shadow": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 52,
+      "colors": 1,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/shadow.png"
+    },
+    "cloak_red": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 4,
+      "mirror_ymax": 32,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/cloak_red.png"
+    },
+    "body_plate": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 8,
+      "mirror_ymax": 32,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/body_plate.png"
+    },
+    "body_robe": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 6,
+      "mirror_ymax": 32,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/body_robe.png"
+    },
+    "boots_iron": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 4,
+      "mirror_ymax": 32,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/boots_iron.png"
+    },
+    "head_helm": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 9,
+      "mirror_ymax": 32,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/head_helm.png"
+    },
+    "head_hat": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 5,
+      "mirror_ymax": 32,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/head_hat.png"
+    },
+    "head_hat_tako": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 5,
+      "mirror_ymax": 32,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/head_hat_tako.png"
+    },
+    "hand1_sword": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 7,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/hand1_sword.png"
+    },
+    "hand1_dagger": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 7,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/hand1_dagger.png"
+    },
+    "hand1_staff": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 8,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/hand1_staff.png"
+    },
+    "hand1_giant_club": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 7,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/hand1_giant_club.png"
+    },
+    "hand2_shield": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 5,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/hand2_shield.png"
+    }
+  },
+  "passed": true
+}

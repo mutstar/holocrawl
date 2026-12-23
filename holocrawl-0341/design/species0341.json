@@ -1,25 +1,34 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "dcss_version": "0.34.1",
   "total_species": 15,
   "grid_layout": { "tiers": 3, "per_tier": 5 },
+  "asset_root": "preview/player-species01",
   "paperdoll_standard": {
+    "style": "C-v2 2.0-Head Golden Ratio",
     "tile_size": [32, 32],
     "center_x": 15.5,
     "require_exact_mirror_symmetry": true,
+    "require_zero_semi_alpha": true,
+    "max_colors_per_sprite": 32,
     "zones": {
-      "prop_headroom_y": [0, 8],
-      "face_y": [9, 17],
-      "mochi_body_x": [9, 22],
-      "mochi_body_y": [18, 26],
-      "boots_y": [26, 29],
-      "hand1_grip": [6, 22],
-      "hand2_grip": [25, 22]
+      "prop_headroom_y": [0, 5],
+      "face_y": [4, 14],
+      "torso_y": [15, 23],
+      "arms_shoulder_to_grip": [[9, 16], [6, 21]],
+      "legs_boots_y": [24, 29],
+      "hand1_grip": [6, 21],
+      "hand2_grip": [25, 21]
+    },
+    "asymmetric_exceptions": {
+      "35p": "Forehead blue curly `6` swirl (x=14..17, y=5..8) stamped onto 100% mirror-verified base.",
+      "boros": "Upper body (y=0..21) 100% mirror-verified; lower body (y=22..30) unbroken S-curve white-and-gold coiled snake tail."
     }
   },
   "species": [
     {
       "id": 1,
+      "key": "human",
       "tier": "Simple",
       "name_ko": "인간",
       "name_en": "Human",
@@ -33,11 +42,14 @@
       "mp_mod": 0,
       "xp_mod": 0,
       "doll_group": "A",
+      "sprite_base": "preview/player-species01/assets/base/human.png",
       "disabled_slots": [],
+      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": false },
       "key_mutations": ["MUT_EXPLORE_REGEN"]
     },
     {
       "id": 2,
+      "key": "watamate",
       "tier": "Simple",
       "name_ko": "와타메이트",
       "name_en": "Watamate",
@@ -51,11 +63,14 @@
       "mp_mod": 0,
       "xp_mod": -1,
       "doll_group": "A",
+      "sprite_base": "preview/player-species01/assets/base/watamate.png",
       "disabled_slots": ["hard_helmet"],
+      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": false },
       "key_mutations": ["MUT_HORNS:2", "MUT_REFLEXIVE_HEADBUTT"]
     },
     {
       "id": 3,
+      "key": "danin",
       "tier": "Simple",
       "name_ko": "백은 기사단원",
       "name_en": "Shirogane Danin",
@@ -69,11 +84,14 @@
       "mp_mod": 0,
       "xp_mod": -1,
       "doll_group": "A",
+      "sprite_base": "preview/player-species01/assets/base/danin.png",
       "disabled_slots": [],
+      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": false },
       "key_mutations": ["MUT_ARTEFACT_ENCHANTING", "MUT_RUNIC_MAGIC"]
     },
     {
       "id": 4,
+      "key": "pebble",
       "tier": "Simple",
       "name_ko": "페블",
       "name_en": "Pebble",
@@ -87,11 +105,14 @@
       "mp_mod": 0,
       "xp_mod": 0,
       "doll_group": "A",
+      "sprite_base": "preview/player-species01/assets/base/pebble.png",
       "disabled_slots": [],
+      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": false },
       "key_mutations": ["MUT_STONE_BODY", "MUT_SHOCK_RESISTANCE", "MUT_NEGATIVE_ENERGY_RESISTANCE", "MUT_TORMENT_RESISTANCE", "MUT_BIG_WINGS@14"]
     },
     {
       "id": 5,
+      "key": "sukonbu",
       "tier": "Simple",
       "name_ko": "스콘부",
       "name_en": "Sukonbu",
@@ -105,11 +126,14 @@
       "mp_mod": 0,
       "xp_mod": -1,
       "doll_group": "A",
+      "sprite_base": "preview/player-species01/assets/base/sukonbu.png",
       "disabled_slots": [],
+      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": false },
       "key_mutations": ["MUT_MANA_REGENERATION"]
     },
     {
       "id": 6,
+      "key": "35p",
       "tier": "Intermediate",
       "name_ko": "35P",
       "name_en": "35P (Mikopi)",
@@ -123,11 +147,14 @@
       "mp_mod": 0,
       "xp_mod": 1,
       "doll_group": "B",
+      "sprite_base": "preview/player-species01/assets/base/35p.png",
       "disabled_slots": ["boots", "legs"],
+      "paperdoll_rules": { "cut_bottom_y": 23, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": false },
       "key_mutations": ["MUT_HEAT_RESISTANCE:2", "MUT_COLD_VULNERABILITY", "MUT_FLOAT", "MUT_INNATE_CASTER", "MUT_HP_CASTING"]
     },
     {
       "id": 7,
+      "key": "duck",
       "tier": "Intermediate",
       "name_ko": "스바루도 오리",
       "name_en": "Subarudo Duck",
@@ -141,11 +168,14 @@
       "mp_mod": 0,
       "xp_mod": 0,
       "doll_group": "B",
+      "sprite_base": "preview/player-species01/assets/base/duck.png",
       "disabled_slots": ["hard_helmet", "boots"],
+      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": false },
       "key_mutations": ["MUT_BEAK", "MUT_TALONS:3", "MUT_ACROBATIC", "MUT_TENGU_FLIGHT@7"]
     },
     {
       "id": 8,
+      "key": "nousagi",
       "tier": "Intermediate",
       "name_ko": "노우사기",
       "name_en": "Nousagi",
@@ -159,11 +189,14 @@
       "mp_mod": 1,
       "xp_mod": -1,
       "doll_group": "B",
+      "sprite_base": "preview/player-species01/assets/base/nousagi.png",
       "disabled_slots": ["hard_helmet", "gloves", "boots", "heavy_body_armour", "large_weapons"],
+      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": false },
       "key_mutations": ["MUT_FAST:3", "MUT_ACUTE_VISION"]
     },
     {
       "id": 9,
+      "key": "poyoyo",
       "tier": "Intermediate",
       "name_ko": "포요요",
       "name_en": "Poyoyo",
@@ -177,11 +210,14 @@
       "mp_mod": 0,
       "xp_mod": 0,
       "doll_group": "B",
+      "sprite_base": "preview/player-species01/assets/base/poyoyo.png",
       "disabled_slots": ["hard_helmet", "gloves", "boots", "normal_body_armour"],
+      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": false },
       "key_mutations": ["MUT_TOUGH_SKIN", "MUT_HORNS:1", "MUT_DOUBLE_POTION_HEAL", "MUT_DRUNKEN_BRAWLING"]
     },
     {
       "id": 10,
+      "key": "boros",
       "tier": "Intermediate",
       "name_ko": "보로스",
       "name_en": "Boros",
@@ -195,12 +231,15 @@
       "mp_mod": 0,
       "xp_mod": 0,
       "doll_group": "B",
+      "sprite_base": "preview/player-species01/assets/base/boros.png",
       "disabled_slots": ["boots", "legs"],
       "extra_slots": ["barding"],
+      "paperdoll_rules": { "cut_bottom_y": 22, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": false },
       "key_mutations": ["MUT_CONSTRICTING_TAIL", "MUT_SPIT_POISON", "MUT_POISON_RESISTANCE", "MUT_ACUTE_VISION"]
     },
     {
       "id": 11,
+      "key": "otomo",
       "tier": "Advanced",
       "name_ko": "오토모",
       "name_en": "Otomo",
@@ -214,12 +253,15 @@
       "mp_mod": 0,
       "xp_mod": 0,
       "doll_group": "A",
+      "sprite_base": "preview/player-species01/assets/base/otomo.png",
       "disabled_slots": ["rings", "amulet"],
       "extra_slots": ["offhand_weapon", "gizmo"],
+      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 0, "auto_mirror_offhand": true, "hide_all_gear": false, "hide_body_armor": false },
       "key_mutations": ["MUT_WIELD_OFFHAND", "MUT_SLOW_WIELD", "MUT_WARMUP_STRIKES", "MUT_NO_JEWELLERY"]
     },
     {
       "id": 12,
+      "key": "takodachi",
       "tier": "Advanced",
       "name_ko": "타코다치",
       "name_en": "Takodachi",
@@ -233,12 +275,15 @@
       "mp_mod": 0,
       "xp_mod": 0,
       "doll_group": "C",
+      "sprite_base": "preview/player-species01/assets/base/takodachi.png",
       "disabled_slots": ["body_armour", "cloak", "gloves", "boots", "hard_helmet"],
       "extra_slots": ["rings:8"],
+      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 3, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": true },
       "key_mutations": ["MUT_TENTACLE_ARMS", "MUT_CAMOUFLAGE", "MUT_GELATINOUS_BODY", "MUT_NIMBLE_SWIMMER"]
     },
     {
       "id": 13,
+      "key": "chattini",
       "tier": "Advanced",
       "name_ko": "챠티니",
       "name_en": "Chattini",
@@ -252,11 +297,14 @@
       "mp_mod": 0,
       "xp_mod": -1,
       "doll_group": "C",
+      "sprite_base": "preview/player-species01/assets/base/chattini.png",
       "disabled_slots": ["weapon", "offhand", "body_armour", "helmet", "hat", "cloak", "gloves", "boots"],
+      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": true, "hide_body_armor": true },
       "key_mutations": ["MUT_NO_GRASPING", "MUT_NO_ARMOUR", "MUT_MULTILIVED", "MUT_FANGS:3", "MUT_CLAWS", "MUT_SHAGGY_FUR", "MUT_ACUTE_VISION"]
     },
     {
       "id": 14,
+      "key": "yorick",
       "tier": "Advanced",
       "name_ko": "요릭",
       "name_en": "Yorick",
@@ -270,12 +318,15 @@
       "mp_mod": 0,
       "xp_mod": 0,
       "doll_group": "C",
+      "sprite_base": "preview/player-species01/assets/base/yorick.png",
       "disabled_slots": ["body_armour"],
       "extra_slots": ["haunted_aux:6"],
+      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": true },
       "key_mutations": ["MUT_FLOAT", "MUT_FORMLESS", "MUT_TRICKSTER", "MUT_NEGATIVE_ENERGY_RESISTANCE:3", "MUT_COLD_RESISTANCE", "MUT_TORMENT_RESISTANCE:2", "MUT_ACCURSED"]
     },
     {
       "id": 15,
+      "key": "nekko",
       "tier": "Advanced",
       "name_ko": "넥코",
       "name_en": "Nekko",
@@ -289,7 +340,9 @@
       "mp_mod": 1,
       "xp_mod": 0,
       "doll_group": "A",
+      "sprite_base": "preview/player-species01/assets/base/nekko.png",
       "disabled_slots": [],
+      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": false },
       "key_mutations": ["MUT_FANGS:2", "MUT_MANA_SHIELD", "MUT_ANTIMAGIC_BITE", "MUT_NO_POTION_HEAL:2", "MUT_REGENERATION"]
     }
   ]
