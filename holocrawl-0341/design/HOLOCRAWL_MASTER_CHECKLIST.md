@@ -34,7 +34,7 @@
   - **구역 테마 세로벽 + 28×31 외곽 고정 대칭 문 & 실루엣 0px 밀착 스팬드럴 영구 규칙 (2026-12-13/15 확정)**: 각 구역 전용 6.3 심리스 가로벽(`wall_face_*`) + 세로벽(`wall_vert_0..2`) 세트로 제작하고, 모든 D-1 문 닫힘·열림 페어는 해당 구역 테마 재질 + 정확히 동일한 `28×31px` 외곽 아치/문틀 고정(`rowDiffs = 0`, `outerFrameDiffs = 0`, 좌우 2px/2px 대칭) + 공용 `preview/portal-door-fit.js` (`HoloPortalDoorFit.drawFittedDoor`, 가로/세로 아치 양옆·어깨 위 스팬드럴 0px 밀착 + 세로문 북측 유리 `verticalGlass && !southIsVertDoor` 고정) + 정수 `2×` 프리뷰 적용
   - D-1 `28×32px` 아치형 양개문, 16종 대형 판석 비반복 바닥, 360° 균열, `FloorOvergrowth`, 전역 인공 구역 네모 박스 금지, 정수 배율(`2×`/`3×`)
   - 공용 16비트 심리스 수면(`preview/water-16bit.js` · `HoloWater`) & **공용 16비트 3단계 + 4×4 베이어 픽셀 디더링 광원**(`preview/pixel-light-16bit.js` · `HoloPixelLight`, `?light=smooth` 비교 토글)
-- [-] **플레이어 종족·배경(직업) 매핑표 확정**: **플레이어 15종족 (5×3: 초급5·중급5·상급5) 확정 완료** (`design/SPECIES_ROSTER.md`, `design/species0341.json`) / 배경(직업) 매핑표 및 초기 스탯·장비 표 대기
+- [x] **플레이어 종족·배경(직업) 매핑표 확정**: **플레이어 15종족 (5×3)** (`design/SPECIES_ROSTER.md`, `design/species0341.json`) + **배경(직업) 26종 전량 (A안 · DCSS `0.34.1` 1:1 호환 · 22신 신앙 3종 `코로네/메라/폴카` 직결 · 추천 종족 15종 재매핑)** (`design/BACKGROUND_ROSTER.md`, `design/backgrounds0341.json`) 확정 완료
 - [ ] **구역별 몬스터·유니크·보스 도감 & 스폰표**: 메인 1–14층 + 분기별 적 구성, 난이도 곡선(HP/공격력/패턴)
 - [ ] **아이템·아티팩트·상점 경제 밸런스표**: 무기/방어구/소모품/팬굿즈 아티팩트/코요리 시약 등 수치 설계
 - [ ] **22신 권능별 실제 효과·신앙도(Piety)·징벌 수치 확정**: 전투 핸들러 구현용 최종 스펙 시트
