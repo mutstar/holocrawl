@@ -4,7 +4,7 @@
 > **Engine Baseline**: Dungeon Crawl Stone Soup `0.34.1` (`engine/upstream/crawl-ref/source/dat/species/*.yaml`, `player-equip.cc`, `tilepick-p.cc`, `tiledoll.cc`)  
 > **Machine-Readable Data**: `design/species0341.json`  
 > **Generator & Quality Gate**: `scripts/build_player_species01.py`  
-> **Exported Pure-1× Assets & Interactive Studio**: `preview/player-species01/` (`assets/base/*.png` [15], `assets/equip/*.png` [13], `index.html`, `manifest.json`)
+> **Exported Pure-1× Assets & Interactive Studio**: `preview/player-species01/` (`assets/base/*.png` [15], `assets/equip/*.png` [93 = 51 base + 21 `_magic` + 21 `_randart`], `index.html`, `manifest.json`, `equip-catalog.png`)
 
 ---
 
@@ -34,18 +34,18 @@
 | # | Species Name | Talent / Motif | DCSS `0.34.1` Base (`enum`) | HP / MP / XP / Size | Equipment Restrictions | Core Mechanics & Playstyle | Doll Group |
 | :-: | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | 1 | **인간 (Human)** | 일반 리스너 (홀로 팬) | Human (`SP_HUMAN`) | `0 / 0 / 0` · Medium | None (Full slots) | Balanced `8/8/8` all-rounder + `MUT_EXPLORE_REGEN` (fast HP/MP regen while exploring) | **Group A** (Standard 2.0-Head) |
-| 2 | **와타메이트 (Watamate)** | 츠노마키 와타메 (JP 4기 · 뿔 양) | Minotaur (`SP_MINOTAUR`) | `+1 / 0 / -1` · Medium | **No hard helmets** (`MUT_HORNS 2`, hats OK) | `MUT_REFLEXIVE_HEADBUTT` (horned ram counter-headbutt) + top martial aptitudes | **Group A** (Horns preserved) |
+| 2 | **와타메이트 (Watamate)** | 츠노마키 와타메 (JP 4기 · 뿔 양) | Minotaur (`SP_MINOTAUR`) | `+1 / -1 / -1` · Medium | **No hard helmets** (`MUT_HORNS 2`, hats OK) | `MUT_REFLEXIVE_HEADBUTT` (horned ram counter-headbutt) + top martial aptitudes | **Group A** (Horns preserved) |
 | 3 | **백은 기사단원 (Danin)** | 시로가네 노엘 (JP 3기 · 기사단 햄스터) | Mountain Dwarf (`SP_MOUNTAIN_DWARF`) | `+1 / 0 / -1` · Medium | None (Full slots) | `MUT_ARTEFACT_ENCHANTING` (enchant artefact gear) + `MUT_RUNIC_MAGIC` (low heavy-armor spell penalty) | **Group A** (Reference Mannequin) |
 | 4 | **페블 (Pebble)** | 코세키 비쥬 (EN Advent · 돌멩이) | Gargoyle (`SP_GARGOYLE`) | `-2 / 0 / 0` · Medium | None (Full slots, `no_hair`) | `MUT_STONE_BODY` (scaling innate AC, rPois, petrify/sickness immune) + `rElec` + `rN+` + torment resist + Lv14 `MUT_BIG_WINGS` | **Group A** (Forehead diamond gem) |
-| 5 | **스콘부 (Sukonbu)** | 시라카미 후부키 (JP 1기/게이머즈 · 신사 여우) | Deep Elf (`SP_DEEP_ELF`) | `-2 / 0 / -1` · Medium | None (typically robe + staff) | `MUT_MANA_REGENERATION` + top magic aptitudes across all schools (pure mage) | **Group A** (Standard 2.0-Head) |
+| 5 | **스콘부 (Sukonbu)** | 시라카미 후부키 (JP 1기/게이머즈 · 신사 여우) | Deep Elf (`SP_DEEP_ELF`) | `-2 / +2 / -1` · Medium | None (typically robe + staff) | `MUT_MANA_REGENERATION` + top magic aptitudes across all schools (pure mage) | **Group A** (Standard 2.0-Head) |
 
 ### Intermediate Tier (5 Species)
 | # | Species Name | Talent / Motif | DCSS `0.34.1` Base (`enum`) | HP / MP / XP / Size | Equipment Restrictions | Core Mechanics & Playstyle | Doll Group |
 | :-: | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | 6 | **35P (Mikopi)** | 사쿠라 미코 (JP 0기 · 용암/방화 엘리트 무녀팬) | Djinni (`SP_DJINNI`) | `-1 / 0 / +1` · Medium | **No boots / legs** (`no_feet`, `MUT_FLOAT`) | `rF++`, `rC-`, `MUT_INNATE_CASTER` (auto random spells on level-up), `MUT_HP_CASTING`, sickness immunity | **Group B** (Boots HIDE, Body `cut_bottom(23)`) |
-| 7 | **스바루도 오리 (Subarudo Duck)** | 오오조라 스바루 (JP 2기 · 오리) | Tengu (`SP_TENGU`) | `-2 / 0 / 0` · Medium | **No hard helmets** (`MUT_BEAK`, hats OK) + **No boots** (`MUT_TALONS 3`) | Beak + talons aux attacks + `MUT_ACROBATIC` + Lv7 permanent `MUT_TENGU_FLIGHT` | **Group B** (Cap/Beak/Feet preserved) |
-| 8 | **노우사기 (Nousagi)** | 우사다 페코라 (JP 3기 · 야생 토끼) | Spriggan (`SP_SPRIGGAN`) | `-3 / +1 / -1` · Little | **No heavy/normal body armor, no large weapons, no helmets/gloves/boots** (robes/light hides/hats/cloaks/light weapons only) | `MUT_FAST 3` (1.6× sprint speed) + `MUT_ACUTE_VISION` (see invisible) + elite stealth/kiting | **Group B** (Ears & carrots preserved) |
-| 9 | **포요요 (Poyoyo)** | 나키리 아야메 (JP 2기 · 오니 도깨비) | Oni (`SP_ONI`) | `+3 / 0 / 0` · Large | **No normal armor, no helmets/gloves/boots** (robes/dragon scales/hats/cloaks + **Giant Clubs** & large rocks) | `MUT_DOUBLE_POTION_HEAL` + `MUT_DRUNKEN_BRAWLING` (AoE cleave on quaff) + `MUT_TOUGH_SKIN` + `MUT_HORNS 1` | **Group B** (Large minimal gear) |
+| 7 | **스바루도 오리 (Subarudo Duck)** | 오오조라 스바루 (JP 2기 · 오리) | Tengu (`SP_TENGU`) | `-2 / +1 / 0` · Medium | **No hard helmets** (`MUT_BEAK`, hats OK) + **No boots** (`MUT_TALONS 3`) | Beak + talons aux attacks + `MUT_ACROBATIC` + Lv7 permanent `MUT_TENGU_FLIGHT` | **Group B** (Cap/Beak/Feet preserved) |
+| 8 | **노우사기 (Nousagi)** | 우사다 페코라 (JP 3기 · 야생 토끼) | Spriggan (`SP_SPRIGGAN`) | `-3 / +1 / -1` · Little | **No normal body armor (robes/animal skin/dragon scales only), no large melee weapons, no kite/tower shields, no helmets/gloves/boots** | `MUT_FAST 3` (1.6× sprint speed) + `MUT_ACUTE_VISION` (see invisible) + elite stealth/kiting | **Group B** (Ears & carrots preserved) |
+| 9 | **포요요 (Poyoyo)** | 나키리 아야메 (JP 2기 · 오니 도깨비) | Oni (`SP_ONI`) | `+3 / 0 / 0` · Large | **No normal armor, no bucklers, no helmets/gloves/boots** (robes/animal skin/dragon scales/hats/cloaks + **Giant Clubs** & kite/tower shields) | `MUT_DOUBLE_POTION_HEAL` + `MUT_DRUNKEN_BRAWLING` (AoE cleave on quaff) + `MUT_TOUGH_SKIN` + `MUT_HORNS 1` | **Group B** (Large minimal gear) |
 | 10 | **보로스 (Boros)** | 오로 크로니 (EN Promise · 시간 뱀) | Naga (`SP_NAGA`) | `+2 / 0 / 0` · Large (`small_torso`) | **No boots/legs**, wears **Barding** (`SLOT_BARDING`) | `MUT_SPIT_POISON` + `rPois` + `MUT_CONSTRICTING_TAIL` + `MUT_ACUTE_VISION` + stealth `+5` | **Group B** (Boots HIDE, Body `cut_bottom(22)`, S-curve snake tail) |
 
 ### Advanced / Exotic Tier (5 Species)
@@ -53,21 +53,23 @@
 | :-: | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | 11 | **오토모 (Otomo)** | 세실리아 이머그린 (EN Justice · 태엽 인형) | Coglin (`SP_COGLIN`) | `0 / 0 / 0` · Medium | **No rings / amulets** (`MUT_NO_JEWELLERY`); gains **Offhand Weapon** + **1 Gizmo slot** | Dual-wielding (`MUT_WIELD_OFFHAND`) + `MUT_WARMUP_STRIKES` + Lv14 Gizmo choice | **Group A** (Offhand auto-mirrored) |
 | 12 | **타코다치 (Takodachi)** | 니노마에 이나니스 (EN Myth · 덤보문어) | Octopode (`SP_OCTOPODE`) | `-1 / 0 / 0` · Medium | **No body armor, cloak, gloves, boots, or hard helmets** (hats/weapon/shield only); **8 Ring slots** | 8-ring synergy + tentacle constriction + `MUT_CAMOUFLAGE` + `MUT_GELATINOUS_BODY` + amphibious | **Group C** (0 armor overlays, `hat_y_offset=+3`) |
-| 13 | **챠티니 (Chattini)** | 라오라 판테라 (EN Justice · 파란 표범) | Felid (`SP_FELID`) | `-3 / 0 / -1` · Little | **No weapons, shields, or any armor** (2 rings + 1 amulet only) | `MUT_MULTILIVED` (extra lives) + `MUT_CLAWS` + `MUT_FANGS 3` + `MUT_SHAGGY_FUR` + `MUT_ACUTE_VISION` | **Group C** (0 equipment overlays!) |
+| 13 | **챠티니 (Chattini)** | 라오라 판테라 (EN Justice · 파란 표범) | Felid (`SP_FELID`) | `-3 / +1 / -1` · Little | **No weapons, shields, or any armor** (2 rings + 1 amulet only) | `MUT_MULTILIVED` (extra lives) + `MUT_CLAWS` + `MUT_FANGS 3` + `MUT_SHAGGY_FUR` + `MUT_ACUTE_VISION` | **Group C** (0 equipment overlays!) |
 | 14 | **요릭 (Yorick)** | 시오리 노벨라 (EN Advent · 잉크 유령) | Poltergeist (`SP_POLTERGEIST`) | `-1 / 0 / 0` · Medium (Undead) | **No body armor**; **6 Haunted Aux slots** (any mix of hats/gloves/boots/cloaks) | Insubstantial (`MUT_FORMLESS`, `MUT_FLOAT`, petrify/net/fire immune, `rN+++`, `rC+`, torment resist) + `MUT_TRICKSTER` | **Group C** (Armor auto-HIDE!) |
 | 15 | **넥코 (Nekko)** | 모모스즈 네네 (JP 5기 · 뿌리채소 요정) | Vine Stalker (`SP_VINE_STALKER`) | `-3 / +1 / 0` · Medium | None (`no_ears`, full slots) | `MUT_NO_POTION_HEAL 2`, compensated by `MUT_REGENERATION` + `MUT_MANA_SHIELD` + `MUT_ANTIMAGIC_BITE` + `MUT_FANGS` | **Group A** (Standard 2.0-Head, vivid carrot orange) |
 
 ---
 
-## 3. Paper-Doll Asset Production Status & Expansion Budget
-- **Exported & Approved (`preview/player-species01/`)**:
+## 3. Paper-Doll Asset Production Status (`100% Complete` — Pro v13 · 108 PNGs)
+- **Exported & Approved (`preview/player-species01/`, `manifest.json` `v2.0.0`)**:
   - **Base Sprites (`15/15` Complete)**: `preview/player-species01/assets/base/*.png`
-  - **Shared C-v2 Equipment Starter Kit (`13` PNGs Complete)**: `shadow`, `cloak_red`, `body_plate`, `body_robe`, `boots_iron`, `head_helm`, `head_hat`, `head_hat_tako`, `hand1_sword`, `hand1_dagger`, `hand1_staff`, `hand1_giant_club`, `hand2_shield`
-- **Remaining Shared Equipment Expansion (Full Category Coverage, ~`25–30` additional PNGs)**:
-  - Body Armor (`+4`): Leather, Ring/Scale, Chain, Dragon Scales
-  - Headgear (`+3`): Cap/Crown, Iron Helmet, Horned/Decorated Helm
-  - Cloak/Scarf (`+2`): Dark Cloak, Scarf
-  - Boots & Gloves (`+3`): Leather Boots, Gloves, Gauntlets
-  - Hand1 Weapons (`+8`): Short Sword, Hand/Battle Axe, Club/Mace, Spear/Halberd, Quarterstaff, Bow/Crossbow, Whip, Wand/Sling
-  - Hand2 Shields (`+2`): Buckler, Tower Shield *(Coglin offhand weapons auto-mirror `Hand1` via engine `mirror_weapon`)*
-  - Naga Barding (`+2`): Leather Barding, Plate Barding
+  - **Shared C-v2 Pro v13 Equipment Kit (`51` Base PNGs + `42` Weapon Enchant/Randart Variants = `93` PNGs Complete)**:
+    - **Shadow (`1`)**: `shadow`
+    - **Body Armor (`9`)**: `body_animal_skin`, `body_leather`, `body_scale`, `body_chain`, `body_plate`, `body_crystal_plate`, `body_dragon_red`, `body_dragon_gold`, `body_robe`
+    - **Cloaks & Scarves (`3`)**: `cloak_red`, `cloak_dark`, `scarf_cyan`
+    - **Headgear (`7`)**: `head_cap`, `head_crown`, `head_hat`, `head_hat_tako` (`+3px Y`), `head_iron_helm`, `head_helm`, `head_horned_helm`
+    - **Boots, Gloves & Naga Barding (`6`)**: `boots_leather`, `boots_iron`, `gloves_leather`, `gloves_gauntlet`, `barding_leather`, `barding_plate`
+    - **Hand2 Shields & Orb (`4`)**: `hand2_buckler`, `hand2_shield`, `hand2_tower_shield`, `hand2_orb_light` *(Coglin 1H offhand weapons auto-mirror `Hand1` via engine `mirror_weapon` / studio `mirror_hand1`)*
+    - **Hand1 Weapons (`21 × 3 DCSS Tiers = 63` PNGs)**: `hand1_dagger`, `hand1_rapier`, `hand1_katana`, `hand1_sword`, `hand1_greatsword`, `hand1_battleaxe`, `hand1_club`, `hand1_hammer`, `hand1_morningstar`, `hand1_giant_club`, `hand1_spear`, `hand1_trident`, `hand1_halberd`, `hand1_scythe`, `hand1_quarterstaff`, `hand1_staff`, `hand1_bow`, `hand1_arbalest`, `hand1_hand_cannon`, `hand1_sling`, `hand1_whip` — each exported in DCSS `0.34.1` `%enchant_variation` 3-tier parity: **Normal**, **`_magic`** (arcane cobalt steel + ruby haft + bright gold), and **`_randart`** (radiant sun-gold + emerald guard + royal amethyst haft).
+- **Art & Alignment Gates Locked**:
+  - Hue-shifted `PAL_PRO` (`0x72 × Anokolisa × Pixel_Poem`) with unbroken `1px` deep plum-ink outline (`#161022`), `32×32` Pure-1× RGBA, `semi=0`, `colors<=32`, `mirror=0` across all 23 symmetric items, and `0.0px` axis drift across all 13 straight/polearm weapons (`39/39` tier checks).
+  - Interactive live studio (`preview/player-species01/index.html`) integrates all 15 species, all 93 equipment PNGs, and all 26 DCSS `0.34.1` background starting-gear presets (`design/backgrounds0341.json`).

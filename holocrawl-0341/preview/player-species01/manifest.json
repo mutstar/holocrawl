@@ -1,6 +1,6 @@
 {
-  "standard": "C-v2 2.0-Head Golden Ratio (32x32 Pure-1x RGBA)",
-  "version": "1.1.0",
+  "standard": "C-v2 2.0-Head Golden Ratio (32x32 Pure-1x RGBA · Pro v13 Equipment Kit)",
+  "version": "2.0.0",
   "center_x": 15.5,
   "hand1_grip": [
     6,
@@ -11,7 +11,14 @@
     21
   ],
   "base_count": 15,
-  "equip_count": 13,
+  "equip_count": 93,
+  "base_equip_count": 51,
+  "weapon_count": 21,
+  "weapon_tiers": [
+    "normal",
+    "magic",
+    "randart"
+  ],
   "bases": {
     "human": {
       "size": [
@@ -191,16 +198,49 @@
       "mirror_mismatches": 0,
       "path": "assets/equip/shadow.png"
     },
-    "cloak_red": {
+    "body_animal_skin": {
       "size": [
         32,
         32
       ],
       "semi": 0,
-      "colors": 4,
+      "colors": 7,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/body_animal_skin.png"
+    },
+    "body_leather": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 7,
       "mirror_ymax": 32,
       "mirror_mismatches": 0,
-      "path": "assets/equip/cloak_red.png"
+      "path": "assets/equip/body_leather.png"
+    },
+    "body_scale": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 10,
+      "mirror_ymax": 32,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/body_scale.png"
+    },
+    "body_chain": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 10,
+      "mirror_ymax": 32,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/body_chain.png"
     },
     "body_plate": {
       "size": [
@@ -208,12 +248,12 @@
         32
       ],
       "semi": 0,
-      "colors": 8,
+      "colors": 12,
       "mirror_ymax": 32,
       "mirror_mismatches": 0,
       "path": "assets/equip/body_plate.png"
     },
-    "body_robe": {
+    "body_crystal_plate": {
       "size": [
         32,
         32
@@ -222,9 +262,53 @@
       "colors": 6,
       "mirror_ymax": 32,
       "mirror_mismatches": 0,
+      "path": "assets/equip/body_crystal_plate.png"
+    },
+    "body_dragon_red": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 8,
+      "mirror_ymax": 32,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/body_dragon_red.png"
+    },
+    "body_dragon_gold": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 7,
+      "mirror_ymax": 32,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/body_dragon_gold.png"
+    },
+    "body_robe": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 8,
+      "mirror_ymax": 32,
+      "mirror_mismatches": 0,
       "path": "assets/equip/body_robe.png"
     },
-    "boots_iron": {
+    "cloak_red": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 5,
+      "mirror_ymax": 32,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/cloak_red.png"
+    },
+    "cloak_dark": {
       "size": [
         32,
         32
@@ -233,18 +317,40 @@
       "colors": 4,
       "mirror_ymax": 32,
       "mirror_mismatches": 0,
-      "path": "assets/equip/boots_iron.png"
+      "path": "assets/equip/cloak_dark.png"
     },
-    "head_helm": {
+    "scarf_cyan": {
       "size": [
         32,
         32
       ],
       "semi": 0,
-      "colors": 9,
+      "colors": 4,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/scarf_cyan.png"
+    },
+    "head_cap": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 7,
       "mirror_ymax": 32,
       "mirror_mismatches": 0,
-      "path": "assets/equip/head_helm.png"
+      "path": "assets/equip/head_cap.png"
+    },
+    "head_crown": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 5,
+      "mirror_ymax": 32,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/head_crown.png"
     },
     "head_hat": {
       "size": [
@@ -252,7 +358,7 @@
         32
       ],
       "semi": 0,
-      "colors": 5,
+      "colors": 7,
       "mirror_ymax": 32,
       "mirror_mismatches": 0,
       "path": "assets/equip/head_hat.png"
@@ -263,34 +369,122 @@
         32
       ],
       "semi": 0,
-      "colors": 5,
+      "colors": 7,
       "mirror_ymax": 32,
       "mirror_mismatches": 0,
       "path": "assets/equip/head_hat_tako.png"
     },
-    "hand1_sword": {
+    "head_iron_helm": {
       "size": [
         32,
         32
       ],
       "semi": 0,
-      "colors": 7,
-      "mirror_ymax": null,
+      "colors": 10,
+      "mirror_ymax": 32,
       "mirror_mismatches": 0,
-      "path": "assets/equip/hand1_sword.png"
+      "path": "assets/equip/head_iron_helm.png"
     },
-    "hand1_dagger": {
+    "head_helm": {
       "size": [
         32,
         32
       ],
       "semi": 0,
-      "colors": 7,
+      "colors": 10,
+      "mirror_ymax": 32,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/head_helm.png"
+    },
+    "head_horned_helm": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 10,
+      "mirror_ymax": 32,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/head_horned_helm.png"
+    },
+    "boots_leather": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 5,
+      "mirror_ymax": 32,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/boots_leather.png"
+    },
+    "boots_iron": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 5,
+      "mirror_ymax": 32,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/boots_iron.png"
+    },
+    "gloves_leather": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 5,
+      "mirror_ymax": 32,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/gloves_leather.png"
+    },
+    "gloves_gauntlet": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 5,
+      "mirror_ymax": 32,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/gloves_gauntlet.png"
+    },
+    "barding_leather": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 8,
+      "mirror_ymax": 32,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/barding_leather.png"
+    },
+    "barding_plate": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 11,
+      "mirror_ymax": 32,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/barding_plate.png"
+    },
+    "hand2_buckler": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 10,
       "mirror_ymax": null,
       "mirror_mismatches": 0,
-      "path": "assets/equip/hand1_dagger.png"
+      "path": "assets/equip/hand2_buckler.png"
     },
-    "hand1_staff": {
+    "hand2_shield": {
       "size": [
         32,
         32
@@ -299,20 +493,43 @@
       "colors": 8,
       "mirror_ymax": null,
       "mirror_mismatches": 0,
-      "path": "assets/equip/hand1_staff.png"
+      "path": "assets/equip/hand2_shield.png"
     },
-    "hand1_giant_club": {
+    "hand2_tower_shield": {
       "size": [
         32,
         32
       ],
       "semi": 0,
-      "colors": 7,
+      "colors": 12,
       "mirror_ymax": null,
       "mirror_mismatches": 0,
-      "path": "assets/equip/hand1_giant_club.png"
+      "path": "assets/equip/hand2_tower_shield.png"
     },
-    "hand2_shield": {
+    "hand2_orb_light": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 9,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/hand2_orb_light.png"
+    },
+    "hand1_dagger": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 9,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.0,
+      "path": "assets/equip/hand1_dagger.png"
+    },
+    "hand1_rapier": {
       "size": [
         32,
         32
@@ -321,7 +538,716 @@
       "colors": 5,
       "mirror_ymax": null,
       "mirror_mismatches": 0,
-      "path": "assets/equip/hand2_shield.png"
+      "path": "assets/equip/hand1_rapier.png"
+    },
+    "hand1_katana": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 11,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/hand1_katana.png"
+    },
+    "hand1_sword": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 9,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.0,
+      "path": "assets/equip/hand1_sword.png"
+    },
+    "hand1_greatsword": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 10,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.0,
+      "path": "assets/equip/hand1_greatsword.png"
+    },
+    "hand1_battleaxe": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 11,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.5,
+      "path": "assets/equip/hand1_battleaxe.png"
+    },
+    "hand1_club": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 7,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.5,
+      "path": "assets/equip/hand1_club.png"
+    },
+    "hand1_hammer": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 12,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.5,
+      "path": "assets/equip/hand1_hammer.png"
+    },
+    "hand1_morningstar": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 11,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.5,
+      "path": "assets/equip/hand1_morningstar.png"
+    },
+    "hand1_giant_club": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 11,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.5,
+      "path": "assets/equip/hand1_giant_club.png"
+    },
+    "hand1_spear": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 10,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.5,
+      "path": "assets/equip/hand1_spear.png"
+    },
+    "hand1_trident": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 10,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.5,
+      "path": "assets/equip/hand1_trident.png"
+    },
+    "hand1_halberd": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 10,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/hand1_halberd.png"
+    },
+    "hand1_scythe": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 10,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/hand1_scythe.png"
+    },
+    "hand1_quarterstaff": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 7,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.5,
+      "path": "assets/equip/hand1_quarterstaff.png"
+    },
+    "hand1_staff": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 11,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.5,
+      "path": "assets/equip/hand1_staff.png"
+    },
+    "hand1_bow": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 6,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/hand1_bow.png"
+    },
+    "hand1_arbalest": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 10,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.5,
+      "path": "assets/equip/hand1_arbalest.png"
+    },
+    "hand1_hand_cannon": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 10,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/hand1_hand_cannon.png"
+    },
+    "hand1_sling": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 8,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/hand1_sling.png"
+    },
+    "hand1_whip": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 10,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/hand1_whip.png"
+    },
+    "hand1_dagger_magic": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 9,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.0,
+      "path": "assets/equip/hand1_dagger_magic.png"
+    },
+    "hand1_dagger_randart": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 9,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.0,
+      "path": "assets/equip/hand1_dagger_randart.png"
+    },
+    "hand1_rapier_magic": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 5,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/hand1_rapier_magic.png"
+    },
+    "hand1_rapier_randart": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 5,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/hand1_rapier_randart.png"
+    },
+    "hand1_katana_magic": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 11,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/hand1_katana_magic.png"
+    },
+    "hand1_katana_randart": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 11,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/hand1_katana_randart.png"
+    },
+    "hand1_sword_magic": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 9,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.0,
+      "path": "assets/equip/hand1_sword_magic.png"
+    },
+    "hand1_sword_randart": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 9,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.0,
+      "path": "assets/equip/hand1_sword_randart.png"
+    },
+    "hand1_greatsword_magic": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 10,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.0,
+      "path": "assets/equip/hand1_greatsword_magic.png"
+    },
+    "hand1_greatsword_randart": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 10,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.0,
+      "path": "assets/equip/hand1_greatsword_randart.png"
+    },
+    "hand1_battleaxe_magic": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 11,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.5,
+      "path": "assets/equip/hand1_battleaxe_magic.png"
+    },
+    "hand1_battleaxe_randart": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 11,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.5,
+      "path": "assets/equip/hand1_battleaxe_randart.png"
+    },
+    "hand1_club_magic": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 7,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.5,
+      "path": "assets/equip/hand1_club_magic.png"
+    },
+    "hand1_club_randart": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 7,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.5,
+      "path": "assets/equip/hand1_club_randart.png"
+    },
+    "hand1_hammer_magic": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 12,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.5,
+      "path": "assets/equip/hand1_hammer_magic.png"
+    },
+    "hand1_hammer_randart": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 12,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.5,
+      "path": "assets/equip/hand1_hammer_randart.png"
+    },
+    "hand1_morningstar_magic": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 11,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.5,
+      "path": "assets/equip/hand1_morningstar_magic.png"
+    },
+    "hand1_morningstar_randart": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 11,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.5,
+      "path": "assets/equip/hand1_morningstar_randart.png"
+    },
+    "hand1_giant_club_magic": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 11,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.5,
+      "path": "assets/equip/hand1_giant_club_magic.png"
+    },
+    "hand1_giant_club_randart": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 11,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.5,
+      "path": "assets/equip/hand1_giant_club_randart.png"
+    },
+    "hand1_spear_magic": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 10,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.5,
+      "path": "assets/equip/hand1_spear_magic.png"
+    },
+    "hand1_spear_randart": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 10,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.5,
+      "path": "assets/equip/hand1_spear_randart.png"
+    },
+    "hand1_trident_magic": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 10,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.5,
+      "path": "assets/equip/hand1_trident_magic.png"
+    },
+    "hand1_trident_randart": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 10,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.5,
+      "path": "assets/equip/hand1_trident_randart.png"
+    },
+    "hand1_halberd_magic": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 10,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/hand1_halberd_magic.png"
+    },
+    "hand1_halberd_randart": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 10,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/hand1_halberd_randart.png"
+    },
+    "hand1_scythe_magic": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 10,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/hand1_scythe_magic.png"
+    },
+    "hand1_scythe_randart": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 10,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/hand1_scythe_randart.png"
+    },
+    "hand1_quarterstaff_magic": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 7,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.5,
+      "path": "assets/equip/hand1_quarterstaff_magic.png"
+    },
+    "hand1_quarterstaff_randart": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 7,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.5,
+      "path": "assets/equip/hand1_quarterstaff_randart.png"
+    },
+    "hand1_staff_magic": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 11,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.5,
+      "path": "assets/equip/hand1_staff_magic.png"
+    },
+    "hand1_staff_randart": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 11,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.5,
+      "path": "assets/equip/hand1_staff_randart.png"
+    },
+    "hand1_bow_magic": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 6,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/hand1_bow_magic.png"
+    },
+    "hand1_bow_randart": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 6,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/hand1_bow_randart.png"
+    },
+    "hand1_arbalest_magic": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 10,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.5,
+      "path": "assets/equip/hand1_arbalest_magic.png"
+    },
+    "hand1_arbalest_randart": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 10,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "axis_cx": 5.5,
+      "path": "assets/equip/hand1_arbalest_randart.png"
+    },
+    "hand1_hand_cannon_magic": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 10,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/hand1_hand_cannon_magic.png"
+    },
+    "hand1_hand_cannon_randart": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 10,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/hand1_hand_cannon_randart.png"
+    },
+    "hand1_sling_magic": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 8,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/hand1_sling_magic.png"
+    },
+    "hand1_sling_randart": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 8,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/hand1_sling_randart.png"
+    },
+    "hand1_whip_magic": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 10,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/hand1_whip_magic.png"
+    },
+    "hand1_whip_randart": {
+      "size": [
+        32,
+        32
+      ],
+      "semi": 0,
+      "colors": 10,
+      "mirror_ymax": null,
+      "mirror_mismatches": 0,
+      "path": "assets/equip/hand1_whip_randart.png"
     }
   },
   "passed": true

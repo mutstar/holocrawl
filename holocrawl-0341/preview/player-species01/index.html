@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>HoloCrawl 0.34.1 — 15종족 32×32 페이퍼돌 스튜디오</title>
+  <title>HoloCrawl 0.34.1 — 15종족 · 26직업 · 93장비 32×32 페이퍼돌 스튜디오</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%2316192a'/><polygon points='5,3 13,8 5,13' fill='%2368d6ff'/></svg>" />
   <style>
     :root {
@@ -17,6 +17,9 @@
       --inter: #fad05c;
       --adv: #f67ea8;
       --accent: #68d6ff;
+      --magic: #58b8ff;
+      --randart: #ffd45e;
+      --zealot: #ff9c6e;
     }
     * { box-sizing: border-box; }
     body {
@@ -27,18 +30,18 @@
       line-height: 1.45;
     }
     header {
-      padding: 16px 24px;
+      padding: 14px 22px;
       background: #181c30;
       border-bottom: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
-    header h1 { margin: 0; font-size: 20px; }
+    header h1 { margin: 0; font-size: 19px; }
     header p { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
-    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 7px; }
     .badge {
       padding: 4px 10px;
       border-radius: 999px;
@@ -49,32 +52,32 @@
       color: #cfe4ff;
     }
     main {
-      max-width: 1460px;
+      max-width: 1560px;
       margin: 0 auto;
-      padding: 18px 20px 36px;
+      padding: 16px 18px 36px;
       display: grid;
-      grid-template-columns: minmax(320px, 430px) 1fr;
-      gap: 18px;
+      grid-template-columns: minmax(360px, 500px) 1fr;
+      gap: 16px;
       align-items: start;
     }
-    @media (max-width: 960px) {
+    @media (max-width: 1020px) {
       main { grid-template-columns: 1fr; }
     }
     .panel {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px;
+      padding: 14px;
     }
     .stage-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
     .stage-box {
       width: 100%;
-      min-height: 290px;
+      min-height: 268px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: #1c2034;
@@ -84,6 +87,20 @@
       position: relative;
       overflow: hidden;
     }
+    .mini-1x {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(16, 19, 32, 0.9);
+      border: 1px solid #485482;
+      border-radius: 8px;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .mini-1x span { font-size: 10px; color: var(--muted); font-weight: 700; }
     canvas {
       image-rendering: pixelated;
       image-rendering: crisp-edges;
@@ -91,17 +108,25 @@
     .controls {
       width: 100%;
       display: grid;
-      gap: 10px;
+      gap: 8px;
+    }
+    .ctrl-block {
+      background: #121524;
+      border: 1px solid #28304d;
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: grid;
+      gap: 6px;
     }
     .ctrl-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
     .ctrl-label {
-      min-width: 66px;
-      font-size: 12px;
+      min-width: 64px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--muted);
     }
@@ -109,10 +134,11 @@
       background: #232842;
       color: var(--text);
       border: 1px solid #3c4770;
-      border-radius: 7px;
-      padding: 5px 10px;
-      font-size: 12px;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 11px;
       cursor: pointer;
+      white-space: nowrap;
     }
     button.pill:hover:not(:disabled) { border-color: var(--accent); }
     button.pill.active {
@@ -121,8 +147,18 @@
       color: #ffffff;
       font-weight: 700;
     }
+    button.pill.tier-magic.active {
+      background: #1c3d72;
+      border-color: var(--magic);
+      color: #cfefff;
+    }
+    button.pill.tier-randart.active {
+      background: #5c4014;
+      border-color: var(--randart);
+      color: #fff2b8;
+    }
     button.pill:disabled {
-      opacity: 0.35;
+      opacity: 0.3;
       cursor: not-allowed;
       text-decoration: line-through;
     }
@@ -131,17 +167,17 @@
       background: #121524;
       border: 1px solid #2b3250;
       border-radius: 8px;
-      padding: 12px;
+      padding: 11px;
       font-size: 12px;
     }
     .meta-title {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       color: #fff3c4;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
-    .meta-sub { color: var(--muted); margin-bottom: 8px; }
-    .meta-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .meta-sub { color: var(--muted); margin-bottom: 6px; font-size: 11px; }
+    .meta-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
     .tag {
       font-size: 11px;
       padding: 2px 7px;
@@ -151,13 +187,82 @@
       color: #d6e4ff;
     }
     .tag.warn { border-color: #9e4b62; color: #ffb9cc; background: #331c28; }
-    .tier-block { margin-bottom: 18px; }
+    .tag.god { border-color: #d87a4a; color: #ffd4b8; background: #3c2016; font-weight: 700; }
+    .tag.rec { border-color: #58c68e; color: #c4ffe0; background: #163326; font-weight: 700; }
+    .right-col { display: grid; gap: 16px; }
+    .bg-panel {
+      display: grid;
+      gap: 10px;
+    }
+    .bg-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .bg-groups {
+      display: grid;
+      gap: 8px;
+    }
+    .bg-group-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+    .bg-group-lbl {
+      min-width: 96px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    button.bg-btn {
+      background: #1d2238;
+      color: #dfe8ff;
+      border: 1px solid #364166;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    button.bg-btn:hover { border-color: var(--accent); }
+    button.bg-btn.active {
+      background: #264866;
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+    }
+    button.bg-btn.zealot { border-color: #7c4936; }
+    button.bg-btn.zealot.active { background: #5a2c1c; border-color: var(--zealot); }
+    .bg-code {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: #8ee0ff;
+    }
+    .bg-info {
+      background: #121524;
+      border: 1px solid #2b3250;
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 11px;
+      color: #d6e4ff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .tier-block { margin-bottom: 16px; }
     .tier-block:last-child { margin-bottom: 0; }
     .tier-head {
       display: flex;
       align-items: center;
       gap: 8px;
-      margin: 0 0 10px;
+      margin: 0 0 9px;
       font-size: 14px;
       font-weight: 700;
     }
@@ -165,9 +270,9 @@
     .grid5 {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 10px;
+      gap: 9px;
     }
-    @media (max-width: 1240px) {
+    @media (max-width: 1280px) {
       .grid5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
@@ -177,23 +282,37 @@
       background: var(--card);
       border: 2px solid var(--border);
       border-radius: 10px;
-      padding: 9px;
+      padding: 8px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
-      transition: transform 0.1s ease, border-color 0.12s ease;
+      gap: 5px;
+      position: relative;
+      transition: transform 0.1s ease;
     }
     .sp-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .sp-card.recommended { border-color: #54c48a; background: #1b2a2d; }
     .sp-card.selected { border-color: #fff0a8; box-shadow: 0 0 0 2px rgba(255, 240, 168, 0.25); }
+    .rec-pill {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: #1b4d36;
+      border: 1px solid #60e09e;
+      color: #c8ffe4;
+    }
     .sp-name { font-size: 12px; font-weight: 700; color: #fff4c6; text-align: center; }
     .sp-dcss { font-size: 10px; color: var(--muted); text-align: center; }
     .sp-canvas-pair {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       background: #141726;
-      padding: 6px;
+      padding: 5px;
       border-radius: 7px;
       border: 1px solid #2c3352;
     }
@@ -201,7 +320,7 @@
       grid-column: 1 / -1;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
     .floor-panel img {
       max-width: 100%;
@@ -215,13 +334,14 @@
 <body>
   <header>
     <div>
-      <h1>HoloCrawl 0.34.1 — 플레이어 15종족 32×32 페이퍼돌 스튜디오</h1>
-      <p>C-v2 2.0등신 황금비율 · Pure-1× RGBA (semi=0 · cols&lt;=32 · 대칭 오차 0) · 원작 돌죽 0.34.1 장비 제한 규칙 실시간 반영</p>
+      <h1>HoloCrawl 0.34.1 — 15종족 · 26직업 · 93장비 32×32 페이퍼돌 스튜디오</h1>
+      <p>C-v2 2.0등신 황금비율 · Pro v13 색조이동 50공용장비(+그림자) · DCSS 0.34.1 3단계 무기 인챈트(일반/매직/랜다트) · 26직업 시작장비 & 22신 신앙 직결</p>
     </div>
     <div class="badges" id="headerBadges">
       <span class="badge">15 Base PNG</span>
-      <span class="badge">13 Shared Equip PNG</span>
-      <span class="badge">Grip (6,21) ↔ (25,21)</span>
+      <span class="badge">51 Base Equip + 42 Magic/Randart = 93 PNG</span>
+      <span class="badge">26 DCSS 0.34.1 Backgrounds</span>
+      <span class="badge">Pure-1× · semi=0 · drift=0</span>
     </div>
   </header>
 
@@ -229,103 +349,205 @@
     <section class="panel stage-wrap">
       <div class="stage-box" id="stageBox">
         <canvas id="stageCanvas" width="256" height="256"></canvas>
+        <div class="mini-1x" title="실제 인게임 1× (32×32px)">
+          <canvas id="miniCanvas" width="32" height="32"></canvas>
+          <span>1× 원본</span>
+        </div>
       </div>
 
       <div class="controls">
-        <div class="ctrl-row">
-          <span class="ctrl-label">프리셋</span>
-          <button class="pill" data-preset="base">맨몸</button>
-          <button class="pill" data-preset="warrior">전사</button>
-          <button class="pill" data-preset="mage">마법사</button>
-          <button class="pill" data-preset="rogue">단검/쌍수</button>
-          <button class="pill" data-preset="recommended">종족 추천</button>
+        <div class="ctrl-block">
+          <div class="ctrl-row">
+            <span class="ctrl-label">빠른 프리셋</span>
+            <button class="pill" data-preset="base">맨몸</button>
+            <button class="pill" data-preset="recommended">종족 추천</button>
+            <button class="pill" data-preset="warrior">기사 풀셋</button>
+            <button class="pill" data-preset="crystal">수정 종반</button>
+            <button class="pill" data-preset="mage">대마법사</button>
+            <button class="pill" data-preset="rogue">암살/쌍수</button>
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-label">배율/배경</span>
+            <button class="pill" data-zoom="2">2×</button>
+            <button class="pill" data-zoom="4">4×</button>
+            <button class="pill active" data-zoom="6">6×</button>
+            <button class="pill" data-zoom="8">8×</button>
+            <button class="pill active" id="toggleTileBg">던전 바닥</button>
+          </div>
         </div>
-        <div class="ctrl-row">
-          <span class="ctrl-label">배율/배경</span>
-          <button class="pill" data-zoom="2">2×</button>
-          <button class="pill" data-zoom="4">4×</button>
-          <button class="pill active" data-zoom="6">6×</button>
-          <button class="pill" data-zoom="8">8×</button>
-          <button class="pill active" id="toggleTileBg">던전 바닥</button>
+
+        <div class="ctrl-block">
+          <div class="ctrl-row" id="rowBody">
+            <span class="ctrl-label">갑옷 (9)</span>
+          </div>
+          <div class="ctrl-row" id="rowCloak">
+            <span class="ctrl-label">망토/목 (3)</span>
+          </div>
+          <div class="ctrl-row" id="rowHead">
+            <span class="ctrl-label">머리 (6)</span>
+          </div>
+          <div class="ctrl-row" id="rowFeet">
+            <span class="ctrl-label">신발/바딩</span>
+          </div>
+          <div class="ctrl-row" id="rowGloves">
+            <span class="ctrl-label">장갑 (2)</span>
+          </div>
         </div>
-        <div class="ctrl-row" id="rowBody">
-          <span class="ctrl-label">갑옷</span>
-          <button class="pill" data-slot="body" data-val="none">없음</button>
-          <button class="pill" data-slot="body" data-val="body_plate">판금</button>
-          <button class="pill" data-slot="body" data-val="body_robe">로브</button>
-        </div>
-        <div class="ctrl-row" id="rowHead">
-          <span class="ctrl-label">머리</span>
-          <button class="pill" data-slot="head" data-val="none">없음</button>
-          <button class="pill" data-slot="head" data-val="head_helm">투구</button>
-          <button class="pill" data-slot="head" data-val="head_hat">마법모자</button>
-        </div>
-        <div class="ctrl-row" id="rowAux">
-          <span class="ctrl-label">보조</span>
-          <button class="pill" data-slot="cloak" data-val="cloak_red">망토</button>
-          <button class="pill" data-slot="boots" data-val="boots_iron">철부츠</button>
-        </div>
-        <div class="ctrl-row" id="rowHand1">
-          <span class="ctrl-label">주무기</span>
-          <button class="pill" data-slot="hand1" data-val="none">없음</button>
-          <button class="pill" data-slot="hand1" data-val="hand1_sword">검</button>
-          <button class="pill" data-slot="hand1" data-val="hand1_dagger">단검</button>
-          <button class="pill" data-slot="hand1" data-val="hand1_staff">지팡이</button>
-          <button class="pill" data-slot="hand1" data-val="hand1_giant_club">거대곤봉</button>
-        </div>
-        <div class="ctrl-row" id="rowHand2">
-          <span class="ctrl-label">보조손</span>
-          <button class="pill" data-slot="hand2" data-val="none">없음</button>
-          <button class="pill" data-slot="hand2" data-val="hand2_shield">방패</button>
-          <button class="pill" data-slot="hand2" data-val="mirror_hand1">쌍수(자동반전)</button>
+
+        <div class="ctrl-block">
+          <div class="ctrl-row" id="rowTier">
+            <span class="ctrl-label">무기 티어</span>
+            <button class="pill active" data-tier="normal">일반 (Normal)</button>
+            <button class="pill tier-magic" data-tier="magic">매직 (_MAGIC)</button>
+            <button class="pill tier-randart" data-tier="randart">랜다트 (_RANDART)</button>
+          </div>
+          <div class="ctrl-row" id="rowHand1">
+            <span class="ctrl-label">주무기 (21)</span>
+          </div>
+          <div class="ctrl-row" id="rowHand2">
+            <span class="ctrl-label">보조손 (4+)</span>
+          </div>
         </div>
       </div>
 
       <div class="meta-box" id="metaBox"></div>
     </section>
 
-    <section class="panel" id="rosterPanel"></section>
+    <div class="right-col">
+      <section class="panel bg-panel">
+        <div class="bg-header">
+          <div class="tier-head" style="margin:0; color:var(--accent);">
+            <span class="dot" style="background:var(--accent)"></span>
+            26개 DCSS 0.34.1 플레이어 직업(Background) 시작장비 프리셋
+          </div>
+          <button class="pill" id="clearBgBtn">직업 선택 해제</button>
+        </div>
+        <div class="bg-groups" id="bgGroups"></div>
+        <div class="bg-info" id="bgInfo">직업을 누르면 해당 직업의 턴 1 시작 장비가 현재 종족 규칙에 맞춰 자동 착용되며, 아래에서 추천 종족이 녹색으로 강조됩니다.</div>
+      </section>
+
+      <section class="panel" id="rosterPanel"></section>
+    </div>
 
     <section class="panel floor-panel">
       <div class="tier-head" style="margin:0;">
         <span class="dot" style="background:var(--accent)"></span>
-        실제 홀로크롤 던전 바닥 2× 전체 도열 (원작 돌죽 ↔ 홀로크롤 15종 ↔ 50px 노엘 석상)
+        실제 홀로크롤 던전 바닥 2× 전체 도열 (원작 돌죽 ↔ 홀로크롤 15종 Pro v13 ↔ 50px 노엘 석상)
       </div>
       <img src="floor-lineup.png" alt="HoloCrawl 15종족 던전 바닥 도열" />
+      <div class="tier-head" style="margin:6px 0 0;">
+        <span class="dot" style="background:var(--inter)"></span>
+        공용 장비 풀 카탈로그 (기본 51 PNG + 무기 매직 21 + 랜다트 21 = 총 93 PNG)
+      </div>
+      <img src="equip-catalog.png" alt="HoloCrawl C-v2 공용 장비 풀 카탈로그" />
     </section>
   </main>
 
+  <script src="backgrounds-data.js"></script>
   <script>
+    const GOD_LABELS = {
+      korone: { name: "코로네 (꺾이지 않는 근성)", vanilla: "Trog" },
+      mela: { name: "메라 (불조심의 가호 · -1 Flaming)", vanilla: "Ignis" },
+      polka: { name: "폴카 (오늘의 공연 · +0 Chaos)", vanilla: "Xom" },
+    };
+
     const SPECIES = [
-      { id: 1, key: "human", tier: "Simple", name_ko: "인간", short: "Hu", dcss: "Human", talent: "일반 리스너 (홀로 팬)", hp: 0, mp: 0, xp: 0, size: "Medium", group: "A", disabled: [], rules: {}, preset: { cloak: "cloak_red", body: "body_plate", boots: "boots_iron", head: "head_helm", hand1: "hand1_sword", hand2: "hand2_shield" }, muts: ["MUT_EXPLORE_REGEN"] },
-      { id: 2, key: "watamate", tier: "Simple", name_ko: "와타메이트", short: "Mi", dcss: "Minotaur", talent: "츠노마키 와타메 (JP 4기)", hp: 1, mp: 0, xp: -1, size: "Medium", group: "A", disabled: ["hard_helmet"], rules: {}, preset: { cloak: "cloak_red", body: "body_plate", boots: "boots_iron", head: "none", hand1: "hand1_sword", hand2: "hand2_shield" }, muts: ["MUT_HORNS:2", "MUT_REFLEXIVE_HEADBUTT"] },
-      { id: 3, key: "danin", tier: "Simple", name_ko: "백은 기사단원", short: "MD", dcss: "Mountain Dwarf", talent: "시로가네 노엘 (JP 3기)", hp: 1, mp: 0, xp: -1, size: "Medium", group: "A", disabled: [], rules: {}, preset: { cloak: "cloak_red", body: "body_plate", boots: "boots_iron", head: "none", hand1: "hand1_sword", hand2: "hand2_shield" }, muts: ["MUT_ARTEFACT_ENCHANTING", "MUT_RUNIC_MAGIC"] },
-      { id: 4, key: "pebble", tier: "Simple", name_ko: "페블", short: "Gr", dcss: "Gargoyle", talent: "코세키 비쥬 (EN Advent)", hp: -2, mp: 0, xp: 0, size: "Medium", group: "A", disabled: [], rules: {}, preset: { cloak: "cloak_red", body: "body_plate", boots: "boots_iron", head: "none", hand1: "hand1_sword", hand2: "hand2_shield" }, muts: ["MUT_STONE_BODY", "rPois/rElec/rN+", "MUT_BIG_WINGS@14"] },
-      { id: 5, key: "sukonbu", tier: "Simple", name_ko: "스콘부", short: "DE", dcss: "Deep Elf", talent: "시라카미 후부키 (JP 1기)", hp: -2, mp: 0, xp: -1, size: "Medium", group: "A", disabled: [], rules: {}, preset: { cloak: "cloak_red", body: "body_robe", boots: "none", head: "head_hat", hand1: "hand1_staff", hand2: "none" }, muts: ["MUT_MANA_REGENERATION"] },
-      { id: 6, key: "35p", tier: "Intermediate", name_ko: "35P", short: "Dj", dcss: "Djinni", talent: "사쿠라 미코 (JP 0기)", hp: -1, mp: 0, xp: 1, size: "Medium", group: "B", disabled: ["boots"], rules: { cutBottomY: 23 }, preset: { cloak: "none", body: "body_robe", boots: "none", head: "none", hand1: "hand1_staff", hand2: "none" }, muts: ["rF++", "rC-", "MUT_FLOAT", "MUT_INNATE_CASTER", "MUT_HP_CASTING"] },
-      { id: 7, key: "duck", tier: "Intermediate", name_ko: "스바루도 오리", short: "Te", dcss: "Tengu", talent: "오오조라 스바루 (JP 2기)", hp: -2, mp: 0, xp: 0, size: "Medium", group: "B", disabled: ["hard_helmet", "boots"], rules: {}, preset: { cloak: "none", body: "body_plate", boots: "none", head: "none", hand1: "hand1_sword", hand2: "hand2_shield" }, muts: ["MUT_BEAK", "MUT_TALONS:3", "MUT_TENGU_FLIGHT@7"] },
-      { id: 8, key: "nousagi", tier: "Intermediate", name_ko: "노우사기", short: "Sp", dcss: "Spriggan", talent: "우사다 페코라 (JP 3기)", hp: -3, mp: 1, xp: -1, size: "Little", group: "B", disabled: ["hard_helmet", "boots", "heavy_body", "large_weapons"], rules: {}, preset: { cloak: "cloak_red", body: "body_robe", boots: "none", head: "head_hat", hand1: "hand1_dagger", hand2: "none" }, muts: ["MUT_FAST:3", "MUT_ACUTE_VISION"] },
-      { id: 9, key: "poyoyo", tier: "Intermediate", name_ko: "포요요", short: "On", dcss: "Oni", talent: "나키리 아야메 (JP 2기)", hp: 3, mp: 0, xp: 0, size: "Large", group: "B", disabled: ["hard_helmet", "boots", "heavy_body"], rules: {}, preset: { cloak: "cloak_red", body: "body_robe", boots: "none", head: "none", hand1: "hand1_giant_club", hand2: "none" }, muts: ["MUT_DOUBLE_POTION_HEAL", "MUT_DRUNKEN_BRAWLING", "MUT_HORNS:1"] },
-      { id: 10, key: "boros", tier: "Intermediate", name_ko: "보로스", short: "Na", dcss: "Naga", talent: "오로 크로니 (EN Promise)", hp: 2, mp: 0, xp: 0, size: "Large", group: "B", disabled: ["boots"], rules: { cutBottomY: 22 }, preset: { cloak: "none", body: "body_plate", boots: "none", head: "none", hand1: "hand1_sword", hand2: "hand2_shield" }, muts: ["MUT_CONSTRICTING_TAIL", "MUT_SPIT_POISON", "rPois", "Barding"] },
-      { id: 11, key: "otomo", tier: "Advanced", name_ko: "오토모", short: "Co", dcss: "Coglin", talent: "세실리아 이머그린 (EN Justice)", hp: 0, mp: 0, xp: 0, size: "Medium", group: "A", disabled: ["jewellery"], rules: { autoMirrorOffhand: true }, preset: { cloak: "cloak_red", body: "body_plate", boots: "boots_iron", head: "none", hand1: "hand1_dagger", hand2: "mirror_hand1" }, muts: ["MUT_WIELD_OFFHAND", "MUT_WARMUP_STRIKES", "Gizmo@14"] },
-      { id: 12, key: "takodachi", tier: "Advanced", name_ko: "타코다치", short: "Op", dcss: "Octopode", talent: "니노마에 이나니스 (EN Myth)", hp: -1, mp: 0, xp: 0, size: "Medium", group: "C", disabled: ["body_armour", "cloak", "boots", "hard_helmet"], rules: { takoHat: true, hideBodyArmor: true }, preset: { cloak: "none", body: "none", boots: "none", head: "head_hat", hand1: "hand1_staff", hand2: "hand2_shield" }, muts: ["8 Rings", "MUT_TENTACLE_ARMS", "MUT_CAMOUFLAGE"] },
-      { id: 13, key: "chattini", tier: "Advanced", name_ko: "챠티니", short: "Fe", dcss: "Felid", talent: "라오라 판테라 (EN Justice)", hp: -3, mp: 0, xp: -1, size: "Little", group: "C", disabled: ["all_gear"], rules: { hideAllGear: true }, preset: { cloak: "none", body: "none", boots: "none", head: "none", hand1: "none", hand2: "none" }, muts: ["MUT_MULTILIVED", "MUT_CLAWS", "MUT_FANGS:3", "0 Equipment Overlays"] },
-      { id: 14, key: "yorick", tier: "Advanced", name_ko: "요릭", short: "Po", dcss: "Poltergeist", talent: "시오리 노벨라 (EN Advent)", hp: -1, mp: 0, xp: 0, size: "Medium", group: "C", disabled: ["body_armour", "cloak", "boots", "hard_helmet", "hat"], rules: { hideBodyArmor: true }, preset: { cloak: "none", body: "none", boots: "none", head: "none", hand1: "hand1_dagger", hand2: "hand2_shield" }, muts: ["6 Haunted Aux", "MUT_FORMLESS", "MUT_FLOAT", "rN+++"] },
-      { id: 15, key: "nekko", tier: "Advanced", name_ko: "넥코", short: "VS", dcss: "Vine Stalker", talent: "모모스즈 네네 (JP 5기)", hp: -3, mp: 1, xp: 0, size: "Medium", group: "A", disabled: [], rules: {}, preset: { cloak: "cloak_red", body: "body_plate", boots: "boots_iron", head: "none", hand1: "hand1_sword", hand2: "hand2_shield" }, muts: ["MUT_MANA_SHIELD", "MUT_ANTIMAGIC_BITE", "MUT_REGENERATION", "No Potion Heal"] },
+      { id: 1, key: "human", tier: "Simple", name_ko: "인간", short: "Hu", dcss: "Human", talent: "일반 리스너 (홀로 팬)", hp: 0, mp: 0, xp: 0, size: "Medium", group: "A", disabled: [], rules: {}, preset: { cloak: "cloak_red", body: "body_plate", boots: "boots_iron", gloves: "gloves_gauntlet", head: "head_helm", hand1: "hand1_sword", hand2: "hand2_shield", tier: "normal" }, muts: ["MUT_EXPLORE_REGEN"] },
+      { id: 2, key: "watamate", tier: "Simple", name_ko: "와타메이트", short: "Mi", dcss: "Minotaur", talent: "츠노마키 와타메 (JP 4기)", hp: 1, mp: -1, xp: -1, size: "Medium", group: "A", disabled: ["hard_helmet"], rules: {}, preset: { cloak: "cloak_red", body: "body_plate", boots: "boots_iron", gloves: "none", head: "none", hand1: "hand1_battleaxe", hand2: "hand2_shield", tier: "normal" }, muts: ["MUT_HORNS:2", "MUT_REFLEXIVE_HEADBUTT"] },
+      { id: 3, key: "danin", tier: "Simple", name_ko: "백은 기사단원", short: "MD", dcss: "Mountain Dwarf", talent: "시로가네 노엘 (JP 3기)", hp: 1, mp: 0, xp: -1, size: "Medium", group: "A", disabled: [], rules: {}, preset: { cloak: "cloak_red", body: "body_scale", boots: "boots_iron", gloves: "none", head: "none", hand1: "hand1_battleaxe", hand2: "hand2_buckler", tier: "normal" }, muts: ["MUT_ARTEFACT_ENCHANTING", "MUT_RUNIC_MAGIC"] },
+      { id: 4, key: "pebble", tier: "Simple", name_ko: "페블", short: "Gr", dcss: "Gargoyle", talent: "코세키 비쥬 (EN Advent)", hp: -2, mp: 0, xp: 0, size: "Medium", group: "A", disabled: [], rules: {}, preset: { cloak: "cloak_red", body: "body_dragon_gold", boots: "boots_iron", gloves: "none", head: "head_crown", hand1: "hand1_hammer", hand2: "hand2_tower_shield", tier: "normal" }, muts: ["MUT_STONE_BODY", "rPois/rElec/rN+", "MUT_BIG_WINGS@14"] },
+      { id: 5, key: "sukonbu", tier: "Simple", name_ko: "스콘부", short: "DE", dcss: "Deep Elf", talent: "시라카미 후부키 (JP 1기)", hp: -2, mp: 2, xp: -1, size: "Medium", group: "A", disabled: [], rules: {}, preset: { cloak: "cloak_red", body: "body_robe", boots: "none", gloves: "none", head: "head_hat", hand1: "hand1_staff", hand2: "hand2_orb_light", tier: "normal" }, muts: ["MUT_MANA_REGENERATION"] },
+      { id: 6, key: "35p", tier: "Intermediate", name_ko: "35P", short: "Dj", dcss: "Djinni", talent: "사쿠라 미코 (JP 0기)", hp: -1, mp: 0, xp: 1, size: "Medium", group: "B", disabled: ["boots"], rules: { cutBottomY: 23 }, preset: { cloak: "none", body: "body_robe", boots: "none", gloves: "none", head: "none", hand1: "hand1_staff", hand2: "none", tier: "magic" }, muts: ["rF++", "rC-", "MUT_FLOAT", "MUT_INNATE_CASTER", "MUT_HP_CASTING"] },
+      { id: 7, key: "duck", tier: "Intermediate", name_ko: "스바루도 오리", short: "Te", dcss: "Tengu", talent: "오오조라 스바루 (JP 2기)", hp: -2, mp: 1, xp: 0, size: "Medium", group: "B", disabled: ["hard_helmet", "boots"], rules: {}, preset: { cloak: "none", body: "body_leather", boots: "none", gloves: "none", head: "none", hand1: "hand1_spear", hand2: "hand2_buckler", tier: "normal" }, muts: ["MUT_BEAK", "MUT_TALONS:3", "MUT_TENGU_FLIGHT@7"] },
+      { id: 8, key: "nousagi", tier: "Intermediate", name_ko: "노우사기", short: "Sp", dcss: "Spriggan", talent: "우사다 페코라 (JP 3기)", hp: -3, mp: 1, xp: -1, size: "Little", group: "B", disabled: ["hard_helmet", "boots", "gloves", "normal_body", "large_weapons", "medium_large_shields"], rules: { littleBodyOnly: true }, preset: { cloak: "cloak_dark", body: "body_robe", boots: "none", gloves: "none", head: "head_cap", hand1: "hand1_rapier", hand2: "hand2_buckler", tier: "normal" }, muts: ["MUT_FAST:3", "MUT_ACUTE_VISION"] },
+      { id: 9, key: "poyoyo", tier: "Intermediate", name_ko: "포요요", short: "On", dcss: "Oni", talent: "나키리 아야메 (JP 2기)", hp: 3, mp: 0, xp: 0, size: "Large", group: "B", disabled: ["hard_helmet", "boots", "gloves", "normal_body", "buckler"], rules: { oniBodyOnly: true }, preset: { cloak: "cloak_red", body: "body_dragon_red", boots: "none", gloves: "none", head: "none", hand1: "hand1_giant_club", hand2: "none", tier: "normal" }, muts: ["MUT_DOUBLE_POTION_HEAL", "MUT_DRUNKEN_BRAWLING", "MUT_HORNS:1"] },
+      { id: 10, key: "boros", tier: "Intermediate", name_ko: "보로스", short: "Na", dcss: "Naga", talent: "오로 크로니 (EN Promise)", hp: 2, mp: 0, xp: 0, size: "Large", group: "B", disabled: ["boots"], rules: { cutBottomY: 22, usesBarding: true }, preset: { cloak: "none", body: "body_chain", boots: "barding_plate", gloves: "none", head: "none", hand1: "hand1_halberd", hand2: "hand2_shield", tier: "normal" }, muts: ["MUT_CONSTRICTING_TAIL", "MUT_SPIT_POISON", "rPois", "Barding"] },
+      { id: 11, key: "otomo", tier: "Advanced", name_ko: "오토모", short: "Co", dcss: "Coglin", talent: "세실리아 이머그린 (EN Justice)", hp: 0, mp: 0, xp: 0, size: "Medium", group: "A", disabled: ["jewellery"], rules: { autoMirrorOffhand: true }, preset: { cloak: "cloak_red", body: "body_leather", boots: "boots_leather", gloves: "none", head: "none", hand1: "hand1_hand_cannon", hand2: "mirror_hand1", tier: "normal" }, muts: ["MUT_WIELD_OFFHAND", "MUT_WARMUP_STRIKES", "Gizmo@14"] },
+      { id: 12, key: "takodachi", tier: "Advanced", name_ko: "타코다치", short: "Op", dcss: "Octopode", talent: "니노마에 이나니스 (EN Myth)", hp: -1, mp: 0, xp: 0, size: "Medium", group: "C", disabled: ["body_armour", "cloak", "boots", "gloves", "hard_helmet"], rules: { hatYOffset: 3 }, preset: { cloak: "none", body: "none", boots: "none", gloves: "none", head: "head_hat", hand1: "hand1_staff", hand2: "hand2_orb_light", tier: "randart" }, muts: ["8 Rings", "MUT_TENTACLE_ARMS", "MUT_CAMOUFLAGE"] },
+      { id: 13, key: "chattini", tier: "Advanced", name_ko: "챠티니", short: "Fe", dcss: "Felid", talent: "라오라 판테라 (EN Justice)", hp: -3, mp: 1, xp: -1, size: "Little", group: "C", disabled: ["all_gear"], rules: {}, preset: { cloak: "none", body: "none", boots: "none", gloves: "none", head: "none", hand1: "none", hand2: "none", tier: "normal" }, muts: ["MUT_MULTILIVED", "MUT_CLAWS", "MUT_FANGS:3", "0 Equipment Overlays"] },
+      { id: 14, key: "yorick", tier: "Advanced", name_ko: "요릭", short: "Po", dcss: "Poltergeist", talent: "시오리 노벨라 (EN Advent)", hp: -1, mp: 0, xp: 0, size: "Medium", group: "C", disabled: ["body_armour"], rules: { hideAuxOnDoll: true }, preset: { cloak: "none", body: "none", boots: "none", gloves: "none", head: "none", hand1: "hand1_dagger", hand2: "hand2_buckler", tier: "magic" }, muts: ["6 Haunted Aux (Doll HIDE)", "MUT_FORMLESS", "MUT_FLOAT", "rN+++"] },
+      { id: 15, key: "nekko", tier: "Advanced", name_ko: "넥코", short: "VS", dcss: "Vine Stalker", talent: "모모스즈 네네 (JP 5기)", hp: -3, mp: 1, xp: 0, size: "Medium", group: "A", disabled: [], rules: {}, preset: { cloak: "cloak_red", body: "body_plate", boots: "boots_iron", gloves: "none", head: "none", hand1: "hand1_katana", hand2: "hand2_shield", tier: "normal" }, muts: ["MUT_MANA_SHIELD", "MUT_ANTIMAGIC_BITE", "MUT_REGENERATION", "No Potion Heal"] },
     ];
 
-    const EQUIP_KEYS = [
-      "shadow", "cloak_red", "body_plate", "body_robe", "boots_iron",
-      "head_helm", "head_hat", "head_hat_tako",
-      "hand1_sword", "hand1_dagger", "hand1_staff", "hand1_giant_club", "hand2_shield"
+    const SLOT_OPTIONS = {
+      body: [
+        ["none", "없음"], ["body_animal_skin", "야수가죽"], ["body_leather", "가죽"], ["body_scale", "미늘"],
+        ["body_chain", "사슬"], ["body_plate", "판금"], ["body_crystal_plate", "수정판금"],
+        ["body_dragon_red", "적룡비늘"], ["body_dragon_gold", "황금용"], ["body_robe", "로브"],
+      ],
+      cloak: [
+        ["none", "없음"], ["cloak_red", "붉은망토"], ["cloak_dark", "암흑망토"], ["scarf_cyan", "시안스카프"],
+      ],
+      head: [
+        ["none", "없음"], ["head_cap", "베레모"], ["head_crown", "왕관"], ["head_hat", "마법모자"],
+        ["head_iron_helm", "철제투구"], ["head_helm", "기사투구"], ["head_horned_helm", "뿔투구"],
+      ],
+      boots: [
+        ["none", "없음"], ["boots_leather", "가죽부츠"], ["boots_iron", "철제부츠"],
+        ["barding_leather", "가죽바딩(Na)"], ["barding_plate", "판금바딩(Na)"],
+      ],
+      gloves: [
+        ["none", "없음"], ["gloves_leather", "가죽장갑"], ["gloves_gauntlet", "건틀릿"],
+      ],
+      hand1: [
+        ["none", "없음"], ["hand1_dagger", "단검"], ["hand1_rapier", "레이피어"], ["hand1_katana", "카타나"],
+        ["hand1_sword", "장검"], ["hand1_greatsword", "대검"], ["hand1_battleaxe", "전투도끼"],
+        ["hand1_club", "몽둥이"], ["hand1_hammer", "대형망치"], ["hand1_morningstar", "철퇴/별퇴"],
+        ["hand1_giant_club", "거대곤봉"], ["hand1_spear", "창"], ["hand1_trident", "삼지창"],
+        ["hand1_halberd", "할버드"], ["hand1_scythe", "대낫"], ["hand1_quarterstaff", "육척봉"],
+        ["hand1_staff", "지팡이"], ["hand1_bow", "단궁"], ["hand1_arbalest", "쇠뇌"],
+        ["hand1_hand_cannon", "핸드캐논"], ["hand1_sling", "슬링"], ["hand1_whip", "채찍"],
+      ],
+      hand2: [
+        ["none", "없음"], ["hand2_buckler", "버클러"], ["hand2_shield", "카이트방패"],
+        ["hand2_tower_shield", "타워실드"], ["hand2_orb_light", "빛의오브"], ["mirror_hand1", "쌍수(자동반전)"],
+      ],
+    };
+
+    const WEAPON_KEYS = SLOT_OPTIONS.hand1.map((x) => x[0]).filter((k) => k !== "none");
+    const HARD_HELMS = new Set(["head_iron_helm", "head_helm", "head_horned_helm"]);
+    const SOFT_HATS = new Set(["head_cap", "head_crown", "head_hat"]);
+    // DCSS 0.34.1 item-prop.cc size parity:
+    // - SIZE_LITTLE (Spriggan): robe, animal skin, dragon scales (leather requires SIZE_SMALL)
+    // - SIZE_LARGE (Oni): robe, animal skin, dragon scales
+    const LITTLE_BODIES = new Set(["body_animal_skin", "body_robe", "body_dragon_red", "body_dragon_gold"]);
+    const ONI_BODIES = new Set(["body_animal_skin", "body_robe", "body_dragon_red", "body_dragon_gold"]);
+    // DCSS 0.34.1 item-prop.cc: arbalest & hand_cannon have min_2h_size = SIZE_LITTLE (allowed on Spriggan)
+    const LARGE_WEAPONS = new Set([
+      "hand1_greatsword", "hand1_battleaxe", "hand1_hammer", "hand1_giant_club",
+      "hand1_halberd", "hand1_scythe",
+    ]);
+    // DCSS 0.34.1 two-handed weapons (Coglin cannot dual-wield 2H weapons in offhand)
+    const TWO_HANDED_WEAPONS = new Set([
+      "hand1_greatsword", "hand1_battleaxe", "hand1_giant_club",
+      "hand1_halberd", "hand1_scythe", "hand1_quarterstaff", "hand1_bow", "hand1_arbalest",
+    ]);
+
+    const BASE_EQUIP_KEYS = [
+      "shadow",
+      ...SLOT_OPTIONS.body.map((x) => x[0]).filter((k) => k !== "none"),
+      ...SLOT_OPTIONS.cloak.map((x) => x[0]).filter((k) => k !== "none"),
+      ...SLOT_OPTIONS.head.map((x) => x[0]).filter((k) => k !== "none"),
+      "head_hat_tako",
+      ...SLOT_OPTIONS.boots.map((x) => x[0]).filter((k) => k !== "none"),
+      ...SLOT_OPTIONS.gloves.map((x) => x[0]).filter((k) => k !== "none"),
+      ...WEAPON_KEYS,
+      ...SLOT_OPTIONS.hand2.map((x) => x[0]).filter((k) => k !== "none" && k !== "mirror_hand1"),
+    ];
+    const ALL_EQUIP_KEYS = [
+      ...BASE_EQUIP_KEYS,
+      ...WEAPON_KEYS.map((w) => w + "_magic"),
+      ...WEAPON_KEYS.map((w) => w + "_randart"),
     ];
 
+    const BG_DATA = window.HOLOCRAWL_BACKGROUNDS || { groups: [], backgrounds: [] };
     const images = {};
-    let selected = SPECIES[9]; // Start on Boros or Human? Let's start on Human (index 0)
-    selected = SPECIES[0];
+    let selected = SPECIES[0];
+    let selectedBg = null;
     let gear = { ...selected.preset };
     let zoom = 6;
     let showTileBg = true;
+    let wandererTick = 0;
 
     function loadImg(key, src) {
       return new Promise((resolve, reject) => {
@@ -336,36 +558,55 @@
       });
     }
 
-    function isAllowed(sp, slot, val) {
+    function isAllowed(sp, slot, val, currentHand1 = "none") {
       if (val === "none") return true;
       if (sp.disabled.includes("all_gear")) return false;
+      if (sp.rules.hideAuxOnDoll && ["cloak", "boots", "gloves", "head"].includes(slot)) return false;
       if (slot === "body") {
         if (sp.disabled.includes("body_armour")) return false;
-        if (val === "body_plate" && sp.disabled.includes("heavy_body")) return false;
+        if (sp.rules.littleBodyOnly && !LITTLE_BODIES.has(val)) return false;
+        if (sp.rules.oniBodyOnly && !ONI_BODIES.has(val)) return false;
       }
       if (slot === "head") {
-        if (val === "head_helm" && sp.disabled.includes("hard_helmet")) return false;
-        if (val === "head_hat" && sp.disabled.includes("hat")) return false;
+        if (HARD_HELMS.has(val) && sp.disabled.includes("hard_helmet")) return false;
+        if (SOFT_HATS.has(val) && sp.disabled.includes("hat")) return false;
       }
       if (slot === "cloak" && sp.disabled.includes("cloak")) return false;
-      if (slot === "boots" && sp.disabled.includes("boots")) return false;
+      if (slot === "gloves" && sp.disabled.includes("gloves")) return false;
+      if (slot === "boots") {
+        const isBarding = val.startsWith("barding_");
+        if (isBarding) return Boolean(sp.rules.usesBarding);
+        if (sp.disabled.includes("boots")) return false;
+      }
       if (slot === "hand1") {
         if (val === "hand1_giant_club" && sp.key !== "poyoyo") return false;
-        if ((val === "hand1_sword" || val === "hand1_staff") && sp.disabled.includes("large_weapons")) return false;
+        if (LARGE_WEAPONS.has(val) && sp.disabled.includes("large_weapons")) return false;
       }
       if (slot === "hand2") {
-        if (val === "mirror_hand1" && !sp.rules.autoMirrorOffhand) return false;
+        if (val === "mirror_hand1") {
+          return Boolean(sp.rules.autoMirrorOffhand && currentHand1 !== "none" && !TWO_HANDED_WEAPONS.has(currentHand1));
+        }
+        if (val === "hand2_buckler" && sp.disabled.includes("buckler")) return false;
+        if ((val === "hand2_shield" || val === "hand2_tower_shield") && sp.disabled.includes("medium_large_shields")) return false;
       }
       return true;
     }
 
     function sanitizeGear(sp, g) {
-      const out = { ...g };
-      for (const slot of ["cloak", "body", "boots", "head", "hand1", "hand2"]) {
+      const out = { cloak: "none", body: "none", boots: "none", gloves: "none", head: "none", hand1: "none", hand2: "none", tier: "normal", ...g };
+      for (const slot of ["cloak", "body", "boots", "gloves", "head", "hand1"]) {
         if (!isAllowed(sp, slot, out[slot])) out[slot] = "none";
       }
-      if (out.hand2 === "mirror_hand1" && out.hand1 === "none") out.hand2 = "none";
+      if (!isAllowed(sp, "hand2", out.hand2, out.hand1)) out.hand2 = "none";
+      if (!["normal", "magic", "randart"].includes(out.tier)) out.tier = "normal";
       return out;
+    }
+
+    function weaponAssetKey(hand1Key, tier) {
+      if (!hand1Key || hand1Key === "none") return null;
+      if (tier === "magic") return "equip/" + hand1Key + "_magic";
+      if (tier === "randart") return "equip/" + hand1Key + "_randart";
+      return "equip/" + hand1Key;
     }
 
     function compose32(sp, g) {
@@ -384,20 +625,27 @@
       };
 
       drawLayer("equip/shadow");
-      drawLayer(sg.cloak !== "none" ? "equip/" + sg.cloak : null);
+      if (sg.cloak !== "none" && sg.cloak !== "scarf_cyan") drawLayer("equip/" + sg.cloak);
       drawLayer("base/" + sp.key);
       drawLayer(sg.boots !== "none" ? "equip/" + sg.boots : null);
       if (sg.body !== "none") drawCut("equip/" + sg.body, sp.rules.cutBottomY || null);
+      if (sg.cloak === "scarf_cyan") drawLayer("equip/scarf_cyan");
+      drawLayer(sg.gloves !== "none" ? "equip/" + sg.gloves : null);
       if (sg.head !== "none") {
-        const hk = (sg.head === "head_hat" && sp.rules.takoHat) ? "equip/head_hat_tako" : "equip/" + sg.head;
-        drawLayer(hk);
+        const yOff = sp.rules.hatYOffset || 0;
+        if (sg.head === "head_hat" && yOff === 3) {
+          drawLayer("equip/head_hat_tako");
+        } else if (images["equip/" + sg.head]) {
+          ctx.drawImage(images["equip/" + sg.head], 0, yOff);
+        }
       }
-      drawLayer(sg.hand1 !== "none" ? "equip/" + sg.hand1 : null);
-      if (sg.hand2 === "mirror_hand1" && sg.hand1 !== "none" && images["equip/" + sg.hand1]) {
+      const wKey = weaponAssetKey(sg.hand1, sg.tier);
+      if (wKey) drawLayer(wKey);
+      if (sg.hand2 === "mirror_hand1" && wKey && images[wKey]) {
         ctx.save();
         ctx.translate(32, 0);
         ctx.scale(-1, 1);
-        ctx.drawImage(images["equip/" + sg.hand1], 0, 0);
+        ctx.drawImage(images[wKey], 0, 0);
         ctx.restore();
       } else if (sg.hand2 !== "none") {
         drawLayer("equip/" + sg.hand2);
@@ -405,10 +653,211 @@
       return c;
     }
 
+    function pickBestBody(sp, desired) {
+      if (isAllowed(sp, "body", desired)) return desired;
+      if (isAllowed(sp, "body", "body_leather")) return "body_leather";
+      if (isAllowed(sp, "body", "body_robe")) return "body_robe";
+      return "none";
+    }
+
+    function pickWeaponChoice(sp, choiceKind, prefer) {
+      if (sp.disabled.includes("all_gear")) return "none";
+      if (prefer && isAllowed(sp, "hand1", prefer)) return prefer;
+      if (sp.key === "poyoyo" && choiceKind !== "none") return "hand1_giant_club";
+      if (sp.disabled.includes("large_weapons")) return choiceKind === "good" ? "hand1_rapier" : "hand1_dagger";
+      return choiceKind === "good" ? "hand1_sword" : "hand1_spear";
+    }
+
+    function buildGearForBackground(bg, sp) {
+      const out = { cloak: "none", body: "none", boots: "none", gloves: "none", head: "none", hand1: "none", hand2: "none", tier: "normal" };
+      const eqItems = (bg.starting_equipment || []).map((s) => s.toLowerCase());
+      const hasItem = (kw) => eqItems.some((s) => s.includes(kw));
+      const hasEnchantedItem = (kw) => eqItems.some((s) => s.includes(kw) && s.includes("plus:"));
+      const rules = bg.special_rules || [];
+
+      if (bg.dcss_enum === "JOB_WANDERER") {
+        const bodies = ["body_robe", "body_leather", "body_animal_skin", "body_scale"];
+        const wpns = ["hand1_dagger", "hand1_sword", "hand1_spear", "hand1_club", "hand1_bow", "hand1_whip", "hand1_staff"];
+        const cloaks = ["none", "cloak_dark", "scarf_cyan"];
+        const heads = ["none", "head_cap", "head_hat", "head_iron_helm"];
+        const i = wandererTick++;
+        out.body = pickBestBody(sp, bodies[i % bodies.length]);
+        out.hand1 = pickWeaponChoice(sp, "plain", wpns[(i * 3 + 1) % wpns.length]);
+        out.cloak = cloaks[i % cloaks.length];
+        out.head = heads[i % heads.length];
+        return sanitizeGear(sp, out);
+      }
+
+      // Body armor from starting_equipment (DCSS ng-setup.cc:155 converts unwearable leather/scale -> robe)
+      if (hasItem("scale mail")) out.body = pickBestBody(sp, "body_scale");
+      else if (hasItem("leather armour")) out.body = pickBestBody(sp, "body_leather");
+      else if (hasItem("animal skin")) out.body = pickBestBody(sp, "body_animal_skin");
+      else if (hasItem("robe")) out.body = pickBestBody(sp, "body_robe");
+
+      // Aux gear
+      if (hasItem("cloak")) out.cloak = "cloak_dark";
+      if (hasItem("helmet")) out.head = isAllowed(sp, "head", "head_iron_helm") ? "head_iron_helm" : (isAllowed(sp, "head", "head_cap") ? "head_cap" : "none");
+      else if (hasItem("hat")) out.head = "head_hat";
+
+      // Offhand (DCSS ng-setup.cc:145 converts Large species Fighter's buckler -> kite shield)
+      if (hasItem("buckler")) {
+        out.hand2 = isAllowed(sp, "hand2", "hand2_buckler") ? "hand2_buckler" : (isAllowed(sp, "hand2", "hand2_shield") ? "hand2_shield" : "none");
+      } else if (hasItem("orb ego:light")) {
+        out.hand2 = "hand2_orb_light";
+      }
+
+      // Weapons & DCSS 0.34.1 starting enchant tier
+      const hasBrandRule = rules.some((r) => r.startsWith("starting_weapon_ego:"));
+      if (bg.dcss_enum === "JOB_HUNTER") {
+        if (sp.key === "otomo") {
+          // DCSS ng-setup.cc:313-320: Coglin Hunter starts with dual +2 slings
+          out.hand1 = "hand1_sling";
+          out.hand2 = "mirror_hand1";
+          out.tier = "magic";
+        } else {
+          out.hand1 = "hand1_bow";
+        }
+      } else if (hasItem("dagger")) {
+        out.hand1 = "hand1_dagger";
+        if (hasEnchantedItem("dagger")) out.tier = "magic";
+      } else if (hasItem("sling")) {
+        out.hand1 = "hand1_sling";
+        if (hasEnchantedItem("sling")) out.tier = "magic";
+      } else if (hasItem("hammer")) {
+        out.hand1 = isAllowed(sp, "hand1", "hand1_hammer") ? "hand1_hammer" : "hand1_club";
+      } else if (hasItem("club")) {
+        out.hand1 = "hand1_club";
+      } else if (bg.weapon_choice === "good") {
+        let pref = bg.dcss_enum === "JOB_GLADIATOR" ? "hand1_spear" : "hand1_sword";
+        if (sp.key === "poyoyo") {
+          pref = out.hand2 !== "none" ? "hand1_hammer" : "hand1_giant_club";
+        }
+        out.hand1 = pickWeaponChoice(sp, "good", pref);
+      } else if (bg.weapon_choice === "plain") {
+        let pref = bg.dcss_enum === "JOB_DELVER" ? "hand1_dagger" : "hand1_sword";
+        if (bg.dcss_enum === "JOB_BERSERKER" || bg.dcss_enum === "JOB_CHAOS_KNIGHT") {
+          pref = sp.key === "poyoyo"
+            ? "hand1_giant_club"
+            : (sp.key === "otomo" ? "hand1_sword" : "hand1_battleaxe");
+        }
+        out.hand1 = pickWeaponChoice(sp, "plain", pref);
+      }
+
+      if (hasBrandRule) out.tier = "magic";
+      // DCSS ng-setup.cc:213: Coglin auto-mirrors 1H starting weapon in offhand
+      if (sp.key === "otomo" && out.hand1 !== "none" && out.hand2 === "none" && !TWO_HANDED_WEAPONS.has(out.hand1)) {
+        out.hand2 = "mirror_hand1";
+      }
+      return sanitizeGear(sp, out);
+    }
+
+    function buildSlotButtons() {
+      const mapRow = [
+        ["rowBody", "body"],
+        ["rowCloak", "cloak"],
+        ["rowHead", "head"],
+        ["rowFeet", "boots"],
+        ["rowGloves", "gloves"],
+        ["rowHand1", "hand1"],
+        ["rowHand2", "hand2"],
+      ];
+      for (const [rowId, slot] of mapRow) {
+        const row = document.getElementById(rowId);
+        for (const [val, label] of SLOT_OPTIONS[slot]) {
+          const btn = document.createElement("button");
+          btn.className = "pill";
+          btn.dataset.slot = slot;
+          btn.dataset.val = val;
+          btn.textContent = label;
+          btn.addEventListener("click", () => {
+            if (!isAllowed(selected, slot, val, gear.hand1)) return;
+            gear[slot] = val;
+            gear = sanitizeGear(selected, gear);
+            renderStage();
+          });
+          row.appendChild(btn);
+        }
+      }
+    }
+
+    function renderBackgroundButtons() {
+      const container = document.getElementById("bgGroups");
+      container.innerHTML = "";
+      const byEnum = Object.fromEntries((BG_DATA.backgrounds || []).map((b) => [b.dcss_enum, b]));
+      for (const grp of (BG_DATA.groups || [])) {
+        const row = document.createElement("div");
+        row.className = "bg-group-row";
+        row.innerHTML = `<span class="bg-group-lbl">${grp.name_ko} (${grp.jobs.length})</span>`;
+        for (const jEnum of grp.jobs) {
+          const bg = byEnum[jEnum];
+          if (!bg) continue;
+          const btn = document.createElement("button");
+          btn.className = "bg-btn" + (grp.id === "zealot" ? " zealot" : "");
+          btn.dataset.enum = bg.dcss_enum;
+          const godMark = bg.starting_god_id ? " ★" : "";
+          btn.innerHTML = `<span class="bg-code">${bg.abbrev}</span><span>${bg.name_ko}${godMark}</span>`;
+          btn.title = `${bg.name_en} — ${bg.holo_subtitle}`;
+          btn.addEventListener("click", () => selectBackground(bg));
+          row.appendChild(btn);
+        }
+        container.appendChild(row);
+      }
+    }
+
+    function selectBackground(bg) {
+      selectedBg = bg;
+      gear = buildGearForBackground(bg, selected);
+      updateBackgroundUI();
+      renderStage();
+    }
+
+    function updateBackgroundUI() {
+      document.querySelectorAll("button.bg-btn").forEach((b) => {
+        b.classList.toggle("active", Boolean(selectedBg && b.dataset.enum === selectedBg.dcss_enum));
+      });
+      const recSet = new Set(selectedBg ? selectedBg.recommended_species : []);
+      document.querySelectorAll(".sp-card").forEach((card) => {
+        const isRec = recSet.has(card.dataset.key);
+        card.classList.toggle("recommended", isRec);
+        let pill = card.querySelector(".rec-pill");
+        if (isRec && !pill) {
+          pill = document.createElement("span");
+          pill.className = "rec-pill";
+          pill.textContent = "★ 추천";
+          card.appendChild(pill);
+        } else if (!isRec && pill) {
+          pill.remove();
+        }
+      });
+
+      const info = document.getElementById("bgInfo");
+      if (!selectedBg) {
+        info.innerHTML = "직업을 누르면 해당 직업의 턴 1 시작 장비가 현재 종족 규칙에 맞춰 자동 착용되며, 아래에서 추천 종족이 녹색으로 강조됩니다.";
+        return;
+      }
+      const st = selectedBg.stats;
+      const god = selectedBg.starting_god_id ? GOD_LABELS[selectedBg.starting_god_id] : null;
+      const godHtml = god
+        ? `<span class="tag god">22신 시작 신앙: ${god.name} (piety ${selectedBg.starting_piety})</span>`
+        : "";
+      const recBadge = recSet.has(selected.key)
+        ? `<span class="tag rec">현재 종족(${selected.name_ko}) 추천 조합!</span>`
+        : "";
+      const eqText = selectedBg.starting_equipment.length ? selectedBg.starting_equipment.join(", ") : "랜덤 생성";
+      const spText = selectedBg.starting_spells.length ? ` · 시작 주문 ${selectedBg.starting_spells.length}종` : "";
+      info.innerHTML = `
+        <strong>[${selectedBg.abbrev}] ${selectedBg.name_ko} (${selectedBg.name_en})</strong>
+        <span>— ${selectedBg.holo_subtitle}</span>
+        ${godHtml}${recBadge}
+        <span class="tag">STR ${st.str >= 0 ? "+" + st.str : st.str} / INT ${st.int >= 0 ? "+" + st.int : st.int} / DEX ${st.dex >= 0 ? "+" + st.dex : st.dex}</span>
+        <span class="tag">시작 장비: ${eqText}${spText}</span>
+      `;
+    }
+
     function renderStage() {
       const canvas = document.getElementById("stageCanvas");
       const tilePx = 32 * zoom;
-      const pad = zoom >= 8 ? 8 : 32;
+      const pad = zoom >= 8 ? 8 : 28;
       canvas.width = tilePx + pad * 2;
       canvas.height = tilePx + pad * 2;
       const ctx = canvas.getContext("2d");
@@ -433,6 +882,14 @@
 
       const comp = compose32(selected, gear);
       ctx.drawImage(comp, pad, pad, tilePx, tilePx);
+
+      const mcv = document.getElementById("miniCanvas");
+      const mctx = mcv.getContext("2d");
+      mctx.imageSmoothingEnabled = false;
+      mctx.fillStyle = "#2b2e42";
+      mctx.fillRect(0, 0, 32, 32);
+      mctx.drawImage(comp, 0, 0);
+
       updateControls();
       updateMeta();
     }
@@ -442,13 +899,16 @@
       document.querySelectorAll("button.pill[data-slot]").forEach((btn) => {
         const slot = btn.dataset.slot;
         const val = btn.dataset.val;
-        const ok = isAllowed(selected, slot, val);
+        const ok = isAllowed(selected, slot, val, sg.hand1);
         btn.disabled = !ok;
-        if (slot === "cloak" || slot === "boots") {
-          btn.classList.toggle("active", sg[slot] === val);
-        } else {
-          btn.classList.toggle("active", sg[slot] === val);
-        }
+        btn.title = (!ok && selected.rules.hideAuxOnDoll && ["cloak", "boots", "gloves", "head"].includes(slot))
+          ? "요릭: 보조방어구 6칸 빙의 가능 (페이퍼돌에서는 자동 숨김)"
+          : "";
+        btn.classList.toggle("active", sg[slot] === val);
+      });
+      document.querySelectorAll("button.pill[data-tier]").forEach((b) => {
+        b.disabled = sg.hand1 === "none";
+        b.classList.toggle("active", sg.tier === b.dataset.tier);
       });
       document.querySelectorAll("button.pill[data-zoom]").forEach((b) => {
         b.classList.toggle("active", Number(b.dataset.zoom) === zoom);
@@ -458,14 +918,16 @@
 
     function updateMeta() {
       const sp = selected;
+      const sg = sanitizeGear(sp, gear);
       const meta = document.getElementById("metaBox");
       const disHtml = sp.disabled.length
         ? sp.disabled.map((d) => `<span class="tag warn">제한: ${d}</span>`).join("")
         : `<span class="tag">풀 슬롯 착용 가능</span>`;
       const mutHtml = sp.muts.map((m) => `<span class="tag">${m}</span>`).join("");
+      const tierLabel = sg.hand1 === "none" ? "-" : (sg.tier === "magic" ? "매직(_MAGIC)" : sg.tier === "randart" ? "랜다트(_RANDART)" : "일반");
       meta.innerHTML = `
         <div class="meta-title">${sp.id}. ${sp.name_ko} (${sp.short} · ${sp.dcss})</div>
-        <div class="meta-sub">${sp.talent} · HP ${sp.hp >= 0 ? "+" + sp.hp : sp.hp} / MP ${sp.mp >= 0 ? "+" + sp.mp : sp.mp} / XP ${sp.xp >= 0 ? "+" + sp.xp : sp.xp} · Size ${sp.size} · Doll Group ${sp.group}</div>
+        <div class="meta-sub">${sp.talent} · HP ${sp.hp >= 0 ? "+" + sp.hp : sp.hp} / MP ${sp.mp >= 0 ? "+" + sp.mp : sp.mp} / XP ${sp.xp >= 0 ? "+" + sp.xp : sp.xp} · Size ${sp.size} · 무기 티어: ${tierLabel}</div>
         <div class="meta-tags">${disHtml}${mutHtml}</div>
       `;
     }
@@ -494,7 +956,8 @@
 
           const pair = document.createElement("div");
           pair.className = "sp-canvas-pair";
-          for (const gObj of [{ cloak: "none", body: "none", boots: "none", head: "none", hand1: "none", hand2: "none" }, sp.preset]) {
+          const naked = { cloak: "none", body: "none", boots: "none", gloves: "none", head: "none", hand1: "none", hand2: "none", tier: "normal" };
+          for (const gObj of [naked, sp.preset]) {
             const cv = document.createElement("canvas");
             cv.width = 64;
             cv.height = 64;
@@ -506,8 +969,9 @@
           card.appendChild(pair);
           card.addEventListener("click", () => {
             selected = sp;
-            gear = sanitizeGear(sp, { ...sp.preset });
+            gear = selectedBg ? buildGearForBackground(selectedBg, sp) : sanitizeGear(sp, { ...sp.preset });
             document.querySelectorAll(".sp-card").forEach((el) => el.classList.toggle("selected", el.dataset.key === sp.key));
+            updateBackgroundUI();
             renderStage();
           });
           grid.appendChild(card);
@@ -518,16 +982,9 @@
     }
 
     function wireEvents() {
-      document.querySelectorAll("button.pill[data-slot]").forEach((btn) => {
+      document.querySelectorAll("button.pill[data-tier]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const slot = btn.dataset.slot;
-          const val = btn.dataset.val;
-          if (!isAllowed(selected, slot, val)) return;
-          if (slot === "cloak" || slot === "boots") {
-            gear[slot] = gear[slot] === val ? "none" : val;
-          } else {
-            gear[slot] = val;
-          }
+          gear.tier = btn.dataset.tier;
           gear = sanitizeGear(selected, gear);
           renderStage();
         });
@@ -542,15 +999,24 @@
         showTileBg = !showTileBg;
         renderStage();
       });
+      document.getElementById("clearBgBtn").addEventListener("click", () => {
+        selectedBg = null;
+        gear = sanitizeGear(selected, { ...selected.preset });
+        updateBackgroundUI();
+        renderStage();
+      });
       document.querySelectorAll("button.pill[data-preset]").forEach((btn) => {
         btn.addEventListener("click", () => {
+          selectedBg = null;
           const p = btn.dataset.preset;
-          if (p === "base") gear = { cloak: "none", body: "none", boots: "none", head: "none", hand1: "none", hand2: "none" };
-          else if (p === "warrior") gear = { cloak: "cloak_red", body: "body_plate", boots: "boots_iron", head: "head_helm", hand1: "hand1_sword", hand2: "hand2_shield" };
-          else if (p === "mage") gear = { cloak: "cloak_red", body: "body_robe", boots: "none", head: "head_hat", hand1: "hand1_staff", hand2: "none" };
-          else if (p === "rogue") gear = { cloak: "cloak_red", body: "body_robe", boots: "boots_iron", head: "none", hand1: "hand1_dagger", hand2: selected.rules.autoMirrorOffhand ? "mirror_hand1" : "none" };
+          if (p === "base") gear = { cloak: "none", body: "none", boots: "none", gloves: "none", head: "none", hand1: "none", hand2: "none", tier: "normal" };
+          else if (p === "warrior") gear = { cloak: "cloak_red", body: "body_plate", boots: "boots_iron", gloves: "gloves_gauntlet", head: "head_helm", hand1: "hand1_sword", hand2: "hand2_shield", tier: "normal" };
+          else if (p === "crystal") gear = { cloak: "cloak_red", body: "body_crystal_plate", boots: "boots_iron", gloves: "gloves_gauntlet", head: "head_horned_helm", hand1: "hand1_greatsword", hand2: "hand2_tower_shield", tier: "randart" };
+          else if (p === "mage") gear = { cloak: "cloak_red", body: "body_robe", boots: "none", gloves: "none", head: "head_hat", hand1: "hand1_staff", hand2: "hand2_orb_light", tier: "magic" };
+          else if (p === "rogue") gear = { cloak: "cloak_dark", body: "body_leather", boots: "boots_leather", gloves: "gloves_leather", head: "head_cap", hand1: "hand1_dagger", hand2: selected.rules.autoMirrorOffhand ? "mirror_hand1" : "hand2_buckler", tier: "magic" };
           else gear = { ...selected.preset };
           gear = sanitizeGear(selected, gear);
+          updateBackgroundUI();
           renderStage();
         });
       });
@@ -559,13 +1025,44 @@
     async function init() {
       const tasks = [
         ...SPECIES.map((s) => loadImg("base/" + s.key, "assets/base/" + s.key + ".png")),
-        ...EQUIP_KEYS.map((k) => loadImg("equip/" + k, "assets/equip/" + k + ".png")),
+        ...ALL_EQUIP_KEYS.map((k) => loadImg("equip/" + k, "assets/equip/" + k + ".png")),
       ];
       await Promise.all(tasks);
+      buildSlotButtons();
+      renderBackgroundButtons();
       wireEvents();
       renderRoster();
+      updateBackgroundUI();
       renderStage();
-      window.__HOLOCRAWL_SPECIES_READY__ = { speciesCount: SPECIES.length, equipCount: EQUIP_KEYS.length };
+      window.__HOLOCRAWL_SPECIES_READY__ = {
+        speciesCount: SPECIES.length,
+        equipCount: ALL_EQUIP_KEYS.length,
+        baseEquipCount: BASE_EQUIP_KEYS.length,
+        backgroundCount: (BG_DATA.backgrounds || []).length,
+      };
+      window.__STUDIO_API__ = {
+        selectSpecies: (key) => {
+          const card = document.querySelector(`.sp-card[data-key="${key}"]`);
+          if (card) card.click();
+          return sanitizeGear(selected, gear);
+        },
+        selectBackground: (dcssEnum) => {
+          const btn = document.querySelector(`.bg-btn[data-enum="${dcssEnum}"]`);
+          if (btn) btn.click();
+          return sanitizeGear(selected, gear);
+        },
+        setSlot: (slot, val) => {
+          const btn = document.querySelector(`button.pill[data-slot="${slot}"][data-val="${val}"]`);
+          if (btn && !btn.disabled) btn.click();
+          return sanitizeGear(selected, gear);
+        },
+        setTier: (t) => {
+          const btn = document.querySelector(`button.pill[data-tier="${t}"]`);
+          if (btn && !btn.disabled) btn.click();
+          return sanitizeGear(selected, gear);
+        },
+        getState: () => ({ species: selected.key, bg: selectedBg ? selectedBg.dcss_enum : null, gear: sanitizeGear(selected, gear) }),
+      };
     }
 
     init().catch((err) => {

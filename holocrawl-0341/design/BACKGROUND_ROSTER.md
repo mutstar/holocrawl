@@ -69,10 +69,8 @@
 ---
 
 ## 3. Sprite & Engine Dependencies Raised by the 26 Backgrounds
-1. **Shared Starting-Gear Sprite Expansion Priority** (to reflect every background visually at Turn 1 in `preview/player-species01/`):
-   - **Body Armor (`+3`)**: `animal_skin`, `leather_armour`, `scale_mail` *(currently `body_plate` + `body_robe` exported)*
-   - **Weapons (`+6`)**: `club`, `hammer` (`Forgewright`), `shortbow` (`Hunter`), `sling` (`Hexslinger` + `Otomo Hunter`), `hand_axe`, `spear`
-   - **Offhand (`+2`)**: `buckler` (`Fighter`), `orb_light` (`Monk`)
+1. **Shared Starting-Gear & Full Equipment Kit (`[x]` Complete — `preview/player-species01/`, `93` PNGs)**:
+   - All 26 backgrounds' Turn 1 starting gear (`animal_skin`, `leather`, `scale`, `robe`, `cloak`, `helmet`/`hat`, `club`, `hammer` for `Forgewright`, `shortbow` for `Hunter`, `sling` for `Hexslinger` & `Otomo Hunter`, `dagger`, `sword`, `spear`, `battleaxe`, `buckler`, `orb_light`) plus mid/end-game upgrades and DCSS `0.34.1` 3-tier weapon enchant sprites (`normal` / `_magic` / `_randart`) are exported and wired into the interactive studio (`preview/player-species01/index.html`, driven from `design/backgrounds0341.json`).
 2. **Shapeshifter (`Sh`) Talisman Form Tiles (`~8` standalone `32×32` form sprites)**:
    - Quill / Flux / Beast / Maw / Granite / Blade / Storm / Dragon / Death talisman forms replace the species paper-doll base while transformed (scheduled alongside monster/creature sprites).
 3. **Engine Integration Hook (`ng-setup.cc`)**:
