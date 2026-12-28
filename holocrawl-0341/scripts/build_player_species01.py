@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
 """
-HoloCrawl (DCSS 0.34.1) — Finalized 15-Species 32x32 Paper-Doll Asset Exporter (C-v2 · 2.0-Head Golden Ratio).
+HoloCrawl (DCSS 0.34.1) — Finalized 15-Species 32x32 Paper-Doll Asset Exporter (6.3 Astra Pure-1x + Plan A++ 3-Tier Kit).
 
-Self-contained generator & quality-gate verifier:
-- Exports 15 Pure-1x 32x32 RGBA player species base sprites -> preview/player-species01/assets/base/*.png
-- Exports 93 Pure-1x 32x32 RGBA shared Pro v13 equipment layers (51 base + 21 _magic + 21 _randart) -> preview/player-species01/assets/equip/*.png
+Self-contained verifier & equipment kit exporter:
+- Audits 15 committed 6.3 Astra Pure-1x 32x32 RGBA player species bases -> preview/player-species01/assets/base/*.png
+- Exports 113 Pure-1x 32x32 RGBA shared Pro v13 + Plan A++ equipment layers
+  (51 base + 9 body_*_slim + 9 body_*_wide + 2 cloak_*_wide + 21 _magic + 21 _randart) -> preview/player-species01/assets/equip/*.png
+- Loads per-species Plan A++ `doll_fit` rules from design/species0341.json (Single Source of Truth)
+  and emits preview/player-species01/doll-fit-data.js (zero-CORS bounds & fit table for live HTML studios)
 - Enforces automated gates:
-    1. Exact 32x32 RGBA dimensions
+    1. Exact 32x32 RGBA dimensions across all 15 bases + 113 equips (with orphan guards on both base/ & equip/)
     2. semi=0 (zero semi-transparent fringe pixels on all opaque sprites; shadow.png intentionally translucent)
     3. colors <= 32 per sprite
-    4. Exact cx=15.5 pixel-for-pixel mirror symmetry (0 mismatches) across all symmetric bases & equipment
-       (35P verifies its full base prior to forehead `6` swirl; Boros verifies upper y=0..21 above its S-curve snake tail)
-- Enforces 0.0px axis drift across all 13 straight/polearm weapons (Normal/Magic/Randart = 39 checks)
-- Renders reference sheets (roster-sheet.png, floor-lineup.png, qa-6x-sheet.png, equip-catalog.png) and manifest.json.
+    4. Exact cx=15.5 pixel-for-pixel mirror symmetry (0 mismatches) across all 41 symmetric equipment overlays
+       (23 original + 8 symmetric body_*_slim + 8 symmetric body_*_wide + 2 cloak_*_wide)
+    5. 0.0px axis drift across all 13 straight/polearm weapons (Normal/Magic/Randart = 39 checks)
+- Renders Plan A++ fitted reference sheets (roster-sheet.png, floor-lineup.png, qa-6x-sheet.png, equip-catalog.png) and manifest.json.
 """
 
 from __future__ import annotations
@@ -22,10 +25,12 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
+DESIGN_SPECIES_JSON = ROOT / "design" / "species0341.json"
 OUT_DIR = ROOT / "preview" / "player-species01"
 BASE_DIR = OUT_DIR / "assets" / "base"
 EQUIP_DIR = OUT_DIR / "assets" / "equip"
 DCSS_P = ROOT / "engine" / "upstream" / "crawl-ref" / "source" / "rltiles" / "player"
+INK_RGBA = (22, 16, 34, 255)
 
 # ==============================================================================
 # HELPERS
@@ -74,6 +79,275 @@ def cut_bottom(im: Image.Image, ymax: int = 22) -> Image.Image:
     for y in range(ymax, 32):
         for x in range(32):
             px[x, y] = (0, 0, 0, 0)
+    return out
+
+
+def safe_shift(im: Image.Image, dx: int, dy: int) -> Image.Image:
+    """Shift a 32x32 RGBA sprite while clamping against canvas edges so zero outline pixels clip."""
+    bb = im.getbbox()
+    if not bb:
+        return im
+    cdx = max(-bb[0], min(32 - bb[2], dx))
+    cdy = max(-bb[1], min(32 - bb[3], dy))
+    if cdx == 0 and cdy == 0:
+        return im
+    out = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
+    out.alpha_composite(im, (cdx, cdy))
+    return out
+
+
+def split_shift_lr(im: Image.Image, dx_left: int, dx_right: int, dy: int = 0) -> Image.Image:
+    """Shift left half (x<16) and right half (x>=16) independently with edge clamping (for boots & gloves)."""
+    left = im.crop((0, 0, 16, 32))
+    right = im.crop((16, 0, 32, 32))
+    out = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
+    lbb = left.getbbox()
+    if lbb:
+        ldx = max(-lbb[0], min(16 - lbb[2], dx_left))
+        ldy = max(-lbb[1], min(32 - lbb[3], dy))
+        out.alpha_composite(left, (ldx, ldy))
+    rbb = right.getbbox()
+    if rbb:
+        rdx = max(-rbb[0], min(16 - rbb[2], dx_right))
+        rdy = max(-rbb[1], min(32 - rbb[3], dy))
+        out.alpha_composite(right, (16 + rdx, rdy))
+    return out
+
+
+def make_wide_sym(im: Image.Image, expand: int = 2, fill_waist: bool = True) -> Image.Image:
+    """Expand a symmetric 32x32 body armor or cloak by +2*expand px while preserving center details, outline & mirror=0."""
+    spx = im.load()
+    out = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
+    dpx = out.load()
+
+    for y in range(32):
+        row = [spx[x, y] for x in range(16)]
+        if all(c[3] == 0 for c in row):
+            continue
+        new_half = [(0, 0, 0, 0)] * 16
+        new_half[14] = row[14]
+        new_half[15] = row[15]
+        for x in range(expand, 14):
+            new_half[x - expand] = row[x]
+        for bx in range(14 - expand, 14):
+            left_c = new_half[14 - expand - 1]
+            right_c = row[14]
+            if left_c[3] == 255 and right_c[3] == 255:
+                fill_c = row[13] if (row[13][3] == 255 and row[13] != INK_RGBA) else (right_c if right_c != INK_RGBA else left_c)
+                new_half[bx] = fill_c
+            elif right_c[3] == 255:
+                new_half[bx] = right_c
+            elif left_c[3] == 255:
+                new_half[bx] = left_c
+
+        if fill_waist and 18 <= y <= 21 and new_half[14][3] == 255:
+            fill_c = next((new_half[k] for k in range(13, 8, -1) if new_half[k][3] == 255 and new_half[k] != INK_RGBA), new_half[14])
+            for x in range(8, 14):
+                if new_half[x][3] == 0 or (x > 8 and new_half[x] == INK_RGBA and new_half[x - 1][3] == 255):
+                    new_half[x] = INK_RGBA if x == 8 else fill_c
+            if new_half[7][3] == 0:
+                new_half[7] = INK_RGBA
+
+        for x in range(16):
+            dpx[x, y] = new_half[x]
+            dpx[31 - x, y] = new_half[x]
+
+    to_ink = []
+    for y in range(32):
+        for x in range(32):
+            if dpx[x, y][3] == 0:
+                for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                    nx, ny = x + dx, y + dy
+                    if 0 <= nx < 32 and 0 <= ny < 32 and dpx[nx, ny][3] == 255 and dpx[nx, ny] != INK_RGBA:
+                        to_ink.append((x, y))
+                        break
+    for x, y in to_ink:
+        dpx[x, y] = INK_RGBA
+    return out
+
+
+def make_wide_animal_skin(im: Image.Image) -> Image.Image:
+    """Asymmetric draped pelt expanded cleanly for broad torsos (Poyoyo, Watamate, etc.) with unbroken #161022 outline."""
+    bbox = im.getbbox()
+    assert bbox is not None
+    crop = im.crop(bbox)
+    cw, ch = crop.size
+    nw = min(22, cw + 5)
+    stretched = crop.resize((nw, ch), Image.Resampling.NEAREST)
+    out = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
+    ox = (32 - nw) // 2
+    out.alpha_composite(stretched, (ox, bbox[1]))
+    dpx = out.load()
+    marks = []
+    for y in range(32):
+        for x in range(32):
+            if dpx[x, y][3] == 0:
+                for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                    nx, ny = x + dx, y + dy
+                    if 0 <= nx < 32 and 0 <= ny < 32 and dpx[nx, ny][3] == 255 and dpx[nx, ny] != INK_RGBA:
+                        marks.append((x, y))
+                        break
+    for x, y in marks:
+        dpx[x, y] = INK_RGBA
+    return out
+
+
+def apply_curved_collar(im: Image.Image, neck_shade_map: dict[tuple[int, int, int, int], tuple[int, int, int, int]] | None = None) -> Image.Image:
+    """
+    Carve a natural curved U-neckline at y=15..16 (x=13..18) and apply a subtle 1px chin-cast neck shadow
+    directly under the collar rim using existing PAL_PRO darker tones (zero new colors, mirror=0 preserved).
+    """
+    out = im.copy()
+    px = out.load()
+    for x in range(13, 19):
+        if px[x, 15][3] == 255:
+            px[x, 15] = (0, 0, 0, 0)
+    for x in range(13, 19):
+        if px[x, 16][3] == 255 and px[x, 15][3] == 0:
+            px[x, 16] = INK_RGBA
+    if neck_shade_map:
+        for x in range(13, 19):
+            c = px[x, 17]
+            if c in neck_shade_map:
+                px[x, 17] = neck_shade_map[c]
+    return out
+
+
+def trim_slim_top(im: Image.Image) -> Image.Image:
+    """Clear protruding y=14..15 collar spikes on slim armors so cheeks never get poked, leaving a clean y=16 #161022 rim."""
+    out = im.copy()
+    px = out.load()
+    for x in range(32):
+        for y in (14, 15):
+            px[x, y] = (0, 0, 0, 0)
+    for x in range(32):
+        if px[x, 16][3] == 255:
+            px[x, 16] = INK_RGBA
+    return out
+
+
+def make_slim_sym_body(im: Image.Image, neck_shade_map: dict[tuple[int, int, int, int], tuple[int, int, int, int]] | None = None) -> Image.Image:
+    """
+    Build a tailored SLIM body armor variant (x=8..23, w=14..16, tucked shoulders with zero floating sleeves)
+    for slender/petite mascots (sukonbu, 35p, nousagi, boros, otomo). Exact 0-mismatch mirror symmetry guaranteed.
+    """
+    spx = im.load()
+    out = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
+    dpx = out.load()
+
+    for y in range(32):
+        min_x = 9 if y <= 20 else 8
+        row = [(0, 0, 0, 0)] * 16
+        for x in range(min_x, 16):
+            c = spx[x, y]
+            if c[3] == 255:
+                row[x] = c
+        if 17 <= y <= 20 and row[14][3] == 255:
+            fill_c = next((row[k] for k in range(14, 9, -1) if row[k][3] == 255 and row[k] != INK_RGBA), row[14])
+            if y >= 18:
+                row[8] = (0, 0, 0, 0)
+                row[9] = (0, 0, 0, 0)
+            if y == 17:
+                row[9] = INK_RGBA
+                if row[10][3] == 0:
+                    row[10] = fill_c
+            elif y in (18, 19, 20):
+                row[10] = INK_RGBA
+                if row[11][3] == 0 or row[11] == INK_RGBA:
+                    row[11] = fill_c
+        for x in range(16):
+            dpx[x, y] = row[x]
+            dpx[31 - x, y] = row[x]
+
+    to_ink = []
+    for y in range(32):
+        for x in range(32):
+            if dpx[x, y][3] == 0:
+                for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                    nx, ny = x + dx, y + dy
+                    if 0 <= nx < 32 and 0 <= ny < 32 and dpx[nx, ny][3] == 255 and dpx[nx, ny] != INK_RGBA:
+                        to_ink.append((x, y))
+                        break
+    for x, y in to_ink:
+        dpx[x, y] = INK_RGBA
+    return trim_slim_top(apply_curved_collar(out, neck_shade_map))
+
+
+def make_slim_animal_skin(im: Image.Image, neck_shade_map: dict[tuple[int, int, int, int], tuple[int, int, int, int]] | None = None) -> Image.Image:
+    """Trim overhanging left shoulder on asymmetric draped pelt for slim species with unbroken #161022 outline."""
+    out = im.copy()
+    px = out.load()
+    for y in range(16, 21):
+        for x in range(0, 9):
+            px[x, y] = (0, 0, 0, 0)
+    marks = []
+    for y in range(32):
+        for x in range(32):
+            if px[x, y][3] == 0:
+                for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                    nx, ny = x + dx, y + dy
+                    if 0 <= nx < 32 and 0 <= ny < 32 and px[nx, ny][3] == 255 and px[nx, ny] != INK_RGBA:
+                        marks.append((x, y))
+                        break
+    for x, y in marks:
+        px[x, y] = INK_RGBA
+    return trim_slim_top(apply_curved_collar(out, neck_shade_map))
+
+
+def compose_doll(
+    base_im: Image.Image,
+    equips: dict[str, Image.Image],
+    fit: dict,
+    *,
+    cloak: str | None = None,
+    body: str | None = None,
+    boots: str | None = None,
+    gloves: str | None = None,
+    head: str | None = None,
+    hand1: str | None = None,
+    hand2: str | None = None,
+) -> Image.Image:
+    """Compose a 32x32 paper-doll sprite using exact Plan A++ 3-tier fit rules (1:1 parity with HTML studios)."""
+    bfit = fit.get("body_fit", "standard")
+    bx = int(fit.get("body_x", 0))
+    by = int(fit.get("body_y", 0))
+    gy = min(by, 1)
+    h1x = int(fit.get("hand1_x", 0))
+    h2x = int(fit.get("hand2_x", 0))
+    haty = int(fit.get("hat_y", 0))
+    bsp = int(fit.get("boots_spread", 0))
+    bty = int(fit.get("boots_y", 0))
+    cuty = fit.get("cut_bottom")
+
+    out = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
+    out.alpha_composite(equips["shadow"])
+    if cloak and cloak != "scarf_cyan":
+        ck = f"{cloak}_wide" if bfit == "wide" else cloak
+        out.alpha_composite(safe_shift(equips[ck], bx, 0))
+    out.alpha_composite(base_im)
+    if boots:
+        if boots.startswith("barding_"):
+            out.alpha_composite(safe_shift(equips[boots], bx, 0))
+        else:
+            out.alpha_composite(split_shift_lr(equips[boots], -bsp + bx, bsp + bx, bty))
+    if body and bfit != "none":
+        bk = f"{body}_{bfit}" if bfit in ("wide", "slim") else body
+        bim = equips[bk].copy()
+        if cuty:
+            bim = cut_bottom(bim, int(cuty))
+        out.alpha_composite(safe_shift(bim, bx, by))
+    if cloak == "scarf_cyan":
+        out.alpha_composite(safe_shift(equips["scarf_cyan"], bx, by))
+    if gloves:
+        out.alpha_composite(split_shift_lr(equips[gloves], h1x, h2x, gy))
+    if head:
+        out.alpha_composite(safe_shift(equips[head], bx, haty))
+    if hand1:
+        out.alpha_composite(safe_shift(equips[hand1], h1x, 0))
+    if hand2 == "mirror_hand1" and hand1:
+        out.alpha_composite(safe_shift(mirror_x(equips[hand1]), h2x, 0))
+    elif hand2:
+        out.alpha_composite(safe_shift(equips[hand2], h2x, 0))
     return out
 
 
@@ -208,10 +482,34 @@ STRAIGHT_AXIS_WEAPONS = [
     "hand1_spear", "hand1_trident", "hand1_quarterstaff", "hand1_staff", "hand1_arbalest",
 ]
 
+BODY_KEYS = [
+    "body_animal_skin", "body_leather", "body_scale", "body_chain",
+    "body_plate", "body_crystal_plate", "body_dragon_red", "body_dragon_gold", "body_robe",
+]
+
+WIDE_CLOAK_KEYS = ["cloak_red", "cloak_dark"]
+
+SLIM_EQUIP_KEYS = [f"{k}_slim" for k in BODY_KEYS]
+WIDE_EQUIP_KEYS = [f"{k}_wide" for k in BODY_KEYS] + [f"{k}_wide" for k in WIDE_CLOAK_KEYS]
+
+# 1-step darker tone map within PAL_PRO for chin-cast neck shadow directly beneath the curved collar (zero new colors!)
+PAL_NECK_SHADE = {
+    PAL_PRO["X"]: PAL_PRO["l"], PAL_PRO["w"]: PAL_PRO["m"], PAL_PRO["l"]: PAL_PRO["d"], PAL_PRO["m"]: PAL_PRO["d"],
+    PAL_PRO["y"]: PAL_PRO["G"], PAL_PRO["g"]: PAL_PRO["G"], PAL_PRO["G"]: PAL_PRO["u"],
+    PAL_PRO["t"]: PAL_PRO["N"], PAL_PRO["n"]: PAL_PRO["N"], PAL_PRO["N"]: PAL_PRO["k"], PAL_PRO["a"]: PAL_PRO["A"], PAL_PRO["A"]: PAL_PRO["k"],
+    PAL_PRO["h"]: PAL_PRO["r"], PAL_PRO["R"]: PAL_PRO["r"], PAL_PRO["r"]: PAL_PRO["z"],
+    PAL_PRO["v"]: PAL_PRO["p"], PAL_PRO["P"]: PAL_PRO["p"], PAL_PRO["p"]: PAL_PRO["V"],
+    PAL_PRO["E"]: PAL_PRO["C"], PAL_PRO["c"]: PAL_PRO["C"], PAL_PRO["C"]: PAL_PRO["B"],
+}
+
 SYMMETRIC_EQUIP_KEYS = {
-    "cloak_red", "cloak_dark",
+    "cloak_red", "cloak_dark", "cloak_red_wide", "cloak_dark_wide",
     "body_plate", "body_robe", "body_leather", "body_scale", "body_chain",
     "body_crystal_plate", "body_dragon_red", "body_dragon_gold",
+    "body_plate_slim", "body_robe_slim", "body_leather_slim", "body_scale_slim", "body_chain_slim",
+    "body_crystal_plate_slim", "body_dragon_red_slim", "body_dragon_gold_slim",
+    "body_plate_wide", "body_robe_wide", "body_leather_wide", "body_scale_wide", "body_chain_wide",
+    "body_crystal_plate_wide", "body_dragon_red_wide", "body_dragon_gold_wide",
     "boots_iron", "boots_leather", "gloves_leather", "gloves_gauntlet",
     "barding_leather", "barding_plate",
     "head_helm", "head_hat", "head_hat_tako", "head_cap", "head_crown",
@@ -236,119 +534,8 @@ def remap_palette(
     return out
 
 
-PAL_HUMAN = _t({
-    "o": [26, 22, 38, 255], "h": [56, 66, 102, 255], "H": [88, 102, 148, 255],
-    "f": [254, 224, 198, 255], "F": [232, 186, 156, 255], "e": [32, 34, 54, 255],
-    "E": [255, 255, 255, 255], "p": [248, 156, 168, 255], "c": [76, 212, 248, 255],
-    "C": [44, 152, 214, 255], "t": [66, 86, 134, 255], "T": [44, 58, 96, 255],
-    "w": [244, 246, 252, 255], "b": [106, 74, 52, 255], "B": [74, 48, 34, 255],
-})
-
-PAL_WATA = _t({
-    "o": [46, 36, 44, 255], "w": [254, 252, 246, 255], "W": [232, 228, 220, 255],
-    "s": [196, 190, 184, 255], "y": [254, 236, 152, 255], "Y": [232, 198, 102, 255],
-    "k": [182, 146, 68, 255], "f": [244, 212, 166, 255], "F": [222, 184, 134, 255],
-    "e": [42, 34, 38, 255], "E": [236, 236, 240, 255], "p": [236, 148, 156, 255],
-    "h": [168, 128, 92, 255], "H": [122, 88, 60, 255],
-})
-
-PAL_DANIN = _t({
-    "o": [34, 24, 28, 255], "f": [244, 224, 184, 255], "F": [222, 194, 146, 255],
-    "d": [186, 152, 108, 255], "w": [252, 252, 254, 255], "W": [226, 232, 242, 255],
-    "b": [104, 188, 242, 255], "B": [66, 146, 210, 255], "r": [88, 52, 34, 255],
-    "g": [132, 212, 76, 255], "p": [246, 178, 188, 255], "P": [226, 128, 144, 255],
-})
-
-PAL_PEBBLE = _t({
-    "o": [22, 18, 32, 255], "l": [226, 222, 238, 255], "r": [196, 190, 212, 255],
-    "R": [156, 150, 174, 255], "d": [116, 110, 136, 255], "c": [162, 234, 254, 255],
-    "v": [152, 114, 246, 255], "m": [244, 96, 206, 255], "w": [254, 254, 255, 255],
-    "e": [22, 18, 30, 255], "k": [250, 206, 208, 255],
-})
-
-PAL_SUKONBU = _t({
-    "o": [26, 24, 38, 255], "w": [252, 252, 255, 255], "W": [222, 228, 242, 255],
-    "s": [184, 194, 214, 255], "k": [44, 46, 62, 255], "g": [248, 210, 86, 255],
-    "c": [88, 212, 248, 255], "C": [46, 162, 216, 255], "e": [32, 30, 44, 255],
-    "m": [236, 118, 126, 255],
-})
-
-PAL_35P = _t({
-    "o": [28, 20, 36, 255], "w": [252, 252, 254, 255], "W": [226, 228, 240, 255],
-    "s": [190, 194, 212, 255], "p": [248, 152, 168, 255], "P": [224, 108, 128, 255],
-    "c": [82, 192, 236, 255], "e": [24, 20, 32, 255], "r": [236, 68, 52, 255],
-    "R": [178, 38, 32, 255], "y": [255, 234, 118, 255], "f": [255, 146, 44, 255],
-    "F": [224, 62, 34, 255],
-})
-
-PAL_DUCK = _t({
-    "o": [26, 22, 34, 255], "w": [252, 252, 255, 255], "W": [224, 232, 244, 255],
-    "s": [188, 198, 218, 255], "r": [236, 86, 52, 255], "R": [186, 54, 34, 255],
-    "c": [92, 196, 216, 255], "C": [54, 146, 174, 255], "y": [254, 214, 62, 255],
-    "Y": [236, 168, 28, 255], "a": [244, 144, 38, 255], "A": [196, 98, 20, 255],
-    "e": [24, 22, 32, 255],
-})
-
-PAL_NOUSAGI = _t({
-    "o": [26, 20, 36, 255], "w": [250, 250, 254, 255], "W": [228, 232, 242, 255],
-    "s": [196, 202, 218, 255], "e": [26, 22, 34, 255], "p": [250, 178, 192, 255],
-    "c": [255, 162, 34, 255], "C": [236, 114, 18, 255], "d": [184, 72, 12, 255],
-    "g": [62, 194, 72, 255], "G": [32, 134, 48, 255],
-})
-
-PAL_POYOYO = _t({
-    "o": [26, 20, 32, 255], "w": [254, 254, 255, 255], "W": [228, 232, 244, 255],
-    "s": [188, 194, 214, 255], "b": [42, 34, 46, 255], "y": [255, 232, 92, 255],
-    "Y": [236, 178, 36, 255], "k": [168, 114, 22, 255], "r": [234, 62, 54, 255],
-    "R": [168, 30, 34, 255], "p": [252, 168, 186, 255], "P": [238, 116, 144, 255],
-})
-
-PAL_BOROS = _t({
-    "o": [22, 26, 40, 255], "w": [252, 253, 255, 255], "W": [218, 230, 246, 255],
-    "s": [166, 186, 214, 255], "d": [112, 134, 168, 255], "b": [76, 174, 236, 255],
-    "B": [42, 118, 186, 255], "g": [248, 210, 76, 255], "G": [188, 142, 38, 255],
-    "e": [28, 32, 46, 255], "p": [246, 152, 168, 255],
-})
-
-PAL_OTOMO = _t({
-    "o": [20, 26, 24, 255], "y": [255, 224, 126, 255], "Y": [248, 178, 86, 255],
-    "k": [206, 124, 48, 255], "h": [118, 204, 146, 255], "g": [84, 172, 114, 255],
-    "G": [56, 134, 86, 255], "d": [38, 96, 62, 255], "j": [52, 38, 34, 255],
-    "w": [252, 252, 255, 255], "W": [214, 232, 242, 255], "e": [18, 18, 24, 255],
-    "m": [232, 108, 104, 255], "M": [188, 72, 74, 255], "r": [246, 68, 68, 255],
-    "R": [196, 42, 46, 255],
-})
-
-PAL_TAKO = _t({
-    "o": [30, 20, 44, 255], "y": [255, 232, 114, 255], "Y": [236, 178, 48, 255],
-    "k": [176, 118, 26, 255], "h": [218, 194, 246, 255], "t": [182, 150, 224, 255],
-    "T": [146, 112, 194, 255], "u": [110, 78, 158, 255], "e": [38, 24, 54, 255],
-    "p": [234, 146, 186, 255],
-})
-
-PAL_CHATTINI = _t({
-    "o": [22, 26, 44, 255], "n": [42, 62, 104, 255], "N": [64, 92, 144, 255],
-    "b": [122, 210, 248, 255], "B": [78, 168, 222, 255], "d": [52, 126, 184, 255],
-    "w": [252, 252, 255, 255], "W": [222, 232, 246, 255], "e": [24, 22, 38, 255],
-    "E": [255, 255, 255, 255], "p": [242, 108, 148, 255],
-})
-
-PAL_YORICK = _t({
-    "o": [22, 18, 34, 255], "k": [46, 42, 66, 255], "K": [78, 72, 108, 255],
-    "h": [146, 138, 184, 255], "g": [236, 234, 246, 255], "G": [182, 176, 208, 255],
-    "v": [176, 136, 246, 255],
-})
-
-PAL_NEKKO = _t({
-    "o": [28, 22, 20, 255], "l": [136, 232, 108, 255], "g": [92, 206, 82, 255],
-    "G": [56, 154, 54, 255], "h": [255, 178, 74, 255], "c": [246, 132, 34, 255],
-    "C": [214, 94, 20, 255], "d": [166, 64, 14, 255], "e": [58, 32, 22, 255],
-    "m": [94, 52, 36, 255],
-})
-
-
 # ==============================================================================
-# SHARED C-v2 PRO v13 EQUIPMENT KIT (51 BASE + 21 MAGIC + 21 RANDART = 93 PNGs)
+# SHARED PRO v13 + PLAN A++ 3-TIER EQUIPMENT KIT (51 BASE + 9 SLIM + 11 WIDE + 42 ENCHANT = 113 PNGs)
 # ==============================================================================
 def build_equipment() -> dict[str, Image.Image]:
     eq: dict[str, Image.Image] = {}
@@ -726,7 +913,7 @@ def build_equipment() -> dict[str, Image.Image]:
         "...oXlmo........................", "...oXlmo........................",
         "...oXlmo........................", "...oXldo........................",
         "..ogyggGo.......................", "....oGo.........................",
-        "................................", "................................",
+        "....oNo.........................", "....oNo.........................",
         "....ogo.........................", ".....o..........................",
         "................................", "................................",
         "................................", "................................",
@@ -745,7 +932,7 @@ def build_equipment() -> dict[str, Image.Image]:
         "....oXo.........................", "....oXo.........................",
         "....oXo.........................", "....oXo.........................",
         "..ogyggGo.......................", ".oyGoGo.........................",
-        ".og.............................", ".oG.............................",
+        ".og.oNo.........................", ".oG.oNo.........................",
         "..oGggo.........................", "....ogo.........................",
         ".....o..........................", "................................",
         "................................", "................................",
@@ -764,7 +951,7 @@ def build_equipment() -> dict[str, Image.Image]:
         "....oXmo........................", "....oXmo........................",
         "....oXmo........................", "...ooXdoo.......................",
         "...ogyGgo.......................", "....orRo........................",
-        "................................", "................................",
+        "....orRo........................", "....orRo........................",
         "....orRo........................", "....orRo........................",
         "....ogGo........................", ".....oo.........................",
         "................................", "................................",
@@ -783,7 +970,7 @@ def build_equipment() -> dict[str, Image.Image]:
         "...oXlmo........................", "...oXlmo........................",
         "...oXlmo........................", "..ooXldoo.......................",
         ".ogygyggGo......................", "..ooGGgoo.......................",
-        "................................", "................................",
+        "....oNo.........................", "....oNo.........................",
         "....oGo.........................", "....ogo.........................",
         ".....o..........................", "................................",
         "................................", "................................",
@@ -802,7 +989,7 @@ def build_equipment() -> dict[str, Image.Image]:
         "..oXwldmo.......................", "..oXwldmo.......................",
         ".ooXwldmoo......................", "ogygyggGgGo.....................",
         ".ooGGgGGoo......................", "....oNo.........................",
-        "................................", "................................",
+        "....oNo.........................", "....oNo.........................",
         "....oNo.........................", "....ogo.........................",
         "....oGo.........................", ".....o..........................",
         "................................", "................................",
@@ -821,7 +1008,7 @@ def build_equipment() -> dict[str, Image.Image]:
         "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
-        "................................", "................................",
+        "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
         "....ogGo........................", ".....oo.........................",
@@ -840,7 +1027,7 @@ def build_equipment() -> dict[str, Image.Image]:
         "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
-        "................................", "................................",
+        "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
         "....oNko........................", ".....oo.........................",
         "................................", "................................",
@@ -859,7 +1046,7 @@ def build_equipment() -> dict[str, Image.Image]:
         "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
-        "................................", "................................",
+        "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
         "....ogGo........................", ".....oo.........................",
@@ -878,7 +1065,7 @@ def build_equipment() -> dict[str, Image.Image]:
         "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
-        "................................", "................................",
+        "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
         "....ogGo........................", ".....oo.........................",
@@ -897,7 +1084,7 @@ def build_equipment() -> dict[str, Image.Image]:
         "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
-        "................................", "................................",
+        "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
         "....ogGo........................", ".....oo.........................",
@@ -916,7 +1103,7 @@ def build_equipment() -> dict[str, Image.Image]:
         "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
-        "................................", "................................",
+        "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
@@ -935,7 +1122,7 @@ def build_equipment() -> dict[str, Image.Image]:
         "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
-        "................................", "................................",
+        "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
@@ -954,7 +1141,7 @@ def build_equipment() -> dict[str, Image.Image]:
         "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
-        "................................", "................................",
+        "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
@@ -973,7 +1160,7 @@ def build_equipment() -> dict[str, Image.Image]:
         ".....onNo.......................", ".....onNo.......................",
         ".....onNo.......................", ".....onNo.......................",
         ".....onNo.......................", ".....onNo.......................",
-        "................................", "................................",
+        ".....onNo.......................", ".....onNo.......................",
         ".....onNo.......................", ".....onNo.......................",
         ".....onNo.......................", ".....onNo.......................",
         ".....onNo.......................", ".....onNo.......................",
@@ -992,7 +1179,7 @@ def build_equipment() -> dict[str, Image.Image]:
         "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
-        "................................", "................................",
+        "....onNo........................", "....onNo........................",
         "....ogGo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
         "....onNo........................", "....olmo........................",
@@ -1011,7 +1198,7 @@ def build_equipment() -> dict[str, Image.Image]:
         "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
-        "................................", "................................",
+        "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
@@ -1030,7 +1217,7 @@ def build_equipment() -> dict[str, Image.Image]:
         ".onNo..l........................", "otNo...l........................",
         "onNo...l........................", "onNo...l........................",
         ".onNo..l........................", "..onNo.l........................",
-        ".......l........................", ".......l........................",
+        "...oNo.l........................", "...oNo.l........................",
         "..onNo.l........................", ".onNno.l........................",
         "..otNnoX........................", "...otnNo........................",
         "....otno........................", ".....oo.........................",
@@ -1049,7 +1236,7 @@ def build_equipment() -> dict[str, Image.Image]:
         "...lonNol.......................", "....ogGo........................",
         "....onNo........................", "....onNo........................",
         "....onNo........................", "....onNo........................",
-        "................................", "................................",
+        "....onNo........................", "....onNo........................",
         "....onNo........................", "...ooNkoo.......................",
         "....oooo........................", "................................",
         "................................", "................................",
@@ -1068,7 +1255,7 @@ def build_equipment() -> dict[str, Image.Image]:
         "................................", "................................",
         "..ooooo.........................", ".oywllmooo......................",
         ".ogmmdwlmyo.....................", ".oGddmddGyo.....................",
-        "..oooo..........................", "................................",
+        "..oooo..........................", "....onNo........................",
         "....onNo........................", ".....oo.........................",
         "................................", "................................",
         "................................", "................................",
@@ -1087,7 +1274,7 @@ def build_equipment() -> dict[str, Image.Image]:
         "................................", "................................",
         "................................", "................................",
         "...ooo..........................", "..otnNo.........................",
-        "................................", "................................",
+        "...onNo.........................", "...onNo.........................",
         "..on..no........................", ".on..no.........................",
         "onwXlo..........................", "oNmlmo..........................",
         ".oooo...........................", "................................",
@@ -1106,13 +1293,31 @@ def build_equipment() -> dict[str, Image.Image]:
         ".oPooPo.........................", "oPo.oPo.........................",
         "oPo.ogGo........................", "oPo.onNo........................",
         "oPo.onNo........................", "oPo.onNo........................",
-        ".oPo............................", ".oRo............................",
+        ".oPoonNo........................", ".oRoonNo........................",
         "oRo.ogGo........................", "oho..oo.........................",
         ".oXo............................", "..o.............................",
         "................................", "................................",
         "................................", "................................",
         "................................", "................................",
     ], PAL_PRO)
+
+    # Plan A++ 3-tier armor variants (slim / standard / wide) with curved U-collar + chin-cast neck shadow
+    for bk in BODY_KEYS:
+        raw_body = eq[bk]
+        eq[bk] = apply_curved_collar(raw_body, PAL_NECK_SHADE)
+        eq[f"{bk}_slim"] = (
+            make_slim_animal_skin(raw_body, PAL_NECK_SHADE) if bk == "body_animal_skin"
+            else make_slim_sym_body(raw_body, PAL_NECK_SHADE)
+        )
+        wide_raw = (
+            make_wide_animal_skin(raw_body) if bk == "body_animal_skin"
+            else make_wide_sym(raw_body, expand=2, fill_waist=True)
+        )
+        eq[f"{bk}_wide"] = apply_curved_collar(wide_raw, PAL_NECK_SHADE)
+    for ck in WIDE_CLOAK_KEYS:
+        eq[f"{ck}_wide"] = make_wide_sym(eq[ck], expand=2, fill_waist=False)
+    # Seat scarf_cyan strictly at the neckline (y=16..25 instead of y=14..23) so it never covers mouths/beaks!
+    eq["scarf_cyan"] = safe_shift(eq["scarf_cyan"], 0, 2)
 
     # DCSS 0.34.1 %enchant_variation weapon tiers (_magic & _randart) for all 21 weapons
     for wk in WEAPON_KEYS:
@@ -1123,214 +1328,30 @@ def build_equipment() -> dict[str, Image.Image]:
 
 
 # ==============================================================================
-# ALL 15 APPROVED SPECIES BASES (C-v2 2.0-Head Golden Ratio · v8)
+# COMMITTED 15 SPECIES BASES (6.3 Astra Pure-1x NATIVE <= 32x32)
 # ==============================================================================
-def build_species_bases() -> tuple[dict[str, Image.Image], Image.Image]:
-    c_human = parse_sym16([
-        "................", "................", "................", "................",
-        "...........ooooo", ".........oohHHhh", "........ohHhhhhh", "........ohhhHhhh",
-        "........ohhhfffh", "........oFffffff", "........oFffEeff", "........oFffeeff",
-        "........oFfpffff", ".........oFFffff", "..........oooooo", ".........oowwccc",
-        "........ottwttCc", ".......ottottttt", "......ottotttttt", "......otFootTTtt",
-        ".....offF.ottttt", ".....ofFo.otTTtt", "......oo..ottttt", "..........oTTTto",
-        "...........oTTo.", "...........oTTo.", "...........obbo.", "..........obBbo.",
-        "..........oBBbo.", "..........ooooo.", "................", "................",
-    ], PAL_HUMAN)
+def load_species_config() -> tuple[list[dict], dict[str, dict]]:
+    data = json.loads(DESIGN_SPECIES_JSON.read_text(encoding="utf-8"))
+    sp_list = data["species"]
+    assert len(sp_list) == 15, f"Expected 15 species in {DESIGN_SPECIES_JSON}, got {len(sp_list)}"
+    fits = {sp["key"]: sp["doll_fit"] for sp in sp_list}
+    return sp_list, fits
 
-    c_watamate = parse_sym16([
-        "................", "................", "................", "...........ooooo",
-        ".........oowwwww", ".......oooyywwww", "......oyyyYowwww", ".....oyyYkYowWww",
-        ".....oYYkYooWWff", "......ooowwfffff", ".....oyYowffEeff", ".....oWwowffeeff",
-        "......oWwpfffffe", "......oWWwfffeff", ".......oWWwfffff", "........ooWwwwww",
-        "........oowwwwww", ".......owWowwwww", "......owWowwwwww", "......oWWowWWwww",
-        ".....oWwo.owwwww", ".....oWwo.oWWwww", "......oo..owwwww", "..........oWWWwo",
-        "...........oWWo.", "...........oWwo.", "...........ohho.", "..........ohHho.",
-        "..........oHHHo.", "..........ooooo.", "................", "................",
-    ], PAL_WATA)
 
-    c_danin = parse_sym16([
-        "................", "................", "................", ".............ooo",
-        ".........oo.owww", "........offoobbb", "........oFowwbbb", ".......oBBbwwbbb",
-        ".......owwwwwwww", ".......oFffrrfff", ".......oFffgwfff", ".......oFffggfff",
-        ".......oFwwwwfpp", "........oWWwwoPP", ".........ooowwoo", ".........oFFfwww",
-        "........oFFffwww", ".......oFFofwwww", "......oFFofwwwww", "......oFFofwwwww",
-        ".....oppF.ofwwww", ".....oPpF.oFwwww", "......oo..oFwwww", "..........oFFFwo",
-        "...........oFFo.", "...........oFdo.", "...........oppo.", "..........opPpo.",
-        "..........oPPpo.", "..........ooooo.", "................", "................",
-    ], PAL_DANIN)
-
-    c_pebble = parse_sym16([
-        "................", "................", "................", "...........ooooo",
-        ".........oolllll", "........olllrrro", ".......ollrrrroc", ".......olrrrrocv",
-        "......oRrrrrrovm", "......oRrrrrroom", "......oRrooorrro", "......oRowwwoorr",
-        "......oRowweoorr", "......oRkweeorer", ".......oRkkoRrre", "........ooRrrrrr",
-        "........oRrrrrrr", ".......oRRorrrrr", "......oRrrorrrrr", "......oRRorRRrrr",
-        ".....oRro.orrrrr", ".....oRro.oRRrrr", "......oo..orrrrr", "..........oRRRro",
-        "...........oRRo.", "...........oRdo.", "...........oRdo.", "..........oRddo.",
-        "..........odddo.", "..........ooooo.", "................", "................",
-    ], PAL_PEBBLE)
-
-    c_sukonbu = parse_sym16([
-        "........oo......", ".......oggo.....", ".......owwo.....", "......owkkwo....",
-        "......owkkwo....", "......owkkwooooo", "......owwwwwcwwc", ".......owwwwcwwc",
-        ".......owwwwcwwc", ".......oWwwwwwww", ".......oWwweewww", ".......oWccwwwww",
-        ".......oWWwwwwew", "........oWWwwwem", "........oWWwwwem", ".........ooCCCCC",
-        ".........oWWccgg", ".......owWowccCc", "......owWowwcCCc", "......oWWowwccww",
-        ".....owWo.owwwww", ".....owWo.oWWwww", "......oo..owwwww", "..........oWWWwo",
-        "...........oWWo.", "...........oWWo.", "...........oWwo.", "..........owWwo.",
-        "..........oWWwo.", "..........ooooo.", "................", "................",
-    ], PAL_SUKONBU)
-
-    c_35p_base = parse_sym16([
-        "................", "................", ".......ooo......", "......owwwo.....",
-        "......owpwoooooo", "......owppwwwwww", "......owwwwwwwww", ".......owwwwwwww",
-        ".......owwwwwwww", ".......oWwwwwwww", ".......oWwwwewww", ".......oWwpwWWww",
-        ".......oWWwwwWew", "........oWWwwwPp", ".........ooRrrrr", ".........oWwrRRR",
-        "........oWWwwwww", ".......owWowwwww", "......owWowwwwww", "......oWWowWWwww",
-        ".....owWo.owwwww", ".....owWo.oWWwww", "......oo..oFFfyy", "..........oFFfyy",
-        "...........oFFfy", "...........oFFfy", "............oFFf", ".............oFF",
-        "..............oF", "...............o", "................", "................",
-    ], PAL_35P)
-    c_35p = c_35p_base.copy()
-    p35 = c_35p.load()
-    for sx, sy in [(16, 5), (15, 6), (14, 7), (16, 7), (17, 7), (15, 8), (16, 8)]:
-        p35[sx, sy] = PAL_35P["c"]
-    for mx in (15, 16):
-        p35[mx, 12] = PAL_35P["P"]
-        p35[mx, 13] = PAL_35P["p"]
-    p35[14, 12] = PAL_35P["W"]
-    p35[17, 12] = PAL_35P["W"]
-    p35[14, 13] = PAL_35P["w"]
-    p35[17, 13] = PAL_35P["w"]
-
-    c_duck = parse_sym16([
-        "................", "................", "................", "...........ooooo",
-        ".........oorrwww", "........orrrrwww", ".......oRrrroooo", "......ocCCCCCCCC",
-        ".......ooowwwwww", "........oWwwewww", "........oWwwewoy", "........oWwwwoyy",
-        ".........oWWwoYY", ".........oWWwooo", "..........oooooo", ".........oowwwww",
-        "........oWWwwwww", ".......oWWowwwww", "......owWowwwwww", "......oWWowWWwww",
-        ".....owWo.owwwww", ".....owWo.oWWwww", "......oo..owwwww", "..........oWWWwo",
-        "...........oAAo.", "...........oaao.", "...........oaao.", ".........oaaaao.",
-        ".........oAAAao.", ".........oooooo.", "................", "................",
-    ], PAL_DUCK)
-
-    c_nousagi = parse_sym16([
-        ".......oooo.....", "......owwwwo....", "......owWswo....", ".......owWswo...",
-        ".....oooowww....", "....ogGooocccoo.", "....ogGocCccCCoo", ".....ooooddCCwww",
-        "........owwwwwww", "........owwwewww", "........oWwwewww", "........oWwpweww",
-        ".........oWWwwee", ".........oWWwwww", "..........oooooo", ".........oowwwww",
-        "........owWwwwww", ".......owWowwwww", "......owWowwwwww", "......oWWowWWwww",
-        ".....owWo.owwwww", ".....owWo.oWWwww", "......oo..owwwww", "..........oWWWwo",
-        "...........oWWo.", "...........oWWo.", "...........oWwo.", "..........owWwo.",
-        "..........oWWwo.", "..........ooooo.", "................", "................",
-    ], PAL_NOUSAGI)
-
-    c_poyoyo = parse_sym16([
-        "................", "..........oo....", ".........owwo...", ".........owwo...",
-        "........oowbwo..", ".......oooyobboo", "......oyyyYowwww", "......oyYkkowwww",
-        "......oYYkYowwww", ".......orRwowwww", ".......oRRwbbwww", ".......owwwbbwww",
-        ".......owWpwwbwb", ".......owWppwbPP", "........oWWwwwbP", "........oWWwwwwr",
-        "........oWWwwrrw", ".......owWwwwwrr", "......owWwwwrrRR", ".....owWo.owwwww",
-        ".....owWo.oWWwww", "......oo..owwwww", ".........oWWswww", ".........oWWssww",
-        ".........oWWssso", "..........oWWwo.", "..........oWWwo.", "..........oWswo.",
-        "..........oWswo.", "..........ooooo.", "................", "................",
-    ], PAL_POYOYO)
-
-    boros_upper_16 = [
-        "................", "................", "...........ooooo", "..........oggbbg",
-        "..........oBBbbB", "...........ooBbo", "........oowwwwww", ".......owwwwwwww",
-        "......owwwwwwwww", "......oWwwwewwww", "......oWwwewweww", "......oWwwwwwwww",
-        "......oWwwwwwwep", ".......oWWwwwwwp", "........ooWwwwww", ".........oWwwwww",
-        "........oWWwwwww", ".......owWowwwww", "......owWowwwwww", "......oWWowWWwww",
-        ".....owWo.owwwww", ".....owWo.owwwww",
-    ]
-    boros_tail_10 = [
-        "......oo..oWwwwwwwwwWo..oo......",
-        "........ooWwwwwwwwwwWo......o...",
-        "......ooWwwwwwwwwwwwsWo....owo..",
-        ".....ogWwwwwwwwwwwWWssWo...owgo.",
-        ".....ogWwwWwwwwwwWWsssWwo.owWgo.",
-        ".....oWWwwWWwwwwWWssssWwwswWggo.",
-        "......oWWssWWWWWWssssssWwwwsso..",
-        ".......ooWWssssssssssssWWWssso..",
-        ".........oooooooooooooooooooo...",
-        "................................",
-    ]
-    c_boros = parse_grid([r + r[::-1] for r in boros_upper_16] + boros_tail_10, PAL_BOROS)
-
-    c_otomo = parse_sym16([
-        "..........oooo..", ".........oyyyYo.", ".........oYyyYYo", ".........oYYYYYo",
-        "..........ooYYkY", "............oook", "...........oohhh", ".........oohhggg",
-        "........ohggwwww", ".......ogggwwwww", "......ogggwwwwww", "......oggwwewwww",
-        "......oggwwwwmmm", ".....oGGgwwwwmmm", ".....oGGggwwwwMM", ".....oGGggwwwwww",
-        ".....oGGgggwwwww", ".....oGGgggggggg", ".....ojGGggggggr", "...oowjGGgggggrr",
-        "..owWwjGGggggrRR", "..owWWoGGggggggG", "...ooo.oGGGggggG", "........oGGddddG",
-        ".........ooGGddo", "...........ojjo.", "..........oGggo.", "..........oGGdo.",
-        "..........odddo.", "..........ooooo.", "................", "................",
-    ], PAL_OTOMO)
-
-    c_takodachi = parse_sym16([
-        "................", "................", "................", "...........ooooo",
-        ".........ooyyyyy", "........oyYkoooo", ".........ooYYYYY", "..........oooooo",
-        ".......oooohhhhh", "......ohthhttttt", "......oThttttttt", "......oTTttttttt",
-        ".......oottttttt", ".......otttttttt", ".......otteeettt", ".......ottppttte",
-        ".......oTttteett", ".......oTttttttt", "......ooTttttttt", ".....ohtTttttttt",
-        "....ohtTtttttttt", "....oTTtTttttttt", ".....oooTTtTTTTt", "......ooTTttTTtt",
-        ".....ohtTtootTto", "....ohtTTo.otTto", "....oTTuo..otTto", ".....ooo...oTTuo",
-        "............ooo.", "................", "................", "................",
-    ], PAL_TAKO)
-
-    c_chattini = parse_sym16([
-        "................", "................", ".......ooooo....", "......onnnnno...",
-        ".....onNbbNnno..", ".....onNbbNnnooo", ".....onNbbbNbBbb", "......oBbbbbbbbb",
-        "......oBbbbbbbbb", ".....oBBbbEebbbb", ".....oBBbbeeBbbb", "....oBBbbwwwwbbb",
-        ".....oBBwwwwwwpp", "......oWwwwwwwep", ".......oWWwwwwww", "........ooBBwwww",
-        ".......oBBbbwwww", "......oBBbbbwwww", ".....oBBbbbbwwww", ".....oBdbbbbwwww",
-        "......oBdbbbwwww", ".......oBdbbwwww", ".......oBddwwwww", ".......oBddWwwww",
-        "........oBddbooo", ".........oBddo..", ".........oNddo..", ".........onndo..",
-        ".........ooooo..", "................", "................", "................",
-    ], PAL_CHATTINI)
-
-    c_yorick = parse_sym16([
-        "................", "............oo..", "...........ohko.", "........oo..oko.",
-        ".......ohko..oko", "........oko.ookk", ".........ooKKkkk", "........oohKkkkk",
-        ".......oKKkkkkkk", ".......oKkkkkkkk", "......oKkkgggkkk", "......oKkkgggkkk",
-        "......oKkkkGkkkk", "......oKkkkGkkkk", "......oKkkkkkkkk", ".......oKkkgkkgk",
-        ".......oKkkkgkkg", "........okkkkkkk", "........oKkkkkkk", ".......okKkkkkkk",
-        "......okKkkkkkkk", "......okkoookkko", ".......oo.oko..o", ".........oko...o",
-        ".........okv...o", "..........o....o", ".........o......", ".........o......",
-        "................", "................", "................", "................",
-    ], PAL_YORICK)
-
-    c_nekko = parse_sym16([
-        "................", "..............oo", ".............olg", ".......oooo.olgg",
-        "......olllgoolgg", ".......ogggGoGGg", "........ooGGoGGg", ".........ooohchc",
-        "........oohccccc", "........ohccceec", "........oCccmccc", "........oCccceec",
-        "........oCccemmm", ".........oCcceme", ".........oCccccc", ".........oCccccc",
-        "........oCCccccc", ".......oCCoccccc", "......oCcocccccc", "......oCCocCCccc",
-        ".....oCco.occccc", ".....oCco.oCCccc", "......oo..occccc", "..........oCCCco",
-        "...........oCCo.", "...........oCdo.", "...........oCdo.", "..........oCddo.",
-        "..........odddo.", "..........ooooo.", "................", "................",
-    ], PAL_NEKKO)
-
-    bases = {
-        "human": c_human,
-        "watamate": c_watamate,
-        "danin": c_danin,
-        "pebble": c_pebble,
-        "sukonbu": c_sukonbu,
-        "35p": c_35p,
-        "duck": c_duck,
-        "nousagi": c_nousagi,
-        "poyoyo": c_poyoyo,
-        "boros": c_boros,
-        "otomo": c_otomo,
-        "takodachi": c_takodachi,
-        "chattini": c_chattini,
-        "yorick": c_yorick,
-        "nekko": c_nekko,
-    }
-    return bases, c_35p_base
+def load_species_bases(sp_list: list[dict]) -> dict[str, Image.Image]:
+    """Load & preserve all 15 committed 6.3 Astra Pure-1x 32x32 RGBA player species base PNGs."""
+    bases: dict[str, Image.Image] = {}
+    for sp in sp_list:
+        key = sp["key"]
+        p = BASE_DIR / f"{key}.png"
+        assert p.exists(), f"Missing 6.3 Astra base sprite: {p}"
+        im = Image.open(p).convert("RGBA")
+        bb = im.getbbox()
+        assert bb is not None, f"Empty base sprite: {p}"
+        w, h = bb[2] - bb[0], bb[3] - bb[1]
+        assert w >= 14 and h >= 20, f"Base sprite {key} silhouette too small: {w}x{h}"
+        bases[key] = im
+    return bases
 
 
 # ==============================================================================
@@ -1386,6 +1407,7 @@ def audit_weapon_axis(name: str, im: Image.Image) -> float:
 def render_equip_catalog(
     bases: dict[str, Image.Image],
     equips: dict[str, Image.Image],
+    fits: dict[str, dict],
     out_path: Path,
 ) -> None:
     f_h1 = load_font(r"C:\Windows\Fonts\malgunbd.ttf", 21)
@@ -1393,72 +1415,73 @@ def render_equip_catalog(
     f_sm = load_font(r"C:\Windows\Fonts\malgunbd.ttf", 11)
     f_xs = load_font(r"C:\Windows\Fonts\malgun.ttf", 10)
 
-    S = equips["shadow"]
-    HUM, WAT, SUK, BOR, POY, NOU, OTO = (
-        bases["human"], bases["watamate"], bases["sukonbu"],
-        bases["boros"], bases["poyoyo"], bases["nousagi"], bases["otomo"],
-    )
+    def d(sp_key: str, **kw) -> Image.Image:
+        return compose_doll(bases[sp_key], equips, fits[sp_key], **kw)
 
     sections = [
-        ("갑옷 9종 (야수가죽 ~ 황금용비늘 · 마법로브)", (94, 228, 164), [
-            ("야수가죽", stack(S, HUM, equips["body_animal_skin"])),
-            ("가죽갑옷", stack(S, HUM, equips["body_leather"])),
-            ("미늘갑옷", stack(S, HUM, equips["body_scale"])),
-            ("사슬갑옷", stack(S, HUM, equips["body_chain"])),
-            ("판금갑옷", stack(S, HUM, equips["body_plate"])),
-            ("수정판금", stack(S, HUM, equips["body_crystal_plate"])),
-            ("적룡비늘", stack(S, HUM, equips["body_dragon_red"])),
-            ("황금용비늘", stack(S, HUM, equips["body_dragon_gold"])),
-            ("마법로브", stack(S, HUM, equips["body_robe"])),
+        ("표준 갑옷 9종 (Human · Standard) + Plan A++ 슬림/와이드 샘플 (3단 체형 자동 적용)", (94, 228, 164), [
+            ("야수가죽", d("human", body="body_animal_skin")),
+            ("가죽갑옷", d("human", body="body_leather")),
+            ("미늘갑옷", d("human", body="body_scale")),
+            ("사슬갑옷", d("human", body="body_chain")),
+            ("판금갑옷", d("human", body="body_plate")),
+            ("수정판금", d("human", body="body_crystal_plate")),
+            ("적룡비늘", d("human", body="body_dragon_red")),
+            ("황금용비늘", d("human", body="body_dragon_gold")),
+            ("마법로브", d("human", body="body_robe")),
+            ("와이드판금", d("danin", body="body_plate")),
+            ("와이드가죽", d("nekko", body="body_leather")),
         ]),
-        ("망토·스카프 (3) + 머리 6종 (소프트 3 · 투구 3)", (110, 212, 255), [
-            ("붉은망토", stack(S, equips["cloak_red"], HUM)),
-            ("암흑망토", stack(S, equips["cloak_dark"], HUM)),
-            ("시안스카프", stack(S, HUM, equips["scarf_cyan"])),
-            ("베레모/캡", stack(S, WAT, equips["head_cap"])),
-            ("황금왕관", stack(S, WAT, equips["head_crown"])),
-            ("마법모자", stack(S, SUK, equips["head_hat"])),
-            ("철제투구", stack(S, HUM, equips["head_iron_helm"])),
-            ("기사투구", stack(S, HUM, equips["head_helm"])),
-            ("뿔투구", stack(S, HUM, equips["head_horned_helm"])),
+        ("망토·스카프 (3+2 Wide) + 머리 6종 (소프트 3 · 투구 3 · 종족별 hatY 자동 보정)", (110, 212, 255), [
+            ("붉은망토", d("human", cloak="cloak_red")),
+            ("암흑망토", d("human", cloak="cloak_dark")),
+            ("와이드망토", d("watamate", cloak="cloak_red", body="body_plate")),
+            ("시안스카프", d("human", cloak="scarf_cyan")),
+            ("베레모/캡", d("otomo", head="head_cap")),
+            ("황금왕관", d("watamate", head="head_crown")),
+            ("마법모자", d("takodachi", head="head_hat")),
+            ("철제투구", d("danin", head="head_iron_helm")),
+            ("기사투구", d("human", head="head_helm")),
+            ("뿔투구", d("human", head="head_horned_helm")),
         ]),
-        ("신발 (2) + 장갑 (2) + 나가 바딩 (2) + 방패·오브 (4)", (252, 206, 88), [
-            ("가죽부츠", stack(S, HUM, equips["boots_leather"])),
-            ("철제부츠", stack(S, HUM, equips["boots_iron"])),
-            ("가죽장갑", stack(S, HUM, equips["gloves_leather"])),
-            ("강철건틀릿", stack(S, HUM, equips["gloves_gauntlet"])),
-            ("가죽바딩(Na)", stack(S, BOR, equips["barding_leather"])),
-            ("판금바딩(Na)", stack(S, BOR, equips["barding_plate"])),
-            ("오크버클러", stack(S, HUM, equips["hand2_buckler"])),
-            ("카이트방패", stack(S, HUM, equips["hand2_shield"])),
-            ("파비스타워", stack(S, HUM, equips["hand2_tower_shield"])),
-            ("빛의오브", stack(S, HUM, equips["hand2_orb_light"])),
+        ("좌우분할 부츠(2) · 장갑(2) + 나가 바딩(2) + 방패·오브(4)", (252, 206, 88), [
+            ("가죽부츠", d("human", boots="boots_leather")),
+            ("철제부츠", d("human", boots="boots_iron")),
+            ("분할부츠(W)", d("pebble", boots="boots_iron")),
+            ("가죽장갑", d("human", gloves="gloves_leather")),
+            ("강철건틀릿", d("danin", gloves="gloves_gauntlet")),
+            ("가죽바딩(Na)", d("boros", boots="barding_leather")),
+            ("판금바딩(Na)", d("boros", boots="barding_plate")),
+            ("오크버클러", d("human", hand2="hand2_buckler")),
+            ("카이트방패", d("human", hand2="hand2_shield")),
+            ("파비스타워", d("pebble", hand2="hand2_tower_shield")),
+            ("빛의오브", d("sukonbu", hand2="hand2_orb_light")),
         ]),
         ("주무기 21종 — 일반 / 매직(_magic) / 랜다트(_randart) 3단계 (1/2)", (246, 152, 194), [
-            ("단검", stack(S, HUM, equips["hand1_dagger"])),
-            ("레이피어", stack(S, NOU, equips["hand1_rapier"])),
-            ("카타나", stack(S, POY, equips["hand1_katana"])),
-            ("장검", stack(S, HUM, equips["hand1_sword"])),
-            ("대검", stack(S, HUM, equips["hand1_greatsword"])),
-            ("전투도끼", stack(S, HUM, equips["hand1_battleaxe"])),
-            ("몽둥이", stack(S, HUM, equips["hand1_club"])),
-            ("대형망치", stack(S, HUM, equips["hand1_hammer"])),
-            ("철퇴/별퇴", stack(S, HUM, equips["hand1_morningstar"])),
-            ("거대곤봉", stack(S, POY, equips["hand1_giant_club"])),
-            ("창", stack(S, HUM, equips["hand1_spear"])),
+            ("단검", d("human", hand1="hand1_dagger")),
+            ("레이피어", d("nousagi", hand1="hand1_rapier")),
+            ("카타나", d("nekko", hand1="hand1_katana")),
+            ("장검", d("human", hand1="hand1_sword")),
+            ("대검", d("human", hand1="hand1_greatsword")),
+            ("전투도끼", d("watamate", hand1="hand1_battleaxe")),
+            ("몽둥이", d("human", hand1="hand1_club")),
+            ("대형망치", d("pebble", hand1="hand1_hammer")),
+            ("철퇴/별퇴", d("human", hand1="hand1_morningstar")),
+            ("거대곤봉", d("poyoyo", hand1="hand1_giant_club")),
+            ("창", d("duck", hand1="hand1_spear")),
         ]),
         ("주무기 21종 (2/2) + 매직/랜다트 대표 샘플", (246, 152, 194), [
-            ("삼지창", stack(S, HUM, equips["hand1_trident"])),
-            ("할버드", stack(S, HUM, equips["hand1_halberd"])),
-            ("대낫", stack(S, HUM, equips["hand1_scythe"])),
-            ("육척봉", stack(S, HUM, equips["hand1_quarterstaff"])),
-            ("지팡이", stack(S, SUK, equips["hand1_staff"])),
-            ("단궁", stack(S, HUM, equips["hand1_bow"])),
-            ("쇠뇌", stack(S, HUM, equips["hand1_arbalest"])),
-            ("핸드캐논", stack(S, OTO, equips["body_leather"], equips["hand1_hand_cannon"], mirror_x(equips["hand1_hand_cannon"]))),
-            ("슬링", stack(S, HUM, equips["hand1_sling"])),
-            ("채찍", stack(S, HUM, equips["hand1_whip"])),
-            ("랜다트 대표", stack(S, HUM, equips["body_crystal_plate"], equips["hand1_greatsword_randart"], equips["hand2_tower_shield"])),
+            ("삼지창", d("takodachi", hand1="hand1_trident")),
+            ("할버드", d("boros", hand1="hand1_halberd")),
+            ("대낫", d("human", hand1="hand1_scythe")),
+            ("육척봉", d("human", hand1="hand1_quarterstaff")),
+            ("지팡이", d("sukonbu", hand1="hand1_staff")),
+            ("단궁", d("human", hand1="hand1_bow")),
+            ("쇠뇌", d("human", hand1="hand1_arbalest")),
+            ("핸드캐논", d("otomo", body="body_leather", hand1="hand1_hand_cannon", hand2="mirror_hand1")),
+            ("슬링", d("human", hand1="hand1_sling")),
+            ("채찍", d("human", hand1="hand1_whip")),
+            ("랜다트 대표", d("human", body="body_crystal_plate", hand1="hand1_greatsword_randart", hand2="hand2_tower_shield")),
         ]),
     ]
 
@@ -1469,8 +1492,8 @@ def render_equip_catalog(
     im = Image.new("RGB", (w, h), (14, 16, 26))
     dr = ImageDraw.Draw(im)
     dr.rectangle([0, 0, w, 56], fill=(24, 28, 48))
-    dr.text((18, 10), "HoloCrawl C-v2 공용 장비 풀 카탈로그 (v13 확정 · 기본 51 PNG + 무기 매직 21 + 랜다트 21 = 총 93 PNG)", fill=(248, 250, 255), font=f_h1)
-    dr.text((18, 36), "0x72 × Anokolisa × Pixel_Poem 색조이동 팔레트 · 1px 딥플럼 풀외곽선 · 직선 무기 13종 0.0px 동축 · DCSS 0.34.1 3단계 인챈트 완비", fill=(152, 234, 212), font=f_xs)
+    dr.text((18, 10), "HoloCrawl Plan A++ 공용 장비 풀 카탈로그 (기본 51 + 슬림 9 + 와이드 11 + 매직 21 + 랜다트 21 = 총 113 PNG)", fill=(248, 250, 255), font=f_h1)
+    dr.text((18, 36), "6.3 Astra 15종족 대응 · 3단 체형(_slim/std/_wide) + 곡선 칼라·턱그림자 + 좌우분할 부츠/장갑 + 경계클램프 · 대칭 41종 mirror=0 · 직선 무기 39종 drift=0", fill=(152, 234, 212), font=f_xs)
 
     cy = 66
     for sec_title, scol, items in sections:
@@ -1493,60 +1516,91 @@ def main() -> None:
     BASE_DIR.mkdir(parents=True, exist_ok=True)
     EQUIP_DIR.mkdir(parents=True, exist_ok=True)
 
-    bases, base_35p_sym = build_species_bases()
+    sp_list, fits = load_species_config()
+    bases = load_species_bases(sp_list)
     equips = build_equipment()
 
-    # Remove any unexpected orphan PNGs in EQUIP_DIR before exporting
+    # Explicit inventory & gate count assertions (prevents silent drift)
+    assert len(bases) == 15 and len(set(bases.keys())) == 15, f"Expected 15 unique bases, got {len(bases)}"
+    assert len(SLIM_EQUIP_KEYS) == 9 and len(WIDE_EQUIP_KEYS) == 11, "Slim/Wide key count mismatch"
+    assert len(equips) == 113, f"Expected 113 equipment PNGs (51+9+11+42), got {len(equips)}"
+    assert len(SYMMETRIC_EQUIP_KEYS) == 41, f"Expected 41 symmetric equips, got {len(SYMMETRIC_EQUIP_KEYS)}"
+
+    # Guard against orphan PNGs in BASE_DIR and remove unexpected orphans in EQUIP_DIR
+    expected_base_files = {f"{k}.png" for k in bases}
+    for existing in BASE_DIR.glob("*.png"):
+        assert existing.name in expected_base_files, f"Unexpected orphan base PNG: {existing}"
     expected_equip_files = {f"{k}.png" for k in equips}
     for existing in EQUIP_DIR.glob("*.png"):
         if existing.name not in expected_equip_files:
             existing.unlink()
 
     manifest = {
-        "standard": "C-v2 2.0-Head Golden Ratio (32x32 Pure-1x RGBA · Pro v13 Equipment Kit)",
-        "version": "2.0.0",
+        "standard": "6.3 Astra Pure-1x Bases + Plan A++ 3-Tier Adaptive Equipment Fit Kit (32x32 Pure-1x RGBA)",
+        "version": "3.1.0",
         "center_x": 15.5,
         "hand1_grip": [6, 21],
         "hand2_grip": [25, 21],
         "base_count": len(bases),
         "equip_count": len(equips),
-        "base_equip_count": len(equips) - 2 * len(WEAPON_KEYS),
+        "base_equip_count": len(equips) - len(SLIM_EQUIP_KEYS) - len(WIDE_EQUIP_KEYS) - 2 * len(WEAPON_KEYS),
+        "slim_equip_count": len(SLIM_EQUIP_KEYS),
+        "wide_equip_count": len(WIDE_EQUIP_KEYS),
         "weapon_count": len(WEAPON_KEYS),
         "weapon_tiers": ["normal", "magic", "randart"],
+        "doll_fit": fits,
         "bases": {},
         "equips": {},
         "passed": True,
     }
 
-    # Audit & save all 15 base sprites
-    audit_sprite("35p_sym_pre_swirl", base_35p_sym, allow_semi=False, mirror_ymax=32)
+    # Audit all 15 committed 6.3 Astra base sprites (preserve exact PNG bytes!)
     for key, im in bases.items():
-        if key == "35p":
-            m_ymax = None  # full pre-swirl symmetry verified above
-        elif key == "boros":
-            m_ymax = 22    # upper y=0..21 100% symmetric; lower y=22..30 asymmetric S-curve snake tail
-        else:
-            m_ymax = 32
-        info = audit_sprite(f"base/{key}", im, allow_semi=False, mirror_ymax=m_ymax)
-        out_p = BASE_DIR / f"{key}.png"
-        im.save(out_p, "PNG")
+        info = audit_sprite(f"base/{key}", im, allow_semi=False, mirror_ymax=None)
+        bb = im.getbbox()
+        info["bbox"] = list(bb) if bb else [0, 0, 0, 0]
         info["path"] = f"assets/base/{key}.png"
+        info["doll_fit"] = fits[key]
         manifest["bases"][key] = info
 
-    # Audit & save all 93 shared Pro v13 equipment overlays (51 base + 21 _magic + 21 _randart)
+    # Audit & save all 113 shared equipment overlays (51 base + 9 slim + 11 wide + 21 _magic + 21 _randart)
     straight_all = set(STRAIGHT_AXIS_WEAPONS) | {f"{w}_magic" for w in STRAIGHT_AXIS_WEAPONS} | {f"{w}_randart" for w in STRAIGHT_AXIS_WEAPONS}
+    assert len(straight_all) == 39, f"Expected 39 straight weapon tiers, got {len(straight_all)}"
+    equip_bounds: dict[str, list[int]] = {}
     for key, im in equips.items():
         allow_semi = key == "shadow"
         m_ymax = 32 if key in SYMMETRIC_EQUIP_KEYS else None
         info = audit_sprite(f"equip/{key}", im, allow_semi=allow_semi, mirror_ymax=m_ymax)
         if key in straight_all:
             info["axis_cx"] = audit_weapon_axis(f"equip/{key}", im)
+        bb = im.getbbox()
+        equip_bounds[key] = list(bb) if bb else [0, 0, 32, 32]
+        if key.startswith("boots_") or key.startswith("gloves_"):
+            lbb = im.crop((0, 0, 16, 32)).getbbox()
+            rbb = im.crop((16, 0, 32, 32)).getbbox()
+            equip_bounds[f"{key}__L"] = list(lbb) if lbb else [0, 0, 16, 32]
+            equip_bounds[f"{key}__R"] = list(rbb) if rbb else [0, 0, 16, 32]
         out_p = EQUIP_DIR / f"{key}.png"
         im.save(out_p, "PNG")
+        info["bbox"] = equip_bounds[key]
         info["path"] = f"assets/equip/{key}.png"
         manifest["equips"][key] = info
 
+    species_rules = {
+        sp["key"]: {
+            "size": sp["size"],
+            "disabled_slots": sp["disabled_slots"],
+            "extra_slots": sp.get("extra_slots", []),
+            "paperdoll_rules": sp["paperdoll_rules"],
+        }
+        for sp in sp_list
+    }
     (OUT_DIR / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (OUT_DIR / "doll-fit-data.js").write_text(
+        "// Auto-generated from design/species0341.json by scripts/build_player_species01.py — zero-CORS SSOT fit, rules & bbox table.\n"
+        "window.HOLOCRAWL_DOLL_FIT = " + json.dumps({"dollFit": fits, "speciesRules": species_rules, "equipBounds": equip_bounds}, ensure_ascii=False, indent=2) + ";\n",
+        encoding="utf-8",
+    )
 
     # Render summary reference sheets inside preview/player-species01/
     f_h1 = load_font(r"C:\Windows\Fonts\malgunbd.ttf", 22)
@@ -1556,73 +1610,46 @@ def main() -> None:
     f_xs = load_font(r"C:\Windows\Fonts\malgunbd.ttf", 10)
 
     S = equips["shadow"]
-    CL = equips["cloak_red"]
-    CD = equips["cloak_dark"]
-    PL = equips["body_plate"]
-    SC = equips["body_scale"]
-    CH = equips["body_chain"]
-    LT = equips["body_leather"]
-    DR = equips["body_dragon_red"]
-    DG_ARM = equips["body_dragon_gold"]
-    RB = equips["body_robe"]
-    BT = equips["boots_iron"]
-    BL = equips["boots_leather"]
-    BP = equips["barding_plate"]
-    HM = equips["head_helm"]
-    CR = equips["head_crown"]
-    CP = equips["head_cap"]
-    HT = equips["head_hat"]
-    HT_T = equips["head_hat_tako"]
-    SW = equips["hand1_sword"]
-    DG = equips["hand1_dagger"]
-    RP = equips["hand1_rapier"]
-    AX = equips["hand1_battleaxe"]
-    HR = equips["hand1_hammer"]
-    HB = equips["hand1_halberd"]
-    HC = equips["hand1_hand_cannon"]
-    ST = equips["hand1_staff"]
-    GC = equips["hand1_giant_club"]
-    SH = equips["hand2_shield"]
-    BK = equips["hand2_buckler"]
-    TW = equips["hand2_tower_shield"]
-    OB = equips["hand2_orb_light"]
+
+    def d(sp_key: str, **kw) -> Image.Image:
+        return compose_doll(bases[sp_key], equips, fits[sp_key], **kw)
 
     tiers = [
-        ("초급 · 입문 (Simple · 5종) — 정통 플레이 · C-v2 Pro v13 93종 공용 장비 공유", (96, 224, 158), [
-            ("1. 인간 (Hu)", "일반 리스너 · 탐험 회복", "풀슬롯 만능",
-             stack(S, bases["human"]), stack(S, CL, bases["human"], BT, PL, HM, SW, SH), "기사 풀셋"),
-            ("2. 와타메이트 (Mi)", "와타메 · 반사 뿔 박치기", "투구X·양뿔 보존",
-             stack(S, bases["watamate"]), stack(S, CL, bases["watamate"], BT, PL, AX, SH), "도끼+방패"),
-            ("3. 백은 기사단원 (MD)", "노엘 · 유물 인챈트·중갑마법", "규동그릇→풀슬롯",
-             stack(S, bases["danin"]), stack(S, CL, bases["danin"], BT, SC, AX, BK), "미늘+버클러"),
-            ("4. 페블 (Gr)", "비쥬 · 돌몸 AC·독/석화 면역", "이마 보석+14Lv비행",
-             stack(S, bases["pebble"]), stack(S, CL, bases["pebble"], BT, DG_ARM, CR, HR, TW), "황금용+망치"),
-            ("5. 스콘부 (DE)", "후부키 · 마나재생·순수마법", "로브+지팡이+오브",
-             stack(S, bases["sukonbu"]), stack(S, CL, bases["sukonbu"], RB, HT, ST, OB), "대마법사"),
+        ("초급 · 입문 (Simple · 5종) — 6.3 Astra 눈 정리·중앙정렬 + Plan A++ 3단 체형 핏", (96, 224, 158), [
+            ("1. 인간 (Hu)", "일반 리스너 · 탐험 회복", "STD · 풀슬롯 만능",
+             stack(S, bases["human"]), d("human", cloak="cloak_red", body="body_plate", boots="boots_iron", gloves="gloves_gauntlet", head="head_helm", hand1="hand1_sword", hand2="hand2_shield"), "기사 풀셋"),
+            ("2. 와타메이트 (Mi)", "와타메 · 반사 뿔 박치기", "WIDE · 투구X·양뿔 보존",
+             stack(S, bases["watamate"]), d("watamate", cloak="cloak_red", body="body_plate", boots="boots_iron", hand1="hand1_battleaxe", hand2="hand2_shield"), "도끼+방패"),
+            ("3. 백은 기사단원 (MD)", "노엘 · 유물 인챈트·중갑마법", "WIDE · 규동그릇→풀슬롯",
+             stack(S, bases["danin"]), d("danin", cloak="cloak_red", body="body_scale", boots="boots_iron", hand1="hand1_battleaxe", hand2="hand2_buckler"), "미늘+버클러"),
+            ("4. 페블 (Gr)", "비쥬 · 돌몸 AC·독/석화 면역", "WIDE · 이마 보석+14Lv비행",
+             stack(S, bases["pebble"]), d("pebble", cloak="cloak_red", body="body_dragon_gold", boots="boots_iron", head="head_crown", hand1="hand1_hammer", hand2="hand2_tower_shield"), "황금용+망치"),
+            ("5. 스콘부 (DE)", "후부키 · 마나재생·순수마법", "SLIM · 슬림로브+지팡이",
+             stack(S, bases["sukonbu"]), d("sukonbu", cloak="cloak_red", body="body_robe", head="head_hat", hand1="hand1_staff", hand2="hand2_orb_light"), "대마법사"),
         ]),
-        ("중급 (Intermediate · 5종) — 동물 신체 특성 = 원작 장비 제한", (250, 208, 92), [
-            ("6. 35P (Dj)", "미코 · 불저항++·랜덤HP마법", "신발X·화염부유",
-             stack(S, bases["35p"]), stack(S, bases["35p"], cut_bottom(RB, 23), equips["hand1_staff_magic"]), "매직 지팡이"),
-            ("7. 스바루도 오리 (Te)", "스바루 · 부리/발톱·7Lv비행", "투구X·신발X",
-             stack(S, bases["duck"]), stack(S, bases["duck"], LT, equips["hand1_spear"], BK), "가죽+창"),
-            ("8. 노우사기 (Sp)", "페코라 · 이속1.6배·투명감지", "소형: 로브·단검·레이피어",
-             stack(S, bases["nousagi"]), stack(S, CD, bases["nousagi"], RB, CP, RP, BK), "레이피어"),
-            ("9. 포요요 (On)", "아야메 · 포션2배·취권난투", "대형: 용비늘·거대곤봉",
-             stack(S, bases["poyoyo"]), stack(S, CL, bases["poyoyo"], DR, GC), "적룡+곤봉"),
-            ("10. 보로스 (Na)", "크로니 · 독뱉기·꼬리조르기", "신발X·나가바딩+뱀꼬리",
-             stack(S, bases["boros"]), stack(S, bases["boros"], BP, cut_bottom(CH, 22), HB, SH), "바딩+할버드"),
+        ("중급 (Intermediate · 5종) — 동물 신체 특성 = 원작 장비 제한 + 3단 체형 맞춤", (250, 208, 92), [
+            ("6. 35P (Dj)", "미코 · 불저항++·랜덤HP마법", "SLIM · 신발X·화염부유",
+             stack(S, bases["35p"]), d("35p", body="body_robe", hand1="hand1_staff_magic"), "매직 지팡이"),
+            ("7. 스바루도 오리 (Te)", "스바루 · 부리/발톱·7Lv비행", "WIDE · 투구X·신발X",
+             stack(S, bases["duck"]), d("duck", body="body_leather", hand1="hand1_spear", hand2="hand2_buckler"), "가죽+창"),
+            ("8. 노우사기 (Sp)", "페코라 · 이속1.6배·투명감지", "SLIM · 소형 슬림로브·레이피어",
+             stack(S, bases["nousagi"]), d("nousagi", cloak="cloak_dark", body="body_robe", head="head_cap", hand1="hand1_rapier", hand2="hand2_buckler"), "레이피어"),
+            ("9. 포요요 (On)", "아야메 · 포션2배·취권난투", "WIDE · 대형 용비늘·거대곤봉",
+             stack(S, bases["poyoyo"]), d("poyoyo", cloak="cloak_red", body="body_dragon_red", hand1="hand1_giant_club"), "적룡+곤봉"),
+            ("10. 보로스 (Na)", "크로니 · 독뱉기·꼬리조르기", "SLIM · 나가바딩+뱀꼬리",
+             stack(S, bases["boros"]), d("boros", body="body_chain", boots="barding_plate", hand1="hand1_halberd", hand2="hand2_shield"), "바딩+할버드"),
         ]),
-        ("상급 · 변칙 (Advanced · 5종) — 원작 돌죽 핵심 변칙 기믹", (246, 126, 168), [
-            ("11. 오토모 (Co)", "세실리아 · 쌍수+태엽기즈모", "장신구X·쌍캐논 자동반전",
-             stack(S, bases["otomo"]), stack(S, CL, bases["otomo"], BL, LT, HC, mirror_x(HC)), "쌍수 캐논"),
-            ("12. 타코다치 (Op)", "이나 · 반지 8개·촉수조르기", "방어구 0장·촉수팔+4다리",
-             stack(S, bases["takodachi"]), stack(S, bases["takodachi"], HT_T, equips["hand1_staff_randart"], OB), "랜다트 지팡이"),
-            ("13. 챠티니 (Fe)", "라오라 · 발톱·다중목숨 부활", "장비 완전 0장",
-             stack(S, bases["chattini"]), stack(S, bases["chattini"]), "풀템 (0장)"),
-            ("14. 요릭 (Po)", "시오리 · 보조방어구 6칸 빙의", "방어구 자동HIDE",
-             stack(S, bases["yorick"]), stack(S, bases["yorick"], equips["hand1_dagger_magic"], BK), "매직 단검"),
-            ("15. 넥코 (VS)", "네네 · 마나실드·마력흡수", "당근주황·포션X",
-             stack(S, bases["nekko"]), stack(S, CL, bases["nekko"], BT, PL, equips["hand1_katana"], SH), "카타나+방패"),
+        ("상급 · 변칙 (Advanced · 5종) — 원작 돌죽 핵심 변칙 기믹 + 공식 시트 반영", (246, 126, 168), [
+            ("11. 오토모 (Co)", "세실리아 · 쌍수+태엽기즈모", "SLIM · 슬림가죽·쌍캐논",
+             stack(S, bases["otomo"]), d("otomo", cloak="cloak_red", body="body_leather", boots="boots_leather", hand1="hand1_hand_cannon", hand2="mirror_hand1"), "쌍수 캐논"),
+            ("12. 타코다치 (Op)", "이나 · 반지 8개·촉수조르기", "NONE · 방어구0장·hatY+2",
+             stack(S, bases["takodachi"]), d("takodachi", head="head_hat", hand1="hand1_staff_randart", hand2="hand2_orb_light"), "랜다트 지팡이"),
+            ("13. 챠티니 (Fe)", "라오라 · 발톱·다중목숨 부활", "NONE · 장비 완전 0장",
+             stack(S, bases["chattini"]), d("chattini"), "풀템 (0장)"),
+            ("14. 요릭 (Po)", "시오리 · 보조방어구 6칸 빙의", "NONE · 방어구 자동HIDE",
+             stack(S, bases["yorick"]), d("yorick", hand1="hand1_dagger_magic", hand2="hand2_buckler"), "매직 단검"),
+            ("15. 넥코 (VS)", "네네 · 마나실드·마력흡수", "WIDE · 당근+bodyY+3",
+             stack(S, bases["nekko"]), d("nekko", cloak="cloak_red", body="body_plate", boots="boots_iron", hand1="hand1_katana", hand2="hand2_shield"), "카타나+방패"),
         ]),
     ]
 
@@ -1633,8 +1660,8 @@ def main() -> None:
     canvas = Image.new("RGB", (w, h), (14, 16, 26))
     draw = ImageDraw.Draw(canvas)
     draw.rectangle([0, 0, w, header_h], fill=(26, 30, 50))
-    draw.text((18, 10), "HoloCrawl 최종 15종족 (5×3) — C-v2 [2.0등신 황금비율] & Pro v13 풀 장비(93 PNG)", fill=(248, 250, 255), font=f_h1)
-    draw.text((18, 38), "15 Base PNG + 51 기본 장비 + 21 매직 + 21 랜다트 (총 108 PNG) · Pure-1× (semi=0, cols<=32, 대칭/동축 오차 0)", fill=(156, 232, 215), font=f_sm)
+    draw.text((18, 10), "HoloCrawl 최종 15종족 (5×3) — 6.3 Astra 순정 1× & Plan A++ 3단 체형 맞춤 장비(113 PNG)", fill=(248, 250, 255), font=f_h1)
+    draw.text((18, 38), "15 Astra Base PNG + 51 기본 + 9 슬림 + 11 와이드 + 21 매직 + 21 랜다트 (총 128 PNG) · semi=0 · cols<=32 · 대칭 41종 mirror=0", fill=(156, 232, 215), font=f_sm)
 
     all_equipped: list[Image.Image] = []
     cur_y = header_h + 10
@@ -1705,7 +1732,7 @@ def main() -> None:
     fl = Image.new("RGB", (fw, fh), (14, 16, 26))
     fd = ImageDraw.Draw(fl)
     fd.rectangle([0, 0, fw, 48], fill=(26, 30, 50))
-    fd.text((18, 12), "실제 홀로크롤 던전 바닥 위 15종족 전체 도열 (2× 확대) — 원작 돌죽 ↔ 홀로크롤 15종(Pro v13 풀장비) ↔ 50px 노엘 석상", fill=(248, 250, 255), font=f_h2)
+    fd.text((18, 12), "실제 홀로크롤 던전 바닥 위 15종족 전체 도열 (2× 확대) — 원작 돌죽 ↔ 홀로크롤 15종(6.3 Astra + Plan A++) ↔ 50px 노엘 석상", fill=(248, 250, 255), font=f_h2)
     room2x = up(room, 2)
     rx, ry = (fw - room2x.width) // 2, 62
     fl.paste(room2x.convert("RGB"), (rx, ry))
@@ -1723,18 +1750,18 @@ def main() -> None:
     qa = Image.new("RGB", (qw, qh), (18, 20, 32))
     qd = ImageDraw.Draw(qa)
     qd.rectangle([0, 0, qw, 38], fill=(28, 32, 52))
-    qd.text((14, 9), "전 종족 15종 6× 픽셀 정밀 QA 시트 (C-v2 확정본 · semi=0 · 대칭 오차 0)", fill=(248, 250, 255), font=f_h2)
+    qd.text((14, 9), "전 종족 15종 6× 픽셀 정밀 QA 시트 (6.3 Astra 순정 1× NATIVE · semi=0 · cols<=32)", fill=(248, 250, 255), font=f_h2)
     for i, (name, im) in enumerate(bases.items()):
         r, c = divmod(i, 5)
         x0, y0 = 10 + c * 224, 46 + r * 240
         qd.rectangle([x0, y0, x0 + 214, y0 + 230], fill=(30, 34, 52), outline=(92, 108, 152))
-        qd.text((x0 + 8, y0 + 5), f"{i + 1}. {name}", fill=(255, 242, 188), font=f_md)
+        qd.text((x0 + 8, y0 + 5), f"{i + 1}. {name} ({fits[name]['body_fit'].upper()})", fill=(255, 242, 188), font=f_md)
         big = up(im, 6)
         qa.paste(big, (x0 + 11, y0 + 30), big)
     qa.save(OUT_DIR / "qa-6x-sheet.png", "PNG")
 
     # Full Equipment Catalog Sheet
-    render_equip_catalog(bases, equips, OUT_DIR / "equip-catalog.png")
+    render_equip_catalog(bases, equips, fits, OUT_DIR / "equip-catalog.png")
 
     # Sync design/backgrounds0341.json -> preview/player-species01/backgrounds-data.js for zero-CORS studio loading
     bg_json_p = ROOT / "design" / "backgrounds0341.json"
@@ -1746,8 +1773,8 @@ def main() -> None:
             encoding="utf-8",
         )
 
-    print(f"EXPORT COMPLETE: {len(bases)} bases + {len(equips)} equips (51 base + 21 magic + 21 randart) -> {OUT_DIR}")
-    print("ALL QUALITY GATES PASSED (32x32, semi=0, cols<=32, mirror=0, axis_drift=0)!")
+    print(f"EXPORT COMPLETE: {len(bases)} Astra bases + {len(equips)} equips (51 base + 9 slim + 11 wide + 21 magic + 21 randart) -> {OUT_DIR}")
+    print("ALL QUALITY GATES PASSED (32x32, semi=0, cols<=32, 41 symmetric mirror=0, 39 straight axis_drift=0)!")
 
 
 if __name__ == "__main__":

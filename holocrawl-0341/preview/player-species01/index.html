@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>HoloCrawl 0.34.1 — 15종족 · 26직업 · 93장비 32×32 페이퍼돌 스튜디오</title>
+  <title>HoloCrawl 0.34.1 — 15종족(6.3 Astra) · 26직업 · 113장비 32×32 페이퍼돌 스튜디오</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%2316192a'/><polygon points='5,3 13,8 5,13' fill='%2368d6ff'/></svg>" />
   <style>
     :root {
@@ -334,12 +334,12 @@
 <body>
   <header>
     <div>
-      <h1>HoloCrawl 0.34.1 — 15종족 · 26직업 · 93장비 32×32 페이퍼돌 스튜디오</h1>
-      <p>C-v2 2.0등신 황금비율 · Pro v13 색조이동 50공용장비(+그림자) · DCSS 0.34.1 3단계 무기 인챈트(일반/매직/랜다트) · 26직업 시작장비 & 22신 신앙 직결</p>
+      <h1>HoloCrawl 0.34.1 — 15종족(6.3 Astra) · 26직업 · 113장비 32×32 페이퍼돌 스튜디오</h1>
+      <p>6.3 Astra 순정 1× 고밀도 종족 베이스(눈 정리·중앙정렬) · Plan A++ 3단 체형 방어구(슬림9/표준/와이드11) + 곡선 칼라·턱그림자 + 좌우분할 부츠/장갑 + 경계클램프</p>
     </div>
     <div class="badges" id="headerBadges">
-      <span class="badge">15 Base PNG</span>
-      <span class="badge">51 Base Equip + 42 Magic/Randart = 93 PNG</span>
+      <span class="badge">15 Astra Base PNG</span>
+      <span class="badge">51 Base + 9 Slim + 11 Wide + 42 Enchant = 113 PNG</span>
       <span class="badge">26 DCSS 0.34.1 Backgrounds</span>
       <span class="badge">Pure-1× · semi=0 · drift=0</span>
     </div>
@@ -432,18 +432,19 @@
     <section class="panel floor-panel">
       <div class="tier-head" style="margin:0;">
         <span class="dot" style="background:var(--accent)"></span>
-        실제 홀로크롤 던전 바닥 2× 전체 도열 (원작 돌죽 ↔ 홀로크롤 15종 Pro v13 ↔ 50px 노엘 석상)
+        실제 홀로크롤 던전 바닥 2× 전체 도열 (원작 돌죽 ↔ 홀로크롤 15종 6.3 Astra + Plan A++ ↔ 50px 노엘 석상)
       </div>
       <img src="floor-lineup.png" alt="HoloCrawl 15종족 던전 바닥 도열" />
       <div class="tier-head" style="margin:6px 0 0;">
         <span class="dot" style="background:var(--inter)"></span>
-        공용 장비 풀 카탈로그 (기본 51 PNG + 무기 매직 21 + 랜다트 21 = 총 93 PNG)
+        공용 장비 풀 카탈로그 (기본 51 + 슬림 9 + 와이드 11 + 무기 매직 21 + 랜다트 21 = 총 113 PNG)
       </div>
-      <img src="equip-catalog.png" alt="HoloCrawl C-v2 공용 장비 풀 카탈로그" />
+      <img src="equip-catalog.png" alt="HoloCrawl Plan A++ 공용 장비 풀 카탈로그" />
     </section>
   </main>
 
   <script src="backgrounds-data.js"></script>
+  <script src="doll-fit-data.js"></script>
   <script>
     const GOD_LABELS = {
       korone: { name: "코로네 (꺾이지 않는 근성)", vanilla: "Trog" },
@@ -457,13 +458,13 @@
       { id: 3, key: "danin", tier: "Simple", name_ko: "백은 기사단원", short: "MD", dcss: "Mountain Dwarf", talent: "시로가네 노엘 (JP 3기)", hp: 1, mp: 0, xp: -1, size: "Medium", group: "A", disabled: [], rules: {}, preset: { cloak: "cloak_red", body: "body_scale", boots: "boots_iron", gloves: "none", head: "none", hand1: "hand1_battleaxe", hand2: "hand2_buckler", tier: "normal" }, muts: ["MUT_ARTEFACT_ENCHANTING", "MUT_RUNIC_MAGIC"] },
       { id: 4, key: "pebble", tier: "Simple", name_ko: "페블", short: "Gr", dcss: "Gargoyle", talent: "코세키 비쥬 (EN Advent)", hp: -2, mp: 0, xp: 0, size: "Medium", group: "A", disabled: [], rules: {}, preset: { cloak: "cloak_red", body: "body_dragon_gold", boots: "boots_iron", gloves: "none", head: "head_crown", hand1: "hand1_hammer", hand2: "hand2_tower_shield", tier: "normal" }, muts: ["MUT_STONE_BODY", "rPois/rElec/rN+", "MUT_BIG_WINGS@14"] },
       { id: 5, key: "sukonbu", tier: "Simple", name_ko: "스콘부", short: "DE", dcss: "Deep Elf", talent: "시라카미 후부키 (JP 1기)", hp: -2, mp: 2, xp: -1, size: "Medium", group: "A", disabled: [], rules: {}, preset: { cloak: "cloak_red", body: "body_robe", boots: "none", gloves: "none", head: "head_hat", hand1: "hand1_staff", hand2: "hand2_orb_light", tier: "normal" }, muts: ["MUT_MANA_REGENERATION"] },
-      { id: 6, key: "35p", tier: "Intermediate", name_ko: "35P", short: "Dj", dcss: "Djinni", talent: "사쿠라 미코 (JP 0기)", hp: -1, mp: 0, xp: 1, size: "Medium", group: "B", disabled: ["boots"], rules: { cutBottomY: 23 }, preset: { cloak: "none", body: "body_robe", boots: "none", gloves: "none", head: "none", hand1: "hand1_staff", hand2: "none", tier: "magic" }, muts: ["rF++", "rC-", "MUT_FLOAT", "MUT_INNATE_CASTER", "MUT_HP_CASTING"] },
+      { id: 6, key: "35p", tier: "Intermediate", name_ko: "35P", short: "Dj", dcss: "Djinni", talent: "사쿠라 미코 (JP 0기)", hp: -1, mp: 0, xp: 1, size: "Medium", group: "B", disabled: ["boots"], rules: { cutBottomY: 22 }, preset: { cloak: "none", body: "body_robe", boots: "none", gloves: "none", head: "none", hand1: "hand1_staff", hand2: "none", tier: "magic" }, muts: ["rF++", "rC-", "MUT_FLOAT", "MUT_INNATE_CASTER", "MUT_HP_CASTING"] },
       { id: 7, key: "duck", tier: "Intermediate", name_ko: "스바루도 오리", short: "Te", dcss: "Tengu", talent: "오오조라 스바루 (JP 2기)", hp: -2, mp: 1, xp: 0, size: "Medium", group: "B", disabled: ["hard_helmet", "boots"], rules: {}, preset: { cloak: "none", body: "body_leather", boots: "none", gloves: "none", head: "none", hand1: "hand1_spear", hand2: "hand2_buckler", tier: "normal" }, muts: ["MUT_BEAK", "MUT_TALONS:3", "MUT_TENGU_FLIGHT@7"] },
       { id: 8, key: "nousagi", tier: "Intermediate", name_ko: "노우사기", short: "Sp", dcss: "Spriggan", talent: "우사다 페코라 (JP 3기)", hp: -3, mp: 1, xp: -1, size: "Little", group: "B", disabled: ["hard_helmet", "boots", "gloves", "normal_body", "large_weapons", "medium_large_shields"], rules: { littleBodyOnly: true }, preset: { cloak: "cloak_dark", body: "body_robe", boots: "none", gloves: "none", head: "head_cap", hand1: "hand1_rapier", hand2: "hand2_buckler", tier: "normal" }, muts: ["MUT_FAST:3", "MUT_ACUTE_VISION"] },
       { id: 9, key: "poyoyo", tier: "Intermediate", name_ko: "포요요", short: "On", dcss: "Oni", talent: "나키리 아야메 (JP 2기)", hp: 3, mp: 0, xp: 0, size: "Large", group: "B", disabled: ["hard_helmet", "boots", "gloves", "normal_body", "buckler"], rules: { oniBodyOnly: true }, preset: { cloak: "cloak_red", body: "body_dragon_red", boots: "none", gloves: "none", head: "none", hand1: "hand1_giant_club", hand2: "none", tier: "normal" }, muts: ["MUT_DOUBLE_POTION_HEAL", "MUT_DRUNKEN_BRAWLING", "MUT_HORNS:1"] },
-      { id: 10, key: "boros", tier: "Intermediate", name_ko: "보로스", short: "Na", dcss: "Naga", talent: "오로 크로니 (EN Promise)", hp: 2, mp: 0, xp: 0, size: "Large", group: "B", disabled: ["boots"], rules: { cutBottomY: 22, usesBarding: true }, preset: { cloak: "none", body: "body_chain", boots: "barding_plate", gloves: "none", head: "none", hand1: "hand1_halberd", hand2: "hand2_shield", tier: "normal" }, muts: ["MUT_CONSTRICTING_TAIL", "MUT_SPIT_POISON", "rPois", "Barding"] },
-      { id: 11, key: "otomo", tier: "Advanced", name_ko: "오토모", short: "Co", dcss: "Coglin", talent: "세실리아 이머그린 (EN Justice)", hp: 0, mp: 0, xp: 0, size: "Medium", group: "A", disabled: ["jewellery"], rules: { autoMirrorOffhand: true }, preset: { cloak: "cloak_red", body: "body_leather", boots: "boots_leather", gloves: "none", head: "none", hand1: "hand1_hand_cannon", hand2: "mirror_hand1", tier: "normal" }, muts: ["MUT_WIELD_OFFHAND", "MUT_WARMUP_STRIKES", "Gizmo@14"] },
-      { id: 12, key: "takodachi", tier: "Advanced", name_ko: "타코다치", short: "Op", dcss: "Octopode", talent: "니노마에 이나니스 (EN Myth)", hp: -1, mp: 0, xp: 0, size: "Medium", group: "C", disabled: ["body_armour", "cloak", "boots", "gloves", "hard_helmet"], rules: { hatYOffset: 3 }, preset: { cloak: "none", body: "none", boots: "none", gloves: "none", head: "head_hat", hand1: "hand1_staff", hand2: "hand2_orb_light", tier: "randart" }, muts: ["8 Rings", "MUT_TENTACLE_ARMS", "MUT_CAMOUFLAGE"] },
+      { id: 10, key: "boros", tier: "Intermediate", name_ko: "보로스", short: "Na", dcss: "Naga", talent: "오로 크로니 (EN Promise)", hp: 2, mp: 0, xp: 0, size: "Large", group: "B", disabled: ["boots"], rules: { cutBottomY: 21, hatYOffset: 1, usesBarding: true }, preset: { cloak: "none", body: "body_chain", boots: "barding_plate", gloves: "none", head: "none", hand1: "hand1_halberd", hand2: "hand2_shield", tier: "normal" }, muts: ["MUT_CONSTRICTING_TAIL", "MUT_SPIT_POISON", "rPois", "Barding"] },
+      { id: 11, key: "otomo", tier: "Advanced", name_ko: "오토모", short: "Co", dcss: "Coglin", talent: "세실리아 이머그린 (EN Justice)", hp: 0, mp: 0, xp: 0, size: "Medium", group: "A", disabled: ["jewellery"], rules: { hatYOffset: 3, autoMirrorOffhand: true }, preset: { cloak: "cloak_red", body: "body_leather", boots: "boots_leather", gloves: "none", head: "none", hand1: "hand1_hand_cannon", hand2: "mirror_hand1", tier: "normal" }, muts: ["MUT_WIELD_OFFHAND", "MUT_WARMUP_STRIKES", "Gizmo@14"] },
+      { id: 12, key: "takodachi", tier: "Advanced", name_ko: "타코다치", short: "Op", dcss: "Octopode", talent: "니노마에 이나니스 (EN Myth)", hp: -1, mp: 0, xp: 0, size: "Medium", group: "C", disabled: ["body_armour", "cloak", "boots", "gloves", "hard_helmet"], rules: { hatYOffset: 2 }, preset: { cloak: "none", body: "none", boots: "none", gloves: "none", head: "head_hat", hand1: "hand1_staff", hand2: "hand2_orb_light", tier: "randart" }, muts: ["8 Rings", "MUT_TENTACLE_ARMS", "MUT_CAMOUFLAGE"] },
       { id: 13, key: "chattini", tier: "Advanced", name_ko: "챠티니", short: "Fe", dcss: "Felid", talent: "라오라 판테라 (EN Justice)", hp: -3, mp: 1, xp: -1, size: "Little", group: "C", disabled: ["all_gear"], rules: {}, preset: { cloak: "none", body: "none", boots: "none", gloves: "none", head: "none", hand1: "none", hand2: "none", tier: "normal" }, muts: ["MUT_MULTILIVED", "MUT_CLAWS", "MUT_FANGS:3", "0 Equipment Overlays"] },
       { id: 14, key: "yorick", tier: "Advanced", name_ko: "요릭", short: "Po", dcss: "Poltergeist", talent: "시오리 노벨라 (EN Advent)", hp: -1, mp: 0, xp: 0, size: "Medium", group: "C", disabled: ["body_armour"], rules: { hideAuxOnDoll: true }, preset: { cloak: "none", body: "none", boots: "none", gloves: "none", head: "none", hand1: "hand1_dagger", hand2: "hand2_buckler", tier: "magic" }, muts: ["6 Haunted Aux (Doll HIDE)", "MUT_FORMLESS", "MUT_FLOAT", "rN+++"] },
       { id: 15, key: "nekko", tier: "Advanced", name_ko: "넥코", short: "VS", dcss: "Vine Stalker", talent: "모모스즈 네네 (JP 5기)", hp: -3, mp: 1, xp: 0, size: "Medium", group: "A", disabled: [], rules: {}, preset: { cloak: "cloak_red", body: "body_plate", boots: "boots_iron", gloves: "none", head: "none", hand1: "hand1_katana", hand2: "hand2_shield", tier: "normal" }, muts: ["MUT_MANA_SHIELD", "MUT_ANTIMAGIC_BITE", "MUT_REGENERATION", "No Potion Heal"] },
@@ -523,6 +524,10 @@
       "hand1_halberd", "hand1_scythe", "hand1_quarterstaff", "hand1_bow", "hand1_arbalest",
     ]);
 
+    const SLIM_BODY_KEYS = SLOT_OPTIONS.body.map((x) => x[0]).filter((k) => k !== "none").map((k) => k + "_slim");
+    const WIDE_BODY_KEYS = SLOT_OPTIONS.body.map((x) => x[0]).filter((k) => k !== "none").map((k) => k + "_wide");
+    const WIDE_CLOAK_KEYS = ["cloak_red_wide", "cloak_dark_wide"];
+    const WIDE_EQUIP_KEYS = [...WIDE_BODY_KEYS, ...WIDE_CLOAK_KEYS];
     const BASE_EQUIP_KEYS = [
       "shadow",
       ...SLOT_OPTIONS.body.map((x) => x[0]).filter((k) => k !== "none"),
@@ -536,11 +541,28 @@
     ];
     const ALL_EQUIP_KEYS = [
       ...BASE_EQUIP_KEYS,
+      ...SLIM_BODY_KEYS,
+      ...WIDE_EQUIP_KEYS,
       ...WEAPON_KEYS.map((w) => w + "_magic"),
       ...WEAPON_KEYS.map((w) => w + "_randart"),
     ];
 
     const BG_DATA = window.HOLOCRAWL_BACKGROUNDS || { groups: [], backgrounds: [] };
+    const FIT_DATA = window.HOLOCRAWL_DOLL_FIT || { dollFit: {}, equipBounds: {} };
+    const DEFAULT_FIT = { body_fit: "standard", body_x: 0, body_y: 0, hand1_x: 0, hand2_x: 0, hat_y: null, boots_spread: 0, boots_y: 0, cut_bottom: undefined };
+    function getDollFit(sp) {
+      const raw = (FIT_DATA.dollFit && FIT_DATA.dollFit[sp.key]) ? FIT_DATA.dollFit[sp.key] : null;
+      const merged = { ...DEFAULT_FIT, ...(raw || {}) };
+      if (merged.hat_y === null || merged.hat_y === undefined) merged.hat_y = sp.rules.hatYOffset || 0;
+      if (merged.cut_bottom === undefined) merged.cut_bottom = sp.rules.cutBottomY || null;
+      return merged;
+    }
+    function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+    function escHtml(v) {
+      return String(v == null ? "" : v)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
     const images = {};
     let selected = SPECIES[0];
     let selectedBg = null;
@@ -560,10 +582,10 @@
 
     function isAllowed(sp, slot, val, currentHand1 = "none") {
       if (val === "none") return true;
-      if (sp.disabled.includes("all_gear")) return false;
+      if (sp.rules.hideAllGear || sp.disabled.includes("all_gear")) return false;
       if (sp.rules.hideAuxOnDoll && ["cloak", "boots", "gloves", "head"].includes(slot)) return false;
       if (slot === "body") {
-        if (sp.disabled.includes("body_armour")) return false;
+        if (sp.rules.hideBodyArmor || sp.disabled.includes("body_armour")) return false;
         if (sp.rules.littleBodyOnly && !LITTLE_BODIES.has(val)) return false;
         if (sp.rules.oniBodyOnly && !ONI_BODIES.has(val)) return false;
       }
@@ -616,39 +638,81 @@
       const ctx = c.getContext("2d");
       ctx.imageSmoothingEnabled = false;
       const sg = sanitizeGear(sp, g);
+      const fit = getDollFit(sp);
+      const bfit = fit.body_fit || "standard";
+      const bx = fit.body_x || 0;
+      const boundsMap = FIT_DATA.equipBounds || {};
 
       const drawLayer = (k) => { if (k && k !== "none" && images[k]) ctx.drawImage(images[k], 0, 0); };
-      const drawCut = (k, cutY) => {
-        if (!k || k === "none" || !images[k]) return;
-        if (cutY) ctx.drawImage(images[k], 0, 0, 32, cutY, 0, 0, 32, cutY);
-        else ctx.drawImage(images[k], 0, 0);
+      const drawSafeShift = (equipName, dx, dy, cutY = null) => {
+        const k = "equip/" + equipName;
+        const img = images[k];
+        if (!img) return;
+        const bb = boundsMap[equipName] || [0, 0, 32, 32];
+        const effY1 = cutY ? Math.min(bb[3], cutY) : bb[3];
+        const cdx = clamp(dx, -bb[0], 32 - bb[2]);
+        const cdy = clamp(dy, -bb[1], 32 - effY1);
+        if (cutY) {
+          ctx.drawImage(img, 0, 0, 32, cutY, cdx, cdy, 32, cutY);
+        } else {
+          ctx.drawImage(img, cdx, cdy);
+        }
+      };
+      const drawSplitLR = (equipName, dxL, dxR, dy) => {
+        const k = "equip/" + equipName;
+        const img = images[k];
+        if (!img) return;
+        const lbb = boundsMap[equipName + "__L"] || [0, 0, 16, 32];
+        const rbb = boundsMap[equipName + "__R"] || [0, 0, 16, 32];
+        const clx = clamp(dxL, -lbb[0], 16 - lbb[2]);
+        const cly = clamp(dy, -lbb[1], 32 - lbb[3]);
+        const crx = clamp(dxR, -rbb[0], 16 - rbb[2]);
+        const cry = clamp(dy, -rbb[1], 32 - rbb[3]);
+        ctx.drawImage(img, 0, 0, 16, 32, clx, cly, 16, 32);
+        ctx.drawImage(img, 16, 0, 16, 32, 16 + crx, cry, 16, 32);
       };
 
       drawLayer("equip/shadow");
-      if (sg.cloak !== "none" && sg.cloak !== "scarf_cyan") drawLayer("equip/" + sg.cloak);
+      if (sg.cloak !== "none" && sg.cloak !== "scarf_cyan") {
+        const cloakName = bfit === "wide" ? sg.cloak + "_wide" : sg.cloak;
+        drawSafeShift(cloakName, bx, 0);
+      }
       drawLayer("base/" + sp.key);
-      drawLayer(sg.boots !== "none" ? "equip/" + sg.boots : null);
-      if (sg.body !== "none") drawCut("equip/" + sg.body, sp.rules.cutBottomY || null);
-      if (sg.cloak === "scarf_cyan") drawLayer("equip/scarf_cyan");
-      drawLayer(sg.gloves !== "none" ? "equip/" + sg.gloves : null);
-      if (sg.head !== "none") {
-        const yOff = sp.rules.hatYOffset || 0;
-        if (sg.head === "head_hat" && yOff === 3) {
-          drawLayer("equip/head_hat_tako");
-        } else if (images["equip/" + sg.head]) {
-          ctx.drawImage(images["equip/" + sg.head], 0, yOff);
+      if (sg.boots !== "none") {
+        if (sg.boots.startsWith("barding_")) {
+          drawSafeShift(sg.boots, bx, 0);
+        } else {
+          drawSplitLR(sg.boots, -fit.boots_spread + bx, fit.boots_spread + bx, fit.boots_y);
         }
       }
+      if (sg.body !== "none" && bfit !== "none") {
+        const bodyName = (bfit === "wide" || bfit === "slim") ? sg.body + "_" + bfit : sg.body;
+        drawSafeShift(bodyName, bx, fit.body_y, fit.cut_bottom);
+      }
+      if (sg.cloak === "scarf_cyan") {
+        drawSafeShift("scarf_cyan", bx, fit.body_y);
+      }
+      if (sg.gloves !== "none") {
+        drawSplitLR(sg.gloves, fit.hand1_x, fit.hand2_x, Math.min(fit.body_y, 1));
+      }
+      if (sg.head !== "none") {
+        drawSafeShift(sg.head, bx, fit.hat_y);
+      }
       const wKey = weaponAssetKey(sg.hand1, sg.tier);
-      if (wKey) drawLayer(wKey);
+      const wName = wKey ? wKey.replace("equip/", "") : null;
+      if (wName) drawSafeShift(wName, fit.hand1_x, 0);
       if (sg.hand2 === "mirror_hand1" && wKey && images[wKey]) {
+        const bb = boundsMap[wName] || [0, 0, 32, 32];
+        const mx0 = 32 - bb[2];
+        const mx1 = 32 - bb[0];
+        const cdx = clamp(fit.hand2_x, -mx0, 32 - mx1);
         ctx.save();
-        ctx.translate(32, 0);
+        ctx.translate(32 + cdx, 0);
         ctx.scale(-1, 1);
         ctx.drawImage(images[wKey], 0, 0);
         ctx.restore();
       } else if (sg.hand2 !== "none") {
-        drawLayer("equip/" + sg.hand2);
+        drawSafeShift(sg.hand2, fit.hand2_x, 0);
       }
       return c;
     }
@@ -661,7 +725,7 @@
     }
 
     function pickWeaponChoice(sp, choiceKind, prefer) {
-      if (sp.disabled.includes("all_gear")) return "none";
+      if (sp.rules.hideAllGear || sp.disabled.includes("all_gear")) return "none";
       if (prefer && isAllowed(sp, "hand1", prefer)) return prefer;
       if (sp.key === "poyoyo" && choiceKind !== "none") return "hand1_giant_club";
       if (sp.disabled.includes("large_weapons")) return choiceKind === "good" ? "hand1_rapier" : "hand1_dagger";
@@ -787,7 +851,7 @@
       for (const grp of (BG_DATA.groups || [])) {
         const row = document.createElement("div");
         row.className = "bg-group-row";
-        row.innerHTML = `<span class="bg-group-lbl">${grp.name_ko} (${grp.jobs.length})</span>`;
+        row.innerHTML = `<span class="bg-group-lbl">${escHtml(grp.name_ko)} (${escHtml(grp.jobs.length)})</span>`;
         for (const jEnum of grp.jobs) {
           const bg = byEnum[jEnum];
           if (!bg) continue;
@@ -795,7 +859,7 @@
           btn.className = "bg-btn" + (grp.id === "zealot" ? " zealot" : "");
           btn.dataset.enum = bg.dcss_enum;
           const godMark = bg.starting_god_id ? " ★" : "";
-          btn.innerHTML = `<span class="bg-code">${bg.abbrev}</span><span>${bg.name_ko}${godMark}</span>`;
+          btn.innerHTML = `<span class="bg-code">${escHtml(bg.abbrev)}</span><span>${escHtml(bg.name_ko)}${godMark}</span>`;
           btn.title = `${bg.name_en} — ${bg.holo_subtitle}`;
           btn.addEventListener("click", () => selectBackground(bg));
           row.appendChild(btn);
@@ -838,19 +902,19 @@
       const st = selectedBg.stats;
       const god = selectedBg.starting_god_id ? GOD_LABELS[selectedBg.starting_god_id] : null;
       const godHtml = god
-        ? `<span class="tag god">22신 시작 신앙: ${god.name} (piety ${selectedBg.starting_piety})</span>`
+        ? `<span class="tag god">22신 시작 신앙: ${escHtml(god.name)} (piety ${escHtml(selectedBg.starting_piety)})</span>`
         : "";
       const recBadge = recSet.has(selected.key)
-        ? `<span class="tag rec">현재 종족(${selected.name_ko}) 추천 조합!</span>`
+        ? `<span class="tag rec">현재 종족(${escHtml(selected.name_ko)}) 추천 조합!</span>`
         : "";
       const eqText = selectedBg.starting_equipment.length ? selectedBg.starting_equipment.join(", ") : "랜덤 생성";
       const spText = selectedBg.starting_spells.length ? ` · 시작 주문 ${selectedBg.starting_spells.length}종` : "";
       info.innerHTML = `
-        <strong>[${selectedBg.abbrev}] ${selectedBg.name_ko} (${selectedBg.name_en})</strong>
-        <span>— ${selectedBg.holo_subtitle}</span>
+        <strong>[${escHtml(selectedBg.abbrev)}] ${escHtml(selectedBg.name_ko)} (${escHtml(selectedBg.name_en)})</strong>
+        <span>— ${escHtml(selectedBg.holo_subtitle)}</span>
         ${godHtml}${recBadge}
-        <span class="tag">STR ${st.str >= 0 ? "+" + st.str : st.str} / INT ${st.int >= 0 ? "+" + st.int : st.int} / DEX ${st.dex >= 0 ? "+" + st.dex : st.dex}</span>
-        <span class="tag">시작 장비: ${eqText}${spText}</span>
+        <span class="tag">STR ${escHtml(st.str >= 0 ? "+" + st.str : st.str)} / INT ${escHtml(st.int >= 0 ? "+" + st.int : st.int)} / DEX ${escHtml(st.dex >= 0 ? "+" + st.dex : st.dex)}</span>
+        <span class="tag">시작 장비: ${escHtml(eqText)}${escHtml(spText)}</span>
       `;
     }
 
@@ -919,16 +983,20 @@
     function updateMeta() {
       const sp = selected;
       const sg = sanitizeGear(sp, gear);
+      const fit = getDollFit(sp);
       const meta = document.getElementById("metaBox");
       const disHtml = sp.disabled.length
-        ? sp.disabled.map((d) => `<span class="tag warn">제한: ${d}</span>`).join("")
+        ? sp.disabled.map((d) => `<span class="tag warn">제한: ${escHtml(d)}</span>`).join("")
         : `<span class="tag">풀 슬롯 착용 가능</span>`;
-      const mutHtml = sp.muts.map((m) => `<span class="tag">${m}</span>`).join("");
+      const bxVal = fit.body_x || 0;
+      const fmtSigned = (n) => escHtml(Number(n) >= 0 ? "+" + Number(n) : String(Number(n)));
+      const fitTag = `<span class="tag">Plan A++ 핏: ${escHtml(fit.body_fit.toUpperCase())} (bX:${fmtSigned(bxVal)} · bY:${fmtSigned(fit.body_y)} · h1:${fmtSigned(fit.hand1_x)} · h2:${fmtSigned(fit.hand2_x)} · hatY:${fmtSigned(fit.hat_y)}${fit.boots_spread ? " · boots±" + escHtml(fit.boots_spread) : ""})</span>`;
+      const mutHtml = sp.muts.map((m) => `<span class="tag">${escHtml(m)}</span>`).join("");
       const tierLabel = sg.hand1 === "none" ? "-" : (sg.tier === "magic" ? "매직(_MAGIC)" : sg.tier === "randart" ? "랜다트(_RANDART)" : "일반");
       meta.innerHTML = `
-        <div class="meta-title">${sp.id}. ${sp.name_ko} (${sp.short} · ${sp.dcss})</div>
-        <div class="meta-sub">${sp.talent} · HP ${sp.hp >= 0 ? "+" + sp.hp : sp.hp} / MP ${sp.mp >= 0 ? "+" + sp.mp : sp.mp} / XP ${sp.xp >= 0 ? "+" + sp.xp : sp.xp} · Size ${sp.size} · 무기 티어: ${tierLabel}</div>
-        <div class="meta-tags">${disHtml}${mutHtml}</div>
+        <div class="meta-title">${escHtml(sp.id)}. ${escHtml(sp.name_ko)} (${escHtml(sp.short)} · ${escHtml(sp.dcss)})</div>
+        <div class="meta-sub">${escHtml(sp.talent)} · HP ${fmtSigned(sp.hp)} / MP ${fmtSigned(sp.mp)} / XP ${fmtSigned(sp.xp)} · Size ${escHtml(sp.size)} · 무기 티어: ${escHtml(tierLabel)}</div>
+        <div class="meta-tags">${fitTag}${disHtml}${mutHtml}</div>
       `;
     }
 
@@ -952,7 +1020,7 @@
           const card = document.createElement("div");
           card.className = "sp-card" + (sp.key === selected.key ? " selected" : "");
           card.dataset.key = sp.key;
-          card.innerHTML = `<div class="sp-name">${sp.id}. ${sp.name_ko}</div><div class="sp-dcss">${sp.short} · ${sp.dcss}</div>`;
+          card.innerHTML = `<div class="sp-name">${escHtml(sp.id)}. ${escHtml(sp.name_ko)}</div><div class="sp-dcss">${escHtml(sp.short)} · ${escHtml(sp.dcss)}</div>`;
 
           const pair = document.createElement("div");
           pair.className = "sp-canvas-pair";
@@ -1023,6 +1091,29 @@
     }
 
     async function init() {
+      // Sync species slot restrictions & paperdoll rules from SSOT (design/species0341.json -> doll-fit-data.js)
+      if (FIT_DATA.speciesRules) {
+        for (const sp of SPECIES) {
+          const sr = FIT_DATA.speciesRules[sp.key];
+          if (!sr) continue;
+          const dis = Array.isArray(sr.disabled_slots) ? sr.disabled_slots.slice() : [];
+          const ex = Array.isArray(sr.extra_slots) ? sr.extra_slots : [];
+          const pr = sr.paperdoll_rules || {};
+          const sz = String(sr.size || sp.size || "").toLowerCase();
+          sp.disabled = dis;
+          sp.rules = {
+            cutBottomY: pr.cut_bottom_y ?? null,
+            hatYOffset: pr.hat_y_offset ?? 0,
+            autoMirrorOffhand: Boolean(pr.auto_mirror_offhand),
+            hideAllGear: Boolean(pr.hide_all_gear),
+            hideBodyArmor: Boolean(pr.hide_body_armor),
+            hideAuxOnDoll: Boolean(pr.hide_aux_on_doll),
+            littleBodyOnly: dis.includes("normal_body") && sz === "little",
+            oniBodyOnly: dis.includes("normal_body") && sz === "large",
+            usesBarding: ex.includes("barding"),
+          };
+        }
+      }
       const tasks = [
         ...SPECIES.map((s) => loadImg("base/" + s.key, "assets/base/" + s.key + ".png")),
         ...ALL_EQUIP_KEYS.map((k) => loadImg("equip/" + k, "assets/equip/" + k + ".png")),
@@ -1038,6 +1129,8 @@
         speciesCount: SPECIES.length,
         equipCount: ALL_EQUIP_KEYS.length,
         baseEquipCount: BASE_EQUIP_KEYS.length,
+        slimEquipCount: SLIM_BODY_KEYS.length,
+        wideEquipCount: WIDE_EQUIP_KEYS.length,
         backgroundCount: (BG_DATA.backgrounds || []).length,
       };
       window.__STUDIO_API__ = {

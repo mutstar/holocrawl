@@ -1,28 +1,25 @@
 {
-  "version": "1.1.0",
+  "version": "2.2.0",
   "dcss_version": "0.34.1",
   "total_species": 15,
   "grid_layout": { "tiers": 3, "per_tier": 5 },
   "asset_root": "preview/player-species01",
   "paperdoll_standard": {
-    "style": "C-v2 2.0-Head Golden Ratio",
+    "style": "6.3 Astra Pure-1x Bases + Plan A++ 3-Tier Adaptive Equipment Fit Kit",
+    "base_pipeline": "gpt-6.3-astra (astra_batch.mjs) + pixel_look.py cast --colors 32 + surgical eye cleanup & cx=15.5 centering (15/15 NATIVE <= 32x32)",
+    "equipment_kit": "Pro v13 Hue-Shifted Deterministic Kit (51 base + 9 body_*_slim + 9 body_*_wide + 2 cloak_*_wide + 21 _magic + 21 _randart = 113 PNGs)",
     "tile_size": [32, 32],
     "center_x": 15.5,
-    "require_exact_mirror_symmetry": true,
     "require_zero_semi_alpha": true,
     "max_colors_per_sprite": 32,
-    "zones": {
-      "prop_headroom_y": [0, 5],
-      "face_y": [4, 14],
-      "torso_y": [15, 23],
-      "arms_shoulder_to_grip": [[9, 16], [6, 21]],
-      "legs_boots_y": [24, 29],
-      "hand1_grip": [6, 21],
-      "hand2_grip": [25, 21]
-    },
-    "asymmetric_exceptions": {
-      "35p": "Forehead blue curly `6` swirl (x=14..17, y=5..8) stamped onto 100% mirror-verified base.",
-      "boros": "Upper body (y=0..21) 100% mirror-verified; lower body (y=22..30) unbroken S-curve white-and-gold coiled snake tail."
+    "require_symmetric_equipment_mirror": true,
+    "adaptive_fit_rules": {
+      "body_fits": ["slim", "standard", "wide", "none"],
+      "slim_species": ["sukonbu", "35p", "nousagi", "boros", "otomo"],
+      "wide_species": ["watamate", "danin", "pebble", "duck", "poyoyo", "nekko"],
+      "curved_collar_with_neck_shadow": true,
+      "split_lr_slots": ["boots", "gloves"],
+      "edge_clamped_shift_slots": ["cloak", "barding", "body", "scarf_cyan", "head", "hand1", "hand2"]
     }
   },
   "species": [
@@ -44,7 +41,8 @@
       "doll_group": "A",
       "sprite_base": "preview/player-species01/assets/base/human.png",
       "disabled_slots": [],
-      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": false },
+      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": false, "hide_aux_on_doll": false },
+      "doll_fit": { "body_fit": "standard", "body_x": 0, "body_y": 0, "hand1_x": 1, "hand2_x": -1, "hat_y": 0, "boots_spread": 0, "boots_y": 0, "cut_bottom": null },
       "key_mutations": ["MUT_EXPLORE_REGEN"]
     },
     {
@@ -65,7 +63,8 @@
       "doll_group": "A",
       "sprite_base": "preview/player-species01/assets/base/watamate.png",
       "disabled_slots": ["hard_helmet"],
-      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": false },
+      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": false, "hide_aux_on_doll": false },
+      "doll_fit": { "body_fit": "wide", "body_x": -1, "body_y": 2, "hand1_x": -1, "hand2_x": 1, "hat_y": 0, "boots_spread": 2, "boots_y": 0, "cut_bottom": 26 },
       "key_mutations": ["MUT_HORNS:2", "MUT_REFLEXIVE_HEADBUTT"]
     },
     {
@@ -86,7 +85,8 @@
       "doll_group": "A",
       "sprite_base": "preview/player-species01/assets/base/danin.png",
       "disabled_slots": [],
-      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": false },
+      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": false, "hide_aux_on_doll": false },
+      "doll_fit": { "body_fit": "wide", "body_x": -1, "body_y": 2, "hand1_x": -1, "hand2_x": 1, "hat_y": 0, "boots_spread": 2, "boots_y": 1, "cut_bottom": 26 },
       "key_mutations": ["MUT_ARTEFACT_ENCHANTING", "MUT_RUNIC_MAGIC"]
     },
     {
@@ -107,7 +107,8 @@
       "doll_group": "A",
       "sprite_base": "preview/player-species01/assets/base/pebble.png",
       "disabled_slots": [],
-      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": false },
+      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": false, "hide_aux_on_doll": false },
+      "doll_fit": { "body_fit": "wide", "body_x": 0, "body_y": 1, "hand1_x": -1, "hand2_x": 1, "hat_y": 0, "boots_spread": 2, "boots_y": 0, "cut_bottom": null },
       "key_mutations": ["MUT_STONE_BODY", "MUT_SHOCK_RESISTANCE", "MUT_NEGATIVE_ENERGY_RESISTANCE", "MUT_TORMENT_RESISTANCE", "MUT_BIG_WINGS@14"]
     },
     {
@@ -128,7 +129,8 @@
       "doll_group": "A",
       "sprite_base": "preview/player-species01/assets/base/sukonbu.png",
       "disabled_slots": [],
-      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": false },
+      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": false, "hide_aux_on_doll": false },
+      "doll_fit": { "body_fit": "slim", "body_x": -1, "body_y": 3, "hand1_x": 0, "hand2_x": -1, "hat_y": 0, "boots_spread": 1, "boots_y": 1, "cut_bottom": 26 },
       "key_mutations": ["MUT_MANA_REGENERATION"]
     },
     {
@@ -149,7 +151,8 @@
       "doll_group": "B",
       "sprite_base": "preview/player-species01/assets/base/35p.png",
       "disabled_slots": ["boots", "legs"],
-      "paperdoll_rules": { "cut_bottom_y": 23, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": false },
+      "paperdoll_rules": { "cut_bottom_y": 22, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": false, "hide_aux_on_doll": false },
+      "doll_fit": { "body_fit": "slim", "body_x": 0, "body_y": 2, "hand1_x": 0, "hand2_x": 0, "hat_y": 0, "boots_spread": 0, "boots_y": 0, "cut_bottom": 22 },
       "key_mutations": ["MUT_HEAT_RESISTANCE:2", "MUT_COLD_VULNERABILITY", "MUT_FLOAT", "MUT_INNATE_CASTER", "MUT_HP_CASTING"]
     },
     {
@@ -170,7 +173,8 @@
       "doll_group": "B",
       "sprite_base": "preview/player-species01/assets/base/duck.png",
       "disabled_slots": ["hard_helmet", "boots"],
-      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": false },
+      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": false, "hide_aux_on_doll": false },
+      "doll_fit": { "body_fit": "wide", "body_x": 0, "body_y": 2, "hand1_x": -1, "hand2_x": 1, "hat_y": 0, "boots_spread": 0, "boots_y": 0, "cut_bottom": 26 },
       "key_mutations": ["MUT_BEAK", "MUT_TALONS:3", "MUT_ACROBATIC", "MUT_TENGU_FLIGHT@7"]
     },
     {
@@ -190,8 +194,9 @@
       "xp_mod": -1,
       "doll_group": "B",
       "sprite_base": "preview/player-species01/assets/base/nousagi.png",
-      "disabled_slots": ["hard_helmet", "gloves", "boots", "heavy_body_armour", "large_weapons"],
-      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": false },
+      "disabled_slots": ["hard_helmet", "gloves", "boots", "normal_body", "large_weapons", "medium_large_shields"],
+      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": false, "hide_aux_on_doll": false },
+      "doll_fit": { "body_fit": "slim", "body_x": -1, "body_y": 3, "hand1_x": 0, "hand2_x": -1, "hat_y": 0, "boots_spread": 0, "boots_y": 0, "cut_bottom": 26 },
       "key_mutations": ["MUT_FAST:3", "MUT_ACUTE_VISION"]
     },
     {
@@ -211,8 +216,9 @@
       "xp_mod": 0,
       "doll_group": "B",
       "sprite_base": "preview/player-species01/assets/base/poyoyo.png",
-      "disabled_slots": ["hard_helmet", "gloves", "boots", "normal_body_armour"],
-      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": false },
+      "disabled_slots": ["hard_helmet", "gloves", "boots", "normal_body", "buckler"],
+      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": false, "hide_aux_on_doll": false },
+      "doll_fit": { "body_fit": "wide", "body_x": 0, "body_y": 2, "hand1_x": -1, "hand2_x": 1, "hat_y": 0, "boots_spread": 0, "boots_y": 0, "cut_bottom": 26 },
       "key_mutations": ["MUT_TOUGH_SKIN", "MUT_HORNS:1", "MUT_DOUBLE_POTION_HEAL", "MUT_DRUNKEN_BRAWLING"]
     },
     {
@@ -234,7 +240,8 @@
       "sprite_base": "preview/player-species01/assets/base/boros.png",
       "disabled_slots": ["boots", "legs"],
       "extra_slots": ["barding"],
-      "paperdoll_rules": { "cut_bottom_y": 22, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": false },
+      "paperdoll_rules": { "cut_bottom_y": 21, "hat_y_offset": 1, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": false, "hide_aux_on_doll": false },
+      "doll_fit": { "body_fit": "slim", "body_x": 0, "body_y": 1, "hand1_x": 2, "hand2_x": -1, "hat_y": 1, "boots_spread": 0, "boots_y": 0, "cut_bottom": 21 },
       "key_mutations": ["MUT_CONSTRICTING_TAIL", "MUT_SPIT_POISON", "MUT_POISON_RESISTANCE", "MUT_ACUTE_VISION"]
     },
     {
@@ -256,7 +263,8 @@
       "sprite_base": "preview/player-species01/assets/base/otomo.png",
       "disabled_slots": ["rings", "amulet"],
       "extra_slots": ["offhand_weapon", "gizmo"],
-      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 0, "auto_mirror_offhand": true, "hide_all_gear": false, "hide_body_armor": false },
+      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 3, "auto_mirror_offhand": true, "hide_all_gear": false, "hide_body_armor": false, "hide_aux_on_doll": false },
+      "doll_fit": { "body_fit": "slim", "body_x": -1, "body_y": 2, "hand1_x": 0, "hand2_x": 0, "hat_y": 3, "boots_spread": 0, "boots_y": 0, "cut_bottom": 25 },
       "key_mutations": ["MUT_WIELD_OFFHAND", "MUT_SLOW_WIELD", "MUT_WARMUP_STRIKES", "MUT_NO_JEWELLERY"]
     },
     {
@@ -278,7 +286,8 @@
       "sprite_base": "preview/player-species01/assets/base/takodachi.png",
       "disabled_slots": ["body_armour", "cloak", "gloves", "boots", "hard_helmet"],
       "extra_slots": ["rings:8"],
-      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 3, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": true },
+      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 2, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": true, "hide_aux_on_doll": false },
+      "doll_fit": { "body_fit": "none", "body_x": 0, "body_y": 0, "hand1_x": -1, "hand2_x": 1, "hat_y": 2, "boots_spread": 0, "boots_y": 0, "cut_bottom": null },
       "key_mutations": ["MUT_TENTACLE_ARMS", "MUT_CAMOUFLAGE", "MUT_GELATINOUS_BODY", "MUT_NIMBLE_SWIMMER"]
     },
     {
@@ -299,7 +308,8 @@
       "doll_group": "C",
       "sprite_base": "preview/player-species01/assets/base/chattini.png",
       "disabled_slots": ["weapon", "offhand", "body_armour", "helmet", "hat", "cloak", "gloves", "boots"],
-      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": true, "hide_body_armor": true },
+      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": true, "hide_body_armor": true, "hide_aux_on_doll": true },
+      "doll_fit": { "body_fit": "none", "body_x": 0, "body_y": 0, "hand1_x": 0, "hand2_x": 0, "hat_y": 0, "boots_spread": 0, "boots_y": 0, "cut_bottom": null },
       "key_mutations": ["MUT_NO_GRASPING", "MUT_NO_ARMOUR", "MUT_MULTILIVED", "MUT_FANGS:3", "MUT_CLAWS", "MUT_SHAGGY_FUR", "MUT_ACUTE_VISION"]
     },
     {
@@ -321,7 +331,8 @@
       "sprite_base": "preview/player-species01/assets/base/yorick.png",
       "disabled_slots": ["body_armour"],
       "extra_slots": ["haunted_aux:6"],
-      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": true },
+      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": true, "hide_aux_on_doll": true },
+      "doll_fit": { "body_fit": "none", "body_x": 0, "body_y": 0, "hand1_x": 0, "hand2_x": 0, "hat_y": 0, "boots_spread": 0, "boots_y": 0, "cut_bottom": null },
       "key_mutations": ["MUT_FLOAT", "MUT_FORMLESS", "MUT_TRICKSTER", "MUT_NEGATIVE_ENERGY_RESISTANCE:3", "MUT_COLD_RESISTANCE", "MUT_TORMENT_RESISTANCE:2", "MUT_ACCURSED"]
     },
     {
@@ -342,7 +353,8 @@
       "doll_group": "A",
       "sprite_base": "preview/player-species01/assets/base/nekko.png",
       "disabled_slots": [],
-      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": false },
+      "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": false, "hide_aux_on_doll": false },
+      "doll_fit": { "body_fit": "wide", "body_x": 0, "body_y": 3, "hand1_x": -1, "hand2_x": 1, "hat_y": 0, "boots_spread": 2, "boots_y": 1, "cut_bottom": 26 },
       "key_mutations": ["MUT_FANGS:2", "MUT_MANA_SHIELD", "MUT_ANTIMAGIC_BITE", "MUT_NO_POTION_HEAL:2", "MUT_REGENERATION"]
     }
   ]
