@@ -156,15 +156,15 @@ window.HOLOCRAWL_DOLL_FIT = {
       "cut_bottom": null
     },
     "nekko": {
-      "body_fit": "wide",
+      "body_fit": "slim",
       "body_x": 0,
-      "body_y": 3,
+      "body_y": 5,
       "hand1_x": -1,
       "hand2_x": 1,
       "hat_y": 0,
       "boots_spread": 2,
       "boots_y": 1,
-      "cut_bottom": 26
+      "cut_bottom": 24
     }
   },
   "speciesRules": {
@@ -418,323 +418,311 @@ window.HOLOCRAWL_DOLL_FIT = {
     }
   },
   "equipBounds": {
-    "shadow": [
-      8,
-      28,
-      24,
-      32
-    ],
     "body_animal_skin": [
-      7,
+      8,
       15,
-      22,
-      25
+      25,
+      27
     ],
     "body_leather": [
       6,
       15,
-      26,
-      26
+      25,
+      27
     ],
     "body_scale": [
-      6,
+      5,
       15,
-      26,
-      26
+      27,
+      29
     ],
     "body_chain": [
       6,
       15,
-      26,
-      26
+      25,
+      28
     ],
     "body_plate": [
       6,
       15,
       26,
-      26
+      27
     ],
     "body_crystal_plate": [
-      6,
+      7,
       15,
-      26,
-      26
+      25,
+      27
     ],
     "body_dragon_red": [
       6,
-      14,
+      15,
       26,
-      26
+      29
     ],
     "body_dragon_gold": [
       6,
-      14,
-      26,
-      26
+      15,
+      25,
+      27
     ],
     "body_robe": [
       6,
       15,
       26,
-      28
+      27
     ],
     "cloak_red": [
-      4,
-      15,
+      5,
+      14,
       28,
-      29
+      30
     ],
     "cloak_dark": [
       4,
       15,
       28,
-      29
+      31
     ],
     "scarf_cyan": [
-      9,
+      10,
       16,
-      23,
-      26
+      22,
+      24
     ],
     "head_cap": [
-      7,
-      2,
-      25,
-      8
+      8,
+      1,
+      24,
+      9
     ],
     "head_crown": [
-      8,
-      2,
-      24,
-      8
+      10,
+      1,
+      23,
+      9
     ],
     "head_hat": [
-      9,
+      7,
       0,
-      23,
-      8
-    ],
-    "head_hat_tako": [
-      9,
-      3,
-      23,
-      11
+      25,
+      12
     ],
     "head_iron_helm": [
       6,
-      2,
+      1,
       26,
-      11
+      14
     ],
     "head_helm": [
-      8,
+      9,
       1,
-      24,
+      23,
       16
     ],
     "head_horned_helm": [
-      4,
+      6,
       1,
-      28,
-      15
+      27,
+      16
     ],
     "boots_leather": [
-      10,
+      9,
       25,
-      22,
+      23,
       30
     ],
     "boots_leather__L": [
-      10,
+      9,
       25,
-      15,
+      16,
       30
     ],
     "boots_leather__R": [
-      1,
+      0,
       25,
-      6,
+      7,
       30
     ],
     "boots_iron": [
-      10,
+      9,
       25,
-      22,
+      23,
       30
     ],
     "boots_iron__L": [
-      10,
+      9,
       25,
-      15,
+      16,
       30
     ],
     "boots_iron__R": [
-      1,
+      0,
       25,
+      7,
+      30
+    ],
+    "barding_leather": [
+      7,
+      20,
+      25,
+      30
+    ],
+    "barding_plate": [
       6,
+      20,
+      26,
       30
     ],
     "gloves_leather": [
-      5,
-      19,
+      4,
+      18,
       27,
-      23
+      24
     ],
     "gloves_leather__L": [
-      5,
-      19,
+      4,
+      18,
       10,
-      23
+      24
     ],
     "gloves_leather__R": [
       6,
-      19,
+      18,
       11,
-      23
+      24
     ],
     "gloves_gauntlet": [
-      5,
+      4,
       19,
-      27,
-      23
+      28,
+      24
     ],
     "gloves_gauntlet__L": [
-      5,
+      4,
       19,
       10,
-      23
+      24
     ],
     "gloves_gauntlet__R": [
       6,
       19,
-      11,
-      23
-    ],
-    "barding_leather": [
-      9,
-      22,
-      23,
-      30
-    ],
-    "barding_plate": [
-      9,
-      22,
-      23,
-      30
+      12,
+      24
     ],
     "hand2_buckler": [
-      21,
-      16,
-      30,
+      22,
+      17,
+      29,
       24
     ],
     "hand2_shield": [
       21,
       14,
-      30,
+      31,
       26
     ],
     "hand2_tower_shield": [
       21,
       11,
       31,
-      26
+      28
     ],
     "hand2_orb_light": [
       22,
       16,
-      30,
-      23
+      31,
+      26
     ],
     "hand1_dagger": [
-      2,
-      10,
+      1,
+      5,
       9,
-      24
+      23
     ],
     "hand1_rapier": [
-      1,
+      3,
       2,
-      9,
-      25
+      11,
+      23
     ],
     "hand1_katana": [
-      2,
-      0,
-      9,
+      1,
+      1,
+      10,
       26
     ],
     "hand1_sword": [
+      0,
       1,
-      3,
       10,
-      25
+      23
     ],
     "hand1_greatsword": [
       0,
       0,
-      11,
-      26
+      12,
+      28
     ],
     "hand1_battleaxe": [
       0,
       0,
       12,
-      28
+      27
     ],
     "hand1_club": [
-      2,
-      3,
+      1,
+      4,
       10,
-      26
+      24
     ],
     "hand1_hammer": [
-      0,
-      0,
-      12,
-      28
+      2,
+      3,
+      11,
+      25
     ],
     "hand1_morningstar": [
-      0,
-      0,
+      1,
+      1,
       12,
-      28
+      24
     ],
     "hand1_giant_club": [
       0,
       0,
       12,
-      28
+      27
     ],
     "hand1_spear": [
       3,
-      0,
+      2,
       9,
-      30
+      32
     ],
     "hand1_trident": [
-      0,
-      0,
-      12,
-      30
+      1,
+      2,
+      11,
+      32
     ],
     "hand1_halberd": [
-      0,
-      0,
-      11,
-      30
+      1,
+      2,
+      12,
+      32
     ],
     "hand1_scythe": [
       0,
-      0,
-      9,
-      30
+      2,
+      10,
+      32
     ],
     "hand1_quarterstaff": [
-      4,
+      5,
       3,
-      8,
-      30
+      9,
+      32
     ],
     "hand1_staff": [
       2,
@@ -743,334 +731,346 @@ window.HOLOCRAWL_DOLL_FIT = {
       30
     ],
     "hand1_bow": [
-      0,
-      9,
+      2,
+      5,
       8,
-      28
+      30
     ],
     "hand1_arbalest": [
       0,
       6,
-      12,
-      25
-    ],
-    "hand1_hand_cannon": [
-      1,
-      16,
-      11,
+      13,
       24
     ],
-    "hand1_sling": [
+    "hand1_hand_cannon": [
       0,
-      18,
+      12,
+      11,
+      23
+    ],
+    "hand1_sling": [
+      1,
+      12,
       8,
-      27
+      25
     ],
     "hand1_whip": [
       0,
-      0,
+      9,
+      9,
+      32
+    ],
+    "shadow": [
       8,
-      26
+      28,
+      24,
+      32
+    ],
+    "head_hat_tako": [
+      7,
+      3,
+      25,
+      15
     ],
     "body_animal_skin_slim": [
-      8,
+      9,
       16,
-      22,
-      25
+      24,
+      27
     ],
     "body_animal_skin_wide": [
       6,
       15,
-      26,
-      25
+      27,
+      27
     ],
     "body_leather_slim": [
       8,
       16,
-      24,
-      26
+      23,
+      27
     ],
     "body_leather_wide": [
       4,
       15,
-      28,
-      26
+      27,
+      27
     ],
     "body_scale_slim": [
       8,
       16,
       24,
-      26
+      29
     ],
     "body_scale_wide": [
-      4,
+      3,
       15,
-      28,
-      26
+      29,
+      29
     ],
     "body_chain_slim": [
-      8,
+      9,
       16,
-      24,
-      26
+      23,
+      28
     ],
     "body_chain_wide": [
       4,
       15,
-      28,
-      26
+      27,
+      28
     ],
     "body_plate_slim": [
       8,
       16,
       24,
-      26
+      27
     ],
     "body_plate_wide": [
       4,
       15,
       28,
-      26
+      27
     ],
     "body_crystal_plate_slim": [
       8,
       16,
       24,
-      26
+      27
     ],
     "body_crystal_plate_wide": [
-      4,
+      5,
       15,
-      28,
-      26
+      27,
+      27
     ],
     "body_dragon_red_slim": [
       8,
       16,
       24,
-      26
+      29
     ],
     "body_dragon_red_wide": [
       4,
-      14,
+      15,
       28,
-      26
+      29
     ],
     "body_dragon_gold_slim": [
       8,
       16,
       24,
-      26
+      27
     ],
     "body_dragon_gold_wide": [
       4,
-      14,
-      28,
-      26
+      15,
+      27,
+      27
     ],
     "body_robe_slim": [
-      8,
+      9,
       16,
-      24,
-      28
+      23,
+      27
     ],
     "body_robe_wide": [
       4,
       15,
       28,
-      28
+      27
     ],
     "cloak_red_wide": [
-      2,
-      15,
+      3,
+      14,
       30,
-      29
+      30
     ],
     "cloak_dark_wide": [
       2,
       15,
       30,
-      29
+      31
     ],
     "hand1_dagger_magic": [
-      2,
-      10,
+      1,
+      5,
       9,
-      24
+      23
     ],
     "hand1_dagger_randart": [
-      2,
-      10,
+      1,
+      5,
       9,
-      24
+      23
     ],
     "hand1_rapier_magic": [
-      1,
+      3,
       2,
-      9,
-      25
+      11,
+      23
     ],
     "hand1_rapier_randart": [
-      1,
+      3,
       2,
-      9,
-      25
+      11,
+      23
     ],
     "hand1_katana_magic": [
-      2,
-      0,
-      9,
+      1,
+      1,
+      10,
       26
     ],
     "hand1_katana_randart": [
-      2,
-      0,
-      9,
+      1,
+      1,
+      10,
       26
     ],
     "hand1_sword_magic": [
+      0,
       1,
-      3,
       10,
-      25
+      23
     ],
     "hand1_sword_randart": [
+      0,
       1,
-      3,
       10,
-      25
+      23
     ],
     "hand1_greatsword_magic": [
       0,
       0,
-      11,
-      26
+      12,
+      28
     ],
     "hand1_greatsword_randart": [
       0,
       0,
-      11,
-      26
+      12,
+      28
     ],
     "hand1_battleaxe_magic": [
       0,
       0,
       12,
-      28
+      27
     ],
     "hand1_battleaxe_randart": [
       0,
       0,
       12,
-      28
+      27
     ],
     "hand1_club_magic": [
-      2,
-      3,
+      1,
+      4,
       10,
-      26
+      24
     ],
     "hand1_club_randart": [
-      2,
-      3,
+      1,
+      4,
       10,
-      26
+      24
     ],
     "hand1_hammer_magic": [
-      0,
-      0,
-      12,
-      28
+      2,
+      3,
+      11,
+      25
     ],
     "hand1_hammer_randart": [
-      0,
-      0,
-      12,
-      28
+      2,
+      3,
+      11,
+      25
     ],
     "hand1_morningstar_magic": [
-      0,
-      0,
+      1,
+      1,
       12,
-      28
+      24
     ],
     "hand1_morningstar_randart": [
-      0,
-      0,
+      1,
+      1,
       12,
-      28
+      24
     ],
     "hand1_giant_club_magic": [
       0,
       0,
       12,
-      28
+      27
     ],
     "hand1_giant_club_randart": [
       0,
       0,
       12,
-      28
+      27
     ],
     "hand1_spear_magic": [
       3,
-      0,
+      2,
       9,
-      30
+      32
     ],
     "hand1_spear_randart": [
       3,
-      0,
+      2,
       9,
-      30
+      32
     ],
     "hand1_trident_magic": [
-      0,
-      0,
-      12,
-      30
+      1,
+      2,
+      11,
+      32
     ],
     "hand1_trident_randart": [
-      0,
-      0,
-      12,
-      30
+      1,
+      2,
+      11,
+      32
     ],
     "hand1_halberd_magic": [
-      0,
-      0,
-      11,
-      30
+      1,
+      2,
+      12,
+      32
     ],
     "hand1_halberd_randart": [
-      0,
-      0,
-      11,
-      30
+      1,
+      2,
+      12,
+      32
     ],
     "hand1_scythe_magic": [
       0,
-      0,
-      9,
-      30
+      2,
+      10,
+      32
     ],
     "hand1_scythe_randart": [
       0,
-      0,
-      9,
-      30
+      2,
+      10,
+      32
     ],
     "hand1_quarterstaff_magic": [
-      4,
+      5,
       3,
-      8,
-      30
+      9,
+      32
     ],
     "hand1_quarterstaff_randart": [
-      4,
+      5,
       3,
-      8,
-      30
+      9,
+      32
     ],
     "hand1_staff_magic": [
       2,
@@ -1085,64 +1085,64 @@ window.HOLOCRAWL_DOLL_FIT = {
       30
     ],
     "hand1_bow_magic": [
-      0,
-      9,
+      2,
+      5,
       8,
-      28
+      30
     ],
     "hand1_bow_randart": [
-      0,
-      9,
+      2,
+      5,
       8,
-      28
+      30
     ],
     "hand1_arbalest_magic": [
       0,
       6,
-      12,
-      25
+      13,
+      24
     ],
     "hand1_arbalest_randart": [
       0,
       6,
-      12,
-      25
+      13,
+      24
     ],
     "hand1_hand_cannon_magic": [
-      1,
-      16,
+      0,
+      12,
       11,
-      24
+      23
     ],
     "hand1_hand_cannon_randart": [
-      1,
-      16,
+      0,
+      12,
       11,
-      24
+      23
     ],
     "hand1_sling_magic": [
-      0,
-      18,
+      1,
+      12,
       8,
-      27
+      25
     ],
     "hand1_sling_randart": [
-      0,
-      18,
+      1,
+      12,
       8,
-      27
+      25
     ],
     "hand1_whip_magic": [
       0,
-      0,
-      8,
-      26
+      9,
+      9,
+      32
     ],
     "hand1_whip_randart": [
       0,
-      0,
-      8,
-      26
+      9,
+      9,
+      32
     ]
   }
 };

@@ -1,25 +1,34 @@
 #!/usr/bin/env python3
 """
-HoloCrawl (DCSS 0.34.1) — Finalized 15-Species 32x32 Paper-Doll Asset Exporter (6.3 Astra Pure-1x + Plan A++ 3-Tier Kit).
+HoloCrawl (DCSS 0.34.1) — Finalized 15-Species & 113-Equipment 32x32 Paper-Doll Asset Exporter
+(6.3 Astra Native-1x Bases & Wearables + Restyled Upstream DCSS 0.34.1 Hand1 Weapons · Plan A++ 3-Tier Kit).
 
-Self-contained verifier & equipment kit exporter:
+Self-contained verifier & derivative exporter:
 - Audits 15 committed 6.3 Astra Pure-1x 32x32 RGBA player species bases -> preview/player-species01/assets/base/*.png
-- Exports 113 Pure-1x 32x32 RGBA shared Pro v13 + Plan A++ equipment layers
-  (51 base + 9 body_*_slim + 9 body_*_wide + 2 cloak_*_wide + 21 _magic + 21 _randart) -> preview/player-species01/assets/equip/*.png
+- Audits 49 committed base equipment layers (28 6.3 Astra Native-1x wearables/shields + 20 color/size-restyled
+  upstream DCSS 0.34.1 hand1 weapons + 1 original HoloCrawl 8x30 orb-staff, preserved byte-identical on disk!)
+- Deterministically derives 64 zero-resize equipment layers (total 113 equip PNGs):
+    * shadow.png (translucent ground drop shadow)
+    * head_hat_tako.png (head_hat shifted +3px for Takodachi crown)
+    * 9 body_*_slim.png (center torso interior x=11..20, y>=17 locked 1:1; y<=15 collar spikes trimmed to y=16 rim)
+    * 9 body_*_wide.png (center 10px x=11..20 locked 1:1 untouched across all rows, zero .resize())
+    * 2 cloak_*_wide.png (center 8px x=12..19 locked 1:1 untouched, zero .resize())
+    * 21 hand1_*_magic.png & 21 hand1_*_randart.png (DCSS 0.34.1 %enchant_variation HSV ramp tiers)
 - Loads per-species Plan A++ `doll_fit` rules from design/species0341.json (Single Source of Truth)
   and emits preview/player-species01/doll-fit-data.js (zero-CORS bounds & fit table for live HTML studios)
 - Enforces automated gates:
     1. Exact 32x32 RGBA dimensions across all 15 bases + 113 equips (with orphan guards on both base/ & equip/)
-    2. semi=0 (zero semi-transparent fringe pixels on all opaque sprites; shadow.png intentionally translucent)
-    3. colors <= 32 per sprite
-    4. Exact cx=15.5 pixel-for-pixel mirror symmetry (0 mismatches) across all 41 symmetric equipment overlays
-       (23 original + 8 symmetric body_*_slim + 8 symmetric body_*_wide + 2 cloak_*_wide)
-    5. 0.0px axis drift across all 13 straight/polearm weapons (Normal/Magic/Randart = 39 checks)
-- Renders Plan A++ fitted reference sheets (roster-sheet.png, floor-lineup.png, qa-6x-sheet.png, equip-catalog.png) and manifest.json.
+    2. semi=0 (zero semi-transparent fringe pixels on all 127 opaque sprites; shadow.png intentionally translucent)
+    3. colors <= 32 per sprite across all 128 PNGs
+    4. Slot & geometry integrity: non-empty L/R split halves on boots & gloves; hand1 weapons inside x<=14 with
+       exact pixel-count & bbox parity across normal/magic/randart; centered body/cloak/head/barding fits
+- Renders Plan A++ fitted reference sheets (roster-sheet.png, floor-lineup.png, qa-6x-sheet.png, equip-catalog.png)
+  and manifest.json (v4.0.0).
 """
 
 from __future__ import annotations
 
+import colorsys
 import json
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
@@ -30,36 +39,51 @@ OUT_DIR = ROOT / "preview" / "player-species01"
 BASE_DIR = OUT_DIR / "assets" / "base"
 EQUIP_DIR = OUT_DIR / "assets" / "equip"
 DCSS_P = ROOT / "engine" / "upstream" / "crawl-ref" / "source" / "rltiles" / "player"
-INK_RGBA = (22, 16, 34, 255)
+OUTLINE_RGBA = (0, 0, 0, 255)
+
+BODY_KEYS = [
+    "body_animal_skin", "body_leather", "body_scale", "body_chain",
+    "body_plate", "body_crystal_plate", "body_dragon_red", "body_dragon_gold", "body_robe",
+]
+
+CLOAK_KEYS = ["cloak_red", "cloak_dark"]
+WIDE_CLOAK_KEYS = list(CLOAK_KEYS)
+
+HEAD_KEYS = ["head_cap", "head_crown", "head_hat", "head_iron_helm", "head_helm", "head_horned_helm"]
+BOOTS_KEYS = ["boots_leather", "boots_iron"]
+BARDING_KEYS = ["barding_leather", "barding_plate"]
+GLOVES_KEYS = ["gloves_leather", "gloves_gauntlet"]
+HAND2_KEYS = ["hand2_buckler", "hand2_shield", "hand2_tower_shield", "hand2_orb_light"]
+
+WEAPON_KEYS = [
+    "hand1_dagger", "hand1_rapier", "hand1_katana", "hand1_sword", "hand1_greatsword",
+    "hand1_battleaxe", "hand1_club", "hand1_hammer", "hand1_morningstar", "hand1_giant_club",
+    "hand1_spear", "hand1_trident", "hand1_halberd", "hand1_scythe", "hand1_quarterstaff",
+    "hand1_staff", "hand1_bow", "hand1_arbalest", "hand1_hand_cannon", "hand1_sling", "hand1_whip",
+]
+
+DCSS_RESTYLED_WEAPON_KEYS = [k for k in WEAPON_KEYS if k != "hand1_staff"]
+CUSTOM_ORB_STAFF_KEYS = ["hand1_staff"]
+
+COMMITTED_BASE_EQUIP_KEYS = (
+    BODY_KEYS
+    + CLOAK_KEYS
+    + ["scarf_cyan"]
+    + HEAD_KEYS
+    + BOOTS_KEYS
+    + BARDING_KEYS
+    + GLOVES_KEYS
+    + HAND2_KEYS
+    + WEAPON_KEYS
+)
+
+SLIM_EQUIP_KEYS = [f"{k}_slim" for k in BODY_KEYS]
+WIDE_EQUIP_KEYS = [f"{k}_wide" for k in BODY_KEYS] + [f"{k}_wide" for k in WIDE_CLOAK_KEYS]
+
 
 # ==============================================================================
-# HELPERS
+# HELPERS (ZERO-RESIZE COMPOSITING & PLAN A++ DERIVATIVES)
 # ==============================================================================
-def _t(pal_raw: dict[str, list[int] | tuple[int, int, int, int]]) -> dict[str, tuple[int, int, int, int]]:
-    return {k: tuple(v) for k, v in pal_raw.items()}
-
-
-def parse_grid(rows: list[str], pal: dict[str, tuple[int, int, int, int]]) -> Image.Image:
-    assert len(rows) == 32, f"Expected 32 rows, got {len(rows)}"
-    im = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
-    px = im.load()
-    for y, row in enumerate(rows):
-        assert len(row) == 32, f"Row {y} len={len(row)} != 32: {row}"
-        for x, ch in enumerate(row):
-            if ch != "." and ch != " ":
-                px[x, y] = pal[ch]
-    return im
-
-
-def parse_sym16(rows16: list[str], pal: dict[str, tuple[int, int, int, int]]) -> Image.Image:
-    assert len(rows16) == 32, f"Expected 32 rows, got {len(rows16)}"
-    full = []
-    for y, r16 in enumerate(rows16):
-        assert len(r16) == 16, f"Half-row {y} len={len(r16)} != 16: {r16}"
-        full.append(r16 + r16[::-1])
-    return parse_grid(full, pal)
-
-
 def mirror_x(im: Image.Image) -> Image.Image:
     return im.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
 
@@ -114,184 +138,242 @@ def split_shift_lr(im: Image.Image, dx_left: int, dx_right: int, dy: int = 0) ->
     return out
 
 
-def make_wide_sym(im: Image.Image, expand: int = 2, fill_waist: bool = True) -> Image.Image:
-    """Expand a symmetric 32x32 body armor or cloak by +2*expand px while preserving center details, outline & mirror=0."""
-    spx = im.load()
-    out = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
-    dpx = out.load()
-
-    for y in range(32):
-        row = [spx[x, y] for x in range(16)]
-        if all(c[3] == 0 for c in row):
-            continue
-        new_half = [(0, 0, 0, 0)] * 16
-        new_half[14] = row[14]
-        new_half[15] = row[15]
-        for x in range(expand, 14):
-            new_half[x - expand] = row[x]
-        for bx in range(14 - expand, 14):
-            left_c = new_half[14 - expand - 1]
-            right_c = row[14]
-            if left_c[3] == 255 and right_c[3] == 255:
-                fill_c = row[13] if (row[13][3] == 255 and row[13] != INK_RGBA) else (right_c if right_c != INK_RGBA else left_c)
-                new_half[bx] = fill_c
-            elif right_c[3] == 255:
-                new_half[bx] = right_c
-            elif left_c[3] == 255:
-                new_half[bx] = left_c
-
-        if fill_waist and 18 <= y <= 21 and new_half[14][3] == 255:
-            fill_c = next((new_half[k] for k in range(13, 8, -1) if new_half[k][3] == 255 and new_half[k] != INK_RGBA), new_half[14])
-            for x in range(8, 14):
-                if new_half[x][3] == 0 or (x > 8 and new_half[x] == INK_RGBA and new_half[x - 1][3] == 255):
-                    new_half[x] = INK_RGBA if x == 8 else fill_c
-            if new_half[7][3] == 0:
-                new_half[7] = INK_RGBA
-
-        for x in range(16):
-            dpx[x, y] = new_half[x]
-            dpx[31 - x, y] = new_half[x]
-
-    to_ink = []
-    for y in range(32):
-        for x in range(32):
-            if dpx[x, y][3] == 0:
-                for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
-                    nx, ny = x + dx, y + dy
-                    if 0 <= nx < 32 and 0 <= ny < 32 and dpx[nx, ny][3] == 255 and dpx[nx, ny] != INK_RGBA:
-                        to_ink.append((x, y))
-                        break
-    for x, y in to_ink:
-        dpx[x, y] = INK_RGBA
-    return out
-
-
-def make_wide_animal_skin(im: Image.Image) -> Image.Image:
-    """Asymmetric draped pelt expanded cleanly for broad torsos (Poyoyo, Watamate, etc.) with unbroken #161022 outline."""
-    bbox = im.getbbox()
-    assert bbox is not None
-    crop = im.crop(bbox)
-    cw, ch = crop.size
-    nw = min(22, cw + 5)
-    stretched = crop.resize((nw, ch), Image.Resampling.NEAREST)
-    out = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
-    ox = (32 - nw) // 2
-    out.alpha_composite(stretched, (ox, bbox[1]))
-    dpx = out.load()
+def close_outline(im: Image.Image, outline_rgba: tuple[int, int, int, int] = OUTLINE_RGBA) -> Image.Image:
+    out = im.copy()
+    px = out.load()
+    w, h = out.size
     marks = []
-    for y in range(32):
-        for x in range(32):
-            if dpx[x, y][3] == 0:
-                for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
-                    nx, ny = x + dx, y + dy
-                    if 0 <= nx < 32 and 0 <= ny < 32 and dpx[nx, ny][3] == 255 and dpx[nx, ny] != INK_RGBA:
-                        marks.append((x, y))
-                        break
-    for x, y in marks:
-        dpx[x, y] = INK_RGBA
-    return out
-
-
-def apply_curved_collar(im: Image.Image, neck_shade_map: dict[tuple[int, int, int, int], tuple[int, int, int, int]] | None = None) -> Image.Image:
-    """
-    Carve a natural curved U-neckline at y=15..16 (x=13..18) and apply a subtle 1px chin-cast neck shadow
-    directly under the collar rim using existing PAL_PRO darker tones (zero new colors, mirror=0 preserved).
-    """
-    out = im.copy()
-    px = out.load()
-    for x in range(13, 19):
-        if px[x, 15][3] == 255:
-            px[x, 15] = (0, 0, 0, 0)
-    for x in range(13, 19):
-        if px[x, 16][3] == 255 and px[x, 15][3] == 0:
-            px[x, 16] = INK_RGBA
-    if neck_shade_map:
-        for x in range(13, 19):
-            c = px[x, 17]
-            if c in neck_shade_map:
-                px[x, 17] = neck_shade_map[c]
-    return out
-
-
-def trim_slim_top(im: Image.Image) -> Image.Image:
-    """Clear protruding y=14..15 collar spikes on slim armors so cheeks never get poked, leaving a clean y=16 #161022 rim."""
-    out = im.copy()
-    px = out.load()
-    for x in range(32):
-        for y in (14, 15):
-            px[x, y] = (0, 0, 0, 0)
-    for x in range(32):
-        if px[x, 16][3] == 255:
-            px[x, 16] = INK_RGBA
-    return out
-
-
-def make_slim_sym_body(im: Image.Image, neck_shade_map: dict[tuple[int, int, int, int], tuple[int, int, int, int]] | None = None) -> Image.Image:
-    """
-    Build a tailored SLIM body armor variant (x=8..23, w=14..16, tucked shoulders with zero floating sleeves)
-    for slender/petite mascots (sukonbu, 35p, nousagi, boros, otomo). Exact 0-mismatch mirror symmetry guaranteed.
-    """
-    spx = im.load()
-    out = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
-    dpx = out.load()
-
-    for y in range(32):
-        min_x = 9 if y <= 20 else 8
-        row = [(0, 0, 0, 0)] * 16
-        for x in range(min_x, 16):
-            c = spx[x, y]
-            if c[3] == 255:
-                row[x] = c
-        if 17 <= y <= 20 and row[14][3] == 255:
-            fill_c = next((row[k] for k in range(14, 9, -1) if row[k][3] == 255 and row[k] != INK_RGBA), row[14])
-            if y >= 18:
-                row[8] = (0, 0, 0, 0)
-                row[9] = (0, 0, 0, 0)
-            if y == 17:
-                row[9] = INK_RGBA
-                if row[10][3] == 0:
-                    row[10] = fill_c
-            elif y in (18, 19, 20):
-                row[10] = INK_RGBA
-                if row[11][3] == 0 or row[11] == INK_RGBA:
-                    row[11] = fill_c
-        for x in range(16):
-            dpx[x, y] = row[x]
-            dpx[31 - x, y] = row[x]
-
-    to_ink = []
-    for y in range(32):
-        for x in range(32):
-            if dpx[x, y][3] == 0:
-                for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
-                    nx, ny = x + dx, y + dy
-                    if 0 <= nx < 32 and 0 <= ny < 32 and dpx[nx, ny][3] == 255 and dpx[nx, ny] != INK_RGBA:
-                        to_ink.append((x, y))
-                        break
-    for x, y in to_ink:
-        dpx[x, y] = INK_RGBA
-    return trim_slim_top(apply_curved_collar(out, neck_shade_map))
-
-
-def make_slim_animal_skin(im: Image.Image, neck_shade_map: dict[tuple[int, int, int, int], tuple[int, int, int, int]] | None = None) -> Image.Image:
-    """Trim overhanging left shoulder on asymmetric draped pelt for slim species with unbroken #161022 outline."""
-    out = im.copy()
-    px = out.load()
-    for y in range(16, 21):
-        for x in range(0, 9):
-            px[x, y] = (0, 0, 0, 0)
-    marks = []
-    for y in range(32):
-        for x in range(32):
+    for y in range(h):
+        for x in range(w):
             if px[x, y][3] == 0:
                 for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
                     nx, ny = x + dx, y + dy
-                    if 0 <= nx < 32 and 0 <= ny < 32 and px[nx, ny][3] == 255 and px[nx, ny] != INK_RGBA:
+                    if 0 <= nx < w and 0 <= ny < h and px[nx, ny][3] == 255 and px[nx, ny] != outline_rgba:
                         marks.append((x, y))
                         break
     for x, y in marks:
-        px[x, y] = INK_RGBA
-    return trim_slim_top(apply_curved_collar(out, neck_shade_map))
+        px[x, y] = outline_rgba
+    return out
+
+
+def derive_slim_zero_resize(im: Image.Image) -> Image.Image:
+    """
+    ZERO-RESIZE slim body armor builder: preserves center torso interior (x=11..20, y>=17) 100% PIXEL-IDENTICAL!
+    Tucks outer protruding shoulder wings (x<=10 / x>=21) inward cleanly, trims y<=15 collar spikes to a
+    chin-safe y=16 #000000 neckline rim, and closes the 1px #000000 border.
+    """
+    spx = im.load()
+    out = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
+    dpx = out.load()
+    for y in range(16, 32):
+        for x in range(11, 21):
+            if spx[x, y][3] == 255:
+                dpx[x, y] = spx[x, y]
+        lxs = [x for x in range(0, 11) if spx[x, y][3] == 255]
+        if lxs:
+            min_allow = 9 if y <= 20 else 8
+            for x in range(min_allow + 1, 11):
+                src_x = max(min(lxs), x - 1)
+                if spx[src_x, y][3] == 255 and spx[src_x, y] != OUTLINE_RGBA:
+                    dpx[x, y] = spx[src_x, y]
+                elif spx[x, y][3] == 255:
+                    dpx[x, y] = spx[x, y]
+        rxs = [x for x in range(21, 32) if spx[x, y][3] == 255]
+        if rxs:
+            max_allow = 22 if y <= 20 else 23
+            for x in range(21, max_allow):
+                src_x = min(max(rxs), x + 1)
+                if spx[src_x, y][3] == 255 and spx[src_x, y] != OUTLINE_RGBA:
+                    dpx[x, y] = spx[src_x, y]
+                elif spx[x, y][3] == 255:
+                    dpx[x, y] = spx[x, y]
+
+    out = close_outline(out, OUTLINE_RGBA)
+    dpx = out.load()
+    for x in range(32):
+        for y in (14, 15):
+            if dpx[x, y][3] == 255:
+                dpx[x, y] = (0, 0, 0, 0)
+                if y == 15 and dpx[x, 16][3] == 255:
+                    dpx[x, 16] = OUTLINE_RGBA
+    return out
+
+
+def derive_wide_zero_resize(im: Image.Image, expand: int = 2) -> Image.Image:
+    """
+    ZERO-RESIZE wide body armor builder: preserves center chest/placket/buckle (x=11..20) 100% PIXEL-IDENTICAL!
+    Shifts left wing (x<=10) left by -expand, right wing (x>=21) right by +expand, and fills the flank bridge
+    seamlessly from adjacent inner tones without touching center details.
+    """
+    spx = im.load()
+    out = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
+    dpx = out.load()
+    for y in range(15, 32):
+        if not any(spx[x, y][3] == 255 for x in range(32)):
+            continue
+        for x in range(11, 21):
+            dpx[x, y] = spx[x, y]
+        for x in range(expand, 11):
+            if spx[x, y][3] == 255:
+                dpx[x - expand, y] = spx[x, y]
+        l_fill = next((spx[k, y] for k in (10, 11, 9, 12) if spx[k, y][3] == 255 and spx[k, y] != OUTLINE_RGBA), None)
+        if l_fill is not None and spx[11, y][3] == 255:
+            for bx in range(11 - expand, 11):
+                if dpx[bx, y][3] == 0 or dpx[bx, y] == OUTLINE_RGBA:
+                    dpx[bx, y] = l_fill
+        for x in range(21, 32 - expand):
+            if spx[x, y][3] == 255:
+                dpx[x + expand, y] = spx[x, y]
+        r_fill = next((spx[k, y] for k in (21, 20, 22, 19) if spx[k, y][3] == 255 and spx[k, y] != OUTLINE_RGBA), None)
+        if r_fill is not None and spx[20, y][3] == 255:
+            for bx in range(21, 21 + expand):
+                if dpx[bx, y][3] == 0 or dpx[bx, y] == OUTLINE_RGBA:
+                    dpx[bx, y] = r_fill
+        if 19 <= y <= 24 and l_fill is not None and r_fill is not None:
+            lxs = [x for x in range(16) if dpx[x, y][3] == 255]
+            if lxs and min(lxs) > 7:
+                for x in range(7, min(lxs) + 1):
+                    dpx[x, y] = OUTLINE_RGBA if x == 7 else l_fill
+            rxs = [x for x in range(16, 32) if dpx[x, y][3] == 255]
+            if rxs and max(rxs) < 24:
+                for x in range(max(rxs), 25):
+                    dpx[x, y] = OUTLINE_RGBA if x == 24 else r_fill
+
+    for x in range(13, 19):
+        if dpx[x, 15][3] == 255:
+            dpx[x, 15] = (0, 0, 0, 0)
+    for x in range(13, 19):
+        if dpx[x, 16][3] == 255 and dpx[x, 15][3] == 0:
+            dpx[x, 16] = OUTLINE_RGBA
+    return close_outline(out, OUTLINE_RGBA)
+
+
+def derive_wide_cloak_zero_resize(im: Image.Image, expand: int = 2) -> Image.Image:
+    """ZERO-RESIZE wide cloak builder: locks center collar/folds (x=12..19) untouched and flares sides +-expand."""
+    spx = im.load()
+    out = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
+    dpx = out.load()
+    for y in range(15, 32):
+        if not any(spx[x, y][3] == 255 for x in range(32)):
+            continue
+        for x in range(12, 20):
+            dpx[x, y] = spx[x, y]
+        for x in range(expand, 12):
+            if spx[x, y][3] == 255:
+                dpx[x - expand, y] = spx[x, y]
+        l_fill = next((spx[k, y] for k in (11, 12, 10) if spx[k, y][3] == 255 and spx[k, y] != OUTLINE_RGBA), None)
+        if l_fill and spx[12, y][3] == 255:
+            for bx in range(12 - expand, 12):
+                if dpx[bx, y][3] == 0 or dpx[bx, y] == OUTLINE_RGBA:
+                    dpx[bx, y] = l_fill
+        for x in range(20, 32 - expand):
+            if spx[x, y][3] == 255:
+                dpx[x + expand, y] = spx[x, y]
+        r_fill = next((spx[k, y] for k in (20, 19, 21) if spx[k, y][3] == 255 and spx[k, y] != OUTLINE_RGBA), None)
+        if r_fill and spx[19, y][3] == 255:
+            for bx in range(20, 20 + expand):
+                if dpx[bx, y][3] == 0 or dpx[bx, y] == OUTLINE_RGBA:
+                    dpx[bx, y] = r_fill
+    return close_outline(out, OUTLINE_RGBA)
+
+
+def _sample_ramp(ramp: list[tuple[int, int, int]], t: float) -> tuple[int, int, int, int]:
+    t = max(0.0, min(1.0, t))
+    idx = t * (len(ramp) - 1)
+    i0 = int(idx)
+    i1 = min(len(ramp) - 1, i0 + 1)
+    f = idx - i0
+    c0, c1 = ramp[i0], ramp[i1]
+    return (
+        int(round(c0[0] + (c1[0] - c0[0]) * f)),
+        int(round(c0[1] + (c1[1] - c0[1]) * f)),
+        int(round(c0[2] + (c1[2] - c0[2]) * f)),
+        255,
+    )
+
+
+def remap_weapon_tier(im: Image.Image, tier: str, has_orb: bool = False) -> Image.Image:
+    """
+    DCSS 0.34.1 %enchant_variation weapon tier remapper for restyled hand1 weapons:
+    - _magic: Electric Cobalt-Cyan steel + Ruby haft + Bright Gold trim (+ Emerald orb/ring on staff)
+    - _randart: Radiant Sun-Gold blade + Emerald trim + Royal Amethyst haft (+ Ruby orb/ring on staff)
+    """
+    if tier == "magic":
+        steel_ramp = [(18, 26, 86), (24, 52, 158), (34, 108, 236), (64, 194, 255), (162, 248, 255)]
+        wood_ramp  = [(72, 12, 34), (142, 22, 54), (216, 48, 80), (255, 168, 174)]
+        gold_ramp  = [(122, 46, 20), (218, 128, 32), (255, 220, 74), (255, 254, 214)]
+        orb_ramp   = [(14, 108, 86), (22, 164, 118), (68, 242, 168), (210, 255, 236)]
+    else:
+        steel_ramp = [(92, 26, 20), (156, 62, 22), (224, 128, 24), (252, 192, 42), (255, 236, 124)]
+        wood_ramp  = [(54, 16, 94), (112, 38, 174), (184, 86, 244), (244, 192, 255)]
+        gold_ramp  = [(14, 84, 78), (20, 162, 126), (62, 242, 176), (212, 255, 238)]
+        orb_ramp   = [(118, 16, 56), (176, 22, 74), (255, 72, 124), (255, 214, 232)]
+
+    # Exact high-contrast 10-color palette remap for the restored 8x30 HoloCrawl orb-staff
+    # (preserves 2fb29c10 rich emerald-orb+gold-prongs [_magic] & ruby-orb+emerald-prongs [_randart] with #000000 border)
+    orb_staff_luts = {
+        "magic": {
+            (0, 0, 0, 255): (0, 0, 0, 255),
+            (42, 86, 174, 255): (14, 108, 86, 255),
+            (34, 126, 202, 255): (22, 164, 118, 255),
+            (68, 198, 242, 255): (68, 242, 168, 255),
+            (162, 246, 255, 255): (210, 255, 236, 255),
+            (255, 255, 255, 255): (255, 255, 255, 255),
+            (188, 98, 30, 255): (218, 128, 32, 255),
+            (244, 184, 52, 255): (255, 220, 74, 255),
+            (255, 246, 174, 255): (255, 254, 214, 255),
+            (148, 74, 38, 255): (142, 22, 54, 255),
+            (216, 138, 66, 255): (216, 48, 80, 255),
+        },
+        "randart": {
+            (0, 0, 0, 255): (0, 0, 0, 255),
+            (42, 86, 174, 255): (118, 16, 56, 255),
+            (34, 126, 202, 255): (176, 22, 74, 255),
+            (68, 198, 242, 255): (255, 72, 124, 255),
+            (162, 246, 255, 255): (255, 214, 232, 255),
+            (255, 255, 255, 255): (255, 255, 238, 255),
+            (188, 98, 30, 255): (20, 162, 126, 255),
+            (244, 184, 52, 255): (62, 242, 176, 255),
+            (255, 246, 174, 255): (212, 255, 238, 255),
+            (148, 74, 38, 255): (112, 38, 174, 255),
+            (216, 138, 66, 255): (184, 86, 244, 255),
+        },
+    }
+
+    spx = im.load()
+    uniq = sorted({spx[x, y] for y in range(32) for x in range(32) if spx[x, y][3] == 255})
+    if has_orb and tier in orb_staff_luts and all(c in orb_staff_luts[tier] for c in uniq):
+        lut = orb_staff_luts[tier]
+    else:
+        lut: dict[tuple[int, int, int, int], tuple[int, int, int, int]] = {}
+        for rgba in uniq:
+            r, g, b, _ = rgba
+            h, s, v = colorsys.rgb_to_hsv(r / 255.0, g / 255.0, b / 255.0)
+            hdeg = h * 360.0
+            if v < 0.14:
+                lut[rgba] = rgba
+            elif v > 0.94 and s < 0.12:
+                lut[rgba] = (255, 255, 255, 255) if tier == "magic" else (255, 255, 232, 255)
+            else:
+                t = (v - 0.15) / 0.80
+                if has_orb and 170.0 <= hdeg <= 240.0 and s >= 0.42:
+                    lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255.0
+                    lut[rgba] = _sample_ramp(orb_ramp, (lum - 0.14) / 0.72)
+                elif 36.0 <= hdeg <= 64.0 and s >= 0.40 and v >= 0.52:
+                    lut[rgba] = _sample_ramp(gold_ramp, t)
+                elif (hdeg <= 42.0 or hdeg >= 340.0) and s >= 0.24:
+                    lut[rgba] = _sample_ramp(wood_ramp, t)
+                else:
+                    lut[rgba] = _sample_ramp(steel_ramp, t)
+
+    out = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
+    dpx = out.load()
+    for y in range(32):
+        for x in range(32):
+            c = spx[x, y]
+            if c[3] == 255:
+                dpx[x, y] = lut[c]
+    return out
 
 
 def compose_doll(
@@ -363,972 +445,7 @@ def load_font(path: str, size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageF
 
 
 # ==============================================================================
-# PALETTES (LOCKED C-v2 SPECIES + PRO v13 HUE-SHIFTED EQUIPMENT PALETTES)
-# ==============================================================================
-PAL_PRO = _t({
-    # Deep plum-ink exterior outline (unbroken 1px silhouettes)
-    "o": [22, 16, 34, 255],
-    # Heroic Icy-Cyan -> Cerulean Steel -> Deep Navy (0x72 x Anokolisa Steel & Plate)
-    "X": [255, 255, 255, 255],
-    "w": [236, 250, 255, 255],
-    "l": [166, 214, 240, 255],
-    "m": [94, 138, 186, 255],
-    "d": [50, 74, 118, 255],
-    "D": [30, 40, 68, 255],
-    # Warm Gold / Brass (Lemon Cream -> Heroic Gold -> Burnt Orange -> Chestnut)
-    "y": [255, 246, 174, 255],
-    "g": [244, 184, 52, 255],
-    "G": [188, 98, 30, 255],
-    "u": [98, 38, 22, 255],
-    # Warm Cinnamon Wood / Leather / Buckler / Pelt
-    "t": [252, 224, 156, 255],
-    "n": [216, 138, 66, 255],
-    "N": [148, 74, 38, 255],
-    "k": [78, 34, 26, 255],
-    "a": [246, 162, 62, 255],
-    "A": [178, 86, 32, 255],
-    # Vivid Crimson / Red Dragon / Heroic Cloak / Plume
-    "h": [255, 148, 130, 255],
-    "R": [222, 62, 74, 255],
-    "r": [142, 28, 50, 255],
-    "z": [74, 14, 34, 255],
-    # Arcane Violet / Wizard Robe & Hat / Whip
-    "v": [228, 164, 255, 255],
-    "P": [160, 82, 220, 255],
-    "p": [94, 40, 148, 255],
-    "V": [48, 18, 84, 255],
-    # Luminous Arcane Cyan / Crystal / Orb / Scarf
-    "E": [162, 246, 255, 255],
-    "c": [68, 198, 242, 255],
-    "C": [34, 126, 202, 255],
-    "B": [42, 86, 174, 255],
-    "b": [24, 44, 102, 255],
-    # Dark Slate / Shadow Cloak
-    "S": [122, 134, 172, 255],
-    "s": [70, 78, 114, 255],
-    "Z": [38, 42, 68, 255],
-    # Bone / Ivory Horns & Emerald Gem
-    "f": [252, 244, 218, 255],
-    "F": [204, 178, 136, 255],
-    "e": [88, 232, 152, 255],
-})
-
-# DCSS 0.34.1 %enchant_variation tier palettes (Normal -> _MAGIC -> _RANDART)
-PAL_MAGIC = {
-    **PAL_PRO,
-    # Electric Arcane Cobalt-Cyan Steel Blade + Ruby Haft + Bright Gold Trim
-    "X": (255, 255, 255, 255),
-    "w": (162, 248, 255, 255),
-    "l": (64, 194, 255, 255),
-    "m": (34, 108, 236, 255),
-    "d": (24, 52, 158, 255),
-    "D": (18, 26, 86, 255),
-    "y": (255, 254, 214, 255),
-    "g": (255, 220, 74, 255),
-    "G": (218, 128, 32, 255),
-    "u": (122, 46, 20, 255),
-    "t": (255, 168, 174, 255),
-    "n": (216, 48, 80, 255),
-    "N": (142, 22, 54, 255),
-    "k": (72, 12, 34, 255),
-    "v": (196, 252, 255, 255),
-    "P": (58, 178, 255, 255),
-    "p": (28, 86, 198, 255),
-    "E": (210, 255, 236, 255),
-    "c": (68, 242, 168, 255),
-    "C": (22, 164, 118, 255),
-    "B": (14, 108, 86, 255),
-}
-
-PAL_RANDART = {
-    **PAL_PRO,
-    # Radiant Sun-Gold Blade + Emerald Guard + Royal Amethyst Haft + Ruby Orb
-    "X": (255, 255, 238, 255),
-    "w": (255, 242, 142, 255),
-    "l": (255, 202, 56, 255),
-    "m": (232, 134, 34, 255),
-    "d": (164, 66, 28, 255),
-    "D": (96, 28, 28, 255),
-    "y": (212, 255, 238, 255),
-    "g": (62, 242, 176, 255),
-    "G": (20, 162, 126, 255),
-    "u": (14, 84, 78, 255),
-    "t": (244, 192, 255, 255),
-    "n": (184, 86, 244, 255),
-    "N": (112, 38, 174, 255),
-    "k": (54, 16, 94, 255),
-    "v": (255, 248, 186, 255),
-    "P": (252, 188, 52, 255),
-    "p": (188, 88, 26, 255),
-    "h": (168, 255, 224, 255),
-    "R": (56, 232, 164, 255),
-    "r": (20, 148, 112, 255),
-    "E": (255, 214, 232, 255),
-    "c": (255, 72, 124, 255),
-    "C": (176, 22, 74, 255),
-    "B": (118, 16, 56, 255),
-}
-
-WEAPON_KEYS = [
-    "hand1_dagger", "hand1_rapier", "hand1_katana", "hand1_sword", "hand1_greatsword",
-    "hand1_battleaxe", "hand1_club", "hand1_hammer", "hand1_morningstar", "hand1_giant_club",
-    "hand1_spear", "hand1_trident", "hand1_halberd", "hand1_scythe", "hand1_quarterstaff",
-    "hand1_staff", "hand1_bow", "hand1_arbalest", "hand1_hand_cannon", "hand1_sling", "hand1_whip",
-]
-
-STRAIGHT_AXIS_WEAPONS = [
-    "hand1_dagger", "hand1_sword", "hand1_greatsword",
-    "hand1_battleaxe", "hand1_club", "hand1_hammer", "hand1_morningstar", "hand1_giant_club",
-    "hand1_spear", "hand1_trident", "hand1_quarterstaff", "hand1_staff", "hand1_arbalest",
-]
-
-BODY_KEYS = [
-    "body_animal_skin", "body_leather", "body_scale", "body_chain",
-    "body_plate", "body_crystal_plate", "body_dragon_red", "body_dragon_gold", "body_robe",
-]
-
-WIDE_CLOAK_KEYS = ["cloak_red", "cloak_dark"]
-
-SLIM_EQUIP_KEYS = [f"{k}_slim" for k in BODY_KEYS]
-WIDE_EQUIP_KEYS = [f"{k}_wide" for k in BODY_KEYS] + [f"{k}_wide" for k in WIDE_CLOAK_KEYS]
-
-# 1-step darker tone map within PAL_PRO for chin-cast neck shadow directly beneath the curved collar (zero new colors!)
-PAL_NECK_SHADE = {
-    PAL_PRO["X"]: PAL_PRO["l"], PAL_PRO["w"]: PAL_PRO["m"], PAL_PRO["l"]: PAL_PRO["d"], PAL_PRO["m"]: PAL_PRO["d"],
-    PAL_PRO["y"]: PAL_PRO["G"], PAL_PRO["g"]: PAL_PRO["G"], PAL_PRO["G"]: PAL_PRO["u"],
-    PAL_PRO["t"]: PAL_PRO["N"], PAL_PRO["n"]: PAL_PRO["N"], PAL_PRO["N"]: PAL_PRO["k"], PAL_PRO["a"]: PAL_PRO["A"], PAL_PRO["A"]: PAL_PRO["k"],
-    PAL_PRO["h"]: PAL_PRO["r"], PAL_PRO["R"]: PAL_PRO["r"], PAL_PRO["r"]: PAL_PRO["z"],
-    PAL_PRO["v"]: PAL_PRO["p"], PAL_PRO["P"]: PAL_PRO["p"], PAL_PRO["p"]: PAL_PRO["V"],
-    PAL_PRO["E"]: PAL_PRO["C"], PAL_PRO["c"]: PAL_PRO["C"], PAL_PRO["C"]: PAL_PRO["B"],
-}
-
-SYMMETRIC_EQUIP_KEYS = {
-    "cloak_red", "cloak_dark", "cloak_red_wide", "cloak_dark_wide",
-    "body_plate", "body_robe", "body_leather", "body_scale", "body_chain",
-    "body_crystal_plate", "body_dragon_red", "body_dragon_gold",
-    "body_plate_slim", "body_robe_slim", "body_leather_slim", "body_scale_slim", "body_chain_slim",
-    "body_crystal_plate_slim", "body_dragon_red_slim", "body_dragon_gold_slim",
-    "body_plate_wide", "body_robe_wide", "body_leather_wide", "body_scale_wide", "body_chain_wide",
-    "body_crystal_plate_wide", "body_dragon_red_wide", "body_dragon_gold_wide",
-    "boots_iron", "boots_leather", "gloves_leather", "gloves_gauntlet",
-    "barding_leather", "barding_plate",
-    "head_helm", "head_hat", "head_hat_tako", "head_cap", "head_crown",
-    "head_iron_helm", "head_horned_helm",
-}
-
-
-def remap_palette(
-    im: Image.Image,
-    src_pal: dict[str, tuple[int, int, int, int]],
-    dst_pal: dict[str, tuple[int, int, int, int]],
-) -> Image.Image:
-    rgba_to_key = {rgba: k for k, rgba in src_pal.items()}
-    out = Image.new("RGBA", im.size, (0, 0, 0, 0))
-    spx, dpx = im.load(), out.load()
-    for y in range(im.height):
-        for x in range(im.width):
-            c = spx[x, y]
-            if c[3] == 0:
-                continue
-            dpx[x, y] = dst_pal[rgba_to_key[c]]
-    return out
-
-
-# ==============================================================================
-# SHARED PRO v13 + PLAN A++ 3-TIER EQUIPMENT KIT (51 BASE + 9 SLIM + 11 WIDE + 42 ENCHANT = 113 PNGs)
-# ==============================================================================
-def build_equipment() -> dict[str, Image.Image]:
-    eq: dict[str, Image.Image] = {}
-
-    c_shadow = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
-    ImageDraw.Draw(c_shadow).ellipse([8, 28, 23, 31], fill=(10, 8, 20, 160))
-    eq["shadow"] = c_shadow
-
-    eq["body_animal_skin"] = parse_grid([
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", ".........ooooo..................",
-        "........otttaaao................", ".......otAakaaaaoo..............",
-        ".......oAaoaaataaaoo............", "........oo.oAakaaAaaao..........",
-        "...........oNataakaaAo..........", "...........oNkkNnaaNko..........",
-        "..........oAAaataaAAko..........", "..........oAaoaAoaAoko..........",
-        "...........oo..o..ooo...........", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-    ], PAL_PRO)
-
-    eq["body_leather"] = parse_sym16([
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", ".........oooo...",
-        "........otnnNooo", ".......otNnnNtnn", "......oNnnokNtnn", "......oNkko.oNtn",
-        ".......ooo..oNNn", "..........ookgyg", ".........oNnnNtn", ".........oNkkNNn",
-        ".........okookko", "..........oo..oo", "................", "................",
-        "................", "................", "................", "................",
-    ], PAL_PRO)
-
-    eq["body_scale"] = parse_sym16([
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", ".........oooo...",
-        "........owlDmooo", ".......oDlmDlmDl", "......oDmDoDlmDl", "......oDDDo.oDlm",
-        ".......ooo..oDml", "..........oonNgG", ".........oDlmDlm", ".........oDmlDml",
-        ".........oDDoDDd", "..........oo..oo", "................", "................",
-        "................", "................", "................", "................",
-    ], PAL_PRO)
-
-    eq["body_chain"] = parse_sym16([
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", ".........oooo...",
-        "........owlmmooo", ".......omlwmlmlw", "......omlmodlwml", "......odmmo.omlw",
-        ".......ooo..olml", "..........oobBgy", ".........omlmlBc", ".........odmlmBB",
-        ".........oddomBb", "..........oo..oo", "................", "................",
-        "................", "................", "................", "................",
-    ], PAL_PRO)
-
-    eq["body_plate"] = parse_sym16([
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", ".........oooo...",
-        "........oXwllooo", ".......oXlmllwll", "......odmlodlwcc", "......odddo.odBB",
-        ".......ooo..odml", "..........ooGgyg", ".........odmllwl", ".........odmmlll",
-        ".........oDDoodd", "..........oo..oo", "................", "................",
-        "................", "................", "................", "................",
-    ], PAL_PRO)
-
-    eq["body_crystal_plate"] = parse_sym16([
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "........ooooo...",
-        ".......oEXwXcooo", "......oEcEXwwEcw", "......oCcEoCEwXc", "......oCCoo.oCEw",
-        ".......ooo..oCcE", "..........ooCCEE", ".........oCcEXwc", ".........oCccEEc",
-        ".........oCCooCc", "..........oo..oo", "................", "................",
-        "................", "................", "................", "................",
-    ], PAL_PRO)
-
-    eq["body_dragon_red"] = parse_sym16([
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "........oo......", ".......ohRooo...",
-        ".......ohRRRrooo", "......orRhrRRRgy", "......oRrroRRRyg", "......ozzo..oRgy",
-        ".......oo...orRg", "..........ooorgy", ".........oRrRRgy", ".........orRrrgG",
-        ".........ozzooRr", "..........oo..oo", "................", "................",
-        "................", "................", "................", "................",
-    ], PAL_PRO)
-
-    eq["body_dragon_gold"] = parse_sym16([
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "........oo......", ".......oygooo...",
-        ".......oyggGgooo", "......oGggGgggyR", "......oGggoGggRh", "......ouuo..oGyR",
-        ".......oo...oGgg", "..........ooGGgy", ".........oGggGyg", ".........oGggGgg",
-        ".........ouuooGG", "..........oo..oo", "................", "................",
-        "................", "................", "................", "................",
-    ], PAL_PRO)
-
-    eq["body_robe"] = parse_sym16([
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", ".........oooo...",
-        "........ovvPPooo", ".......ovPPPvPgG", "......ovPPooPPyG", "......opPo.ovPgG",
-        ".......oo..ooGyy", "..........opvPgG", ".........opvPPyG", ".........opPPPgG",
-        "........oVvpPPyG", "........oVpPPPgG", "........oVVpGgyy", ".........ooooooo",
-        "................", "................", "................", "................",
-    ], PAL_PRO)
-
-    eq["cloak_red"] = parse_sym16([
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", ".........ooooooo",
-        "........ohRRRRRR", ".......ohRRRRrrr", "......ohRRRrrrrr", "......ohRRrrzrrr",
-        ".....ohRRrRzrrrr", ".....ohRRrRzrrrr", ".....oRRrRrRzrrr", "....ohRrRrRrRzrr",
-        "....oRRrRrRrRzrr", "....oRrRrRrRrzrr", "....oRzrRzRrRzrr", ".....oooorRroooo",
-        ".........ooo....", "................", "................", "................",
-    ], PAL_PRO)
-
-    eq["cloak_dark"] = parse_sym16([
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", ".........ooooooo",
-        "........oSssssss", ".......oSsssssZZ", "......oSssssZZZZ", "......oSsssZZZZZ",
-        ".....oSsssZZZZZZ", ".....oSsssZsZZZZ", ".....oSssZsZZZZZ", "....oSssZsZZZZZZ",
-        "....oSsZZsZZZsZZ", "....oSZZsZZZsZZZ", "....oSZZsZZZsZZZ", ".....oooZsZsoooo",
-        ".........ooo....", "................", "................", "................",
-    ], PAL_PRO)
-
-    eq["scarf_cyan"] = parse_grid([
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "..........oooooooooooo..........", ".........oEEccccccccCEo.........",
-        ".........ocCcCCCCCCcCCo.........", "..........oooocCCcoooo..........",
-        ".............oECEco.............", "............ocCcCCo.............",
-        "............ocCCCo..............", "...........oECECo...............",
-        "...........oCCCoo...............", "............ooo.................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-    ], PAL_PRO)
-
-    eq["head_cap"] = parse_sym16([
-        "................", "................", "...........ooooo", ".........ooBBccB",
-        "........oBBcBccB", ".......oobBBBBBB", ".......oBGgggggy", "........oooooooo",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-    ], PAL_PRO)
-
-    eq["head_crown"] = parse_sym16([
-        "................", "................", "..........o....o", ".........oyo..oy",
-        ".........oygooyg", ".........oggyggy", "........ooGGRgGg", ".........ooooooo",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-    ], PAL_PRO)
-
-    eq["head_hat"] = parse_sym16([
-        "...............o", "..............ov", ".............ovP", "............ovPP",
-        "............opPP", "...........ooGgy", ".........oopvPPg", "..........oooooo",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-    ], PAL_PRO)
-    eq["head_hat_tako"] = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
-    eq["head_hat_tako"].paste(eq["head_hat"], (0, 3))
-
-    eq["head_iron_helm"] = parse_sym16([
-        "................", "................", "...........ooooo", ".........oomlwXw",
-        "........omllwXww", ".......oodmllwll", ".......odmmllwll", "......oogGggGgyg",
-        ".......oooooooow", ".......oD.....om", ".......oo......o", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-    ], PAL_PRO)
-
-    eq["head_helm"] = parse_sym16([
-        "................", "..............oo", ".............ohR", "............ohRR",
-        "..........ooooog", ".........oomlwXw", "........omllwXww", "........odmlwlgg",
-        "........odmllwgg", "........odmlllll", "........odmooooo", "........odmooDDo",
-        "........odmooooo", ".........odmllmg", "..........oodmmg", "...........ooooo",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-    ], PAL_PRO)
-
-    eq["head_horned_helm"] = parse_sym16([
-        "................", ".....oo.........", "....offo........", "....ofFo...ooooo",
-        ".....oFFoomlwXww", ".....oFFmmllwXww", "......ooomlwlggg", "........odmllwgg",
-        "........odmlllll", "........odmooooo", "........odmooDDo", "........odmooooo",
-        ".........odmllmg", "..........oodmmg", "...........ooooo", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-    ], PAL_PRO)
-
-    eq["boots_leather"] = parse_sym16([
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "...........oooo.", "...........otno.", "..........onNno.",
-        "..........oNNko.", "..........ooooo.", "................", "................",
-    ], PAL_PRO)
-
-    eq["boots_iron"] = parse_sym16([
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "...........oooo.", "...........olmo.", "..........owlmo.",
-        "..........odlmo.", "..........ooooo.", "................", "................",
-    ], PAL_PRO)
-
-    eq["gloves_leather"] = parse_sym16([
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "......ooo.......",
-        ".....otnNo......", ".....onNko......", "......ooo.......", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-    ], PAL_PRO)
-
-    eq["gloves_gauntlet"] = parse_sym16([
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "......ooo.......",
-        ".....owlmo......", ".....omldo......", "......ooo.......", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-    ], PAL_PRO)
-
-    eq["barding_leather"] = parse_sym16([
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "..........oooooo", ".........ogntnnn",
-        ".........oNntnnn", ".........oNnnngy", "..........oNnnnn", "..........oNNngG",
-        "...........oNNnk", "............oooo", "................", "................",
-    ], PAL_PRO)
-
-    eq["barding_plate"] = parse_sym16([
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "................", "................",
-        "................", "................", "..........oooooo", ".........ogmlwgy",
-        ".........odmBBBc", ".........odmBBcE", "..........odmBBg", "..........odmmBB",
-        "...........oodmG", "............oooo", "................", "................",
-    ], PAL_PRO)
-
-    eq["hand2_buckler"] = parse_grid([
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        ".......................ooooo....", "......................owllmlo...",
-        ".....................owltntmmo..", ".....................olntXntmo..",
-        ".....................olnnNnlmo..", ".....................omkNNkmmo..",
-        "......................omlddmo...", ".......................ooooo....",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-    ], PAL_PRO)
-
-    eq["hand2_shield"] = parse_grid([
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        ".......................oooooo...", "......................oyggggGo..",
-        ".....................oyBccBggo..", ".....................ogBcXBBGo..",
-        ".....................ogBccBBGo..", ".....................ogBBBBGGo..",
-        ".....................ogBgyBBGo..", ".....................ogBBbbGGo..",
-        "......................oGBbbGo...", ".......................oGBGo....",
-        "........................oGo.....", ".........................o......",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-    ], PAL_PRO)
-
-    eq["hand2_tower_shield"] = parse_grid([
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", ".......................oooooo...",
-        "......................oyggggGo..", ".....................oytntntGgo.",
-        ".....................ogntntnGgo.", ".....................ognnRhnGgo.",
-        ".....................ognRgyRGgo.", ".....................ognnRrnGgo.",
-        ".....................ogntNtnGgo.", ".....................ogGgygGGgo.",
-        ".....................ognNknNGgo.", ".....................ognNknNGgo.",
-        ".....................ogGNknGGgo.", ".....................oGGggggGGo.",
-        "......................oGGuuGGo..", ".......................oooooo...",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-    ], PAL_PRO)
-
-    eq["hand2_orb_light"] = parse_grid([
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "........................oooo....", ".......................oEEcco...",
-        "......................oEXEEcco..", "......................oEEccCCo..",
-        "......................oEccCCBo..", ".......................oCgyGo...",
-        "........................oooo....", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-    ], PAL_PRO)
-
-    eq["hand1_dagger"] = parse_grid([
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        ".....o..........................", "....oXo.........................",
-        "....oXo.........................", "...oXwlo........................",
-        "...oXlmo........................", "...oXlmo........................",
-        "...oXlmo........................", "...oXldo........................",
-        "..ogyggGo.......................", "....oGo.........................",
-        "....oNo.........................", "....oNo.........................",
-        "....ogo.........................", ".....o..........................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-    ], PAL_PRO)
-
-    eq["hand1_rapier"] = parse_grid([
-        "................................", "................................",
-        ".....o..........................", "....oXo.........................",
-        "....oXo.........................", "....oXo.........................",
-        "....oXo.........................", "....oXo.........................",
-        "....oXo.........................", "....oXo.........................",
-        "....oXo.........................", "....oXo.........................",
-        "....oXo.........................", "....oXo.........................",
-        "....oXo.........................", "....oXo.........................",
-        "....oXo.........................", "....oXo.........................",
-        "..ogyggGo.......................", ".oyGoGo.........................",
-        ".og.oNo.........................", ".oG.oNo.........................",
-        "..oGggo.........................", "....ogo.........................",
-        ".....o..........................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-    ], PAL_PRO)
-
-    eq["hand1_katana"] = parse_grid([
-        "..oo............................", "..oXo...........................",
-        "..oXwo..........................", "..oXlo..........................",
-        "...oXmo.........................", "...oXmo.........................",
-        "...oXmo.........................", "...oXmo.........................",
-        "...oXmo.........................", "....oXmo........................",
-        "....oXmo........................", "....oXmo........................",
-        "....oXmo........................", "....oXmo........................",
-        "....oXmo........................", "....oXmo........................",
-        "....oXmo........................", "...ooXdoo.......................",
-        "...ogyGgo.......................", "....orRo........................",
-        "....orRo........................", "....orRo........................",
-        "....orRo........................", "....orRo........................",
-        "....ogGo........................", ".....oo.........................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-    ], PAL_PRO)
-
-    eq["hand1_sword"] = parse_grid([
-        "................................", "................................",
-        "................................", ".....o..........................",
-        "....oXo.........................", "...oXwlo........................",
-        "...oXlmo........................", "...oXlmo........................",
-        "...oXlmo........................", "...oXlmo........................",
-        "...oXlmo........................", "...oXlmo........................",
-        "...oXlmo........................", "...oXlmo........................",
-        "...oXlmo........................", "...oXlmo........................",
-        "...oXlmo........................", "..ooXldoo.......................",
-        ".ogygyggGo......................", "..ooGGgoo.......................",
-        "....oNo.........................", "....oNo.........................",
-        "....oGo.........................", "....ogo.........................",
-        ".....o..........................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-    ], PAL_PRO)
-
-    eq["hand1_greatsword"] = parse_grid([
-        ".....o..........................", "....oXo.........................",
-        "...oXwlo........................", "..oXwlmmo.......................",
-        "..oXwldmo.......................", "..oXwldmo.......................",
-        "..oXwldmo.......................", "..oXwldmo.......................",
-        "..oXwldmo.......................", "..oXwldmo.......................",
-        "..oXwldmo.......................", "..oXwldmo.......................",
-        "..oXwldmo.......................", "..oXwldmo.......................",
-        "..oXwldmo.......................", "..oXwldmo.......................",
-        ".ooXwldmoo......................", "ogygyggGgGo.....................",
-        ".ooGGgGGoo......................", "....oNo.........................",
-        "....oNo.........................", "....oNo.........................",
-        "....oNo.........................", "....ogo.........................",
-        "....oGo.........................", ".....o..........................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-    ], PAL_PRO)
-
-    eq["hand1_battleaxe"] = parse_grid([
-        ".....oo.........................", ".oo.oXwo.oo.....................",
-        "oXwoolloowXo....................", "oXlmoGgomlXo....................",
-        "oXmdogyodmXo....................", "oXmdogyodmXo....................",
-        "oXmdogyodmXo....................", "oXmdoGgodmXo....................",
-        "oXlo.on.olXo....................", "oXdo.oN.odXo....................",
-        ".oo..oo..oo.....................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....ogGo........................", ".....oo.........................",
-        "................................", "................................",
-        "................................", "................................",
-    ], PAL_PRO)
-
-    eq["hand1_club"] = parse_grid([
-        "................................", "................................",
-        "................................", "....oooo........................",
-        "...otnnNo.......................", "..otnNnnNo......................",
-        "..otNlmNko......................", "..otnnNnko......................",
-        "..otNlmNko......................", "...otnNko.......................",
-        "...ooNkoo.......................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....oNko........................", ".....oo.........................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-    ], PAL_PRO)
-
-    eq["hand1_hammer"] = parse_grid([
-        ".....oo.........................", ".oooooooooo.....................",
-        "oXwwlgyllwXo....................", "owwlmgymlwwo....................",
-        "olmmmgGmmmlo....................", "olmmdgGdmmlo....................",
-        "omdddgGdddmo....................", "oddDmGgmDddo....................",
-        ".oooogGoooo.....................", "....ogGo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....ogGo........................", ".....oo.........................",
-        "................................", "................................",
-        "................................", "................................",
-    ], PAL_PRO)
-
-    eq["hand1_morningstar"] = parse_grid([
-        ".....oo.........................", ".oo.oXwo.oo.....................",
-        "oXwoowwoowXo....................", ".oomlwmlmoo.....................",
-        "oXwlmgymldXo....................", "oXwlmgGmldXo....................",
-        ".oomdmdmdoo.....................", "oXooogGgooXo....................",
-        ".oo.ogGo.oo.....................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....ogGo........................", ".....oo.........................",
-        "................................", "................................",
-        "................................", "................................",
-    ], PAL_PRO)
-
-    eq["hand1_giant_club"] = parse_grid([
-        "....oooo........................", "...otnnNo.......................",
-        "oXotnNnnNoXo....................", "..otNnnNko......................",
-        "oXodlmmdmoXo....................", "..otnNnnNo......................",
-        "oXotnNnnNoXo....................", "..otNnnNko......................",
-        "oXodlmmdmoXo....................", "..otNnnNko......................",
-        "oXotnNnNkoXo....................", "...otNnko.......................",
-        "...ooNkoo.......................", "....ogGo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....ogGo........................", ".....oo.........................",
-        "................................", "................................",
-        "................................", "................................",
-    ], PAL_PRO)
-
-    eq["hand1_spear"] = parse_grid([
-        ".....oo.........................", "....oXwo........................",
-        "....oXlo........................", "...oXwlmo.......................",
-        "...oXwlmo.......................", "...oXwlmo.......................",
-        "...oXlmdo.......................", "....oXdo........................",
-        "....ogGo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....ogGo........................", ".....oo.........................",
-        "................................", "................................",
-    ], PAL_PRO)
-
-    eq["hand1_trident"] = parse_grid([
-        ".....oo.........................", ".o..oXwo..o.....................",
-        "oXo.oXlo.oXo....................", "oXo.oXmo.oXo....................",
-        "oXo.oXmo.oXo....................", "oXloogGoolXo....................",
-        ".oXlgygglXo.....................", "..ooGGgGoo......................",
-        "....ogGo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....ogGo........................", ".....oo.........................",
-        "................................", "................................",
-    ], PAL_PRO)
-
-    eq["hand1_halberd"] = parse_grid([
-        ".....oo.........................", "....oXwo........................",
-        "....oXlo........................", ".ooooXmo........................",
-        "oXwloXmo.oo.....................", "oXwlmgGowXo.....................",
-        "oXwlmgGoXlo.....................", "oXwlmgGooo......................",
-        "oXwlonNo........................", "oXldonNo........................",
-        ".oXoonNo........................", "..o.onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....ogGo........................", ".....oo.........................",
-        "................................", "................................",
-    ], PAL_PRO)
-
-    eq["hand1_scythe"] = parse_grid([
-        "..oooooo........................", ".oXwwwlgo.......................",
-        "oXwwllggo.......................", "oXwlmogGo.......................",
-        "oXwldonNo.......................", "oXwmoonNo.......................",
-        "oXwdoonNo.......................", "oXlo.onNo.......................",
-        "oXwo.onNo.......................", "oXo..onNo.......................",
-        "oXo..onNo.......................", ".o...onNo.......................",
-        ".....onNo.......................", ".....onNo.......................",
-        ".....onNo.......................", ".....onNo.......................",
-        ".....onNo.......................", ".....onNo.......................",
-        ".....onNo.......................", ".....onNo.......................",
-        ".....onNo.......................", ".....onNo.......................",
-        ".....onNo.......................", ".....onNo.......................",
-        ".....onNo.......................", ".....onNo.......................",
-        ".....onNo.......................", ".....onNo.......................",
-        ".....ogGo.......................", "......oo........................",
-        "................................", "................................",
-    ], PAL_PRO)
-
-    eq["hand1_quarterstaff"] = parse_grid([
-        "................................", "................................",
-        "................................", ".....oo.........................",
-        "....olmo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....ogGo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....ogGo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....olmo........................",
-        "....onNo........................", ".....oo.........................",
-        "................................", "................................",
-    ], PAL_PRO)
-
-    eq["hand1_staff"] = parse_grid([
-        "....oooo........................", "...oEEEco.......................",
-        "..oEXXEcCo......................", "..oEXXccCo......................",
-        "..oEcccCCo......................", "..ocCCCBCo......................",
-        "..ogoCCogo......................", "...ogyygo.......................",
-        "....ogGo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....ogGo........................", ".....oo.........................",
-        "................................", "................................",
-    ], PAL_PRO)
-
-    eq["hand1_bow"] = parse_grid([
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", ".....oo.........................",
-        "....otno........................", "...otnNo........................",
-        "..otNnoX........................", ".otNno.l........................",
-        ".onNo..l........................", "otNo...l........................",
-        "onNo...l........................", "onNo...l........................",
-        ".onNo..l........................", "..onNo.l........................",
-        "...oNo.l........................", "...oNo.l........................",
-        "..onNo.l........................", ".onNno.l........................",
-        "..otNnoX........................", "...otnNo........................",
-        "....otno........................", ".....oo.........................",
-        "................................", "................................",
-        "................................", "................................",
-    ], PAL_PRO)
-
-    eq["hand1_arbalest"] = parse_grid([
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        ".....oo.........................", "....oXwo........................",
-        "....oXlo........................", "....oXmo........................",
-        "...ooXmoo.......................", ".oowXllwwoo.....................",
-        "oXlmoXmomlXo....................", "oo.lonNol.oo....................",
-        "...lonNol.......................", "....ogGo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "....onNo........................",
-        "....onNo........................", "...ooNkoo.......................",
-        "....oooo........................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-    ], PAL_PRO)
-
-    eq["hand1_hand_cannon"] = parse_grid([
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "..ooooo.........................", ".oywllmooo......................",
-        ".ogmmdwlmyo.....................", ".oGddmddGyo.....................",
-        "..oooo..........................", "....onNo........................",
-        "....onNo........................", ".....oo.........................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-    ], PAL_PRO)
-
-    eq["hand1_sling"] = parse_grid([
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-        "...ooo..........................", "..otnNo.........................",
-        "...onNo.........................", "...onNo.........................",
-        "..on..no........................", ".on..no.........................",
-        "onwXlo..........................", "oNmlmo..........................",
-        ".oooo...........................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-    ], PAL_PRO)
-
-    eq["hand1_whip"] = parse_grid([
-        "..ooo...........................", ".ovPvo..........................",
-        "ovPoPvo.........................", "oPo.oPo.........................",
-        "oPo..oPo........................", ".oPo.oPo........................",
-        "..oPooPo........................", "...oPvo.........................",
-        "..oPooPo........................", ".oPo.oPo........................",
-        "oPo..oPo........................", "oPo..oPo........................",
-        "oPo..oPo........................", ".oPo.oPo........................",
-        ".oPooPo.........................", "oPo.oPo.........................",
-        "oPo.ogGo........................", "oPo.onNo........................",
-        "oPo.onNo........................", "oPo.onNo........................",
-        ".oPoonNo........................", ".oRoonNo........................",
-        "oRo.ogGo........................", "oho..oo.........................",
-        ".oXo............................", "..o.............................",
-        "................................", "................................",
-        "................................", "................................",
-        "................................", "................................",
-    ], PAL_PRO)
-
-    # Plan A++ 3-tier armor variants (slim / standard / wide) with curved U-collar + chin-cast neck shadow
-    for bk in BODY_KEYS:
-        raw_body = eq[bk]
-        eq[bk] = apply_curved_collar(raw_body, PAL_NECK_SHADE)
-        eq[f"{bk}_slim"] = (
-            make_slim_animal_skin(raw_body, PAL_NECK_SHADE) if bk == "body_animal_skin"
-            else make_slim_sym_body(raw_body, PAL_NECK_SHADE)
-        )
-        wide_raw = (
-            make_wide_animal_skin(raw_body) if bk == "body_animal_skin"
-            else make_wide_sym(raw_body, expand=2, fill_waist=True)
-        )
-        eq[f"{bk}_wide"] = apply_curved_collar(wide_raw, PAL_NECK_SHADE)
-    for ck in WIDE_CLOAK_KEYS:
-        eq[f"{ck}_wide"] = make_wide_sym(eq[ck], expand=2, fill_waist=False)
-    # Seat scarf_cyan strictly at the neckline (y=16..25 instead of y=14..23) so it never covers mouths/beaks!
-    eq["scarf_cyan"] = safe_shift(eq["scarf_cyan"], 0, 2)
-
-    # DCSS 0.34.1 %enchant_variation weapon tiers (_magic & _randart) for all 21 weapons
-    for wk in WEAPON_KEYS:
-        eq[f"{wk}_magic"] = remap_palette(eq[wk], PAL_PRO, PAL_MAGIC)
-        eq[f"{wk}_randart"] = remap_palette(eq[wk], PAL_PRO, PAL_RANDART)
-
-    return eq
-
-
-# ==============================================================================
-# COMMITTED 15 SPECIES BASES (6.3 Astra Pure-1x NATIVE <= 32x32)
+# LOAD COMMITTED 15 BASES + 49 NATIVE-1x EQUIPS & BUILD 64 DERIVATIVES
 # ==============================================================================
 def load_species_config() -> tuple[list[dict], dict[str, dict]]:
     data = json.loads(DESIGN_SPECIES_JSON.read_text(encoding="utf-8"))
@@ -1345,7 +462,9 @@ def load_species_bases(sp_list: list[dict]) -> dict[str, Image.Image]:
         key = sp["key"]
         p = BASE_DIR / f"{key}.png"
         assert p.exists(), f"Missing 6.3 Astra base sprite: {p}"
-        im = Image.open(p).convert("RGBA")
+        im = Image.open(p)
+        assert im.mode == "RGBA", f"Base sprite {key} must be native RGBA on disk, got {im.mode}"
+        im = im.convert("RGBA")
         bb = im.getbbox()
         assert bb is not None, f"Empty base sprite: {p}"
         w, h = bb[2] - bb[0], bb[3] - bb[1]
@@ -1354,13 +473,65 @@ def load_species_bases(sp_list: list[dict]) -> dict[str, Image.Image]:
     return bases
 
 
+def load_and_derive_equipment() -> tuple[dict[str, Image.Image], set[str]]:
+    """
+    Load all 49 committed base equipment PNGs (28 6.3 Astra Native-1x wearables/shields + 20 restyled DCSS 0.34.1
+    hand1 weapons + 1 original HoloCrawl 8x30 orb-staff, never overwritten!), then deterministically derive the 64 runtime/tier PNGs (total 113 PNGs).
+    """
+    assert len(COMMITTED_BASE_EQUIP_KEYS) == 49, f"Expected 49 committed base keys, got {len(COMMITTED_BASE_EQUIP_KEYS)}"
+    eq: dict[str, Image.Image] = {}
+
+    # 1. Load all 49 committed base equipment PNGs verbatim
+    for k in COMMITTED_BASE_EQUIP_KEYS:
+        p = EQUIP_DIR / f"{k}.png"
+        assert p.exists(), f"Missing committed base equipment sprite: {p}"
+        im = Image.open(p)
+        assert im.mode == "RGBA", f"Equipment sprite {k} must be native RGBA on disk, got {im.mode}"
+        im = im.convert("RGBA")
+        bb = im.getbbox()
+        assert bb is not None, f"Empty equipment sprite: {p}"
+        eq[k] = im
+
+    derived_keys: set[str] = set()
+
+    # 2. Ground drop shadow (translucent) & Takodachi shifted wizard hat
+    c_shadow = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
+    ImageDraw.Draw(c_shadow).ellipse([8, 28, 23, 31], fill=(10, 8, 20, 160))
+    eq["shadow"] = c_shadow
+    derived_keys.add("shadow")
+
+    eq["head_hat_tako"] = safe_shift(eq["head_hat"], 0, 3)
+    derived_keys.add("head_hat_tako")
+
+    # 3. Zero-resize Plan A++ 3-tier armor & cloak variants (_slim / _wide)
+    for bk in BODY_KEYS:
+        eq[f"{bk}_slim"] = derive_slim_zero_resize(eq[bk])
+        eq[f"{bk}_wide"] = derive_wide_zero_resize(eq[bk], expand=2)
+        derived_keys.add(f"{bk}_slim")
+        derived_keys.add(f"{bk}_wide")
+    for ck in WIDE_CLOAK_KEYS:
+        eq[f"{ck}_wide"] = derive_wide_cloak_zero_resize(eq[ck], expand=2)
+        derived_keys.add(f"{ck}_wide")
+
+    # 4. DCSS 0.34.1 %enchant_variation weapon tiers (_magic & _randart) for all 21 weapons
+    for wk in WEAPON_KEYS:
+        has_orb = wk == "hand1_staff"
+        eq[f"{wk}_magic"] = remap_weapon_tier(eq[wk], "magic", has_orb=has_orb)
+        eq[f"{wk}_randart"] = remap_weapon_tier(eq[wk], "randart", has_orb=has_orb)
+        derived_keys.add(f"{wk}_magic")
+        derived_keys.add(f"{wk}_randart")
+
+    return eq, derived_keys
+
+
 # ==============================================================================
 # QUALITY GATES
 # ==============================================================================
-def audit_sprite(name: str, im: Image.Image, allow_semi: bool = False, mirror_ymax: int | None = None) -> dict:
+def audit_sprite(name: str, im: Image.Image, allow_semi: bool = False) -> dict:
     assert im.size == (32, 32), f"{name}: expected 32x32, got {im.size}"
     px = im.load()
     semi = 0
+    opaque_count = 0
     colors = set()
     for y in range(32):
         for x in range(32):
@@ -1369,41 +540,71 @@ def audit_sprite(name: str, im: Image.Image, allow_semi: bool = False, mirror_ym
                 semi += 1
             if a > 0:
                 colors.add((r, g, b, a))
+                if a == 255:
+                    opaque_count += 1
     if not allow_semi:
         assert semi == 0, f"{name}: semi-transparent pixels found: {semi}"
     assert len(colors) <= 32, f"{name}: too many colors: {len(colors)} > 32"
-
-    mirror_mismatches = 0
-    if mirror_ymax is not None:
-        for y in range(mirror_ymax):
-            for x in range(16):
-                if px[x, y] != px[31 - x, y]:
-                    mirror_mismatches += 1
-        assert mirror_mismatches == 0, f"{name}: mirror mismatch count={mirror_mismatches} (y < {mirror_ymax})"
-
+    bb = im.getbbox()
+    assert bb is not None, f"{name}: empty sprite"
     return {
         "size": [im.width, im.height],
         "semi": semi,
         "colors": len(colors),
-        "mirror_ymax": mirror_ymax,
-        "mirror_mismatches": mirror_mismatches,
+        "opaque_pixels": opaque_count,
+        "bbox": list(bb),
     }
+
+
+def audit_slot_integrity(equips: dict[str, Image.Image]) -> None:
+    """Enforce slot-specific geometry invariants across all 113 equipment PNGs."""
+    # 1. Split L/R slots (boots & gloves) must have non-empty left (x<16) and right (x>=16) halves
+    for k in BOOTS_KEYS + GLOVES_KEYS:
+        im = equips[k]
+        lbb = im.crop((0, 0, 16, 32)).getbbox()
+        rbb = im.crop((16, 0, 32, 32)).getbbox()
+        assert lbb is not None and rbb is not None, f"{k}: missing split L/R half (L={lbb}, R={rbb})"
+
+    # 2. Body armors (std / slim / wide) must sit below chin line (y_min >= 14) and stay centered near cx=15.5
+    for bk in BODY_KEYS:
+        for suf in ("", "_slim", "_wide"):
+            k = f"{bk}{suf}"
+            bb = equips[k].getbbox()
+            assert bb is not None and bb[1] >= 14, f"{k}: body armor protrudes above y=14 ({bb})"
+            cx = (bb[0] + bb[2] - 1) / 2.0
+            assert abs(cx - 15.5) <= 2.0, f"{k}: body armor off-center cx={cx:.1f} ({bb})"
+
+    # 3. Hand1 weapons (21 x 3 tiers = 63 PNGs) stay in left-hand zone & preserve exact bbox/opaque count across tiers
+    for wk in WEAPON_KEYS:
+        bb0 = equips[wk].getbbox()
+        assert bb0 is not None and bb0[2] <= 14, f"{wk}: weapon extends past x=14 ({bb0})"
+        px0 = sum(1 for c in equips[wk].get_flattened_data() if c[3] == 255) if hasattr(equips[wk], "get_flattened_data") else sum(1 for c in equips[wk].getdata() if c[3] == 255)
+        for tier in ("magic", "randart"):
+            tk = f"{wk}_{tier}"
+            bbt = equips[tk].getbbox()
+            pxt = sum(1 for c in equips[tk].get_flattened_data() if c[3] == 255) if hasattr(equips[tk], "get_flattened_data") else sum(1 for c in equips[tk].getdata() if c[3] == 255)
+            assert bbt == bb0 and pxt == px0, f"{tk}: tier drift vs {wk} (bb {bbt}!={bb0}, px {pxt}!={px0})"
+
+    # 4. Hand2 offhands stay in right-hand zone (x_min >= 20)
+    for hk in HAND2_KEYS:
+        bb = equips[hk].getbbox()
+        assert bb is not None and bb[0] >= 20, f"{hk}: offhand extends left of x=20 ({bb})"
+
+    # 5. All 49 committed opaque base equips must have unbroken #000000 1px outer borders
+    for k in COMMITTED_BASE_EQUIP_KEYS:
+        px = equips[k].load()
+        for y in range(32):
+            for x in range(32):
+                if px[x, y][3] == 255 and px[x, y] != OUTLINE_RGBA:
+                    for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                        nx, ny = x + dx, y + dy
+                        if nx < 0 or nx >= 32 or ny < 0 or ny >= 32 or px[nx, ny][3] == 0:
+                            raise AssertionError(f"{k}: exposed non-black outer border pixel at ({x},{y})={px[x,y]}")
 
 
 # ==============================================================================
 # EXPORT & PREVIEW SHEET RENDERING
 # ==============================================================================
-def audit_weapon_axis(name: str, im: Image.Image) -> float:
-    px = im.load()
-    centers = sorted(set(
-        (min(xs) + max(xs)) / 2.0
-        for y in range(32)
-        if (xs := [x for x in range(32) if px[x, y][3] > 0])
-    ))
-    assert len(centers) == 1, f"{name}: non-uniform straight weapon center axis: {centers}"
-    return centers[0]
-
-
 def render_equip_catalog(
     bases: dict[str, Image.Image],
     equips: dict[str, Image.Image],
@@ -1419,7 +620,7 @@ def render_equip_catalog(
         return compose_doll(bases[sp_key], equips, fits[sp_key], **kw)
 
     sections = [
-        ("표준 갑옷 9종 (Human · Standard) + Plan A++ 슬림/와이드 샘플 (3단 체형 자동 적용)", (94, 228, 164), [
+        ("표준 갑옷 9종 (6.3 Astra Native-1×) + Plan A++ 슬림/와이드 샘플 (3단 체형 자동 적용)", (94, 228, 164), [
             ("야수가죽", d("human", body="body_animal_skin")),
             ("가죽갑옷", d("human", body="body_leather")),
             ("미늘갑옷", d("human", body="body_scale")),
@@ -1430,7 +631,7 @@ def render_equip_catalog(
             ("황금용비늘", d("human", body="body_dragon_gold")),
             ("마법로브", d("human", body="body_robe")),
             ("와이드판금", d("danin", body="body_plate")),
-            ("와이드가죽", d("nekko", body="body_leather")),
+            ("슬림가죽(넷코)", d("nekko", body="body_leather")),
         ]),
         ("망토·스카프 (3+2 Wide) + 머리 6종 (소프트 3 · 투구 3 · 종족별 hatY 자동 보정)", (110, 212, 255), [
             ("붉은망토", d("human", cloak="cloak_red")),
@@ -1457,7 +658,7 @@ def render_equip_catalog(
             ("파비스타워", d("pebble", hand2="hand2_tower_shield")),
             ("빛의오브", d("sukonbu", hand2="hand2_orb_light")),
         ]),
-        ("주무기 21종 — 일반 / 매직(_magic) / 랜다트(_randart) 3단계 (1/2)", (246, 152, 194), [
+        ("주무기 21종 — 원작 DCSS 0.34.1 색감·크기 리스타일 일반 / 매직 / 랜다트 3단계 (1/2)", (246, 152, 194), [
             ("단검", d("human", hand1="hand1_dagger")),
             ("레이피어", d("nousagi", hand1="hand1_rapier")),
             ("카타나", d("nekko", hand1="hand1_katana")),
@@ -1470,7 +671,7 @@ def render_equip_catalog(
             ("거대곤봉", d("poyoyo", hand1="hand1_giant_club")),
             ("창", d("duck", hand1="hand1_spear")),
         ]),
-        ("주무기 21종 (2/2) + 매직/랜다트 대표 샘플", (246, 152, 194), [
+        ("주무기 21종 (2/2) + 랜다트 대표 샘플", (246, 152, 194), [
             ("삼지창", d("takodachi", hand1="hand1_trident")),
             ("할버드", d("boros", hand1="hand1_halberd")),
             ("대낫", d("human", hand1="hand1_scythe")),
@@ -1492,8 +693,8 @@ def render_equip_catalog(
     im = Image.new("RGB", (w, h), (14, 16, 26))
     dr = ImageDraw.Draw(im)
     dr.rectangle([0, 0, w, 56], fill=(24, 28, 48))
-    dr.text((18, 10), "HoloCrawl Plan A++ 공용 장비 풀 카탈로그 (기본 51 + 슬림 9 + 와이드 11 + 매직 21 + 랜다트 21 = 총 113 PNG)", fill=(248, 250, 255), font=f_h1)
-    dr.text((18, 36), "6.3 Astra 15종족 대응 · 3단 체형(_slim/std/_wide) + 곡선 칼라·턱그림자 + 좌우분할 부츠/장갑 + 경계클램프 · 대칭 41종 mirror=0 · 직선 무기 39종 drift=0", fill=(152, 234, 212), font=f_xs)
+    dr.text((18, 10), "HoloCrawl 공용 장비 풀 카탈로그 (6.3 Astra 방어구·방패 28 + 원작 돌죽 리스타일 20 + 구슬지팡이 1 + 파생 64 = 총 113 PNG)", fill=(248, 250, 255), font=f_h1)
+    dr.text((18, 36), "6.3 Astra 15종족·28방어구/방패 + 원작 DCSS 0.34.1 20무기 리스타일 + 8×30 구슬지팡이 · 3단 체형(_slim/std/_wide) · 좌우분할 · semi=0(shadow 제외)", fill=(152, 234, 212), font=f_xs)
 
     cy = 66
     for sec_title, scol, items in sections:
@@ -1518,31 +719,36 @@ def main() -> None:
 
     sp_list, fits = load_species_config()
     bases = load_species_bases(sp_list)
-    equips = build_equipment()
+    equips, derived_keys = load_and_derive_equipment()
 
     # Explicit inventory & gate count assertions (prevents silent drift)
     assert len(bases) == 15 and len(set(bases.keys())) == 15, f"Expected 15 unique bases, got {len(bases)}"
     assert len(SLIM_EQUIP_KEYS) == 9 and len(WIDE_EQUIP_KEYS) == 11, "Slim/Wide key count mismatch"
     assert len(equips) == 113, f"Expected 113 equipment PNGs (51+9+11+42), got {len(equips)}"
-    assert len(SYMMETRIC_EQUIP_KEYS) == 41, f"Expected 41 symmetric equips, got {len(SYMMETRIC_EQUIP_KEYS)}"
+    assert len(derived_keys) == 64, f"Expected 64 derived PNGs, got {len(derived_keys)}"
 
-    # Guard against orphan PNGs in BASE_DIR and remove unexpected orphans in EQUIP_DIR
+    # Guard against orphan PNGs in BASE_DIR and EQUIP_DIR
     expected_base_files = {f"{k}.png" for k in bases}
     for existing in BASE_DIR.glob("*.png"):
         assert existing.name in expected_base_files, f"Unexpected orphan base PNG: {existing}"
     expected_equip_files = {f"{k}.png" for k in equips}
     for existing in EQUIP_DIR.glob("*.png"):
-        if existing.name not in expected_equip_files:
-            existing.unlink()
+        assert existing.name in expected_equip_files, f"Unexpected orphan equip PNG: {existing}"
+
+    audit_slot_integrity(equips)
 
     manifest = {
-        "standard": "6.3 Astra Pure-1x Bases + Plan A++ 3-Tier Adaptive Equipment Fit Kit (32x32 Pure-1x RGBA)",
-        "version": "3.1.0",
+        "standard": "6.3 Astra Native-1x Bases & Wearables + Restyled DCSS 0.34.1 Hand1 Weapons (32x32 Pure-1x RGBA)",
+        "version": "4.0.0",
         "center_x": 15.5,
         "hand1_grip": [6, 21],
         "hand2_grip": [25, 21],
         "base_count": len(bases),
         "equip_count": len(equips),
+        "committed_base_equip_count": len(COMMITTED_BASE_EQUIP_KEYS),
+        "committed_astra_equip_count": len(COMMITTED_BASE_EQUIP_KEYS) - len(DCSS_RESTYLED_WEAPON_KEYS) - len(CUSTOM_ORB_STAFF_KEYS),
+        "restyled_dcss_weapon_count": len(DCSS_RESTYLED_WEAPON_KEYS),
+        "custom_orb_staff_count": len(CUSTOM_ORB_STAFF_KEYS),
         "base_equip_count": len(equips) - len(SLIM_EQUIP_KEYS) - len(WIDE_EQUIP_KEYS) - 2 * len(WEAPON_KEYS),
         "slim_equip_count": len(SLIM_EQUIP_KEYS),
         "wide_equip_count": len(WIDE_EQUIP_KEYS),
@@ -1556,33 +762,32 @@ def main() -> None:
 
     # Audit all 15 committed 6.3 Astra base sprites (preserve exact PNG bytes!)
     for key, im in bases.items():
-        info = audit_sprite(f"base/{key}", im, allow_semi=False, mirror_ymax=None)
-        bb = im.getbbox()
-        info["bbox"] = list(bb) if bb else [0, 0, 0, 0]
+        info = audit_sprite(f"base/{key}", im, allow_semi=False)
         info["path"] = f"assets/base/{key}.png"
         info["doll_fit"] = fits[key]
         manifest["bases"][key] = info
 
-    # Audit & save all 113 shared equipment overlays (51 base + 9 slim + 11 wide + 21 _magic + 21 _randart)
-    straight_all = set(STRAIGHT_AXIS_WEAPONS) | {f"{w}_magic" for w in STRAIGHT_AXIS_WEAPONS} | {f"{w}_randart" for w in STRAIGHT_AXIS_WEAPONS}
-    assert len(straight_all) == 39, f"Expected 39 straight weapon tiers, got {len(straight_all)}"
+    # Audit all 113 equipment overlays; save ONLY the 64 derived overlays so the 49 committed base PNGs stay byte-identical
     equip_bounds: dict[str, list[int]] = {}
     for key, im in equips.items():
         allow_semi = key == "shadow"
-        m_ymax = 32 if key in SYMMETRIC_EQUIP_KEYS else None
-        info = audit_sprite(f"equip/{key}", im, allow_semi=allow_semi, mirror_ymax=m_ymax)
-        if key in straight_all:
-            info["axis_cx"] = audit_weapon_axis(f"equip/{key}", im)
-        bb = im.getbbox()
-        equip_bounds[key] = list(bb) if bb else [0, 0, 32, 32]
+        info = audit_sprite(f"equip/{key}", im, allow_semi=allow_semi)
+        info["source"] = (
+            "derived_zero_resize" if key in derived_keys
+            else (
+                "restyled_dcss_0341_hand1"
+                if key in DCSS_RESTYLED_WEAPON_KEYS
+                else ("holocrawl_orb_staff_0341" if key in CUSTOM_ORB_STAFF_KEYS else "committed_6_3_astra_native_1x")
+            )
+        )
+        equip_bounds[key] = info["bbox"]
         if key.startswith("boots_") or key.startswith("gloves_"):
             lbb = im.crop((0, 0, 16, 32)).getbbox()
             rbb = im.crop((16, 0, 32, 32)).getbbox()
             equip_bounds[f"{key}__L"] = list(lbb) if lbb else [0, 0, 16, 32]
             equip_bounds[f"{key}__R"] = list(rbb) if rbb else [0, 0, 16, 32]
-        out_p = EQUIP_DIR / f"{key}.png"
-        im.save(out_p, "PNG")
-        info["bbox"] = equip_bounds[key]
+        if key in derived_keys:
+            im.save(EQUIP_DIR / f"{key}.png", "PNG")
         info["path"] = f"assets/equip/{key}.png"
         manifest["equips"][key] = info
 
@@ -1615,7 +820,7 @@ def main() -> None:
         return compose_doll(bases[sp_key], equips, fits[sp_key], **kw)
 
     tiers = [
-        ("초급 · 입문 (Simple · 5종) — 6.3 Astra 눈 정리·중앙정렬 + Plan A++ 3단 체형 핏", (96, 224, 158), [
+        ("초급 · 입문 (Simple · 5종) — 6.3 Astra 종족·방어구 & 원작 돌죽 리스타일 무기 + Plan A++ 3단 체형 핏", (96, 224, 158), [
             ("1. 인간 (Hu)", "일반 리스너 · 탐험 회복", "STD · 풀슬롯 만능",
              stack(S, bases["human"]), d("human", cloak="cloak_red", body="body_plate", boots="boots_iron", gloves="gloves_gauntlet", head="head_helm", hand1="hand1_sword", hand2="hand2_shield"), "기사 풀셋"),
             ("2. 와타메이트 (Mi)", "와타메 · 반사 뿔 박치기", "WIDE · 투구X·양뿔 보존",
@@ -1648,7 +853,7 @@ def main() -> None:
              stack(S, bases["chattini"]), d("chattini"), "풀템 (0장)"),
             ("14. 요릭 (Po)", "시오리 · 보조방어구 6칸 빙의", "NONE · 방어구 자동HIDE",
              stack(S, bases["yorick"]), d("yorick", hand1="hand1_dagger_magic", hand2="hand2_buckler"), "매직 단검"),
-            ("15. 넥코 (VS)", "네네 · 마나실드·마력흡수", "WIDE · 당근+bodyY+3",
+            ("15. 넷코 (VS)", "네네 · 마나실드·마력흡수", "SLIM · 당근+bodyY+5",
              stack(S, bases["nekko"]), d("nekko", cloak="cloak_red", body="body_plate", boots="boots_iron", hand1="hand1_katana", hand2="hand2_shield"), "카타나+방패"),
         ]),
     ]
@@ -1660,8 +865,8 @@ def main() -> None:
     canvas = Image.new("RGB", (w, h), (14, 16, 26))
     draw = ImageDraw.Draw(canvas)
     draw.rectangle([0, 0, w, header_h], fill=(26, 30, 50))
-    draw.text((18, 10), "HoloCrawl 최종 15종족 (5×3) — 6.3 Astra 순정 1× & Plan A++ 3단 체형 맞춤 장비(113 PNG)", fill=(248, 250, 255), font=f_h1)
-    draw.text((18, 38), "15 Astra Base PNG + 51 기본 + 9 슬림 + 11 와이드 + 21 매직 + 21 랜다트 (총 128 PNG) · semi=0 · cols<=32 · 대칭 41종 mirror=0", fill=(156, 232, 215), font=f_sm)
+    draw.text((18, 10), "HoloCrawl 최종 15종족 (5×3) — 6.3 Astra 종족·방어구 & 원작 돌죽 리스타일 무기 113종 완공", fill=(248, 250, 255), font=f_h1)
+    draw.text((18, 38), "15 Astra Base + 28 Astra 방어구·방패 + 20 원작 돌죽 리스타일 + 1 구슬지팡이 + 64 파생 (총 128 PNG) · semi=0(shadow 제외) · cols<=32", fill=(156, 232, 215), font=f_sm)
 
     all_equipped: list[Image.Image] = []
     cur_y = header_h + 10
@@ -1732,12 +937,12 @@ def main() -> None:
     fl = Image.new("RGB", (fw, fh), (14, 16, 26))
     fd = ImageDraw.Draw(fl)
     fd.rectangle([0, 0, fw, 48], fill=(26, 30, 50))
-    fd.text((18, 12), "실제 홀로크롤 던전 바닥 위 15종족 전체 도열 (2× 확대) — 원작 돌죽 ↔ 홀로크롤 15종(6.3 Astra + Plan A++) ↔ 50px 노엘 석상", fill=(248, 250, 255), font=f_h2)
+    fd.text((18, 12), "실제 홀로크롤 던전 바닥 위 15종족 전체 도열 (2× 확대) — 원작 돌죽 ↔ 홀로크롤 15종(6.3 Astra 방어구 + 원작 돌죽 리스타일 무기) ↔ 50px 노엘 석상", fill=(248, 250, 255), font=f_h2)
     room2x = up(room, 2)
     rx, ry = (fw - room2x.width) // 2, 62
     fl.paste(room2x.convert("RGB"), (rx, ry))
     fd.text((rx + 8, ry + room2x.height + 8), "원작돌죽", fill=(180, 194, 224), font=f_xs)
-    short_lbls = ["인간", "와타메", "단원", "페블", "스콘부", "35P", "오리", "노우사기", "포요요", "보로스", "오토모", "타코", "챠티니", "요릭", "넥코"]
+    short_lbls = ["인간", "와타메", "단원", "페블", "스콘부", "35P", "오리", "노우사기", "포요요", "보로스", "오토모", "타코", "챠티니", "요릭", "넷코"]
     for i, sl in enumerate(short_lbls):
         lx = rx + (2 + i) * 64 - 8 + (64 - int(fd.textlength(sl, font=f_xs))) // 2
         col_t = (110, 232, 175) if i < 5 else ((250, 212, 102) if i < 10 else (246, 146, 186))
@@ -1773,8 +978,11 @@ def main() -> None:
             encoding="utf-8",
         )
 
-    print(f"EXPORT COMPLETE: {len(bases)} Astra bases + {len(equips)} equips (51 base + 9 slim + 11 wide + 21 magic + 21 randart) -> {OUT_DIR}")
-    print("ALL QUALITY GATES PASSED (32x32, semi=0, cols<=32, 41 symmetric mirror=0, 39 straight axis_drift=0)!")
+    print(
+        f"EXPORT COMPLETE: {len(bases)} Astra bases + {len(equips)} equips "
+        f"(28 committed 6.3 Astra Native-1x wearables/shields + 20 restyled DCSS 0.34.1 weapons + 1 HoloCrawl 8x30 orb-staff + 64 zero-resize derived -> 51 base + 9 slim + 11 wide + 21 magic + 21 randart) -> {OUT_DIR}"
+    )
+    print("ALL QUALITY GATES PASSED (32x32, semi=0 [shadow.png translucent], cols<=32, slot/split/tier/border parity 100%, manifest v4.0.0)!")
 
 
 if __name__ == "__main__":

@@ -24,10 +24,10 @@
 | Abbrev | Background | Stats (`S/I/D`) | Weapon Choice | Starting Equipment | Starting Skills | Recommended HoloCrawl Species |
 | :-: | :--- | :-: | :-: | :--- | :--- | :--- |
 | `Fi` | **전사 (Fighter)** | `+8 / 0 / +4` | Good | Scale mail, buckler, might ×2 | Armour 3, Fighting 3, Shields 3, Weapon 2 | 백은기사단원, 와타메이트, 페블, 인간 |
-| `Gl` | **검투사 (Gladiator)** | `+6 / 0 / +6` | Good | Leather armour, helmet, throwing net ×3 (+ammo) | Dodging 3, Fighting 2, Throwing 2, Weapon 3 | 백은기사단원, 와타메이트, 페블, 오토모, 넥코 |
+| `Gl` | **검투사 (Gladiator)** | `+6 / 0 / +6` | Good | Leather armour, helmet, throwing net ×3 (+ammo) | Dodging 3, Fighting 2, Throwing 2, Weapon 3 | 백은기사단원, 와타메이트, 페블, 오토모, 넷코 |
 | `Mo` | **수도승 (Monk)** | `+3 / +2 / +7` | Plain | Robe, ambrosia, orb of light (**first god bonus piety**) | Dodging 3, Fighting 3, Weapon 3 | 백은기사단원, 페블, 인간, 와타메이트, 포요요 |
 | `Hu` | **사냥꾼 (Hunter)** | `+3 / +1 / +8` | None | Shortbow *(Otomo: dual slings)*, leather armour, butterflies | Dodging 2, Fighting 2, Stealth 1, Weapon 4 | 와타메이트, 노우사기, 오토모, 보로스, 인간 |
-| `Br` | **암살자 (Brigand)** | `+3 / +3 / +6` | None | +2 dagger, robe, cloak, poisoned dart ×9, curare ×3 | Dodging 1, Fighting 2, Stealth 4, Throwing 2, Weapon 2 | 노우사기, 넥코, 요릭, 보로스 |
+| `Br` | **암살자 (Brigand)** | `+3 / +3 / +6` | None | +2 dagger, robe, cloak, poisoned dart ×9, curare ×3 | Dodging 1, Fighting 2, Stealth 4, Throwing 2, Weapon 2 | 노우사기, 넷코, 요릭, 보로스 |
 
 ### 2-2. Zealot — 신앙 시작 계열 (3 · Linked to `design/gods0341.json`)
 | Abbrev | Background | Stats (`S/I/D`) | Starting God (`Piety`) | Starting Equipment & Weapon Ego | Starting Skills | Recommended HoloCrawl Species |
@@ -42,19 +42,19 @@
 | `Wr` | **공간술사 (Warper)** | `+3 / +5 / +4` | Blink, Beckoning, Teleport Other, Piledriver, Electric Charge | Leather armour, plain weapon, blink scroll, disjunction dart ×4 | Armour 1, Dodging 2, Fighting 2, Spellcasting 2, Throwing 1, Translocations 3, Weapon 2 | 챠티니, 노우사기, 오토모, 인간 |
 | `Hs` | **저주사수 (Hexslinger)** | `0 / +5 / +7` | Jinxbite, Sigil of Binding, Inner Flame, Cause Fear, Dimensional Bullseye | Robe, poison scroll, +1 sling | Dodging 2, Fighting 1, Fire 1, Hexes 3, Spellcasting 1, Weapon 2 | 스콘부, 노우사기, 인간, 요릭 |
 | `En` | **현혹술사 (Enchanter)** | `0 / +7 / +5` | Hibernation, Confusing Touch, Tukima's Dance, Gloom | +1 dagger, robe, invisibility ×2 | Dodging 2, Hexes 3, Spellcasting 2, Stealth 3, Weapon 1 | 스콘부, 챠티니, 노우사기, 보로스, 요릭 |
-| `Re` | **약탈마검사 (Reaver)** | `+4 / +5 / +3` | Kiss of Death, Momentum Strike, Hailstorm, Rending Blade | Leather armour, plain weapon | Conjurations 3, Dodging 2, Fighting 2, Spellcasting 2, Weapon 3 | 스바루도 오리, 백은기사단원, 넥코, 인간 |
+| `Re` | **약탈마검사 (Reaver)** | `+4 / +5 / +3` | Kiss of Death, Momentum Strike, Hailstorm, Rending Blade | Leather armour, plain weapon | Conjurations 3, Dodging 2, Fighting 2, Spellcasting 2, Weapon 3 | 스바루도 오리, 백은기사단원, 넷코, 인간 |
 
 ### 2-4. Mage — 순수 마법사 계열 (10)
 | Abbrev | Background | Stats (`S/I/D`) | Starting Spells | Starting Equipment | Core Skill Focus | Recommended HoloCrawl Species |
 | :-: | :--- | :-: | :--- | :--- | :--- | :--- |
 | `HW` | **만능 마법사 (Hedge Wizard)** | `+2 / +6 / +4` | Magic Dart, Blink, Call Imp, Grave Claw, Mephitic Cloud | Dagger, robe, hat, magic potion | Spellcasting 3, Conjurations 2, multi-school | 스콘부, 보로스, 타코다치, 인간, 35P |
 | `Cj` | **파괴술사 (Conjurer)** | `-1 / +10 / +3` | Magic Dart, Searing Ray, Fulminant Prism, Mystic Blast | Robe, magic potion | Conjurations 4, Spellcasting 2 | 스콘부, 보로스, 스바루도 오리, 35P |
-| `Su` | **소환술사 (Summoner)** | `0 / +7 / +5` | Small Mammal, Call Imp, Canine Familiar, Crocodile, Seismosaurus Egg | Robe, magic potion | Summonings 4, Spellcasting 2 | 스콘부, 포요요, 넥코, 스바루도 오리 |
-| `Fw` | **대장장이 술사 (Forgewright)** | `+2 / +7 / +3` | Kinetic Grapnel, Spike Launcher, Clockwork Bee, Blazeheart Golem, Lightning Spire | Hammer (mace), robe, magic potion | Forgecraft 4, Spellcasting 2 | 백은기사단원, 오토모, 인간, 넥코 |
+| `Su` | **소환술사 (Summoner)** | `0 / +7 / +5` | Small Mammal, Call Imp, Canine Familiar, Crocodile, Seismosaurus Egg | Robe, magic potion | Summonings 4, Spellcasting 2 | 스콘부, 포요요, 넷코, 스바루도 오리 |
+| `Fw` | **대장장이 술사 (Forgewright)** | `+2 / +7 / +3` | Kinetic Grapnel, Spike Launcher, Clockwork Bee, Blazeheart Golem, Lightning Spire | Hammer (mace), robe, magic potion | Forgecraft 4, Spellcasting 2 | 백은기사단원, 오토모, 인간, 넷코 |
 | `Ne` | **강령술사 (Necromancer)** | `0 / +7 / +5` | Soul Splinter, Grave Claw, Vampiric Draining, Animate Dead, Curse of Agony | Dagger, robe, magic potion | Necromancy 4, Spellcasting 2 | 스콘부, 35P, 백은기사단원, 요릭 |
 | `FE` | **화염술사 (Fire Elementalist)** | `0 / +7 / +5` | Foxfire, Scorch, Blastmote, Inner Flame, Flame Wave | Robe, magic potion | Fire Magic 3, Conjurations 1, Spellcasting 2 | 스콘부, 백은기사단원, 보로스, 스바루도 오리, 페블, 35P |
 | `IE` | **냉기술사 (Ice Elementalist)** | `0 / +7 / +5` | Freeze, Frozen Ramparts, Ozocubu's Armour, Summon Ice Beast | Robe, magic potion | Ice Magic 4, Spellcasting 2 | 페블, 35P, 스콘부, 보로스 |
-| `AE` | **바람술사 (Air Elementalist)** | `0 / +7 / +5` | Shock, Discharge, Swiftness, Airstrike | Robe, magic potion | Air Magic 3, Conjurations 1, Spellcasting 2 | 스콘부, 스바루도 오리, 보로스, 넥코, 35P |
+| `AE` | **바람술사 (Air Elementalist)** | `0 / +7 / +5` | Shock, Discharge, Swiftness, Airstrike | Robe, magic potion | Air Magic 3, Conjurations 1, Spellcasting 2 | 스콘부, 스바루도 오리, 보로스, 넷코, 35P |
 | `EE` | **대지술사 (Earth Elementalist)** | `0 / +7 / +5` | Sandblast, Passwall, Stone Arrow, Petrify, Boulder | Robe, magic potion | Earth Magic 3, Conjurations 1, Spellcasting 2 | 스콘부, 노우사기, 페블, 타코다치 |
 | `Al` | **연금술사 (Alchemist)** | `0 / +7 / +5` | Poisonous Vapours, Mercury Arrow, Mephitic Cloud, Toxic Radiance, Sticky Flame | Robe, magic potion | Alchemy 3, Conjurations 1, Spellcasting 2 | 스콘부, 노우사기, 보로스, 타코다치, 35P |
 
@@ -63,7 +63,7 @@
 | :-: | :--- | :-: | :--- | :--- | :--- |
 | `Ar` | **마도공학자 (Artificer)** | `+4 / +3 / +5` | Club, leather armour, Wands (Flame:15, Charming:15, Iceblast:5), +1 Armour/Dodge | Evocations 3, Armour 1, Dodging 1, Fighting 1, Stealth 1 | 노우사기, 오토모, 인간, 백은기사단원 |
 | `Sh` | **변신술사 (Shapeshifter)** | `+6 / +2 / +4` | Animal skin, flux bauble ×3, lignification, quill & protean talismans | Shapeshifting 3, Unarmed Combat 3, Dodging 2, Fighting 2 | 보로스, 타코다치, 챠티니, 포요요 |
-| `Wn` | **방랑자 (Wanderer)** | Random | Procedural stats, gear, spells & skills (`create_wanderer()`) | Randomized | 백은기사단원, 인간, 와타메이트, 넥코 |
+| `Wn` | **방랑자 (Wanderer)** | Random | Procedural stats, gear, spells & skills (`create_wanderer()`) | Randomized | 백은기사단원, 인간, 와타메이트, 넷코 |
 | `De` | **심층 탐험가 (Delver)** | `+4 / +2 / +6` | **Starts on `D:5` (굿즈 상점가)** · Leather, plain weapon, Fog, Revelation, Fear, Haste, Digging:3 | Stealth 5, Fighting 3, Dodging 2, Weapon 2 | 챠티니, 노우사기, 요릭, 보로스 |
 
 ---

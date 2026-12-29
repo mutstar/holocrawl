@@ -1,22 +1,23 @@
 {
-  "version": "2.2.0",
+  "version": "2.3.0",
   "dcss_version": "0.34.1",
   "total_species": 15,
   "grid_layout": { "tiers": 3, "per_tier": 5 },
   "asset_root": "preview/player-species01",
   "paperdoll_standard": {
-    "style": "6.3 Astra Pure-1x Bases + Plan A++ 3-Tier Adaptive Equipment Fit Kit",
+    "style": "6.3 Astra Native-1x Bases & Wearables + Restyled DCSS 0.34.1 Hand1 Weapons (Plan A++ 3-Tier Equipment Fit Kit)",
     "base_pipeline": "gpt-6.3-astra (astra_batch.mjs) + pixel_look.py cast --colors 32 + surgical eye cleanup & cx=15.5 centering (15/15 NATIVE <= 32x32)",
-    "equipment_kit": "Pro v13 Hue-Shifted Deterministic Kit (51 base + 9 body_*_slim + 9 body_*_wide + 2 cloak_*_wide + 21 _magic + 21 _randart = 113 PNGs)",
+    "equipment_kit": "Hybrid Native-1x Kit (28 committed 6.3 Astra Native-1x wearables/shields + 20 color/size-restyled upstream DCSS 0.34.1 hand1 weapons + 1 original HoloCrawl 8x30 orb-staff + shadow + head_hat_tako + 9 body_*_slim + 9 body_*_wide + 2 cloak_*_wide + 21 _magic + 21 _randart = 113 PNGs)",
     "tile_size": [32, 32],
     "center_x": 15.5,
     "require_zero_semi_alpha": true,
     "max_colors_per_sprite": 32,
-    "require_symmetric_equipment_mirror": true,
+    "require_zero_resize_native_1x": true,
+    "require_slot_and_tier_parity": true,
     "adaptive_fit_rules": {
       "body_fits": ["slim", "standard", "wide", "none"],
-      "slim_species": ["sukonbu", "35p", "nousagi", "boros", "otomo"],
-      "wide_species": ["watamate", "danin", "pebble", "duck", "poyoyo", "nekko"],
+      "slim_species": ["sukonbu", "35p", "nousagi", "boros", "otomo", "nekko"],
+      "wide_species": ["watamate", "danin", "pebble", "duck", "poyoyo"],
       "curved_collar_with_neck_shadow": true,
       "split_lr_slots": ["boots", "gloves"],
       "edge_clamped_shift_slots": ["cloak", "barding", "body", "scarf_cyan", "head", "hand1", "hand2"]
@@ -339,7 +340,7 @@
       "id": 15,
       "key": "nekko",
       "tier": "Advanced",
-      "name_ko": "넥코",
+      "name_ko": "넷코",
       "name_en": "Nekko",
       "talent_ko": "모모스즈 네네",
       "branch": "JP 5기",
@@ -354,7 +355,7 @@
       "sprite_base": "preview/player-species01/assets/base/nekko.png",
       "disabled_slots": [],
       "paperdoll_rules": { "cut_bottom_y": null, "hat_y_offset": 0, "auto_mirror_offhand": false, "hide_all_gear": false, "hide_body_armor": false, "hide_aux_on_doll": false },
-      "doll_fit": { "body_fit": "wide", "body_x": 0, "body_y": 3, "hand1_x": -1, "hand2_x": 1, "hat_y": 0, "boots_spread": 2, "boots_y": 1, "cut_bottom": 26 },
+      "doll_fit": { "body_fit": "slim", "body_x": 0, "body_y": 5, "hand1_x": -1, "hand2_x": 1, "hat_y": 0, "boots_spread": 2, "boots_y": 1, "cut_bottom": 24 },
       "key_mutations": ["MUT_FANGS:2", "MUT_MANA_SHIELD", "MUT_ANTIMAGIC_BITE", "MUT_NO_POTION_HEAL:2", "MUT_REGENERATION"]
     }
   ]

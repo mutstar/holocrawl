@@ -334,14 +334,14 @@
 <body>
   <header>
     <div>
-      <h1>HoloCrawl 0.34.1 — 15종족(6.3 Astra) · 26직업 · 113장비 32×32 페이퍼돌 스튜디오</h1>
-      <p>6.3 Astra 순정 1× 고밀도 종족 베이스(눈 정리·중앙정렬) · Plan A++ 3단 체형 방어구(슬림9/표준/와이드11) + 곡선 칼라·턱그림자 + 좌우분할 부츠/장갑 + 경계클램프</p>
+      <h1>HoloCrawl 0.34.1 — 15종족 · 26직업 · 113장비 (6.3 Astra 방어구 + 원작 돌죽 무기 리스타일) 스튜디오</h1>
+      <p>6.3 Astra 순정 1× 종족(15종) & 방어구·방패(28종) + 원작 DCSS 0.34.1 주무기 20종 리스타일 + 8×30 구슬지팡이 · Plan A++ 3단 체형 + 21종 3티어 인챈트</p>
     </div>
     <div class="badges" id="headerBadges">
       <span class="badge">15 Astra Base PNG</span>
-      <span class="badge">51 Base + 9 Slim + 11 Wide + 42 Enchant = 113 PNG</span>
+      <span class="badge">28 Astra Gear + 20 DCSS + 1 Orb-Staff + 64 Derived = 113 PNG</span>
       <span class="badge">26 DCSS 0.34.1 Backgrounds</span>
-      <span class="badge">Pure-1× · semi=0 · drift=0</span>
+      <span class="badge">Pure-1× · semi=0 · #000000 Border</span>
     </div>
   </header>
 
@@ -437,7 +437,7 @@
       <img src="floor-lineup.png" alt="HoloCrawl 15종족 던전 바닥 도열" />
       <div class="tier-head" style="margin:6px 0 0;">
         <span class="dot" style="background:var(--inter)"></span>
-        공용 장비 풀 카탈로그 (기본 51 + 슬림 9 + 와이드 11 + 무기 매직 21 + 랜다트 21 = 총 113 PNG)
+        공용 장비 풀 카탈로그 (6.3 Astra 방어구·방패 28 + 원작 돌죽 리스타일 20 + 8×30 구슬지팡이 1 + 무리사이즈 파생 64 = 총 113 PNG)
       </div>
       <img src="equip-catalog.png" alt="HoloCrawl Plan A++ 공용 장비 풀 카탈로그" />
     </section>
@@ -467,7 +467,7 @@
       { id: 12, key: "takodachi", tier: "Advanced", name_ko: "타코다치", short: "Op", dcss: "Octopode", talent: "니노마에 이나니스 (EN Myth)", hp: -1, mp: 0, xp: 0, size: "Medium", group: "C", disabled: ["body_armour", "cloak", "boots", "gloves", "hard_helmet"], rules: { hatYOffset: 2 }, preset: { cloak: "none", body: "none", boots: "none", gloves: "none", head: "head_hat", hand1: "hand1_staff", hand2: "hand2_orb_light", tier: "randart" }, muts: ["8 Rings", "MUT_TENTACLE_ARMS", "MUT_CAMOUFLAGE"] },
       { id: 13, key: "chattini", tier: "Advanced", name_ko: "챠티니", short: "Fe", dcss: "Felid", talent: "라오라 판테라 (EN Justice)", hp: -3, mp: 1, xp: -1, size: "Little", group: "C", disabled: ["all_gear"], rules: {}, preset: { cloak: "none", body: "none", boots: "none", gloves: "none", head: "none", hand1: "none", hand2: "none", tier: "normal" }, muts: ["MUT_MULTILIVED", "MUT_CLAWS", "MUT_FANGS:3", "0 Equipment Overlays"] },
       { id: 14, key: "yorick", tier: "Advanced", name_ko: "요릭", short: "Po", dcss: "Poltergeist", talent: "시오리 노벨라 (EN Advent)", hp: -1, mp: 0, xp: 0, size: "Medium", group: "C", disabled: ["body_armour"], rules: { hideAuxOnDoll: true }, preset: { cloak: "none", body: "none", boots: "none", gloves: "none", head: "none", hand1: "hand1_dagger", hand2: "hand2_buckler", tier: "magic" }, muts: ["6 Haunted Aux (Doll HIDE)", "MUT_FORMLESS", "MUT_FLOAT", "rN+++"] },
-      { id: 15, key: "nekko", tier: "Advanced", name_ko: "넥코", short: "VS", dcss: "Vine Stalker", talent: "모모스즈 네네 (JP 5기)", hp: -3, mp: 1, xp: 0, size: "Medium", group: "A", disabled: [], rules: {}, preset: { cloak: "cloak_red", body: "body_plate", boots: "boots_iron", gloves: "none", head: "none", hand1: "hand1_katana", hand2: "hand2_shield", tier: "normal" }, muts: ["MUT_MANA_SHIELD", "MUT_ANTIMAGIC_BITE", "MUT_REGENERATION", "No Potion Heal"] },
+      { id: 15, key: "nekko", tier: "Advanced", name_ko: "넷코", short: "VS", dcss: "Vine Stalker", talent: "모모스즈 네네 (JP 5기)", hp: -3, mp: 1, xp: 0, size: "Medium", group: "A", disabled: [], rules: {}, preset: { cloak: "cloak_red", body: "body_plate", boots: "boots_iron", gloves: "none", head: "none", hand1: "hand1_katana", hand2: "hand2_shield", tier: "normal" }, muts: ["MUT_MANA_SHIELD", "MUT_ANTIMAGIC_BITE", "MUT_REGENERATION", "No Potion Heal"] },
     ];
 
     const SLOT_OPTIONS = {
