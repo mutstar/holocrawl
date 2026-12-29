@@ -1,10 +1,10 @@
 # HoloCrawl (`0.34.1`) — Monster · Unique · Boss Bestiary & Spawn Architecture
 
-> **Status**: **Master Policy LOCKED · Wave 1 (`D:1–3 공연장 앞 거리` · 17 Regular + 9 Early Uniques = 26 Entities) LOCKED & SPRITED**  
+> **Status**: **Master Policy LOCKED · Wave 1 (`D:1–3` 26종) + Wave 2 (`D:4–7` 46종: 일반 33 + 네임드 13) = 총 72종 LOCKED & SPRITED**  
 > **Engine Baseline**: Dungeon Crawl Stone Soup `0.34.1` (`engine/upstream/crawl-ref/source/mon-pick-data.h`, `dat/mons/*.yaml`, `dat/des/builder/uniques.des`, `mon-spell.h`, `mon-gear.cc`)  
 > **Machine-Readable Data**: `design/monsters0341.json`  
-> **Generator & Quality Gate**: `scripts/build_monsters_d1_3.py`  
-> **Exported Pure-1× Assets & Bestiary Preview**: `preview/monsters-d1-3/` (`assets/regular/*.png` [17], `assets/unique/*.png` [9], `index.html`, `manifest.json`, `roster-sheet.png`, `floor-combat-lineup.png`)
+> **Generators & Quality Gates**: `scripts/build_monsters_d1_3.py` (W1) · `scripts/build_monsters_d4_7.py` (W2)  
+> **Exported Pure-1× Assets & Bestiary Previews**: `preview/monsters-d1-3/` (W1 26종) · `preview/monsters-d4-7/` (W2 46종: `assets/regular/*.png` [33], `assets/unique/*.png` [13], `index.html`, `manifest.json`, `roster-sheet.png`, `compare-regular.png`, `compare-uniques.png`, `floor-combat-lineup.png`)
 
 ---
 
@@ -20,10 +20,13 @@
    - Branch finale & rune guardians are **rampaging giant mascots, runaway experiments, or architectural constructs** (never lethal boss fights against Hololive talents themselves).
 4. **32×32 `6.3 Astra` Restrained 18-Color Pure-1× Pixel-Art Standard (v3 High-Readability)**:
    - Forged via `gpt-6.3-astra` (`scripts/sprite-forge/astra_batch.mjs`) + restrained `18`-color Pure-1× lattice extraction (`--master statue_angel.png`, `semi=0`, `colors<=18`), prioritizing classic DCSS silhouette clarity and 3-zone color hierarchy with one restrained Hololive live-venue/agency motif per creature (`▶` Cover chestplate emblem on Terence, Happi coat, concert penlight frill/darts/bands, LIVE STAFF vest, buffering `▶` tendril ooze, `긴테` ribbon, `ON AIR` clock, Akasupa orb, Polka jester cap, red `REC` eyes).
-   - **Hard Automated Quality Gates** (`scripts/build_monsters_d1_3.py`):
+   - **Hard Automated Quality Gates** (`scripts/build_monsters_d1_3.py`, `scripts/build_monsters_d4_7.py`):
      - Exact `32×32` RGBA dimensions, `semi = 0` (zero semi-transparent fringe pixels; contact shadow composited via shared `shadow.png`), `colors <= 18` per sprite (enforced directly in `audit_sprite`).
      - Automated 1:1 full stat, attack, flag, resist, holiness, habitat, energy, god, and `mon-spell.h` spellbook verification against upstream `engine/upstream/crawl-ref/source/dat/mons/*.yaml`.
-     - Contrast & readability check at `1×` and `2×` directly on `city-street-dcss01` dark granite floor (`#2f3640`–`#343b45`) alongside the 15 upgraded `6.3 Astra` playable species.
+     - Contrast & readability check at `1×` and `2×` directly on dark dungeon floors (`city-street-dcss01` `#313842`, `city-market-dcss01` `#373e4a`) alongside the 15 upgraded `6.3 Astra` playable species.
+5. **Permanent Shared-Species Family Master Rule (DCSS-Style Class Variants)**:
+   - Whenever multiple monsters share a humanoid/intelligent species family (**Orc**, **Gnoll**, **Kobold**, **Deep Elf**, **Naga**, **Centaur**, **Spriggan**, **Tengu**, **Deep Troll**, **Draconian**, etc.), lock **one `32×32` Family Master PNG** first (e.g., Orc → `orc_wizard.png`, Gnoll → `gnoll_sergeant.png`, Kobold → `kobold_geomancer.png`) and pass that locked Family Master directly as `pixel_look.py ask-cast --master` for every class variant.
+   - Every class variant MUST preserve identical head/face/ear/skin/fur tone, proportions, height, and stance — changing **only** class outfit, headgear, and equipment so players recognize both species and class role instantly at `1×`.
 
 ---
 
@@ -32,7 +35,7 @@
 | Wave | HoloCrawl Zone (`dungeon-route01.json`) | DCSS `0.34.1` Equivalent | Floors | Upstream Pool | HoloCrawl Enemy Theme & Branch Boss Policy | Status |
 | :-: | :--- | :--- | :-: | :--- | :--- | :-: |
 | **W1** | **잔향도시 1–3층 (공연장 앞 거리)** | `Dungeon D:1–3` | 3F | **17 Regular + 9 Early Uniques** | 공연장 배선/네온 변이수, 암표상 고블린/코볼트, 경비 놀, 폭죽/태엽 갑충, 초반 유니크 9인 | **`[x]` Locked & Sprited** |
-| **W2** | **잔향도시 4–7층 (굿즈 상점가)** | `Dungeon D:4–7` | 4F | +33 New Regular + 12 Uniques | 폭주 굿즈 마네킹, 골목 오우거·오크 사제·하운드·와이번·벌레, `Blorkula`/`Duvessa & Dowan`/`Edmund`/`Pikel`/`Prince Ribbit` | `[ ] Planned` |
+| **W2** | **잔향도시 4–7층 (굿즈 상점가)** | `Dungeon D:4–7` | 4F | **+33 New Regular + 13 Uniques** | 아크릴 이구아나·경비견 러피안·광폭 안키모·글룸&블룸·비비·설수 유키민·도약 우파오·오우거·캡슐 젤리·켄타우로스·스팀룡·와이번·말벌 + 나무위키명 네임드 13인(`듀베사&도완·에드먼드·유스타키오·멘카우레·피켈·블로큘라·개굴 왕자·제레마이어·매기·조셉·모리스·스프로즈`) | **`[x]` Locked & Sprited** |
 | **W3** | **잔향도시 8–10층 (끝나지 않는 축제)** | `Dungeon D:8–10` | 3F | +12 New Regular + 14 Uniques | 야타이 요괴, 축제 가면 켄타우로스/트롤/사이클롭스/야크, `Erica`/`Erolcha`/`Gastronok`/`Harold`/`Snorg` | `[ ] Planned` |
 | **W4** | **잔향도시 11–14층 (뒤틀린 방송 거리)** | `Dungeon D:11–14` | 4F | +23 New Regular + 9 Uniques | 송출 노이즈 거신, 방송국 강령술사/용/언시엔 호러, `Azrael`/`Frances`/`Jorgrun`/`Kirke`/`Roxanne` | `[ ] Planned` |
 | **W5** | **방송 지하무대 (Branch Hub)** | `Lair` | 5F | 35 Regular | 지하 리허설 변이야수(히드라·블링크 프로그·데스 야크·코끼리·볼더 비틀 등) | `[ ] Planned` |
@@ -52,8 +55,8 @@
 ### 3-1. D:1 Starter Tier — 12 Regular Monsters
 | # | HoloCrawl Name | DCSS `0.34.1` Enum | Depth (Weight) | HD | Avg HP | AC / EV | Spd | Attacks & Spells | Combat Role & Visual Cue |
 | :-: | :--- | :--- | :--- | :-: | :-: | :-: | :-: | :--- | :--- |
-| 1 | **음파 박쥐** *(Echo Bat)* | `MONS_BAT` | `D:1–3` (1000) | 1 | `3.5` | `1 / 14` | `30` | Hit 1 · Flies, Batty, SeeInvis | 초고속(30) 교란 비행 몹 · `▶` 음파 날개 + 방송 헤드셋 마이크 |
-| 2 | **배선 쥐** *(Cable Rat)* | `MONS_RAT` | `D:1–3` (1000) | 1 | `2.5` | `1 / 10` | `10` | Bite 3 | 최약체 1층 기본 잡몹 · 시안·핑크 무대 전원 케이블 갉는 들쥐 |
+| 1 | **날개 악마견 페로** *(Pero)* | `MONS_BAT` | `D:1–3` (1000) | 1 | `3.5` | `1 / 14` | `30` | Hit 1 · Flies, Batty, SeeInvis | 초고속(30) 교란 비행 몹 · 후와모코 공식 마스코트 페로(`hBP03-100`, 설백 구형 + 보라 뿔·박쥐날개) |
+| 2 | **미스터 스퀴크스** *(Mr. Squeaks)* | `MONS_RAT` | `D:1–3` (1000) | 1 | `2.5` | `1 / 10` | `10` | Bite 3 | 최약체 1층 기본 잡몹 · 하코스 벨즈 공식 마스코트 쥐(진홍 털 + 시안 불꽃 무늬 + 노란 X반창고) |
 | 3 | **펜라이트 목도리도마뱀** *(Penlight Frilled Lizard)* | `MONS_FRILLED_LIZARD` | `D:1–3` (640) | 1 | `2.0` | `0 / 15` | `10` | Bite 3 · Amphibious | 극고회피(EV 15) 1층 몹 · 펜라이트 배색 부채 목도리 |
 | 4 | **XLR 케이블 비단뱀** *(XLR Cable Python)* | `MONS_BALL_PYTHON` | `D:1–4` (1000) | 1 | `3.5` | `0 / 9` | `12` | Bite 2 + **Constrict** 1 · Amphibious (`swim: 6`) | 초반 조르기(이동봉쇄) 학습 몹 · 오디오 케이블 비늘 + XLR 플러그 꼬리 |
 | 5 | **암표 하피 고블린** *(Scalper Happi Goblin)* | `MONS_GOBLIN` | `D:1–4` (1000) | 1 | `4.0` | `0 / 12` | `10` | Hit 1 + Dagger/Club (D:2+ 1/12 Sling) | 기본 무기 장비 인간형 · 홀로 시안 하피(법피) + 황금 VIP 티켓 + 단검 |
@@ -61,8 +64,8 @@
 | 7 | **바리케이드 난동 홉고블린** *(Barricade Riot Hobgoblin)* | `MONS_HOBGOBLIN` | `D:1–4` (1000) | 1 | `5.5` | `2 / 10` | `10` | Hit 5 (맨손 출현 · 바닥 무기/방어구 줍기 가능) | 1층 중견 근접 브롤러 · `▶` 굿즈 후드 + 주의 테이프 대기열 쇠기둥 |
 | 8 | **오프라인 글리치 슬라임** *(Offline Glitch Endoplasm)* | `MONS_ENDOPLASM` | `D:1–4` (1000) | 1 | `6.0` | `1 / 3` | `10` | Hit 3 + **`Freeze`** (AC 무시 한기) · **`rCorr+++`** | 1층 원소 피해 학습 몹 · 버퍼링 `▶` 링 + RGB 방송 노이즈 점액 |
 | 9 | **펜라이트 침민달팽이** *(Penlight Dart Slug)* | `MONS_DART_SLUG` | `D:1–5` (375) | 1 | `10.0` | `1 / 1` | `7` | Bite 3 + **`Slug Dart`** (원거리) · **`rPois-`** | 느린(Spd 7) 원거리 포탑 · 등에 꽂힌 시안 미니 펜라이트 침 |
-| 10 | **폭주 굿즈 인형 쿼카** *(Runaway Plush Quokka)* | `MONS_QUOKKA` | `D:1–5` (500) | 1 | `5.5` | `2 / 13` | `12` | Bite 5 | 귀여운 외형 + 아픈 근접(5) 빠른(12) 함정 몹 · 바느질 자국 + `▶` 가격표 + 송곳니 |
-| 11 | **뒷골목 굿즈 사냥개** *(Alley Merch Jackal)* | `MONS_JACKAL` | `D:1–5` (175) | 1 | `5.5` | `2 / 12` | `14` | Bite 3 · Pack | 무리 추격 고속(14) 팩 사냥꾼 · 시안·코랄 콘서트 팔찌 목걸이 + 찢긴 리본 |
+| 10 | **야생 포코베** *(Wild Pokobe)* | `MONS_QUOKKA` | `D:1–5` (500) | 1 | `5.5` | `2 / 13` | `12` | Bite 5 | 귀여운 외형 + 아픈 근접(5) 빠른(12) 함정 몹 · 카자마 이로하 공식 너구리 마스코트 포코베(`hSD06-012`) |
+| 11 | **무리 조수군** *(Pack Joshu-kun)* | `MONS_JACKAL` | `D:1–5` (175) | 1 | `5.5` | `2 / 12` | `14` | Bite 3 · Pack | 무리 추격 고속(14) 팩 사냥꾼 · 하쿠이 코요리 공식 코요테 마스코트 조수군(`hBP04-105`) |
 | 12 | **폭주 경비대장 놀** *(Rogue Security Gnoll)* | `MONS_GNOLL` | `D:1–8` (200) | 2 | `13.0` | `2 / 9` | `10` | Hit 6 + **Halberd/Spear/Whip/Flail/Club** (`D:1` halberd→club, `D:2+` 1/20 Net) | 초반 최고 위협 무기병 · LIVE SECURITY 조끼 + 이어피스 + 트러스 미늘창 |
 
 ### 3-2. D:2–3 Escalation Tier — 5 Regular Monsters *(Never spawn on `D:1`)*
@@ -77,11 +80,11 @@
 ### 3-3. D:2–3 Early Named Uniques — 9 Iconic Uniques *(DCSS Rule: Never spawn on `D:1`)*
 | # | HoloCrawl Name | DCSS `0.34.1` Enum | Depth | HD | Avg HP | AC / EV | Signature Gear · Spells · Encounter Identity |
 | :-: | :--- | :--- | :-: | :-: | :-: | :-: | :--- |
-| 18 | **노이즈 음향견습 제시카** *(Jessica)* | `MONS_JESSICA` | `D:2–3` | 1 | `9.5` | `0 / 10` | 로브 + 단검/몽둥이 · **`Pain`, `Slow`, `Haste`, `Blink`** · 고양이귀 헤드셋 + `▶` 발광 마도 태블릿 |
+| 18 | **노이즈 음향견습 제시카** *(Jessica)* | `MONS_JESSICA` | `D:2–3` | 1 | `9.5` | `0 / 10` | 로브 + 단검/몽둥이 · **`Pain`, `Slow`, `Haste`, `Blink`** · 시안 고양이귀 헤드셋 + 발광 `▶` 마도서 |
 | 19 | **암표 보디가드 테렌스** *(Terence)* | `MONS_TERENCE` | `D:2–3` | 2 | `20.0` | `0 / 10` | 링/스케일/체인메일 + **철퇴/도끼/숏소드/메이스/삼지창/팔시온/별퇴** (1% Throatcutter) · 커버 로고(`▶`) 판금 갑옷 + 시안 망토 + 마이크 철퇴 |
 | 20 | **분장실 요괴고양이 나타샤** *(Natasha)* | `MONS_NATASHA` | `D:2–4` | 3 | `15.0` | `2 / 12` | **목숨 3개(2회 부활!)** · 고속 이동(`move: 8`) · Claw 10 · **`Magic Dart`, `Call Imp`, `Slow`** · 아이돌 미니 실크햇 + 아카스파 슈퍼챗 구슬 |
-| 21 | **암표단 굿즈두목 로빈** *(Robin)* | `MONS_ROBIN` | `D:2–4` | 2 | `16.0` | `1 / 8` | 대규모 암표 고블린 밴드(10–13) 동반 · **`Battlecry`, `Throw Ally`** · 뿔투구 + 중갑 조끼 + 철퇴 |
-| 22 | **무대 사신 지그문트** *(Sigmund)* | `MONS_SIGMUND` | `D:2–6` | 3 | `27.0` | `0 / 11` | **거대 대낫(Scythe · `attack: 15`)** · **`Magic Dart`, `Throw Flame`, `Confuse`, `Invisibility`** · 진홍 연미복 + 은빛 대낫 + 불꽃 |
+| 21 | **암표단 굿즈두목 로빈** *(Robin)* | `MONS_ROBIN` | `D:2–4` | 2 | `16.0` | `1 / 8` | 대규모 암표 고블린 밴드(10–13) 동반 · **`Battlecry`, `Throw Ally`** · `▶` 깃발 뿔투구 + 시안 조끼 + 굿즈 박스 철퇴 |
+| 22 | **무대 사신 지그문트** *(Sigmund)* | `MONS_SIGMUND` | `D:2–6` | 3 | `27.0` | `0 / 11` | **거대 대낫(Scythe · `attack: 15`)** · **`Magic Dart`, `Throw Flame`, `Confuse`, `Invisibility`** · 진홍 연미복 + 칼리오페풍 핑크·골드 대낫 + 데드비츠 브로치 |
 | 23 | **폴카 광신도 미치광이 이우프** *(Crazy Yiuf)* | `MONS_CRAZY_YIUF` | `D:2–7` | 3 | `19.5` | `2 / 9` | 전용 오두막 볼트(망치·덤불) · **혼돈 장봉(Chaos Quarterstaff)** + 망토 · **폴카(`holo:polka` / `GOD_XOM`)** 서커스 광대모자·망토 + 마이크스탠드 장봉 |
 | 24 | **폭주 장비반장 퍼기** *(Pargi)* | `MONS_PARGI` | `D:3–4` | 5 | `35.0` | `1 / 12` | 희귀 출현(`weight: 1`) · 대형(Large) · **Fast Regen** · Bite 9 + Claw 4×2 · 이끼초록 트롤 + 깨진 LIVE CREW 안전모 |
 | 25 | **개조 펜라이트광 이지브** *(Ijyb)* | `MONS_IJYB` | `D:3–5` | 3 | `24.0` | `2 / 12` | **항상 랜덤 비-굴착(non-digging) 마법 완드(`M_ALWAYS_WAND`) 휴대** + 가죽/링/스케일/체인메일 · 고글 후드 + 개조 시안 펜라이트 완드 |
@@ -89,7 +92,34 @@
 
 ---
 
-## 4. Engine Integration Notes (For M3 `0.34.1` Native Merge)
-1. **Direct Tile Replacement (`rltiles/dc-mon.txt`)**: All 26 PNGs are `32×32` Pure-1× RGBA matching `TILEP_MONS_*` directly with zero tile-size patching.
+## 4. Wave 2 Locked Roster — `D:4–7 굿즈 상점가` (33 New Regular + 13 Named Uniques = 46)
+
+### 4-1. D:4–7 New Regular Monsters — 33 Entities (`D:4` 14 · `D:5` 9 · `D:6` 7 · `D:7` 3)
+- **D:4 (14종)**: `아크릴 이구아나`(iguana), `경비견 러피안`(hound · 후와모코 `hBP03-109`), `바코드 전갈`(scorpion), `암표 술사 오크`(orc wizard), `매대 파괴 오우거`(ogre), `캡슐 젤리`(jelly), `광폭 안키모`(black bear · 토키노 소라 `hBP01-118`), `확성기 고함원숭이`(howler monkey), `가챠 우페투부스`(ufetubus), `품절 망령`(phantom), `아로마 수면버섯`(sleepcap), `어둠 임프 글룸`(shadow imp · IRyS), `호객 무당 놀`(gnoll bouda), `팬덤 사제 오크`(orc priest)
+- **D:5 (9종)**: `택배 궁수 켄타우로스`(centaur), `설수 유키민`(ice beast · 라미 `hBP04-106`), `배수관 물독사`(water moccasin), `악몽 모자 비비`(drude · 토와 `hBP03-101`), `빛 임프 블룸`(white imp · IRyS), `상점가 보안반장 놀`(gnoll sergeant), `보석 진열 코볼트 술사`(kobold geomancer · `LRD`), `해골 어류 마로우쿠다`(marrowcuda), `노이즈 기생충 베스 켐와르`(bes kemwar · `Diminish Spells`)
+- **D:6 (7종)**: `도약 우파오`(bullfrog · 카나타 `hBP01-116`), `중장갑 오크 전사`(orc warrior), `암시장 강도 코볼트`(kobold brigand), `풍선 구름수`(sky beast), `폐점 망령 와이트`(wight), `스팀 가습룡`(steam dragon · `Steam Ball`), `암석 피규어어`(rock fish · AC 11)
+- **D:7 (3종)**: `배달 드론 살인벌`(killer bee · Spd 20/EV 18), `아케이드 와이번`(wyvern), `경보 말벌`(hornet · Paralysing Poison)
+
+### 4-2. D:4–7 Named Uniques — 13 Iconic Namuwiki Uniques
+| # | HoloCrawl Name (나무위키 공식명) | DCSS `0.34.1` Enum | Depth | HD | Avg HP | AC / EV | Signature Role · Spells |
+| :-: | :--- | :--- | :-: | :-: | :-: | :-: | :--- |
+| 1 | **쌍둥이 검희 듀베사** *(Duvessa)* | `MONS_DUVESSA` | `D:4–7` | 4 | `36` | `2 / 9` | 도완과 쌍둥이 밴드 · 도완 사망 시 광폭화 · 후와와 하늘색 귀 헤어밴드·쌍둥이 재킷 |
+| 2 | **쌍둥이 마도사 도완** *(Dowan)* | `MONS_DOWAN` | `D:4–7` | 3 | `24` | `0 / 13` | `Throw Flame`, `Throw Frost`, `Blink`, `Corona`, `Haste Other` · 모코코 분홍 귀 헤어밴드·쌍둥이 코트 |
+| 3 | **상점가 철퇴병 에드먼드** *(Edmund)* | `MONS_EDMUND` | `D:4–6` | 4 | `44` | `0 / 10` | 도리깨(Flail) 근접 폭딜러 · 노엘 백은 기사단 견갑·은빛 도리깨·규동 주머니 |
+| 4 | **허세 마술사 유스타키오** *(Eustachio)* | `MONS_EUSTACHIO` | `D:4–6` | 4 | `40` | `0 / 13` | `Summon Small Mammal`, `Summon Minor Demon`, `Blink` · 시안 `▶` 실크햇 + 황금 `▶` 가챠 지휘봉 |
+| 5 | **고대 전시관 미라 멘카우레** *(Menkaure)* | `MONS_MENKAURE` | `D:4–7` | 3 | `24` | `3 / 6` | `Pain`, `Haste`, `Symbol of Torment` · 시안 `▶` 파라오 관 + 붉은 아카스파 성배 |
+| 6 | **강매단 두목 피켈** *(Pikel)* | `MONS_PIKEL` | `D:4–9` | 6 | `39` | `4 / 12` | 채찍 + 부하 무리 밴드 통솔 · KFP 유주얼 룸 매니저 캡·주황 앞치마 + 불꽃 채찍 |
+| 7 | **오크 흡혈귀 블로큘라** *(Blorkula the orcula)* | `MONS_BLORKULA_THE_ORCULA` | `D:5–8` | 5 | `31.5` | `0 / 9` | `Sandblast`, `Sting`, `Shock`, `Throw Frost/Flame`, `Haste` + 페로 보라 날개망토·`▶` 브로치 |
+| 8 | **저주받은 개굴 왕자** *(Prince Ribbit)* | `MONS_PRINCE_RIBBIT` | `D:5–9` | 6 | `39` | `0 / 16` | 고속(14) · `Blink` · 시안 `▶` 보석 황금 왕관 + 진홍 왕실 망토 |
+| 9 | **무대 선교사 제레마이어** *(Jeremiah)* | `MONS_JEREMIAH` | `D:6–9` | 8 | `45` | `2 / 12` | 바라치 선교사 · `Blink Range`, `Smiting` · 시안 `▶` 영대·소라 별핀 + 황금 `▶` 성물 |
+| 10 | **오만방자한 매기** *(Maggie)* | `MONS_MAGGIE` | `D:6–10` | 5 | `60` | `0 / 10` | 지옥 기사 수련생 · `Bolt of Fire`, `Mesmerise` · 키아라 불사조 주황·민트 깃털 망토 |
+| 11 | **사냥꾼 모자 조셉** *(Joseph)* | `MONS_JOSEPH` | `D:7–10` | 6 | `66` | `0 / 10` | 고체력(HP 66) 슬링·근접 용병 · 마린풍 진홍 깃털 해적 사냥모자·안대 |
+| 12 | **소매치기 모리스** *(Maurice)* | `MONS_MAURICE` | `D:7–12` | 5 | `60` | `1 / 13` | `Invisibility`, `Blink` + 소모품 절도 · holoX `X` 문장 괴도 망토 + 당근·`▶` 굿즈 보따리 |
+| 13 | **태엽 공학자 스프로즈** *(Sprozz)* | `MONS_SPROZZ` | `D:7–11` | 5 | `66` | `0 / 10` | 코글린 대장장이 술사 · `Clockwork Bee`, `All-Purpose Tempering` · 세실리아 에메랄드 코트·황금 태엽열쇠 + 카엘라 망치 |
+
+---
+
+## 5. Engine Integration Notes (For M3 `0.34.1` Native Merge)
+1. **Direct Tile Replacement (`rltiles/dc-mon.txt`)**: All 72 PNGs (W1 26 + W2 46) are `32×32` Pure-1× RGBA matching `TILEP_MONS_*` directly with zero tile-size patching.
 2. **Name & Flavor Localization (`dat/mons/*.yaml`, `dat/database/monspeak.txt`)**: Keep internal `MONS_*` enums unchanged for 100% save/vault/spell compatibility; localize display names, descriptions, and unique speech lines into Korean/English HoloCrawl lore.
 3. **Unique God Binding (`mon-data.h`)**: `MONS_CRAZY_YIUF` binds `GOD_XOM → holo:polka`; `MONS_GRINDER` (`GOD_MAKHLEB`) preserves upstream Makhleb behavior until the 22-god destructive-deity slot is finalized in M3.

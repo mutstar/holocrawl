@@ -75,8 +75,8 @@ def _load_upstream_spellbooks() -> dict[str, list[str]]:
 
 
 def verify_upstream_stats(roster: dict) -> None:
-    """Assert 100% full parity between design/monsters0341.json and upstream DCSS 0.34.1 YAMLs + mon-spell.h."""
-    mons = roster["monsters"]
+    """Assert 100% full parity between Wave 1 entries in design/monsters0341.json and upstream DCSS 0.34.1 YAMLs + mon-spell.h."""
+    mons = [m for m in roster["monsters"] if m.get("wave", "W1") == "W1"]
     ids = [m["id"] for m in mons]
     enums = [m["dcss_enum"] for m in mons]
     assert len(ids) == len(set(ids)), "Duplicate monster id in monsters0341.json"
@@ -373,7 +373,8 @@ def main() -> None:
     REG_DIR.mkdir(parents=True, exist_ok=True)
     UNIQ_DIR.mkdir(parents=True, exist_ok=True)
 
-    roster = json.loads(DESIGN_JSON.read_text(encoding="utf-8"))
+    roster_raw = json.loads(DESIGN_JSON.read_text(encoding="utf-8"))
+    roster = {**roster_raw, "monsters": [m for m in roster_raw["monsters"] if m.get("wave", "W1") == "W1"]}
     verify_upstream_stats(roster)
 
     shadow_path = PLAYER_EQUIP_DIR / "shadow.png"

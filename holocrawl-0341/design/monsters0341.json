@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "engine": "0.34.1",
-  "status": "wave1-d1-3-locked",
+  "status": "wave2-d4-7-locked",
   "policy": {
     "regular_monsters": "1:1 DCSS 0.34.1 mechanical & silhouette parity reimagined into HoloCrawl distorted 3D-live / branch lore; playable fan mascots & Hololive talents are never disposable regular mobs.",
     "named_uniques": "Preserve iconic DCSS 0.34.1 unique names, encounter rules (never on D:1), and combat identities adapted into HoloCrawl venue/agency lore.",
@@ -9,19 +9,124 @@
     "art_standard": "32x32 Pure-1x RGBA forged via gpt-6.3-astra (astra_batch.mjs) + restrained 18-color Pure-1x quantization (semi=0, colors<=18), preserving classic DCSS silhouettes with 1 restrained Hololive motif per creature for crisp 1x readability on city-street-dcss01 dark granite floor."
   },
   "campaign_waves": [
-    { "wave": "W1", "zone": "잔향도시 1–3층 (공연장 앞 거리)", "dcss_branch": "Dungeon:1-3", "floors": 3, "regular_new": 17, "uniques_new": 9, "status": "locked_and_sprited" },
-    { "wave": "W2", "zone": "잔향도시 4–7층 (굿즈 상점가)", "dcss_branch": "Dungeon:4-7", "floors": 4, "regular_new": 33, "uniques_new": 12, "status": "planned" },
-    { "wave": "W3", "zone": "잔향도시 8–10층 (끝나지 않는 축제)", "dcss_branch": "Dungeon:8-10", "floors": 3, "regular_new": 12, "uniques_new": 14, "status": "planned" },
-    { "wave": "W4", "zone": "잔향도시 11–14층 (뒤틀린 방송 거리)", "dcss_branch": "Dungeon:11-14", "floors": 4, "regular_new": 23, "uniques_new": 9, "status": "planned" },
-    { "wave": "W5", "zone": "방송 지하무대", "dcss_branch": "Lair", "floors": 5, "regular_new": 35, "uniques_new": 0, "status": "planned" },
-    { "wave": "W6", "zone": "홀로그라 상점가", "dcss_branch": "Orc+Elf", "floors": 3, "regular_new": 39, "uniques_new": 0, "status": "planned" },
-    { "wave": "W7", "zone": "JP 4대 위험 분기 (호쇼 해변/수몰 신사/페코랜드/태엽 서커스)", "dcss_branch": "Shoals/Swamp/Snake/Spider", "floors": 12, "regular_new": 81, "uniques_new": 6, "status": "planned" },
-    { "wave": "W8", "zone": "코요리의 비밀 연구소", "dcss_branch": "Slime", "floors": 3, "regular_new": 18, "uniques_new": 2, "status": "planned", "branch_boss": "폭주 로열 마요 젤리 (The Royal Jelly)" },
-    { "wave": "W9", "zone": "특수 3대 분기 (백귀성/이나 심연/미오 능묘)", "dcss_branch": "Vaults/Abyss/Crypt+Tomb", "floors": 9, "regular_new": 97, "uniques_new": 4, "status": "planned" },
-    { "wave": "W10", "zone": "ID 지옥 전실 & 1–3기수", "dcss_branch": "Hell/Dis/Geh/Coc/Tar", "floors": 10, "regular_new": 61, "uniques_new": 5, "status": "planned" },
-    { "wave": "W11", "zone": "EN 판데모니움 3기수 (Promise/Advent/Justice)", "dcss_branch": "Pan", "floors": 9, "regular_new": 47, "uniques_new": 5, "status": "planned" },
-    { "wave": "W12", "zone": "커튼콜 & 끝나지 않는 앙코르", "dcss_branch": "Depths+Zot", "floors": 8, "regular_new": 73, "uniques_new": 17, "status": "planned" },
-    { "wave": "W13", "zone": "특수 포탈 11종", "dcss_branch": "Portals", "floors": 11, "regular_new": 46, "uniques_new": 0, "status": "planned" }
+    {
+      "wave": "W1",
+      "zone": "잔향도시 1–3층 (공연장 앞 거리)",
+      "dcss_branch": "Dungeon:1-3",
+      "floors": 3,
+      "regular_new": 17,
+      "uniques_new": 9,
+      "status": "locked_and_sprited"
+    },
+    {
+      "wave": "W2",
+      "zone": "잔향도시 4–7층 (굿즈 상점가)",
+      "dcss_branch": "Dungeon:4-7",
+      "floors": 4,
+      "regular_new": 33,
+      "uniques_new": 13,
+      "status": "locked_and_sprited"
+    },
+    {
+      "wave": "W3",
+      "zone": "잔향도시 8–10층 (끝나지 않는 축제)",
+      "dcss_branch": "Dungeon:8-10",
+      "floors": 3,
+      "regular_new": 12,
+      "uniques_new": 14,
+      "status": "planned"
+    },
+    {
+      "wave": "W4",
+      "zone": "잔향도시 11–14층 (뒤틀린 방송 거리)",
+      "dcss_branch": "Dungeon:11-14",
+      "floors": 4,
+      "regular_new": 23,
+      "uniques_new": 9,
+      "status": "planned"
+    },
+    {
+      "wave": "W5",
+      "zone": "방송 지하무대",
+      "dcss_branch": "Lair",
+      "floors": 5,
+      "regular_new": 35,
+      "uniques_new": 0,
+      "status": "planned"
+    },
+    {
+      "wave": "W6",
+      "zone": "홀로그라 상점가",
+      "dcss_branch": "Orc+Elf",
+      "floors": 3,
+      "regular_new": 39,
+      "uniques_new": 0,
+      "status": "planned"
+    },
+    {
+      "wave": "W7",
+      "zone": "JP 4대 위험 분기 (호쇼 해변/수몰 신사/페코랜드/태엽 서커스)",
+      "dcss_branch": "Shoals/Swamp/Snake/Spider",
+      "floors": 12,
+      "regular_new": 81,
+      "uniques_new": 6,
+      "status": "planned"
+    },
+    {
+      "wave": "W8",
+      "zone": "코요리의 비밀 연구소",
+      "dcss_branch": "Slime",
+      "floors": 3,
+      "regular_new": 18,
+      "uniques_new": 2,
+      "status": "planned",
+      "branch_boss": "폭주 로열 마요 젤리 (The Royal Jelly)"
+    },
+    {
+      "wave": "W9",
+      "zone": "특수 3대 분기 (백귀성/이나 심연/미오 능묘)",
+      "dcss_branch": "Vaults/Abyss/Crypt+Tomb",
+      "floors": 9,
+      "regular_new": 97,
+      "uniques_new": 4,
+      "status": "planned"
+    },
+    {
+      "wave": "W10",
+      "zone": "ID 지옥 전실 & 1–3기수",
+      "dcss_branch": "Hell/Dis/Geh/Coc/Tar",
+      "floors": 10,
+      "regular_new": 61,
+      "uniques_new": 5,
+      "status": "planned"
+    },
+    {
+      "wave": "W11",
+      "zone": "EN 판데모니움 3기수 (Promise/Advent/Justice)",
+      "dcss_branch": "Pan",
+      "floors": 9,
+      "regular_new": 47,
+      "uniques_new": 5,
+      "status": "planned"
+    },
+    {
+      "wave": "W12",
+      "zone": "커튼콜 & 끝나지 않는 앙코르",
+      "dcss_branch": "Depths+Zot",
+      "floors": 8,
+      "regular_new": 73,
+      "uniques_new": 17,
+      "status": "planned"
+    },
+    {
+      "wave": "W13",
+      "zone": "특수 포탈 11종",
+      "dcss_branch": "Portals",
+      "floors": 11,
+      "regular_new": 46,
+      "uniques_new": 0,
+      "status": "planned"
+    }
   ],
   "monsters": [
     {
@@ -32,10 +137,17 @@
       "dcss_enum": "MONS_BAT",
       "dcss_yaml": "bat",
       "dcss_name": "bat",
-      "name_ko": "음파 박쥐",
-      "name_en": "Echo Bat",
+      "name_ko": "날개 악마견 페로",
+      "name_en": "Pero",
       "zone": "D:1–3 공연장 앞 거리",
-      "spawn": [{ "min_depth": 1, "max_depth": 3, "weight": 1000, "dist": "FLAT" }],
+      "spawn": [
+        {
+          "min_depth": 1,
+          "max_depth": 3,
+          "weight": 1000,
+          "dist": "FLAT"
+        }
+      ],
       "hd": 1,
       "hp_10x": 35,
       "ac": 1,
@@ -43,12 +155,23 @@
       "speed": 30,
       "size": "tiny",
       "shape": "bat",
-      "attacks": [{ "type": "hit", "damage": 1 }],
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 1
+        }
+      ],
       "spells": [],
-      "flags": ["flies", "see_invis", "unblindable", "batty", "warm_blood"],
+      "flags": [
+        "flies",
+        "see_invis",
+        "unblindable",
+        "batty",
+        "warm_blood"
+      ],
       "uses": "nothing",
       "sprite": "assets/regular/bat.png",
-      "flavor_ko": "▶ 음파 날개와 방송 헤드셋 마이크를 단 채 공연장 스피커 주변을 초고속(속도 30)으로 누비는 음파 박쥐."
+      "flavor_ko": "후와모코의 보라 박쥐날개 마스코트 페로(hBP03-100). 초고속(속도 30) 불규칙 비행으로 초반 탐험가를 교란한다."
     },
     {
       "id": "rat",
@@ -58,10 +181,17 @@
       "dcss_enum": "MONS_RAT",
       "dcss_yaml": "rat",
       "dcss_name": "rat",
-      "name_ko": "배선 쥐",
-      "name_en": "Cable Rat",
+      "name_ko": "미스터 스퀴크스",
+      "name_en": "Mr. Squeaks",
       "zone": "D:1–3 공연장 앞 거리",
-      "spawn": [{ "min_depth": 1, "max_depth": 3, "weight": 1000, "dist": "FLAT" }],
+      "spawn": [
+        {
+          "min_depth": 1,
+          "max_depth": 3,
+          "weight": 1000,
+          "dist": "FLAT"
+        }
+      ],
       "hd": 1,
       "hp_10x": 25,
       "ac": 1,
@@ -69,12 +199,19 @@
       "speed": 10,
       "size": "tiny",
       "shape": "quadruped",
-      "attacks": [{ "type": "bite", "damage": 3 }],
+      "attacks": [
+        {
+          "type": "bite",
+          "damage": 3
+        }
+      ],
       "spells": [],
-      "flags": ["warm_blood"],
+      "flags": [
+        "warm_blood"
+      ],
       "uses": "nothing",
       "sprite": "assets/regular/rat.png",
-      "flavor_ko": "시안·핑크 무대 전원 케이블을 갉아먹고 돌아다니는 공연장 뒷골목 배선 쥐."
+      "flavor_ko": "하코스 벨즈의 공식 마스코트 쥐. 진홍 털에 시안 불꽃 무늬와 노란 X자 반창고를 붙이고 1층 바닥을 누비는 최약체 몹."
     },
     {
       "id": "frilled_lizard",
@@ -87,7 +224,14 @@
       "name_ko": "펜라이트 목도리도마뱀",
       "name_en": "Penlight Frilled Lizard",
       "zone": "D:1–3 공연장 앞 거리",
-      "spawn": [{ "min_depth": 1, "max_depth": 3, "weight": 640, "dist": "FLAT" }],
+      "spawn": [
+        {
+          "min_depth": 1,
+          "max_depth": 3,
+          "weight": 640,
+          "dist": "FLAT"
+        }
+      ],
       "hd": 1,
       "hp_10x": 20,
       "ac": 0,
@@ -96,9 +240,16 @@
       "size": "tiny",
       "shape": "quadruped",
       "habitat": "amphibious",
-      "attacks": [{ "type": "bite", "damage": 3 }],
+      "attacks": [
+        {
+          "type": "bite",
+          "damage": 3
+        }
+      ],
       "spells": [],
-      "flags": ["cold_blood"],
+      "flags": [
+        "cold_blood"
+      ],
       "uses": "nothing",
       "sprite": "assets/regular/frilled_lizard.png",
       "flavor_ko": "펜라이트 배색 부채 목도리를 펼쳐 위협하는 초고회피(EV 15) 도마뱀."
@@ -114,7 +265,14 @@
       "name_ko": "XLR 케이블 비단뱀",
       "name_en": "XLR Cable Python",
       "zone": "D:1–3 공연장 앞 거리",
-      "spawn": [{ "min_depth": 1, "max_depth": 4, "weight": 1000, "dist": "FLAT" }],
+      "spawn": [
+        {
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 1000,
+          "dist": "FLAT"
+        }
+      ],
       "hd": 1,
       "hp_10x": 35,
       "ac": 0,
@@ -123,13 +281,24 @@
       "size": "medium",
       "shape": "snake",
       "habitat": "amphibious",
-      "energy": { "swim": 6 },
+      "energy": {
+        "swim": 6
+      },
       "attacks": [
-        { "type": "bite", "damage": 2 },
-        { "type": "constrict", "flavour": "crush", "damage": 1 }
+        {
+          "type": "bite",
+          "damage": 2
+        },
+        {
+          "type": "constrict",
+          "flavour": "crush",
+          "damage": 1
+        }
       ],
       "spells": [],
-      "flags": ["cold_blood"],
+      "flags": [
+        "cold_blood"
+      ],
       "uses": "nothing",
       "sprite": "assets/regular/ball_python.png",
       "flavor_ko": "오디오 케이블 비늘과 XLR 플러그 꼬리로 대상을 휘감아 조르는(Constrict) 거대 비단뱀."
@@ -145,7 +314,14 @@
       "name_ko": "암표 하피 고블린",
       "name_en": "Scalper Happi Goblin",
       "zone": "D:1–3 공연장 앞 거리",
-      "spawn": [{ "min_depth": 1, "max_depth": 4, "weight": 1000, "dist": "FLAT" }],
+      "spawn": [
+        {
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 1000,
+          "dist": "FLAT"
+        }
+      ],
       "hd": 1,
       "hp_10x": 40,
       "ac": 0,
@@ -153,9 +329,17 @@
       "speed": 10,
       "size": "small",
       "shape": "humanoid",
-      "attacks": [{ "type": "hit", "damage": 1 }],
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 1
+        }
+      ],
       "spells": [],
-      "flags": ["speaks", "warm_blood"],
+      "flags": [
+        "speaks",
+        "warm_blood"
+      ],
       "uses": "weapons_armour",
       "gear_note": "dagger/club (D:2+ 1/12 sling)",
       "sprite": "assets/regular/goblin.png",
@@ -172,7 +356,14 @@
       "name_ko": "악성 스태프 코볼트",
       "name_en": "Rogue Staff Kobold",
       "zone": "D:1–3 공연장 앞 거리",
-      "spawn": [{ "min_depth": 1, "max_depth": 4, "weight": 1000, "dist": "FLAT" }],
+      "spawn": [
+        {
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 1000,
+          "dist": "FLAT"
+        }
+      ],
       "hd": 1,
       "hp_10x": 35,
       "ac": 2,
@@ -180,9 +371,17 @@
       "speed": 10,
       "size": "small",
       "shape": "humanoid",
-      "attacks": [{ "type": "hit", "damage": 1 }],
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 1
+        }
+      ],
       "spells": [],
-      "flags": ["speaks", "warm_blood"],
+      "flags": [
+        "speaks",
+        "warm_blood"
+      ],
       "uses": "weapons_armour",
       "gear_note": "dagger/short sword/club/whip (2:2:1:1); D:3+ 1/10 poisoned darts, else 2/5 stones (36% net at D:3+)",
       "sprite": "assets/regular/kobold.png",
@@ -199,7 +398,14 @@
       "name_ko": "바리케이드 난동 홉고블린",
       "name_en": "Barricade Riot Hobgoblin",
       "zone": "D:1–3 공연장 앞 거리",
-      "spawn": [{ "min_depth": 1, "max_depth": 4, "weight": 1000, "dist": "FLAT" }],
+      "spawn": [
+        {
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 1000,
+          "dist": "FLAT"
+        }
+      ],
       "hd": 1,
       "hp_10x": 55,
       "ac": 2,
@@ -207,9 +413,17 @@
       "speed": 10,
       "size": "medium",
       "shape": "humanoid",
-      "attacks": [{ "type": "hit", "damage": 5 }],
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 5
+        }
+      ],
       "spells": [],
-      "flags": ["speaks", "warm_blood"],
+      "flags": [
+        "speaks",
+        "warm_blood"
+      ],
       "uses": "weapons_armour",
       "gear_note": "spawns unarmed (innate Hit 5; uses: weapons_armour lets it pick up floor gear)",
       "sprite": "assets/regular/hobgoblin.png",
@@ -226,7 +440,14 @@
       "name_ko": "오프라인 글리치 슬라임",
       "name_en": "Offline Glitch Endoplasm",
       "zone": "D:1–3 공연장 앞 거리",
-      "spawn": [{ "min_depth": 1, "max_depth": 4, "weight": 1000, "dist": "FLAT" }],
+      "spawn": [
+        {
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 1000,
+          "dist": "FLAT"
+        }
+      ],
       "hd": 1,
       "hp_10x": 60,
       "ac": 1,
@@ -234,10 +455,24 @@
       "speed": 10,
       "size": "little",
       "shape": "blob",
-      "attacks": [{ "type": "hit", "damage": 3 }],
-      "spells": ["FREEZE"],
-      "flags": ["see_invis", "unblindable", "amorphous", "no_skeleton"],
-      "resists": { "corr": 3 },
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 3
+        }
+      ],
+      "spells": [
+        "FREEZE"
+      ],
+      "flags": [
+        "see_invis",
+        "unblindable",
+        "amorphous",
+        "no_skeleton"
+      ],
+      "resists": {
+        "corr": 3
+      },
       "uses": "nothing",
       "sprite": "assets/regular/endoplasm.png",
       "flavor_ko": "버퍼링 ▶ 링과 RGB 방송 노이즈가 소용돌이치는 차가운 점액체. 근접 Freeze로 방어력을 관통한다."
@@ -254,8 +489,18 @@
       "name_en": "Penlight Dart Slug",
       "zone": "D:1–3 공연장 앞 거리",
       "spawn": [
-        { "min_depth": 1, "max_depth": 3, "weight": 375, "dist": "FLAT" },
-        { "min_depth": 4, "max_depth": 5, "weight": 375, "dist": "FALL" }
+        {
+          "min_depth": 1,
+          "max_depth": 3,
+          "weight": 375,
+          "dist": "FLAT"
+        },
+        {
+          "min_depth": 4,
+          "max_depth": 5,
+          "weight": 375,
+          "dist": "FALL"
+        }
       ],
       "hd": 1,
       "hp_10x": 100,
@@ -264,10 +509,21 @@
       "speed": 7,
       "size": "little",
       "shape": "snail",
-      "attacks": [{ "type": "bite", "damage": 3 }],
-      "spells": ["SLUG_DART"],
-      "flags": ["no_skeleton"],
-      "resists": { "poison": -1 },
+      "attacks": [
+        {
+          "type": "bite",
+          "damage": 3
+        }
+      ],
+      "spells": [
+        "SLUG_DART"
+      ],
+      "flags": [
+        "no_skeleton"
+      ],
+      "resists": {
+        "poison": -1
+      },
       "uses": "nothing",
       "sprite": "assets/regular/dart_slug.png",
       "flavor_ko": "느릿하지만(속도 7) 등에 꽂힌 시안 미니 펜라이트 침(Slug Dart)을 원거리 발사하는 민달팽이."
@@ -280,12 +536,22 @@
       "dcss_enum": "MONS_QUOKKA",
       "dcss_yaml": "quokka",
       "dcss_name": "quokka",
-      "name_ko": "폭주 굿즈 인형 쿼카",
-      "name_en": "Runaway Plush Quokka",
+      "name_ko": "야생 포코베",
+      "name_en": "Wild Pokobe",
       "zone": "D:1–3 공연장 앞 거리",
       "spawn": [
-        { "min_depth": 1, "max_depth": 3, "weight": 500, "dist": "FLAT" },
-        { "min_depth": 4, "max_depth": 5, "weight": 500, "dist": "FALL" }
+        {
+          "min_depth": 1,
+          "max_depth": 3,
+          "weight": 500,
+          "dist": "FLAT"
+        },
+        {
+          "min_depth": 4,
+          "max_depth": 5,
+          "weight": 500,
+          "dist": "FALL"
+        }
       ],
       "hd": 1,
       "hp_10x": 55,
@@ -294,12 +560,19 @@
       "speed": 12,
       "size": "little",
       "shape": "quadruped",
-      "attacks": [{ "type": "bite", "damage": 5 }],
+      "attacks": [
+        {
+          "type": "bite",
+          "damage": 5
+        }
+      ],
       "spells": [],
-      "flags": ["warm_blood"],
+      "flags": [
+        "warm_blood"
+      ],
       "uses": "nothing",
       "sprite": "assets/regular/quokka.png",
-      "flavor_ko": "바느질 자국과 ▶ 홀로 굿즈 가격표를 단 채 빠르고(12) 매서운 송곳니(5)로 달려드는 폭주 솜인형 쿼카."
+      "flavor_ko": "카자마 이로하의 공식 너구리 마스코트 포코베(hSD06-012). 귀여운 외형과 달리 빠른 속도(12)와 5뎀 물기로 방심한 초보자를 낚는 1층 반전 야수."
     },
     {
       "id": "jackal",
@@ -309,12 +582,22 @@
       "dcss_enum": "MONS_JACKAL",
       "dcss_yaml": "jackal",
       "dcss_name": "jackal",
-      "name_ko": "뒷골목 굿즈 사냥개",
-      "name_en": "Alley Merch Jackal",
+      "name_ko": "무리 조수군",
+      "name_en": "Pack Joshu-kun",
       "zone": "D:1–3 공연장 앞 거리",
       "spawn": [
-        { "min_depth": 1, "max_depth": 3, "weight": 175, "dist": "FLAT" },
-        { "min_depth": 4, "max_depth": 5, "weight": 175, "dist": "FALL" }
+        {
+          "min_depth": 1,
+          "max_depth": 3,
+          "weight": 175,
+          "dist": "FLAT"
+        },
+        {
+          "min_depth": 4,
+          "max_depth": 5,
+          "weight": 175,
+          "dist": "FALL"
+        }
       ],
       "hd": 1,
       "hp_10x": 55,
@@ -323,12 +606,19 @@
       "speed": 14,
       "size": "small",
       "shape": "quadruped",
-      "attacks": [{ "type": "bite", "damage": 3 }],
+      "attacks": [
+        {
+          "type": "bite",
+          "damage": 3
+        }
+      ],
       "spells": [],
-      "flags": ["warm_blood"],
+      "flags": [
+        "warm_blood"
+      ],
       "uses": "nothing",
       "sprite": "assets/regular/jackal.png",
-      "flavor_ko": "시안·코랄 콘서트 팔찌 목걸이와 찢긴 리본을 매달고 빠른 발(속도 14)로 추격하는 들개."
+      "flavor_ko": "하쿠이 코요리의 공식 코요테 마스코트 조수군(hBP04-105). 분홍 털과 하트 목걸이를 차고 빠른 속도(14)로 무리 지어 추격하는 팩 사냥꾼."
     },
     {
       "id": "gnoll",
@@ -341,7 +631,14 @@
       "name_ko": "폭주 경비대장 놀",
       "name_en": "Rogue Security Gnoll",
       "zone": "D:1–3 공연장 앞 거리",
-      "spawn": [{ "min_depth": 1, "max_depth": 8, "weight": 200, "dist": "PEAK" }],
+      "spawn": [
+        {
+          "min_depth": 1,
+          "max_depth": 8,
+          "weight": 200,
+          "dist": "PEAK"
+        }
+      ],
       "hd": 2,
       "hp_10x": 130,
       "ac": 2,
@@ -349,9 +646,17 @@
       "speed": 10,
       "size": "medium",
       "shape": "humanoid",
-      "attacks": [{ "type": "hit", "damage": 6 }],
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 6
+        }
+      ],
       "spells": [],
-      "flags": ["speaks", "warm_blood"],
+      "flags": [
+        "speaks",
+        "warm_blood"
+      ],
       "uses": "weapons_armour",
       "gear_note": "halberd/spear/whip/flail/club (D:1 halberd->club; D:2+ 1/20 throwing net)",
       "sprite": "assets/regular/gnoll.png",
@@ -368,7 +673,14 @@
       "name_ko": "긴테 리본벌레",
       "name_en": "Ginte Ribbon Worm",
       "zone": "D:1–3 공연장 앞 거리 (D:2+)",
-      "spawn": [{ "min_depth": 2, "max_depth": 5, "weight": 500, "dist": "FALL" }],
+      "spawn": [
+        {
+          "min_depth": 2,
+          "max_depth": 5,
+          "weight": 500,
+          "dist": "FALL"
+        }
+      ],
       "hd": 4,
       "hp_10x": 180,
       "ac": 1,
@@ -376,9 +688,19 @@
       "speed": 8,
       "size": "small",
       "shape": "snake",
-      "attacks": [{ "type": "bite", "damage": 9 }],
-      "spells": ["ENSNARE"],
-      "flags": ["fast_regen", "no_skeleton"],
+      "attacks": [
+        {
+          "type": "bite",
+          "damage": 9
+        }
+      ],
+      "spells": [
+        "ENSNARE"
+      ],
+      "flags": [
+        "fast_regen",
+        "no_skeleton"
+      ],
       "uses": "nothing",
       "sprite": "assets/regular/ribbon_worm.png",
       "flavor_ko": "공연 피날레 은테이프(긴테)에 휘감긴 마젠타 지렁이. 그물(Ensnare) 속박과 고속 재생이 위협적이다."
@@ -394,7 +716,14 @@
       "name_ko": "펜라이트 독사",
       "name_en": "Penlight Adder",
       "zone": "D:1–3 공연장 앞 거리 (D:2+)",
-      "spawn": [{ "min_depth": 2, "max_depth": 6, "weight": 1000, "dist": "FLAT" }],
+      "spawn": [
+        {
+          "min_depth": 2,
+          "max_depth": 6,
+          "weight": 1000,
+          "dist": "FLAT"
+        }
+      ],
       "hd": 2,
       "hp_10x": 110,
       "ac": 1,
@@ -403,10 +732,20 @@
       "size": "little",
       "shape": "snake",
       "habitat": "amphibious",
-      "energy": { "swim": 6 },
-      "attacks": [{ "type": "bite", "flavour": "poison", "damage": 4 }],
+      "energy": {
+        "swim": 6
+      },
+      "attacks": [
+        {
+          "type": "bite",
+          "flavour": "poison",
+          "damage": 4
+        }
+      ],
       "spells": [],
-      "flags": ["cold_blood"],
+      "flags": [
+        "cold_blood"
+      ],
       "uses": "nothing",
       "sprite": "assets/regular/adder.png",
       "flavor_ko": "시안 펜라이트 띠 무늬를 두르고 빠른 속도(13)와 높은 회피(15)로 치명독을 주입하는 2층 대표 킬러."
@@ -422,7 +761,14 @@
       "name_ko": "굿즈 약탈 오크",
       "name_en": "Merch Looter Orc",
       "zone": "D:1–3 공연장 앞 거리 (D:3+)",
-      "spawn": [{ "min_depth": 3, "max_depth": 8, "weight": 1000, "dist": "FLAT" }],
+      "spawn": [
+        {
+          "min_depth": 3,
+          "max_depth": 8,
+          "weight": 1000,
+          "dist": "FLAT"
+        }
+      ],
       "hd": 1,
       "hp_10x": 70,
       "ac": 0,
@@ -430,9 +776,17 @@
       "speed": 10,
       "size": "medium",
       "shape": "humanoid",
-      "attacks": [{ "type": "hit", "damage": 2 }],
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 2
+        }
+      ],
       "spells": [],
-      "flags": ["speaks", "warm_blood"],
+      "flags": [
+        "speaks",
+        "warm_blood"
+      ],
       "uses": "weapons_armour",
       "gear_note": "orc weapons + 2/5 leather/ring/scale/chain mail (1/20 boomerang)",
       "sprite": "assets/regular/orc.png",
@@ -449,7 +803,14 @@
       "name_ko": "특효 폭죽 딱정벌레",
       "name_en": "Stage Pyro Bombardier Beetle",
       "zone": "D:1–3 공연장 앞 거리 (D:3+)",
-      "spawn": [{ "min_depth": 3, "max_depth": 7, "weight": 400, "dist": "PEAK" }],
+      "spawn": [
+        {
+          "min_depth": 3,
+          "max_depth": 7,
+          "weight": 400,
+          "dist": "PEAK"
+        }
+      ],
       "hd": 2,
       "hp_10x": 170,
       "ac": 4,
@@ -457,10 +818,21 @@
       "speed": 6,
       "size": "little",
       "shape": "insect",
-      "attacks": [{ "type": "bite", "damage": 5 }],
-      "spells": ["PYRE_ARROW"],
-      "flags": ["no_skeleton"],
-      "resists": { "poison": -1 },
+      "attacks": [
+        {
+          "type": "bite",
+          "damage": 5
+        }
+      ],
+      "spells": [
+        "PYRE_ARROW"
+      ],
+      "flags": [
+        "no_skeleton"
+      ],
+      "resists": {
+        "poison": -1
+      },
       "uses": "nothing",
       "sprite": "assets/regular/bombardier_beetle.png",
       "flavor_ko": "홀로 시안 갑각 위에 무대 특효 폭죽 발사관을 얹은 중장갑(AC 4) 저속 갑충. 화염 포격(Pyre Arrow)을 발사한다."
@@ -476,7 +848,14 @@
       "name_ko": "태엽 방송시계 클락로치",
       "name_en": "On-Air Clockroach",
       "zone": "D:1–3 공연장 앞 거리 (D:3+)",
-      "spawn": [{ "min_depth": 3, "max_depth": 6, "weight": 250, "dist": "SEMI" }],
+      "spawn": [
+        {
+          "min_depth": 3,
+          "max_depth": 6,
+          "weight": 250,
+          "dist": "SEMI"
+        }
+      ],
       "hd": 1,
       "hp_10x": 110,
       "ac": 3,
@@ -484,10 +863,22 @@
       "speed": 12,
       "size": "little",
       "shape": "insect",
-      "attacks": [{ "type": "bite", "damage": 4 }],
-      "spells": ["SANDBLAST"],
-      "flags": ["warded", "no_skeleton"],
-      "resists": { "poison": -1 },
+      "attacks": [
+        {
+          "type": "bite",
+          "damage": 4
+        }
+      ],
+      "spells": [
+        "SANDBLAST"
+      ],
+      "flags": [
+        "warded",
+        "no_skeleton"
+      ],
+      "resists": {
+        "poison": -1
+      },
       "uses": "nothing",
       "sprite": "assets/regular/clockroach.png",
       "flavor_ko": "황동 톱니와 ON-AIR 방송 카운트다운 시계를 등에 얹은 마법방어(warded) 고속(12) 바퀴벌레."
@@ -503,7 +894,14 @@
       "name_ko": "노이즈 음향견습 제시카",
       "name_en": "Jessica, Static Sound Apprentice",
       "zone": "D:2–3 공연장 앞 거리",
-      "spawn": [{ "min_depth": 2, "max_depth": 3, "weight": 10, "dist": "UNIQUE" }],
+      "spawn": [
+        {
+          "min_depth": 2,
+          "max_depth": 3,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
       "hd": 1,
       "hp_10x": 95,
       "ac": 0,
@@ -511,13 +909,28 @@
       "speed": 10,
       "size": "medium",
       "shape": "humanoid",
-      "attacks": [{ "type": "hit", "damage": 5 }],
-      "spells": ["PAIN", "SLOW", "HASTE", "BLINK"],
-      "flags": ["speaks", "warm_blood", "unique", "female"],
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 5
+        }
+      ],
+      "spells": [
+        "PAIN",
+        "SLOW",
+        "HASTE",
+        "BLINK"
+      ],
+      "flags": [
+        "speaks",
+        "warm_blood",
+        "unique",
+        "female"
+      ],
       "uses": "weapons_armour",
       "gear_note": "goblin weapons + robe",
       "sprite": "assets/unique/jessica.png",
-      "flavor_ko": "고양이귀 헤드셋과 ▶ 발광 마도 태블릿을 든 초반 견습 마술사. 고통·감속·가속·점멸로 탐험가를 시험한다."
+      "flavor_ko": "빛나는 시안 고양이귀 헤드셋과 발광하는 ▶ 홀로 마도서를 든 초반 견습 마술사. 고통·감속·가속·점멸로 탐험가를 시험한다."
     },
     {
       "id": "terence",
@@ -530,7 +943,14 @@
       "name_ko": "암표 보디가드 테렌스",
       "name_en": "Terence, Scalper Bodyguard",
       "zone": "D:2–3 공연장 앞 거리",
-      "spawn": [{ "min_depth": 2, "max_depth": 3, "weight": 10, "dist": "UNIQUE" }],
+      "spawn": [
+        {
+          "min_depth": 2,
+          "max_depth": 3,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
       "hd": 2,
       "hp_10x": 200,
       "ac": 0,
@@ -538,9 +958,19 @@
       "speed": 10,
       "size": "medium",
       "shape": "humanoid",
-      "attacks": [{ "type": "hit", "damage": 5 }],
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 5
+        }
+      ],
       "spells": [],
-      "flags": ["speaks", "warm_blood", "unique", "male"],
+      "flags": [
+        "speaks",
+        "warm_blood",
+        "unique",
+        "male"
+      ],
       "uses": "weapons_armour",
       "gear_note": "flail/hand axe/short sword/mace/trident/falchion/morningstar + ring/scale/chain mail (1% Throatcutter)",
       "sprite": "assets/unique/terence.png",
@@ -557,7 +987,14 @@
       "name_ko": "분장실 요괴고양이 나타샤",
       "name_en": "Natasha, Backstage Akasupa Cat",
       "zone": "D:2–4 공연장 앞 거리",
-      "spawn": [{ "min_depth": 2, "max_depth": 4, "weight": 10, "dist": "UNIQUE" }],
+      "spawn": [
+        {
+          "min_depth": 2,
+          "max_depth": 4,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
       "hd": 3,
       "hp_10x": 150,
       "ac": 2,
@@ -565,10 +1002,27 @@
       "speed": 10,
       "size": "little",
       "shape": "quadruped",
-      "energy": { "move": 8 },
-      "attacks": [{ "type": "claw", "damage": 10 }],
-      "spells": ["MAGIC_DART", "CALL_IMP", "SLOW"],
-      "flags": ["see_invis", "speaks", "warm_blood", "unique", "female"],
+      "energy": {
+        "move": 8
+      },
+      "attacks": [
+        {
+          "type": "claw",
+          "damage": 10
+        }
+      ],
+      "spells": [
+        "MAGIC_DART",
+        "CALL_IMP",
+        "SLOW"
+      ],
+      "flags": [
+        "see_invis",
+        "speaks",
+        "warm_blood",
+        "unique",
+        "female"
+      ],
       "uses": "starting_equipment",
       "special_note": "Resurrects twice (3 total lives, Felid unique)",
       "sprite": "assets/unique/natasha.png",
@@ -585,7 +1039,14 @@
       "name_ko": "암표단 굿즈두목 로빈",
       "name_en": "Robin, Scalper Merch Warboss",
       "zone": "D:2–4 공연장 앞 거리",
-      "spawn": [{ "min_depth": 2, "max_depth": 4, "weight": 10, "dist": "UNIQUE" }],
+      "spawn": [
+        {
+          "min_depth": 2,
+          "max_depth": 4,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
       "hd": 2,
       "hp_10x": 160,
       "ac": 1,
@@ -593,13 +1054,26 @@
       "speed": 10,
       "size": "medium",
       "shape": "humanoid",
-      "attacks": [{ "type": "hit", "damage": 2 }],
-      "spells": ["BATTLECRY", "THROW_ALLY"],
-      "flags": ["speaks", "warm_blood", "unique", "gender_neutral"],
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 2
+        }
+      ],
+      "spells": [
+        "BATTLECRY",
+        "THROW_ALLY"
+      ],
+      "flags": [
+        "speaks",
+        "warm_blood",
+        "unique",
+        "gender_neutral"
+      ],
       "uses": "weapons_armour",
       "special_note": "Spawns with a band of 10-13 goblins and throws allies at the player",
       "sprite": "assets/unique/robin.png",
-      "flavor_ko": "뿔투구와 중갑 조끼, 묵직한 철퇴를 들고 암표 고블린 10여 마리를 집어던지는(Throw Ally) 두목."
+      "flavor_ko": "홀로 시안 ▶ 깃발을 꽂은 뿔투구와 굿즈 박스 철퇴를 들고 암표 고블린 10여 마리를 집어던지는(Throw Ally) 두목."
     },
     {
       "id": "sigmund",
@@ -612,7 +1086,14 @@
       "name_ko": "무대 사신 지그문트",
       "name_en": "Sigmund, Stage Reaper",
       "zone": "D:2–6 공연장 앞 거리",
-      "spawn": [{ "min_depth": 2, "max_depth": 6, "weight": 10, "dist": "UNIQUE" }],
+      "spawn": [
+        {
+          "min_depth": 2,
+          "max_depth": 6,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
       "hd": 3,
       "hp_10x": 270,
       "ac": 0,
@@ -620,14 +1101,31 @@
       "speed": 10,
       "size": "medium",
       "shape": "humanoid",
-      "energy": { "attack": 15 },
-      "attacks": [{ "type": "hit", "damage": 1 }],
-      "spells": ["MAGIC_DART", "THROW_FLAME", "CONFUSE", "INVISIBILITY"],
-      "flags": ["speaks", "warm_blood", "unique", "male"],
+      "energy": {
+        "attack": 15
+      },
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 1
+        }
+      ],
+      "spells": [
+        "MAGIC_DART",
+        "THROW_FLAME",
+        "CONFUSE",
+        "INVISIBILITY"
+      ],
+      "flags": [
+        "speaks",
+        "warm_blood",
+        "unique",
+        "male"
+      ],
       "uses": "weapons_armour",
       "gear_note": "guaranteed scythe + robe",
       "sprite": "assets/unique/sigmund.png",
-      "flavor_ko": "▶ 앙코르 연미복에 아카스파 화염구, 암전 투명화, 혼란, 트러스 대낫을 휘두르는 돌죽 영원한 초반 사신."
+      "flavor_ko": "진홍 연미복과 데드비츠 해골 브로치를 걸치고, 칼리오페풍 핑크·골드 대낫과 화염구·혼란·투명화를 휘두르는 돌죽 영원한 초반 사신."
     },
     {
       "id": "crazy_yiuf",
@@ -640,7 +1138,14 @@
       "name_ko": "폴카 광신도 미치광이 이우프",
       "name_en": "Crazy Yiuf, Polka Chaos Zealot",
       "zone": "D:2–7 공연장 외곽 오두막",
-      "spawn": [{ "min_depth": 2, "max_depth": 7, "weight": 10, "dist": "VAULT" }],
+      "spawn": [
+        {
+          "min_depth": 2,
+          "max_depth": 7,
+          "weight": 10,
+          "dist": "VAULT"
+        }
+      ],
       "hd": 3,
       "hp_10x": 195,
       "ac": 2,
@@ -648,9 +1153,19 @@
       "speed": 10,
       "size": "medium",
       "shape": "humanoid",
-      "attacks": [{ "type": "hit", "damage": 9 }],
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 9
+        }
+      ],
       "spells": [],
-      "flags": ["speaks", "warm_blood", "unique", "male"],
+      "flags": [
+        "speaks",
+        "warm_blood",
+        "unique",
+        "male"
+      ],
       "uses": "starting_equipment",
       "dcss_god": "GOD_XOM",
       "holo_god": "polka",
@@ -669,7 +1184,14 @@
       "name_ko": "폭주 장비반장 퍼기",
       "name_en": "Pargi, Rampaging Live-Crew Troll",
       "zone": "D:3–4 공연장 앞 거리 (희귀)",
-      "spawn": [{ "min_depth": 3, "max_depth": 4, "weight": 1, "dist": "UNIQUE" }],
+      "spawn": [
+        {
+          "min_depth": 3,
+          "max_depth": 4,
+          "weight": 1,
+          "dist": "UNIQUE"
+        }
+      ],
       "hd": 5,
       "hp_10x": 350,
       "ac": 1,
@@ -678,12 +1200,27 @@
       "size": "large",
       "shape": "humanoid",
       "attacks": [
-        { "type": "bite", "damage": 9 },
-        { "type": "claw", "damage": 4 },
-        { "type": "claw", "damage": 4 }
+        {
+          "type": "bite",
+          "damage": 9
+        },
+        {
+          "type": "claw",
+          "damage": 4
+        },
+        {
+          "type": "claw",
+          "damage": 4
+        }
       ],
       "spells": [],
-      "flags": ["speaks", "warm_blood", "unique", "fast_regen", "male"],
+      "flags": [
+        "speaks",
+        "warm_blood",
+        "unique",
+        "fast_regen",
+        "male"
+      ],
       "uses": "open_doors",
       "sprite": "assets/unique/pargi.png",
       "flavor_ko": "깨진 LIVE CREW 안전모와 형광 조끼, 무대 케이블을 휘감고 3–4층에 극희귀(w=1)로 나타나는 고속재생 트롤."
@@ -699,7 +1236,14 @@
       "name_ko": "개조 펜라이트광 이지브",
       "name_en": "Ijyb, Overclocked Penlight Tinker",
       "zone": "D:3–5 공연장 앞 거리",
-      "spawn": [{ "min_depth": 3, "max_depth": 5, "weight": 10, "dist": "UNIQUE" }],
+      "spawn": [
+        {
+          "min_depth": 3,
+          "max_depth": 5,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
       "hd": 3,
       "hp_10x": 240,
       "ac": 2,
@@ -707,9 +1251,20 @@
       "speed": 10,
       "size": "small",
       "shape": "humanoid",
-      "attacks": [{ "type": "hit", "damage": 4 }],
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 4
+        }
+      ],
       "spells": [],
-      "flags": ["speaks", "warm_blood", "unique", "female", "always_wand"],
+      "flags": [
+        "speaks",
+        "warm_blood",
+        "unique",
+        "female",
+        "always_wand"
+      ],
       "uses": "weapons_armour",
       "gear_note": "always spawns with a random non-digging wand + goblin weapon + leather/ring/scale/chain armour",
       "sprite": "assets/unique/ijyb.png",
@@ -726,7 +1281,14 @@
       "name_ko": "암전 송출마 그라인더",
       "name_en": "Grinder, Blackout Broadcast Imp",
       "zone": "D:3–6 공연장 앞 거리",
-      "spawn": [{ "min_depth": 3, "max_depth": 6, "weight": 10, "dist": "UNIQUE" }],
+      "spawn": [
+        {
+          "min_depth": 3,
+          "max_depth": 6,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
       "hd": 6,
       "hp_10x": 390,
       "ac": 3,
@@ -734,16 +1296,2270 @@
       "speed": 10,
       "size": "little",
       "shape": "humanoid",
-      "attacks": [{ "type": "hit", "flavour": "pain", "damage": 5 }],
-      "spells": ["PAIN", "PARALYSE", "BLINK"],
-      "flags": ["no_ht_wand", "speaks", "unique", "female"],
-      "resists": { "poison": 1, "cold": 2 },
-      "holiness": ["demonic"],
+      "attacks": [
+        {
+          "type": "hit",
+          "flavour": "pain",
+          "damage": 5
+        }
+      ],
+      "spells": [
+        "PAIN",
+        "PARALYSE",
+        "BLINK"
+      ],
+      "flags": [
+        "no_ht_wand",
+        "speaks",
+        "unique",
+        "female"
+      ],
+      "resists": {
+        "poison": 1,
+        "cold": 2
+      },
+      "holiness": [
+        "demonic"
+      ],
       "uses": "starting_equipment",
       "dcss_god": "GOD_MAKHLEB",
       "holo_god": "pending_m3_mapping",
       "sprite": "assets/unique/grinder.png",
       "flavor_ko": "붉은 REC 눈 CRT 에러 가면과 끊어진 케이블·식칼을 들고 마비(Paralyse)·고통(Pain)·점멸을 퍼붓는 3층 그림자 임프 악마."
+    },
+    {
+      "id": "iguana",
+      "wave": "W2",
+      "category": "regular",
+      "tier": "d4_regular",
+      "dcss_enum": "MONS_IGUANA",
+      "dcss_yaml": "iguana",
+      "dcss_name": "iguana",
+      "name_ko": "아크릴 이구아나",
+      "name_en": "Acrylic Iguana",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 4,
+          "max_depth": 7,
+          "weight": 1000,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 3,
+      "hp_10x": 165,
+      "ac": 5,
+      "ev": 9,
+      "speed": 10,
+      "size": "small",
+      "shape": "quadruped",
+      "attacks": [
+        {
+          "type": "bite",
+          "damage": 15
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "cold_blood"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "amphibious",
+      "sprite": "assets/regular/iguana.png",
+      "flavor_ko": "등줄기에 시안 아크릴 스탠드 돌기가 돋아난 상점가 변이 이구아나. 단단한 AC 5로 초반 물리타를 버틴다."
+    },
+    {
+      "id": "hound",
+      "wave": "W2",
+      "category": "regular",
+      "tier": "d4_regular",
+      "dcss_enum": "MONS_HOUND",
+      "dcss_yaml": "hound",
+      "dcss_name": "hound",
+      "name_ko": "경비견 러피안",
+      "name_en": "Ruffian Hound",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 4,
+          "max_depth": 7,
+          "weight": 980,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 3,
+      "hp_10x": 165,
+      "ac": 2,
+      "ev": 13,
+      "speed": 15,
+      "size": "small",
+      "shape": "quadruped",
+      "attacks": [
+        {
+          "type": "bite",
+          "damage": 6
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "see_invis",
+        "unblindable",
+        "warm_blood"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/hound.png",
+      "flavor_ko": "하늘색 모히칸과 반다나를 두른 후와모코 팬 마스코트 러피안(hBP03-109). 속도 15로 도주하는 탐험가를 끝까지 추격한다."
+    },
+    {
+      "id": "scorpion",
+      "wave": "W2",
+      "category": "regular",
+      "tier": "d4_regular",
+      "dcss_enum": "MONS_SCORPION",
+      "dcss_yaml": "scorpion",
+      "dcss_name": "scorpion",
+      "name_ko": "바코드 전갈",
+      "name_en": "Barcode Scorpion",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 4,
+          "max_depth": 7,
+          "weight": 800,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 4,
+      "hp_10x": 180,
+      "ac": 5,
+      "ev": 10,
+      "speed": 12,
+      "size": "small",
+      "shape": "arachnid",
+      "attacks": [
+        {
+          "type": "sting",
+          "flavour": "poison",
+          "damage": 8
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "no_skeleton"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/scorpion.png",
+      "flavor_ko": "꼬리 끝에 시안 독액 캡슐이 매달린 갑각 전갈. 빠른 속도(12)와 맹독 꼬리침으로 4층 진입자를 위협한다.",
+      "resists": {
+        "poison": -1
+      }
+    },
+    {
+      "id": "orc_wizard",
+      "wave": "W2",
+      "category": "regular",
+      "tier": "d4_regular",
+      "dcss_enum": "MONS_ORC_WIZARD",
+      "dcss_yaml": "orc-wizard",
+      "dcss_name": "orc wizard",
+      "name_ko": "암표 술사 오크",
+      "name_en": "Scalper Orc Wizard",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 4,
+          "max_depth": 14,
+          "weight": 500,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 3,
+      "hp_10x": 150,
+      "ac": 1,
+      "ev": 12,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 2
+        }
+      ],
+      "spells": [
+        "MAGIC_DART",
+        "THROW_FLAME",
+        "CONFUSE",
+        "INVISIBILITY"
+      ],
+      "flags": [
+        "speaks",
+        "warm_blood"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/orc_wizard.png",
+      "flavor_ko": "시안 ▶ 띠를 두른 보라 로브 차림의 오크 술사. 혼란(Confuse)과 투명화(Invisibility)로 초반 교전을 꼬아버린다."
+    },
+    {
+      "id": "ogre",
+      "wave": "W2",
+      "category": "regular",
+      "tier": "d4_regular",
+      "dcss_enum": "MONS_OGRE",
+      "dcss_yaml": "ogre",
+      "dcss_name": "ogre",
+      "name_ko": "매대 파괴 오우거",
+      "name_en": "Crate-Smasher Ogre",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 4,
+          "max_depth": 7,
+          "weight": 490,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 5,
+      "hp_10x": 275,
+      "ac": 1,
+      "ev": 6,
+      "speed": 10,
+      "size": "large",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 20
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "speaks",
+        "warm_blood"
+      ],
+      "uses": "starting_equipment",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/ogre.png",
+      "flavor_ko": "▶ 배송 도장이 찍힌 거대 목재 곤봉을 휘두르는 4층 대표 뉴비 절단기. 거대 곤봉 한 방에 치명상을 입힌다.",
+      "energy": {
+        "attack": 15
+      }
+    },
+    {
+      "id": "jelly",
+      "wave": "W2",
+      "category": "regular",
+      "tier": "d4_regular",
+      "dcss_enum": "MONS_JELLY",
+      "dcss_yaml": "jelly",
+      "dcss_name": "jelly",
+      "name_ko": "캡슐 젤리",
+      "name_en": "Gacha Capsule Jelly",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 4,
+          "max_depth": 8,
+          "weight": 480,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 3,
+      "hp_10x": 165,
+      "ac": 0,
+      "ev": 2,
+      "speed": 10,
+      "size": "small",
+      "shape": "blob",
+      "attacks": [
+        {
+          "type": "hit",
+          "flavour": "acid",
+          "damage": 3
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "eat_doors",
+        "see_invis",
+        "unblindable",
+        "splits",
+        "amorphous",
+        "acid_splash",
+        "no_skeleton"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "amphibious",
+      "sprite": "assets/regular/jelly.png",
+      "flavor_ko": "가챠 캡슐을 통째로 삼킨 진홍빛 산성 슬라임. 근접 피격 시 산성 부식(Acid/Corrosion)을 건다.",
+      "resists": {
+        "poison": 1,
+        "corr": 3
+      }
+    },
+    {
+      "id": "black_bear",
+      "wave": "W2",
+      "category": "regular",
+      "tier": "d4_regular",
+      "dcss_enum": "MONS_BLACK_BEAR",
+      "dcss_yaml": "black-bear",
+      "dcss_name": "black bear",
+      "name_ko": "광폭 안키모",
+      "name_en": "Berserk Ankimo",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 4,
+          "max_depth": 8,
+          "weight": 350,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 6,
+      "hp_10x": 270,
+      "ac": 2,
+      "ev": 8,
+      "speed": 10,
+      "size": "medium",
+      "shape": "quadruped_tailless",
+      "attacks": [
+        {
+          "type": "bite",
+          "damage": 9
+        },
+        {
+          "type": "claw",
+          "damage": 5
+        },
+        {
+          "type": "claw",
+          "damage": 5
+        }
+      ],
+      "spells": [
+        "BERSERKER_RAGE"
+      ],
+      "flags": [
+        "warm_blood"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/black_bear.png",
+      "flavor_ko": "빨간 나비넥타이를 맨 토키노 소라의 공식 곰인형 마스코트 안키모(hBP01-118). 전투 중 광폭화(Berserker Rage)해 무서운 속도로 덮친다."
+    },
+    {
+      "id": "howler_monkey",
+      "wave": "W2",
+      "category": "regular",
+      "tier": "d4_regular",
+      "dcss_enum": "MONS_HOWLER_MONKEY",
+      "dcss_yaml": "howler-monkey",
+      "dcss_name": "howler monkey",
+      "name_ko": "확성기 고함원숭이",
+      "name_en": "Megaphone Howler Monkey",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 4,
+          "max_depth": 14,
+          "weight": 350,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 3,
+      "hp_10x": 185,
+      "ac": 1,
+      "ev": 11,
+      "speed": 12,
+      "size": "small",
+      "shape": "humanoid_tailed",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 8
+        }
+      ],
+      "spells": [
+        "WARNING_CRY"
+      ],
+      "flags": [
+        "warm_blood"
+      ],
+      "uses": "open_doors",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/howler_monkey.png",
+      "flavor_ko": "시안 확성기를 흔들며 경고의 외침(Warning Cry)으로 상점가 주변 몬스터들을 몽땅 불러 모으는 소음 유발자."
+    },
+    {
+      "id": "ufetubus",
+      "wave": "W2",
+      "category": "regular",
+      "tier": "d4_regular",
+      "dcss_enum": "MONS_UFETUBUS",
+      "dcss_yaml": "ufetubus",
+      "dcss_name": "ufetubus",
+      "name_ko": "가챠 우페투부스",
+      "name_en": "Gacha Ufetubus",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 4,
+          "max_depth": 7,
+          "weight": 350,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 1,
+      "hp_10x": 90,
+      "ac": 2,
+      "ev": 15,
+      "speed": 15,
+      "size": "small",
+      "shape": "bird",
+      "attacks": [
+        {
+          "type": "hit",
+          "flavour": "flank",
+          "damage": 6
+        },
+        {
+          "type": "hit",
+          "damage": 6
+        }
+      ],
+      "spells": [],
+      "flags": [],
+      "uses": "open_doors",
+      "holiness": [
+        "demonic"
+      ],
+      "habitat": "land",
+      "sprite": "assets/regular/ufetubus.png",
+      "flavor_ko": "황금 가챠 토큰을 목에 걸고 속도 15·EV 15로 펄쩍 뛰어다니는 민첩한 하급 악마.",
+      "resists": {
+        "fire": -1,
+        "cold": 1
+      }
+    },
+    {
+      "id": "phantom",
+      "wave": "W2",
+      "category": "regular",
+      "tier": "d4_regular",
+      "dcss_enum": "MONS_PHANTOM",
+      "dcss_yaml": "phantom",
+      "dcss_name": "phantom",
+      "name_ko": "품절 망령",
+      "name_en": "Sold-Out Phantom",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 4,
+          "max_depth": 7,
+          "weight": 340,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 6,
+      "hp_10x": 270,
+      "ac": 3,
+      "ev": 13,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "flavour": "blink_with",
+          "damage": 8
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "flies",
+        "insubstantial"
+      ],
+      "uses": "open_doors",
+      "holiness": [
+        "undead"
+      ],
+      "habitat": "land",
+      "sprite": "assets/regular/phantom.png",
+      "flavor_ko": "가슴에 붉은 품절 X 표식을 품고 순간이동(Blink)하며 벽 너머에서 들이닥치는 언데드 망령.",
+      "resists": {
+        "cold": 2
+      }
+    },
+    {
+      "id": "sleepcap",
+      "wave": "W2",
+      "category": "regular",
+      "tier": "d4_regular",
+      "dcss_enum": "MONS_SLEEPCAP",
+      "dcss_yaml": "sleepcap",
+      "dcss_name": "sleepcap",
+      "name_ko": "아로마 수면버섯",
+      "name_en": "Aroma Sleepcap",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 4,
+          "max_depth": 8,
+          "weight": 340,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 3,
+      "hp_10x": 270,
+      "ac": 5,
+      "ev": 0,
+      "speed": 10,
+      "size": "tiny",
+      "shape": "fungus",
+      "attacks": [
+        {
+          "type": "spore",
+          "flavour": "sleep",
+          "damage": 9
+        }
+      ],
+      "spells": [],
+      "flags": [],
+      "uses": "nothing",
+      "holiness": [
+        "plant"
+      ],
+      "habitat": "land",
+      "sprite": "assets/regular/sleepcap.png",
+      "flavor_ko": "청록빛 갓에서 수면 아로마 포자를 흩뿌리는 움직이지 않는 거대 버섯. 가까이 가면 잠들어 무방비가 된다.",
+      "resists": {
+        "poison": 1
+      }
+    },
+    {
+      "id": "shadow_imp",
+      "wave": "W2",
+      "category": "regular",
+      "tier": "d4_regular",
+      "dcss_enum": "MONS_SHADOW_IMP",
+      "dcss_yaml": "shadow-imp",
+      "dcss_name": "shadow imp",
+      "name_ko": "어둠 임프 글룸",
+      "name_en": "Gloom Shadow Imp",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 4,
+          "max_depth": 7,
+          "weight": 250,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 2,
+      "hp_10x": 110,
+      "ac": 3,
+      "ev": 11,
+      "speed": 10,
+      "size": "little",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 6
+        }
+      ],
+      "spells": [
+        "PAIN"
+      ],
+      "flags": [
+        "speaks"
+      ],
+      "uses": "open_doors",
+      "holiness": [
+        "demonic"
+      ],
+      "habitat": "land",
+      "sprite": "assets/regular/shadow_imp.png",
+      "flavor_ko": "IRyS의 공식 어둠 마스코트 글룸. 검은 고양이 귀 후드와 오드아이 얼굴로 고통(Pain) 마법을 쏘아대는 악마 소마술사.",
+      "resists": {
+        "poison": 1,
+        "cold": 2
+      }
+    },
+    {
+      "id": "gnoll_bouda",
+      "wave": "W2",
+      "category": "regular",
+      "tier": "d4_regular",
+      "dcss_enum": "MONS_GNOLL_BOUDA",
+      "dcss_yaml": "gnoll-bouda",
+      "dcss_name": "gnoll bouda",
+      "name_ko": "호객 무당 놀",
+      "name_en": "Barker Gnoll Bouda",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 4,
+          "max_depth": 10,
+          "weight": 200,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 3,
+      "hp_10x": 195,
+      "ac": 2,
+      "ev": 9,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 10
+        }
+      ],
+      "spells": [
+        "HEAL_OTHER",
+        "MINOR_HEALING",
+        "WEAKENING_GAZE",
+        "HUNTING_CALL"
+      ],
+      "flags": [
+        "speaks",
+        "warm_blood"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/gnoll_bouda.png",
+      "flavor_ko": "시안 부적이 달린 확성 지팡이로 동료 놀 무리를 치유·소집하고 약화의 시선(Weakening Gaze)을 쏘는 무당."
+    },
+    {
+      "id": "orc_priest",
+      "wave": "W2",
+      "category": "regular",
+      "tier": "d4_regular",
+      "dcss_enum": "MONS_ORC_PRIEST",
+      "dcss_yaml": "orc-priest",
+      "dcss_name": "orc priest",
+      "name_ko": "팬덤 사제 오크",
+      "name_en": "Fandom Orc Priest",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 4,
+          "max_depth": 12,
+          "weight": 150,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 3,
+      "hp_10x": 150,
+      "ac": 1,
+      "ev": 10,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 3
+        }
+      ],
+      "spells": [
+        "CANTRIP",
+        "PAIN",
+        "SMITING",
+        "HEAL_OTHER"
+      ],
+      "flags": [
+        "speaks",
+        "warm_blood"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/orc_priest.png",
+      "flavor_ko": "▶ 석판을 치켜들고 시야 내 필중 강타(Smiting)와 치유를 날리는 악명 높은 오크 사제.",
+      "dcss_god": "GOD_BEOGH"
+    },
+    {
+      "id": "centaur",
+      "wave": "W2",
+      "category": "regular",
+      "tier": "d5_regular",
+      "dcss_enum": "MONS_CENTAUR",
+      "dcss_yaml": "centaur",
+      "dcss_name": "centaur",
+      "name_ko": "택배 궁수 켄타우로스",
+      "name_en": "Courier Centaur",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 5,
+          "max_depth": 13,
+          "weight": 600,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 4,
+      "hp_10x": 220,
+      "ac": 3,
+      "ev": 7,
+      "speed": 15,
+      "size": "large",
+      "shape": "centaur",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 7
+        },
+        {
+          "type": "kick",
+          "damage": 3
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "speaks",
+        "warm_blood",
+        "archer"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/centaur.png",
+      "flavor_ko": "시안 택배 띠와 화살통을 메고 속도 15로 거리를 벌리며 단궁을 쏘아대는 5층 대표 원거리 강적."
+    },
+    {
+      "id": "ice_beast",
+      "wave": "W2",
+      "category": "regular",
+      "tier": "d5_regular",
+      "dcss_enum": "MONS_ICE_BEAST",
+      "dcss_yaml": "ice-beast",
+      "dcss_name": "ice beast",
+      "name_ko": "설수 유키민",
+      "name_en": "Frostbeast Yukimin",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 5,
+          "max_depth": 8,
+          "weight": 500,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 5,
+      "hp_10x": 275,
+      "ac": 5,
+      "ev": 10,
+      "speed": 10,
+      "size": "large",
+      "shape": "quadruped",
+      "attacks": [
+        {
+          "type": "hit",
+          "flavour": "cold",
+          "damage": 5
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "no_skeleton"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "amphibious",
+      "sprite": "assets/regular/ice_beast.png",
+      "flavor_ko": "유키하나 라미의 공식 눈 마스코트 유키민(hBP04-106). 하늘색 체크 리본을 매고 4족 거구로 덮쳐오는 강력한 냉기 근접 야수.",
+      "resists": {
+        "poison": 1,
+        "fire": -1,
+        "cold": 3
+      }
+    },
+    {
+      "id": "water_moccasin",
+      "wave": "W2",
+      "category": "regular",
+      "tier": "d5_regular",
+      "dcss_enum": "MONS_WATER_MOCCASIN",
+      "dcss_yaml": "water-moccasin",
+      "dcss_name": "water moccasin",
+      "name_ko": "배수관 물독사",
+      "name_en": "Drain Water Moccasin",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 5,
+          "max_depth": 9,
+          "weight": 400,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 5,
+      "hp_10x": 275,
+      "ac": 2,
+      "ev": 15,
+      "speed": 14,
+      "size": "small",
+      "shape": "snake",
+      "attacks": [
+        {
+          "type": "bite",
+          "flavour": "poison",
+          "damage": 10
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "cold_blood"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "amphibious",
+      "sprite": "assets/regular/water_moccasin.png",
+      "flavor_ko": "속도 14·EV 15로 민첩하게 다가와 치명적인 맹독을 주입하는 상점가 배수관 독사.",
+      "resists": {
+        "poison": 1
+      },
+      "energy": {
+        "swim": 6
+      }
+    },
+    {
+      "id": "drude",
+      "wave": "W2",
+      "category": "regular",
+      "tier": "d5_regular",
+      "dcss_enum": "MONS_DRUDE",
+      "dcss_yaml": "drude",
+      "dcss_name": "drude",
+      "name_ko": "악몽 모자 비비",
+      "name_en": "Nightmare Bibi",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 5,
+          "max_depth": 10,
+          "weight": 350,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 4,
+      "hp_10x": 210,
+      "ac": 4,
+      "ev": 17,
+      "speed": 13,
+      "size": "little",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 8,
+          "flavour": "doom"
+        },
+        {
+          "type": "hit",
+          "damage": 8,
+          "flavour": "doom"
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "speaks"
+      ],
+      "uses": "open_doors",
+      "holiness": [
+        "demonic"
+      ],
+      "habitat": "land",
+      "sprite": "assets/regular/drude.png",
+      "flavor_ko": "토코야미 토와의 공식 악마 마스코트 비비(hBP03-101). 노란·분홍 오드아이와 지그재그 미소로 상점가 골목을 배회하는 꼬마 악몽 악마.",
+      "resists": {
+        "poison": 1,
+        "fire": 1
+      }
+    },
+    {
+      "id": "white_imp",
+      "wave": "W2",
+      "category": "regular",
+      "tier": "d5_regular",
+      "dcss_enum": "MONS_WHITE_IMP",
+      "dcss_yaml": "white-imp",
+      "dcss_name": "white imp",
+      "name_ko": "빛 임프 블룸",
+      "name_en": "Bloom White Imp",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 5,
+          "max_depth": 8,
+          "weight": 350,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 2,
+      "hp_10x": 110,
+      "ac": 4,
+      "ev": 10,
+      "speed": 10,
+      "size": "little",
+      "shape": "humanoid_winged",
+      "attacks": [
+        {
+          "type": "hit",
+          "flavour": "cold",
+          "damage": 4
+        }
+      ],
+      "spells": [
+        "THROW_FROST"
+      ],
+      "flags": [
+        "flies",
+        "speaks"
+      ],
+      "uses": "open_doors",
+      "holiness": [
+        "demonic"
+      ],
+      "habitat": "land",
+      "sprite": "assets/regular/white_imp.png",
+      "flavor_ko": "IRyS의 공식 빛 마스코트 블룸. 순백 천사 날개로 공중을 떠다니며 서리 화살(Throw Frost)을 날리는 비행 임프.",
+      "resists": {
+        "poison": 1,
+        "fire": -1,
+        "cold": 2
+      }
+    },
+    {
+      "id": "gnoll_sergeant",
+      "wave": "W2",
+      "category": "regular",
+      "tier": "d5_regular",
+      "dcss_enum": "MONS_GNOLL_SERGEANT",
+      "dcss_yaml": "gnoll-sergeant",
+      "dcss_name": "gnoll sergeant",
+      "name_ko": "상점가 보안반장 놀",
+      "name_en": "Security Sergeant Gnoll",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 5,
+          "max_depth": 13,
+          "weight": 200,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 4,
+      "hp_10x": 260,
+      "ac": 2,
+      "ev": 9,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 11
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "fighter",
+        "speaks",
+        "warm_blood"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/gnoll_sergeant.png",
+      "flavor_ko": "시안 지휘 망토와 강철 미늘창으로 무장해 놀 분대를 진두지휘하는 중장갑 경비 반장."
+    },
+    {
+      "id": "kobold_geomancer",
+      "wave": "W2",
+      "category": "regular",
+      "tier": "d5_regular",
+      "dcss_enum": "MONS_KOBOLD_GEOMANCER",
+      "dcss_yaml": "kobold-geomancer",
+      "dcss_name": "kobold geomancer",
+      "name_ko": "보석 진열 코볼트 술사",
+      "name_en": "Gem-Case Kobold Geomancer",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 5,
+          "max_depth": 11,
+          "weight": 200,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 5,
+      "hp_10x": 290,
+      "ac": 2,
+      "ev": 13,
+      "speed": 10,
+      "size": "small",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 4
+        }
+      ],
+      "spells": [
+        "LRD"
+      ],
+      "flags": [
+        "speaks",
+        "warm_blood"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/kobold_geomancer.png",
+      "flavor_ko": "시안 보석 브로치를 달고 벽면 폭파(Lee's Rapid Deconstruction)로 좁은 통로를 뒤흔드는 대지술사."
+    },
+    {
+      "id": "marrowcuda",
+      "wave": "W2",
+      "category": "regular",
+      "tier": "d5_regular",
+      "dcss_enum": "MONS_MARROWCUDA",
+      "dcss_yaml": "marrowcuda",
+      "dcss_name": "marrowcuda",
+      "name_ko": "해골 어류 마로우쿠다",
+      "name_en": "Skeletal Marrowcuda",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 5,
+          "max_depth": 9,
+          "weight": 100,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 4,
+      "hp_10x": 235,
+      "ac": 4,
+      "ev": 11,
+      "speed": 13,
+      "size": "small",
+      "shape": "fish",
+      "attacks": [
+        {
+          "type": "bite",
+          "flavour": "swarm",
+          "damage": 8
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "flies"
+      ],
+      "uses": "nothing",
+      "holiness": [
+        "undead"
+      ],
+      "habitat": "land",
+      "sprite": "assets/regular/marrowcuda.png",
+      "flavor_ko": "푸른 영혼 지느러미를 펄럭이며 고속(속도 13)으로 뼈이빨 돌진을 감행하는 언데드 꼬치고기.",
+      "resists": {
+        "cold": 1
+      }
+    },
+    {
+      "id": "bes_kemwar",
+      "wave": "W2",
+      "category": "regular",
+      "tier": "d5_regular",
+      "dcss_enum": "MONS_BES_KEMWAR",
+      "dcss_yaml": "bes_kemwar",
+      "dcss_name": "bes kemwar",
+      "name_ko": "노이즈 기생충 베스 켐와르",
+      "name_en": "Noise Parasite Bes Kemwar",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 5,
+          "max_depth": 8,
+          "weight": 80,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 4,
+      "hp_10x": 260,
+      "ac": 5,
+      "ev": 10,
+      "speed": 12,
+      "size": "tiny",
+      "shape": "snake",
+      "attacks": [
+        {
+          "type": "bite",
+          "damage": 8
+        }
+      ],
+      "spells": [
+        "DIMINISH_SPELLS"
+      ],
+      "flags": [
+        "flies",
+        "see_invis",
+        "insubstantial"
+      ],
+      "uses": "nothing",
+      "holiness": [
+        "undead"
+      ],
+      "habitat": "land",
+      "sprite": "assets/regular/bes_kemwar.png",
+      "flavor_ko": "주문 약화(Diminish Spells)로 마법사의 시전을 방해하며 달려드는 심해 코발트빛 기생충."
+    },
+    {
+      "id": "bullfrog",
+      "wave": "W2",
+      "category": "regular",
+      "tier": "d6_regular",
+      "dcss_enum": "MONS_BULLFROG",
+      "dcss_yaml": "bullfrog",
+      "dcss_name": "bullfrog",
+      "name_ko": "도약 우파오",
+      "name_en": "Leaping Upao",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 6,
+          "max_depth": 9,
+          "weight": 1000,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 4,
+      "hp_10x": 220,
+      "ac": 0,
+      "ev": 12,
+      "speed": 15,
+      "size": "medium",
+      "shape": "quadruped_tailless",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 9
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "cold_blood"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "amphibious",
+      "sprite": "assets/regular/bullfrog.png",
+      "flavor_ko": "아마네 카나타의 공식 우파루파 마스코트 우파오(hBP01-116). 별 머리핀과 작은 천사 날개를 달고 6층 물가에서 펄쩍 뛰어오르는 묵직한 양서류.",
+      "energy": {
+        "swim": 6
+      }
+    },
+    {
+      "id": "orc_warrior",
+      "wave": "W2",
+      "category": "regular",
+      "tier": "d6_regular",
+      "dcss_enum": "MONS_ORC_WARRIOR",
+      "dcss_yaml": "orc-warrior",
+      "dcss_name": "orc warrior",
+      "name_ko": "중장갑 오크 전사",
+      "name_en": "Armoured Orc Warrior",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 6,
+          "max_depth": 12,
+          "weight": 600,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 4,
+      "hp_10x": 280,
+      "ac": 0,
+      "ev": 13,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 12
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "fighter",
+        "speaks",
+        "warm_blood"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/orc_warrior.png",
+      "flavor_ko": "사슬·판금갑옷과 전투도끼로 중무장해 오크 무리의 전열을 담당하는 정예 오크 전사."
+    },
+    {
+      "id": "kobold_brigand",
+      "wave": "W2",
+      "category": "regular",
+      "tier": "d6_regular",
+      "dcss_enum": "MONS_KOBOLD_BRIGAND",
+      "dcss_yaml": "kobold-brigand",
+      "dcss_name": "kobold brigand",
+      "name_ko": "암시장 강도 코볼트",
+      "name_en": "Black-Market Kobold Brigand",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 6,
+          "max_depth": 11,
+          "weight": 500,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 5,
+      "hp_10x": 275,
+      "ac": 3,
+      "ev": 12,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 7
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "speaks",
+        "warm_blood"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/kobold_brigand.png",
+      "flavor_ko": "진홍 망토와 시안 스카프를 휘날리며 독침·투척 무기와 단검으로 협공하는 암시장 강도."
+    },
+    {
+      "id": "sky_beast",
+      "wave": "W2",
+      "category": "regular",
+      "tier": "d6_regular",
+      "dcss_enum": "MONS_SKY_BEAST",
+      "dcss_yaml": "sky-beast",
+      "dcss_name": "sky beast",
+      "name_ko": "풍선 구름수",
+      "name_en": "Balloon Sky Beast",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 6,
+          "max_depth": 8,
+          "weight": 500,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 6,
+      "hp_10x": 275,
+      "ac": 3,
+      "ev": 13,
+      "speed": 10,
+      "size": "large",
+      "shape": "fish",
+      "attacks": [
+        {
+          "type": "hit",
+          "flavour": "airstrike",
+          "damage": 6
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "flies",
+        "no_skeleton"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/sky_beast.png",
+      "flavor_ko": "상점가 천장을 유영하다 투명화 상태로 급강하해 전기 충격 근접타를 날리는 하늘 가오리 정령.",
+      "resists": {
+        "elec": 3
+      }
+    },
+    {
+      "id": "wight",
+      "wave": "W2",
+      "category": "regular",
+      "tier": "d6_regular",
+      "dcss_enum": "MONS_WIGHT",
+      "dcss_yaml": "wight",
+      "dcss_name": "wight",
+      "name_ko": "폐점 망령 와이트",
+      "name_en": "Closing-Time Wight",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 6,
+          "max_depth": 10,
+          "weight": 500,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 3,
+      "hp_10x": 165,
+      "ac": 4,
+      "ev": 10,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "flavour": "drain",
+          "damage": 8
+        }
+      ],
+      "spells": [],
+      "flags": [],
+      "uses": "weapons_armour",
+      "holiness": [
+        "undead"
+      ],
+      "habitat": "land",
+      "sprite": "assets/regular/wight.png",
+      "flavor_ko": "푸른 안광을 빛내며 냉기·흡수 계열 무기로 무장하고 6층 골목을 배회하는 고대 언데드 전사.",
+      "resists": {
+        "cold": 2
+      }
+    },
+    {
+      "id": "steam_dragon",
+      "wave": "W2",
+      "category": "regular",
+      "tier": "d6_regular",
+      "dcss_enum": "MONS_STEAM_DRAGON",
+      "dcss_yaml": "steam-dragon",
+      "dcss_name": "steam dragon",
+      "name_ko": "스팀 가습룡",
+      "name_en": "Humidifier Steam Dragon",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 6,
+          "max_depth": 10,
+          "weight": 350,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 4,
+      "hp_10x": 300,
+      "ac": 5,
+      "ev": 10,
+      "speed": 10,
+      "size": "large",
+      "shape": "quadruped_winged",
+      "attacks": [
+        {
+          "type": "bite",
+          "damage": 12
+        },
+        {
+          "type": "claw",
+          "damage": 6
+        }
+      ],
+      "spells": [
+        "STEAM_BALL"
+      ],
+      "flags": [
+        "flies",
+        "warm_blood"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/steam_dragon.png",
+      "flavor_ko": "황동 배기 목걸이를 차고 뜨거운 증기구(Steam Ball)를 뿜어 시야를 가리는 날렵한 은빛 비룡.",
+      "resists": {
+        "steam": 1
+      }
+    },
+    {
+      "id": "rock_fish",
+      "wave": "W2",
+      "category": "regular",
+      "tier": "d6_regular",
+      "dcss_enum": "MONS_ROCK_FISH",
+      "dcss_yaml": "rock-fish",
+      "dcss_name": "rock fish",
+      "name_ko": "암석 피규어어",
+      "name_en": "Stone-Sculpt Rock Fish",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 6,
+          "max_depth": 10,
+          "weight": 300,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 5,
+      "hp_10x": 180,
+      "ac": 11,
+      "ev": 7,
+      "speed": 10,
+      "size": "small",
+      "shape": "fish",
+      "attacks": [
+        {
+          "type": "bite",
+          "damage": 13
+        }
+      ],
+      "spells": [],
+      "flags": [],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "wall",
+      "sprite": "assets/regular/rock_fish.png",
+      "flavor_ko": "AC 11의 압도적인 돌비늘 장갑으로 무장해 육지와 물가를 가리지 않고 들이받는 가시 암석어.",
+      "resists": {
+        "elec": 1,
+        "fire": 1,
+        "petrify": 1
+      },
+      "energy": {
+        "swim": 8
+      }
+    },
+    {
+      "id": "killer_bee",
+      "wave": "W2",
+      "category": "regular",
+      "tier": "d7_regular",
+      "dcss_enum": "MONS_KILLER_BEE",
+      "dcss_yaml": "killer-bee",
+      "dcss_name": "killer bee",
+      "name_ko": "배달 드론 살인벌",
+      "name_en": "Delivery-Drone Killer Bee",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 7,
+          "max_depth": 11,
+          "weight": 500,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 3,
+      "hp_10x": 165,
+      "ac": 2,
+      "ev": 18,
+      "speed": 20,
+      "size": "tiny",
+      "shape": "insect_winged",
+      "attacks": [
+        {
+          "type": "sting",
+          "flavour": "poison",
+          "damage": 10
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "flies",
+        "no_skeleton"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/killer_bee.png",
+      "flavor_ko": "속도 20·EV 18의 미친 기동력으로 떼 지어 쫓아와 마비·맹독 침을 꽂는 7층 대표 팩 위협.",
+      "resists": {
+        "poison": -1
+      }
+    },
+    {
+      "id": "wyvern",
+      "wave": "W2",
+      "category": "regular",
+      "tier": "d7_regular",
+      "dcss_enum": "MONS_WYVERN",
+      "dcss_yaml": "wyvern",
+      "dcss_name": "wyvern",
+      "name_ko": "아케이드 와이번",
+      "name_en": "Arcade Wyvern",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 7,
+          "max_depth": 11,
+          "weight": 350,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 5,
+      "hp_10x": 275,
+      "ac": 5,
+      "ev": 10,
+      "speed": 15,
+      "size": "large",
+      "shape": "quadruped_winged",
+      "attacks": [
+        {
+          "type": "bite",
+          "damage": 20
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "flies",
+        "warm_blood"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/wyvern.png",
+      "flavor_ko": "속도 15로 비행하며 강력한 발톱과 독침 꼬리로 상점가 최하층을 지배하는 녹색 비룡."
+    },
+    {
+      "id": "hornet",
+      "wave": "W2",
+      "category": "regular",
+      "tier": "d7_regular",
+      "dcss_enum": "MONS_HORNET",
+      "dcss_yaml": "hornet",
+      "dcss_name": "hornet",
+      "name_ko": "경보 말벌",
+      "name_en": "Alarm Hornet",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 7,
+          "max_depth": 11,
+          "weight": 200,
+          "dist": "PEAK"
+        },
+        {
+          "min_depth": 17,
+          "max_depth": 25,
+          "weight": 136,
+          "dist": "SEMI"
+        }
+      ],
+      "hd": 6,
+      "hp_10x": 330,
+      "ac": 6,
+      "ev": 14,
+      "speed": 15,
+      "size": "tiny",
+      "shape": "insect_winged",
+      "attacks": [
+        {
+          "type": "sting",
+          "flavour": "poison_paralyse",
+          "damage": 18
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "flies",
+        "no_skeleton"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/hornet.png",
+      "flavor_ko": "진홍빛 껍질에 마비 독침(Paralysing Poison)을 품고 날아드는 7층 최악의 암살 곤충.",
+      "resists": {
+        "poison": -1
+      }
+    },
+    {
+      "id": "duvessa",
+      "wave": "W2",
+      "category": "unique",
+      "tier": "d4_7_unique",
+      "dcss_enum": "MONS_DUVESSA",
+      "dcss_yaml": "duvessa",
+      "dcss_name": "Duvessa",
+      "name_ko": "쌍둥이 검희 듀베사",
+      "name_en": "Duvessa",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 4,
+          "max_depth": 7,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 4,
+      "hp_10x": 360,
+      "ac": 2,
+      "ev": 9,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 10
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "fighter",
+        "speaks",
+        "warm_blood",
+        "unique",
+        "female"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/unique/duvessa.png",
+      "flavor_ko": "후와와 하늘색 강아지귀 헤어밴드와 쌍둥이 재킷을 맞춰 입은 딥 엘프 검희. 동생 도완이 먼저 쓰러지면 광폭화해 맹공을 퍼붓는다."
+    },
+    {
+      "id": "dowan",
+      "wave": "W2",
+      "category": "unique",
+      "tier": "d4_7_unique",
+      "dcss_enum": "MONS_DOWAN",
+      "dcss_yaml": "dowan",
+      "dcss_name": "Dowan",
+      "name_ko": "쌍둥이 마도사 도완",
+      "name_en": "Dowan",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 4,
+          "max_depth": 7,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 3,
+      "hp_10x": 240,
+      "ac": 0,
+      "ev": 13,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 5
+        }
+      ],
+      "spells": [
+        "THROW_FLAME",
+        "THROW_FROST",
+        "BLINK",
+        "CORONA",
+        "HASTE_OTHER"
+      ],
+      "flags": [
+        "speaks",
+        "warm_blood",
+        "unique",
+        "male"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/unique/dowan.png",
+      "flavor_ko": "모코코 분홍 강아지귀 헤어밴드와 쌍둥이 코트를 걸친 딥 엘프 마도사. 누이 듀베사가 쓰러지면 가속과 강화 주문으로 각성한다."
+    },
+    {
+      "id": "edmund",
+      "wave": "W2",
+      "category": "unique",
+      "tier": "d4_7_unique",
+      "dcss_enum": "MONS_EDMUND",
+      "dcss_yaml": "edmund",
+      "dcss_name": "Edmund",
+      "name_ko": "상점가 철퇴병 에드먼드",
+      "name_en": "Edmund",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 4,
+          "max_depth": 6,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 4,
+      "hp_10x": 440,
+      "ac": 0,
+      "ev": 10,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 6
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "fighter",
+        "speaks",
+        "warm_blood",
+        "unique",
+        "male"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/unique/edmund.png",
+      "flavor_ko": "백은 기사단 견갑과 은빛 거대 도리깨(Flail), 규동 주머니를 찬 근접전 강자. 4~6층에서 방심하면 즉사급 피해를 준다."
+    },
+    {
+      "id": "eustachio",
+      "wave": "W2",
+      "category": "unique",
+      "tier": "d4_7_unique",
+      "dcss_enum": "MONS_EUSTACHIO",
+      "dcss_yaml": "eustachio",
+      "dcss_name": "Eustachio",
+      "name_ko": "허세 마술사 유스타키오",
+      "name_en": "Eustachio",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 4,
+          "max_depth": 6,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 4,
+      "hp_10x": 400,
+      "ac": 0,
+      "ev": 13,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 6
+        }
+      ],
+      "spells": [
+        "SUMMON_SMALL_MAMMAL",
+        "SUMMON_MINOR_DEMON",
+        "BLINK"
+      ],
+      "flags": [
+        "speaks",
+        "warm_blood",
+        "unique",
+        "male"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/unique/eustachio.png",
+      "flavor_ko": "시안 ▶ 리본 실크햇과 황금 ▶ 가챠 지휘봉을 흔드는 흰 콧수염 쇼맨 소환술사. 소환수와 점멸(Blink)로 끈질기게 도망친다."
+    },
+    {
+      "id": "menkaure",
+      "wave": "W2",
+      "category": "unique",
+      "tier": "d4_7_unique",
+      "dcss_enum": "MONS_MENKAURE",
+      "dcss_yaml": "menkaure",
+      "dcss_name": "Menkaure",
+      "name_ko": "고대 전시관 미라 멘카우레",
+      "name_en": "Menkaure",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 4,
+          "max_depth": 7,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 3,
+      "hp_10x": 240,
+      "ac": 3,
+      "ev": 6,
+      "speed": 8,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 25
+        }
+      ],
+      "spells": [
+        "PAIN",
+        "HASTE",
+        "SYMBOL_OF_TORMENT"
+      ],
+      "flags": [
+        "see_invis",
+        "speaks",
+        "unique",
+        "male"
+      ],
+      "uses": "open_doors",
+      "holiness": [
+        "undead"
+      ],
+      "habitat": "land",
+      "sprite": "assets/unique/menkaure.png",
+      "flavor_ko": "시안 ▶ 보석 파라오 관을 쓰고 붉은 아카스파 성배를 치켜든 고대 미라. 가속·고통(Pain)·고뇌의 상징(Symbol of Torment)을 시전한다.",
+      "resists": {
+        "fire": -1,
+        "cold": 1
+      }
+    },
+    {
+      "id": "pikel",
+      "wave": "W2",
+      "category": "unique",
+      "tier": "d4_7_unique",
+      "dcss_enum": "MONS_PIKEL",
+      "dcss_yaml": "pikel",
+      "dcss_name": "Pikel",
+      "name_ko": "강매단 두목 피켈",
+      "name_en": "Pikel",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 4,
+          "max_depth": 9,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 6,
+      "hp_10x": 390,
+      "ac": 4,
+      "ev": 12,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 9
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "speaks",
+        "warm_blood",
+        "unique",
+        "male"
+      ],
+      "uses": "starting_equipment",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/unique/pikel.png",
+      "flavor_ko": "KFP 유주얼 룸 매니저 캡과 주황 앞치마를 걸치고 불꽃 채찍으로 부하 무리를 몰아세우는 흉포한 놀 감독관."
+    },
+    {
+      "id": "blorkula_the_orcula",
+      "wave": "W2",
+      "category": "unique",
+      "tier": "d4_7_unique",
+      "dcss_enum": "MONS_BLORKULA_THE_ORCULA",
+      "dcss_yaml": "blorkula-the-orcula",
+      "dcss_name": "Blorkula the orcula",
+      "name_ko": "오크 흡혈귀 블로큘라",
+      "name_en": "Blorkula the Orcula",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 5,
+          "max_depth": 8,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 5,
+      "hp_10x": 315,
+      "ac": 0,
+      "ev": 9,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 8
+        },
+        {
+          "type": "bite",
+          "flavour": "vampiric",
+          "damage": 6
+        }
+      ],
+      "spells": [
+        "SANDBLAST",
+        "STING",
+        "SHOCK",
+        "THROW_FROST",
+        "THROW_FLAME",
+        "HASTE"
+      ],
+      "flags": [
+        "speaks",
+        "see_invis",
+        "warm_blood",
+        "unique",
+        "male",
+        "no_zombie"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [
+        "undead"
+      ],
+      "habitat": "land",
+      "sprite": "assets/unique/blorkula_the_orcula.png",
+      "flavor_ko": "페로 보라 박쥐날개 안감 망토와 시안 ▶ 브로치를 두른 뚱뚱한 오크 흡혈귀. 다채로운 원소 마법과 박쥐(페로) 분열 기믹을 지녔다.",
+      "resists": {
+        "cold": 1
+      }
+    },
+    {
+      "id": "prince_ribbit",
+      "wave": "W2",
+      "category": "unique",
+      "tier": "d4_7_unique",
+      "dcss_enum": "MONS_PRINCE_RIBBIT",
+      "dcss_yaml": "prince-ribbit",
+      "dcss_name": "Prince Ribbit",
+      "name_ko": "저주받은 개굴 왕자",
+      "name_en": "Prince Ribbit",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 5,
+          "max_depth": 9,
+          "weight": 7,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 6,
+      "hp_10x": 390,
+      "ac": 0,
+      "ev": 16,
+      "speed": 14,
+      "size": "medium",
+      "shape": "quadruped_tailless",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 20
+        }
+      ],
+      "spells": [
+        "BLINK"
+      ],
+      "flags": [
+        "speaks",
+        "cold_blood",
+        "unique",
+        "male"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "amphibious",
+      "sprite": "assets/unique/prince_ribbit.png",
+      "flavor_ko": "시안 ▶ 보석 황금 왕관과 진홍 왕실 망토를 걸친 고속(속도 14·EV 16) 점멸 거대 개구리. 쓰러뜨리면 원래의 모습으로 돌아온다.",
+      "energy": {
+        "swim": 6
+      }
+    },
+    {
+      "id": "jeremiah",
+      "wave": "W2",
+      "category": "unique",
+      "tier": "d4_7_unique",
+      "dcss_enum": "MONS_JEREMIAH",
+      "dcss_yaml": "jeremiah",
+      "dcss_name": "Jeremiah",
+      "name_ko": "무대 선교사 제레마이어",
+      "name_en": "Jeremiah",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 6,
+          "max_depth": 9,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 8,
+      "hp_10x": 450,
+      "ac": 2,
+      "ev": 12,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 6
+        }
+      ],
+      "spells": [
+        "BLINK_RANGE",
+        "SMITING"
+      ],
+      "flags": [
+        "speaks",
+        "unique",
+        "gender_neutral"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "amphibious",
+      "sprite": "assets/unique/jeremiah.png",
+      "flavor_ko": "시안 ▶ 영대와 소라 별 머리핀을 달고 빛나는 황금 ▶ 성물을 우러르는 바라치 선교사. 원거리 점멸과 필중 강타(Smiting)로 압박한다.",
+      "energy": {
+        "move": 12
+      }
+    },
+    {
+      "id": "maggie",
+      "wave": "W2",
+      "category": "unique",
+      "tier": "d4_7_unique",
+      "dcss_enum": "MONS_MAGGIE",
+      "dcss_yaml": "maggie",
+      "dcss_name": "Maggie",
+      "name_ko": "오만방자한 매기",
+      "name_en": "Maggie",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 6,
+          "max_depth": 10,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 5,
+      "hp_10x": 600,
+      "ac": 0,
+      "ev": 10,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 10
+        }
+      ],
+      "spells": [
+        "BOLT_OF_FIRE",
+        "MESMERISE"
+      ],
+      "flags": [
+        "speaks",
+        "warm_blood",
+        "unique",
+        "female"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/unique/maggie.png",
+      "flavor_ko": "키아라풍 불사조 주황·민트 깃털 망토와 은빛 판금을 두른 지옥 기사 수련생. 화염 볼트(Bolt of Fire)와 매혹(Mesmerise)으로 도주를 막는다."
+    },
+    {
+      "id": "joseph",
+      "wave": "W2",
+      "category": "unique",
+      "tier": "d4_7_unique",
+      "dcss_enum": "MONS_JOSEPH",
+      "dcss_yaml": "joseph",
+      "dcss_name": "Joseph",
+      "name_ko": "사냥꾼 모자 조셉",
+      "name_en": "Joseph",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 7,
+          "max_depth": 10,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 6,
+      "hp_10x": 660,
+      "ac": 0,
+      "ev": 10,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 15
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "fighter",
+        "speaks",
+        "warm_blood",
+        "unique",
+        "archer",
+        "male"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/unique/joseph.png",
+      "flavor_ko": "마린풍 진홍 깃털 해적 사냥모자와 안대를 쓴 노련한 용병. 튼튼한 체력(HP 66)과 슬링·근접 무기로 정면 승부를 건다."
+    },
+    {
+      "id": "maurice",
+      "wave": "W2",
+      "category": "unique",
+      "tier": "d4_7_unique",
+      "dcss_enum": "MONS_MAURICE",
+      "dcss_yaml": "maurice",
+      "dcss_name": "Maurice",
+      "name_ko": "소매치기 모리스",
+      "name_en": "Maurice",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 7,
+          "max_depth": 12,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 5,
+      "hp_10x": 600,
+      "ac": 1,
+      "ev": 13,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "flavour": "steal",
+          "damage": 9
+        },
+        {
+          "type": "bite",
+          "flavour": "antimagic",
+          "damage": 9
+        }
+      ],
+      "spells": [
+        "INVISIBILITY",
+        "BLINK"
+      ],
+      "flags": [
+        "speaks",
+        "warm_blood",
+        "unique",
+        "fast_regen",
+        "male",
+        "no_skeleton",
+        "always_wand"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/unique/maurice.png",
+      "flavor_ko": "holoX X문장 괴도 망토를 걸치고 당근·▶ 굿즈가 삐져나온 보따리를 멘 붉은 가면 소매치기. 투명화와 점멸로 소모품을 훔쳐 달아난다."
+    },
+    {
+      "id": "sprozz",
+      "wave": "W2",
+      "category": "unique",
+      "tier": "d4_7_unique",
+      "dcss_enum": "MONS_SPROZZ",
+      "dcss_yaml": "sprozz",
+      "dcss_name": "Sprozz",
+      "name_ko": "태엽 공학자 스프로즈",
+      "name_en": "Sprozz",
+      "zone": "D:4–7 굿즈 상점가",
+      "spawn": [
+        {
+          "min_depth": 7,
+          "max_depth": 11,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 5,
+      "hp_10x": 660,
+      "ac": 0,
+      "ev": 10,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 6
+        },
+        {
+          "type": "hit",
+          "damage": 6
+        }
+      ],
+      "spells": [
+        "CLOCKWORK_BEE",
+        "ALL_PURPOSE_TEMPERING"
+      ],
+      "flags": [
+        "speaks",
+        "warm_blood",
+        "unique",
+        "male",
+        "two_weapons"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/unique/sprozz.png",
+      "flavor_ko": "세실리아 에메랄드 코트·황금 태엽 열쇠와 카엘라 대장간 망치를 든 코글린 공학자. 태엽 벌(Clockwork Bee)과 장비 강화로 압박한다."
     }
   ]
 }

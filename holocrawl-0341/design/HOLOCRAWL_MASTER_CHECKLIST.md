@@ -11,7 +11,7 @@
 | 단계 | 영역 | 상태 | 요약 |
 |---|---|---|---|
 | **01** | 기획·핵심 설계 | `[-]` | **67층 12룬 캠페인**·22신 구조·도트/광원/수면/50px SD 동상 표준 확정 / 몬스터·아이템·밸런스 수치 표 대기 |
-| **02** | 2D 아트·타일셋·스프라이트·UI | `[-]` | **전 지형 100% + 플레이어 15종족·28방어구/방패 `6.3 Astra Native-1×` & 원작 돌죽 20무기 리스타일 + `8×30` 구슬지팡이(총 128 PNG) + Wave 1 (`D:1–3`) 몬스터 26종 v3 18색 완공!** (전 지형 67F·12룬 + 11포탈 · SD 동상 52/52 · 플레이어 15Base+113Equip · W1 몹 26/26) / W2–W13 몹·아이템·제단·UI 대기 |
+| **02** | 2D 아트·타일셋·스프라이트·UI | `[-]` | **전 지형 100% + 플레이어 15종족·113장비(총 128 PNG) + 몬스터 Wave 1(`D:1–3` 26종) & Wave 2(`D:4–7` 46종) = 총 72종 v3 18색 완공!** (전 지형 67F·12룬 + 11포탈 · SD 동상 52/52 · 플레이어 15Base+113Equip · 몹 W1+W2 72/72) / W3–W13 몹·아이템·제단·UI 대기 |
 | **03–04** | 3D 모델링·리깅·모캡 | `N/A` | 2D 32×32 타일 로그라이크로 의도적 제외 |
 | **05** | DCSS 0.34.1 엔진 통합·시스템 | `[-]` | 베이스 빌드·D:1 프로토타입·22신 프레임워크·LOS 완료 / 전 층 통합·전투·권능 핸들러 대기 |
 | **06** | 화면 연출 & 2D VFX | `[-]` | 공용 16비트 수면(`HoloWater`) & **16비트 3단계 베이어 디더링 광원(`HoloPixelLight`)** 전 구역 적용 / 22신 권능·전투 2D VFX 대기 |
@@ -35,7 +35,7 @@
   - D-1 `28×32px` 아치형 양개문, 16종 대형 판석 비반복 바닥, 360° 균열, `FloorOvergrowth`, 전역 인공 구역 네모 박스 금지, 정수 배율(`2×`/`3×`)
   - 공용 16비트 심리스 수면(`preview/water-16bit.js` · `HoloWater`) & **공용 16비트 3단계 + 4×4 베이어 픽셀 디더링 광원**(`preview/pixel-light-16bit.js` · `HoloPixelLight`, `?light=smooth` 비교 토글)
 - [x] **플레이어 종족·배경(직업) 매핑표 확정**: **플레이어 15종족 (5×3)** (`design/SPECIES_ROSTER.md`, `design/species0341.json`) + **배경(직업) 26종 전량 (A안 · DCSS `0.34.1` 1:1 호환 · 22신 신앙 3종 `코로네/메라/폴카` 직결 · 추천 종족 15종 재매핑)** (`design/BACKGROUND_ROSTER.md`, `design/backgrounds0341.json`) 확정 완료
-- [-] **구역별 몬스터·유니크·보스 도감 & 스폰표**: 마스터 13웨이브 로드맵 + Wave 1 (`D:1–3` 26종: 일반 17 + 나무위키명 초반 유니크 9) 확정 (`design/MONSTER_ROSTER.md`, `design/monsters0341.json`) / W2–W13 대기
+- [-] **구역별 몬스터·유니크·보스 도감 & 스폰표**: 마스터 13웨이브 로드맵 + Wave 1 (`D:1–3` 26종: 일반 17 + 네임드 9) & Wave 2 (`D:4–7` 46종: 일반 33 + 네임드 13 = 총 72종) 확정 (`design/MONSTER_ROSTER.md`, `design/monsters0341.json`) / W3–W13 대기
 - [ ] **아이템·아티팩트·상점 경제 밸런스표**: 무기/방어구/소모품/팬굿즈 아티팩트/코요리 시약 등 수치 설계
 - [ ] **22신 권능별 실제 효과·신앙도(Piety)·징벌 수치 확정**: 전투 핸들러 구현용 최종 스펙 시트
 
@@ -94,10 +94,10 @@
 
 ### 2-E. 캐릭터·몬스터·아이템·UI/HUD 2D 에셋
 - [x] **플레이어 32×32 스프라이트 & 장비 레이어 (`128` PNG 완결!)**: **15종족 `6.3 Astra` 순정 1× Base (`semi=0`, 눈 정리·중앙정렬·보로스 쥐는 손·공식 시트 챠티니/넷코) + `6.3 Astra Native-1×` 방어구·망토·투구·신발·바딩·장갑·방패 28종 + 원작 DCSS `0.34.1` 주무기 20종 리스타일 + 기존 `8×30` 구슬지팡이(`#000000` 외곽) + 64종 무리사이즈 파생(`shadow`+`head_hat_tako`+`_slim` 9+`_wide` 11+`_magic` 21+`_randart` 21 = 113장비, 넷코 `slim body_y:+5 cut24` 맞춤) & 26직업 시작장비 연동 실시간 페이퍼돌 스튜디오 완공** (`preview/player-species01/`, `scripts/build_player_species01.py`, `doll-fit-data.js`, `manifest v4.0.0`, `semi=0`[`shadow.png` 예외]·`cols<=32`·49/49 `#000000` 외곽 밀폐·전 슬롯/좌우분할/3티어 정합성 검증 완료)
-- [-] **몬스터·유니크·보스 32×32 스프라이트 시트 (`Wave 1 D:1–3` 26/26 완공 · W2–W13 대기)**: **1–3층 공연장 앞 거리 일반 17종 + 나무위키 공식 한글명 초반 네임드 9종(`제시카·테렌스[커버 ▶ 판금]·나타샤·로빈·지그문트·미치광이 이우프·퍼기·이지브·그라인더`) `6.3 Astra` 선명·절제 v3 `18색 이하` 순정 1× + DCSS `0.34.1` YAML/스펠 1:1 패리티 도감 완공** (`preview/monsters-d1-3/`, `design/monsters0341.json`, `design/MONSTER_ROSTER.md`, `scripts/build_monsters_d1_3.py`)
+- [-] **몬스터·유니크·보스 32×32 스프라이트 시트 (`Wave 1 D:1–3` 26/26 + `Wave 2 D:4–7` 46/46 = 총 72종 완공 · W3–W13 대기)**: **1–3층 공연장 앞 거리 26종 + 4–7층 굿즈 상점가 46종(신규 일반 33 + 나무위키 공식명·홀로 복장/무기 강화 네임드 13: `듀베사·도완·에드먼드·유스타키오·멘카우레·피켈·블로큘라·개굴 왕자·제레마이어·매기·조셉·모리스·스프로즈`, 오크·놀·코볼트 패밀리 마스터 통일 + 돌죽 원본 마스터 고정 1px 고밀도 공식 홀로 마스코트 11종[`페로·스퀴크스·포코베·조수군·러피안·안키모·글룸·블룸·비비·유키민·우파오`] & W1/W2 네임드 16종 홀로 복장 리포지 완료) `6.3 Astra ultra` 선명·절제 v3 `18색 이하` 순정 1× + DCSS `0.34.1` YAML/스펠 1:1 패리티 도감 완공** (`preview/monsters-d1-3/`, `preview/monsters-d4-7/`, `design/monsters0341.json`, `design/MONSTER_ROSTER.md`, `scripts/build_monsters_d1_3.py`, `scripts/build_monsters_d4_7.py`)
 - [ ] **아이템·장비·소모품·룬 10종 & 피날레 오브 아이콘** (32×32 · 위험 분기 룬 디자인 일괄 확정 포함)
 - [ ] **22신 제단(Altar) 타일 & 신앙/권능 아이콘 110종** *(북마크 레퍼런스: `Game-icons.net` `https://game-icons.net` — CC-BY 4,000+ 게임 아이콘 실루엣 참고 · `Lospec` `https://lospec.com` — 16비트 32색 픽셀 팔레트·도구)*
-- [ ] **UI/HUD·픽셀 폰트(Galmuri 등)·타이틀 화면·클리어/게임오버 일러스트** *(북마크 레퍼런스/무료 에셋: `Game UI Database` `https://www.gameuidatabase.com` — 수천 개 게임 HUD·메뉴·인벤토리 필터 검색 · `Pixelarticons` `https://pixelarticons.com` — 12px/24px 시스템 UI·HUD 보조 픽셀 아이콘 1,036종 무료·무표기 · `Kenney` `https://kenney.nl/assets` — CC0 1.0 9-slice UI 프레임·커서 · `Game Accessibility Guidelines` `https://gameaccessibilityguidelines.com` — 색약·가독성·키보드 접근성 체크리스트)*
+- [ ] **UI/HUD·픽셀 폰트(`Galmuri11 Regular+Bold` · SIL OFL 1.1 메인 확정, 긴 설명문 옵션 `Pretendard JP` · SIL OFL 1.1)·타이틀 화면·클리어/게임오버 일러스트** *(북마크 레퍼런스/무료 에셋: `Game UI Database` `https://www.gameuidatabase.com` — 수천 개 게임 HUD·메뉴·인벤토리 필터 검색 · `Pixelarticons` `https://pixelarticons.com` — 12px/24px 시스템 UI·HUD 보조 픽셀 아이콘 1,036종 무료·무표기 · `Kenney` `https://kenney.nl/assets` — CC0 1.0 9-slice UI 프레임·커서 · `Game Accessibility Guidelines` `https://gameaccessibilityguidelines.com` — 색약·가독성·키보드 접근성 체크리스트)*
 
 ---
 
@@ -197,7 +197,7 @@
 1. **M1 · JP 메인 스파인 지형 100% 완결 (`[x]` 완료)**
    - 메인 1–14층 + JP 고정지형 10/10 + 지하무대 1–5층 & 5층 보상 볼트 14/14 + `forbidden-goods01` + `curtain-call01` + `encore01` + 16비트 베이어 광원 18개 구역 통일
 2. **M2 · JP 3룬 플레이어블 버티컬 슬라이스 준비 (현재 진행 중)**
-   - JP 위험 분기 4/4 지형 완주 + 플레이어 15종족·28종 `6.3 Astra` 방어구/방패·20종 원작 돌죽 리스타일 무기·`8×30` 구슬지팡이(113장비) + Wave 1(`D:1–3`) 몹 26종 완료 → W2–W13 몹·아이템·22신 제단 32×32 스프라이트 제작
+   - JP 위험 분기 4/4 지형 완주 + 플레이어 15종족·113장비 + Wave 1(`D:1–3`) 26종 & Wave 2(`D:4–7`) 46종(총 72종) 완료 → W3–W13 몹·아이템·22신 제단 32×32 스프라이트 제작
 3. **M3 · DCSS 0.34.1 네이티브 통합 & 22신·전투 구현**
    - 3룬 스파인 전 층 엔진 연결 → 22신 권능 핸들러 → 2D VFX·타격감·SFX/BGM
 4. **M4 · 1차 3룬 데모 테스트 & 10룬 확장 분기**
