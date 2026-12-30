@@ -1,0 +1,1952 @@
+{
+  "version": "1.0.0",
+  "art_pipeline": "gpt-6.3-astra ultra + DCSS-master 1px 18-color Pure-1x (32x32 RGBA, semi=0, cols<=18)",
+  "wave": "W3",
+  "zone": "잔향도시 8–10층 (끝나지 않는 축제)",
+  "engine": "0.34.1",
+  "counts": {
+    "total": 26,
+    "regular": 12,
+    "unique": 14
+  },
+  "policy": {
+    "regular_monsters": "1:1 DCSS 0.34.1 mechanical & silhouette parity reimagined into HoloCrawl distorted 3D-live / branch lore; playable fan mascots & Hololive talents are never disposable regular mobs.",
+    "named_uniques": "Preserve iconic DCSS 0.34.1 unique names, encounter rules (never on D:1), and combat identities adapted into HoloCrawl venue/agency lore.",
+    "branch_bosses": "Rampaging giant mascots, runaway experiments, or architectural guardians (avoid lethal combat against Hololive talents themselves).",
+    "art_standard": "32x32 Pure-1x RGBA forged via gpt-6.3-astra (astra_batch.mjs) + restrained 18-color Pure-1x quantization (semi=0, colors<=18), preserving classic DCSS silhouettes with 1 restrained Hololive motif per creature for crisp 1x readability on city-street-dcss01 dark granite floor."
+  },
+  "campaign_waves": [
+    {
+      "wave": "W1",
+      "zone": "잔향도시 1–3층 (공연장 앞 거리)",
+      "dcss_branch": "Dungeon:1-3",
+      "floors": 3,
+      "regular_new": 17,
+      "uniques_new": 9,
+      "status": "locked_and_sprited"
+    },
+    {
+      "wave": "W2",
+      "zone": "잔향도시 4–7층 (굿즈 상점가)",
+      "dcss_branch": "Dungeon:4-7",
+      "floors": 4,
+      "regular_new": 33,
+      "uniques_new": 13,
+      "status": "locked_and_sprited"
+    },
+    {
+      "wave": "W3",
+      "zone": "잔향도시 8–10층 (끝나지 않는 축제)",
+      "dcss_branch": "Dungeon:8-10",
+      "floors": 3,
+      "regular_new": 12,
+      "uniques_new": 14,
+      "status": "locked_and_sprited"
+    },
+    {
+      "wave": "W4",
+      "zone": "잔향도시 11–14층 (뒤틀린 방송 거리)",
+      "dcss_branch": "Dungeon:11-14",
+      "floors": 4,
+      "regular_new": 23,
+      "uniques_new": 9,
+      "status": "planned"
+    },
+    {
+      "wave": "W5",
+      "zone": "방송 지하무대",
+      "dcss_branch": "Lair",
+      "floors": 5,
+      "regular_new": 35,
+      "uniques_new": 0,
+      "status": "planned"
+    },
+    {
+      "wave": "W6",
+      "zone": "홀로그라 상점가",
+      "dcss_branch": "Orc+Elf",
+      "floors": 3,
+      "regular_new": 39,
+      "uniques_new": 0,
+      "status": "planned"
+    },
+    {
+      "wave": "W7",
+      "zone": "JP 4대 위험 분기 (호쇼 해변/수몰 신사/페코랜드/태엽 서커스)",
+      "dcss_branch": "Shoals/Swamp/Snake/Spider",
+      "floors": 12,
+      "regular_new": 81,
+      "uniques_new": 6,
+      "status": "planned"
+    },
+    {
+      "wave": "W8",
+      "zone": "코요리의 비밀 연구소",
+      "dcss_branch": "Slime",
+      "floors": 3,
+      "regular_new": 18,
+      "uniques_new": 2,
+      "status": "planned",
+      "branch_boss": "폭주 로열 마요 젤리 (The Royal Jelly)"
+    },
+    {
+      "wave": "W9",
+      "zone": "특수 3대 분기 (백귀성/이나 심연/미오 능묘)",
+      "dcss_branch": "Vaults/Abyss/Crypt+Tomb",
+      "floors": 9,
+      "regular_new": 97,
+      "uniques_new": 4,
+      "status": "planned"
+    },
+    {
+      "wave": "W10",
+      "zone": "ID 지옥 전실 & 1–3기수",
+      "dcss_branch": "Hell/Dis/Geh/Coc/Tar",
+      "floors": 10,
+      "regular_new": 61,
+      "uniques_new": 5,
+      "status": "planned"
+    },
+    {
+      "wave": "W11",
+      "zone": "EN 판데모니움 3기수 (Promise/Advent/Justice)",
+      "dcss_branch": "Pan",
+      "floors": 9,
+      "regular_new": 47,
+      "uniques_new": 5,
+      "status": "planned"
+    },
+    {
+      "wave": "W12",
+      "zone": "커튼콜 & 끝나지 않는 앙코르",
+      "dcss_branch": "Depths+Zot",
+      "floors": 8,
+      "regular_new": 73,
+      "uniques_new": 17,
+      "status": "planned"
+    },
+    {
+      "wave": "W13",
+      "zone": "특수 포탈 11종",
+      "dcss_branch": "Portals",
+      "floors": 11,
+      "regular_new": 46,
+      "uniques_new": 0,
+      "status": "planned"
+    }
+  ],
+  "monsters": [
+    {
+      "id": "yak",
+      "wave": "W3",
+      "category": "regular",
+      "tier": "d8_regular",
+      "dcss_enum": "MONS_YAK",
+      "dcss_yaml": "yak",
+      "dcss_name": "yak",
+      "name_ko": "축제 가마 야크",
+      "name_en": "Festival Mikoshi Yak",
+      "zone": "D:8–10 끝나지 않는 축제",
+      "spawn": [
+        {
+          "min_depth": 8,
+          "max_depth": 12,
+          "weight": 800,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 7,
+      "hp_10x": 385,
+      "ac": 4,
+      "ev": 7,
+      "speed": 10,
+      "size": "large",
+      "shape": "quadruped",
+      "attacks": [
+        {
+          "type": "gore",
+          "damage": 18
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "warm_blood",
+        "herd"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/yak.png",
+      "flavor_ko": "붉은·흰 시메나와 축제 밧줄과 황금 방울·▶ 명찰을 목에 걸고 무리 지어 돌진하는 8층 대형 뿔 야수.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "bbox": [
+          0,
+          0,
+          31,
+          30
+        ],
+        "w": 32,
+        "h": 31,
+        "fill_pct": 71.9,
+        "mean_lum": 117.6,
+        "p90_lum": 180.5
+      }
+    },
+    {
+      "id": "acid_dragon",
+      "wave": "W3",
+      "category": "regular",
+      "tier": "d8_regular",
+      "dcss_enum": "MONS_ACID_DRAGON",
+      "dcss_yaml": "acid-dragon",
+      "dcss_name": "acid dragon",
+      "name_ko": "시약 산성룡",
+      "name_en": "Reagent Acid Dragon",
+      "zone": "D:8–10 끝나지 않는 축제",
+      "spawn": [
+        {
+          "min_depth": 8,
+          "max_depth": 14,
+          "weight": 350,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 5,
+      "hp_10x": 275,
+      "ac": 5,
+      "ev": 10,
+      "speed": 10,
+      "size": "large",
+      "shape": "quadruped_winged",
+      "attacks": [
+        {
+          "type": "bite",
+          "damage": 15
+        },
+        {
+          "type": "claw",
+          "damage": 6
+        }
+      ],
+      "spells": [
+        "SPIT_ACID"
+      ],
+      "flags": [
+        "flies",
+        "warm_blood"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "land",
+      "resists": {
+        "poison": 1,
+        "corr": 1
+      },
+      "sprite": "assets/regular/acid_dragon.png",
+      "flavor_ko": "코요리 연구소에서 탈출한 형광 시약 무늬 산성룡. 부식성 산액(Spit Acid)을 내뿜어 방어구를 녹인다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "bbox": [
+          0,
+          0,
+          31,
+          30
+        ],
+        "w": 32,
+        "h": 31,
+        "fill_pct": 55.8,
+        "mean_lum": 172.1,
+        "p90_lum": 218.4
+      }
+    },
+    {
+      "id": "two_headed_ogre",
+      "wave": "W3",
+      "category": "regular",
+      "tier": "d8_regular",
+      "dcss_enum": "MONS_TWO_HEADED_OGRE",
+      "dcss_yaml": "two-headed-ogre",
+      "dcss_name": "two-headed ogre",
+      "name_ko": "쌍두 야타이 오우거",
+      "name_en": "Twin-Headed Yatai Ogre",
+      "zone": "D:8–10 끝나지 않는 축제",
+      "spawn": [
+        {
+          "min_depth": 8,
+          "max_depth": 14,
+          "weight": 600,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 10,
+      "hp_10x": 550,
+      "ac": 3,
+      "ev": 6,
+      "speed": 10,
+      "size": "large",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 20
+        },
+        {
+          "type": "hit",
+          "damage": 15
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "speaks",
+        "warm_blood",
+        "two_weapons"
+      ],
+      "uses": "starting_equipment",
+      "holiness": [],
+      "habitat": "land",
+      "energy": {
+        "attack": 15
+      },
+      "sprite": "assets/regular/two_headed_ogre.png",
+      "flavor_ko": "하늘색·붉은색 축제 머리띠를 각각 두른 거대 쌍두 오우거. 두 손에 대형 곤봉을 쥐고 2연타를 퍼붓는다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "bbox": [
+          0,
+          0,
+          31,
+          30
+        ],
+        "w": 32,
+        "h": 31,
+        "fill_pct": 67.6,
+        "mean_lum": 116.2,
+        "p90_lum": 176.9
+      }
+    },
+    {
+      "id": "shadowghast",
+      "wave": "W3",
+      "category": "regular",
+      "tier": "d9_regular",
+      "dcss_enum": "MONS_SHADOWGHAST",
+      "dcss_yaml": "shadowghast",
+      "dcss_name": "shadowghast",
+      "name_ko": "암전 영혼 섀도우개스트",
+      "name_en": "Blackout Shadowghast",
+      "zone": "D:8–10 끝나지 않는 축제",
+      "spawn": [
+        {
+          "min_depth": 9,
+          "max_depth": 13,
+          "weight": 350,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 6,
+      "hp_10x": 240,
+      "ac": 7,
+      "ev": 10,
+      "speed": 10,
+      "size": "small",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "claw",
+          "damage": 14,
+          "flavour": "shadowstab"
+        }
+      ],
+      "spells": [
+        "INVISIBILITY"
+      ],
+      "flags": [
+        "flies",
+        "see_invis",
+        "insubstantial"
+      ],
+      "uses": "open_doors",
+      "holiness": [
+        "undead"
+      ],
+      "habitat": "land",
+      "resists": {
+        "cold": 3
+      },
+      "sprite": "assets/regular/shadowghast.png",
+      "flavor_ko": "시안 글리치 눈빛과 홀로 ▶ 부적을 휘날리며 투명화(Invisibility)로 기습하는 축제 뒷골목의 그림자 망령.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "bbox": [
+          4,
+          1,
+          27,
+          25
+        ],
+        "w": 24,
+        "h": 25,
+        "fill_pct": 32.6,
+        "mean_lum": 108.2,
+        "p90_lum": 99.8
+      }
+    },
+    {
+      "id": "kobold_demonologist",
+      "wave": "W3",
+      "category": "regular",
+      "tier": "d9_regular",
+      "dcss_enum": "MONS_KOBOLD_DEMONOLOGIST",
+      "dcss_yaml": "kobold-demonologist",
+      "dcss_name": "kobold demonologist",
+      "name_ko": "악마 소환 코볼트",
+      "name_en": "Demonologist Kobold",
+      "zone": "D:8–10 끝나지 않는 축제",
+      "spawn": [
+        {
+          "min_depth": 9,
+          "max_depth": 14,
+          "weight": 200,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 6,
+      "hp_10x": 390,
+      "ac": 2,
+      "ev": 13,
+      "speed": 10,
+      "size": "small",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 4
+        }
+      ],
+      "spells": [
+        "CANTRIP",
+        "SUMMON_MINOR_DEMON",
+        "SUMMON_DEMON"
+      ],
+      "flags": [
+        "speaks",
+        "warm_blood"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/kobold_demonologist.png",
+      "flavor_ko": "남보라·금빛 제사장 로브를 걸친 코볼트 패밀리 소환술사. 소악마와 악마를 연달아 소환해 전선을 압박한다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "bbox": [
+          1,
+          3,
+          30,
+          30
+        ],
+        "w": 30,
+        "h": 28,
+        "fill_pct": 55.5,
+        "mean_lum": 123.9,
+        "p90_lum": 166.6
+      }
+    },
+    {
+      "id": "troll",
+      "wave": "W3",
+      "category": "regular",
+      "tier": "d9_regular",
+      "dcss_enum": "MONS_TROLL",
+      "dcss_yaml": "troll",
+      "dcss_name": "troll",
+      "name_ko": "축제 가판대 트롤",
+      "name_en": "Festival Stall Troll",
+      "zone": "D:8–10 끝나지 않는 축제",
+      "spawn": [
+        {
+          "min_depth": 9,
+          "max_depth": 14,
+          "weight": 800,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 7,
+      "hp_10x": 385,
+      "ac": 3,
+      "ev": 10,
+      "speed": 10,
+      "size": "large",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "bite",
+          "damage": 20
+        },
+        {
+          "type": "claw",
+          "damage": 15
+        },
+        {
+          "type": "claw",
+          "damage": 15
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "speaks",
+        "warm_blood",
+        "fast_regen"
+      ],
+      "uses": "open_doors",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/troll.png",
+      "flavor_ko": "붉은 하치마키와 축제 등불을 허리에 찬 거대 초재생(Fast Regen) 트롤. 무식한 발톱 3연타로 접근전을 지배한다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "bbox": [
+          0,
+          0,
+          30,
+          30
+        ],
+        "w": 31,
+        "h": 31,
+        "fill_pct": 63.8,
+        "mean_lum": 102.8,
+        "p90_lum": 119.4
+      }
+    },
+    {
+      "id": "vampire",
+      "wave": "W3",
+      "category": "regular",
+      "tier": "d9_regular",
+      "dcss_enum": "MONS_VAMPIRE",
+      "dcss_yaml": "vampire",
+      "dcss_name": "vampire",
+      "name_ko": "야간 무대 뱀파이어",
+      "name_en": "Midnight Stage Vampire",
+      "zone": "D:8–10 끝나지 않는 축제",
+      "spawn": [
+        {
+          "min_depth": 9,
+          "max_depth": 14,
+          "weight": 200,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 6,
+      "hp_10x": 330,
+      "ac": 10,
+      "ev": 10,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 15
+        },
+        {
+          "type": "bite",
+          "damage": 15,
+          "flavour": "vampiric"
+        }
+      ],
+      "spells": [
+        "VAMPIRIC_DRAINING",
+        "CONFUSE",
+        "INVISIBILITY"
+      ],
+      "flags": [
+        "see_invis",
+        "speaks",
+        "warm_blood"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [
+        "undead"
+      ],
+      "habitat": "land",
+      "resists": {
+        "cold": 1
+      },
+      "sprite": "assets/regular/vampire.png",
+      "flavor_ko": "와인 진홍 스테이지 연미복과 시안 ▶ 브로치를 꽂은 흡혈 귀족. 흡혈·혼란·투명화로 탐험가를 유린한다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "bbox": [
+          2,
+          1,
+          29,
+          30
+        ],
+        "w": 28,
+        "h": 30,
+        "fill_pct": 44.4,
+        "mean_lum": 119.2,
+        "p90_lum": 125.9
+      }
+    },
+    {
+      "id": "wraith",
+      "wave": "W3",
+      "category": "regular",
+      "tier": "d9_regular",
+      "dcss_enum": "MONS_WRAITH",
+      "dcss_yaml": "wraith",
+      "dcss_name": "wraith",
+      "name_ko": "잔향 악령 레이스",
+      "name_en": "Reverb Wraith",
+      "zone": "D:8–10 끝나지 않는 축제",
+      "spawn": [
+        {
+          "min_depth": 9,
+          "max_depth": 14,
+          "weight": 500,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 6,
+      "hp_10x": 330,
+      "ac": 10,
+      "ev": 10,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 15,
+          "flavour": "drain_speed"
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "flies",
+        "see_invis",
+        "insubstantial"
+      ],
+      "uses": "open_doors",
+      "holiness": [
+        "undead"
+      ],
+      "habitat": "land",
+      "resists": {
+        "cold": 1
+      },
+      "sprite": "assets/regular/wraith.png",
+      "flavor_ko": "은빛·시안 영혼 갑옷에 붉은 축제 리본을 휘감고 벽을 넘나들며 생명력을 흡수(Draining)하는 비물질 망령.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "bbox": [
+          2,
+          1,
+          28,
+          24
+        ],
+        "w": 27,
+        "h": 24,
+        "fill_pct": 37.6,
+        "mean_lum": 105.0,
+        "p90_lum": 179.9
+      }
+    },
+    {
+      "id": "komodo_dragon",
+      "wave": "W3",
+      "category": "regular",
+      "tier": "d10_regular",
+      "dcss_enum": "MONS_KOMODO_DRAGON",
+      "dcss_yaml": "komodo-dragon",
+      "dcss_name": "komodo dragon",
+      "name_ko": "야타이 코모도왕도마뱀",
+      "name_en": "Yatai Komodo Dragon",
+      "zone": "D:8–10 끝나지 않는 축제",
+      "spawn": [
+        {
+          "min_depth": 10,
+          "max_depth": 13,
+          "weight": 200,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 8,
+      "hp_10x": 440,
+      "ac": 7,
+      "ev": 8,
+      "speed": 10,
+      "size": "large",
+      "shape": "quadruped",
+      "attacks": [
+        {
+          "type": "bite",
+          "damage": 34
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "cold_blood"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "amphibious",
+      "energy": {
+        "swim": 6
+      },
+      "sprite": "assets/regular/komodo_dragon.png",
+      "flavor_ko": "축제 가면 문양을 등줄기에 새긴 묵직한 거대 독도마뱀. 높은 체력과 중독성 강타로 10층 통로를 봉쇄한다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "bbox": [
+          0,
+          0,
+          30,
+          30
+        ],
+        "w": 31,
+        "h": 31,
+        "fill_pct": 64.2,
+        "mean_lum": 105.7,
+        "p90_lum": 163.8
+      }
+    },
+    {
+      "id": "unseen_horror",
+      "wave": "W3",
+      "category": "regular",
+      "tier": "d10_regular",
+      "dcss_enum": "MONS_UNSEEN_HORROR",
+      "dcss_yaml": "unseen-horror",
+      "dcss_name": "unseen horror",
+      "name_ko": "눈알 유령 노벨라이트",
+      "name_en": "Novelite Unseen Horror",
+      "zone": "D:8–10 끝나지 않는 축제",
+      "spawn": [
+        {
+          "min_depth": 10,
+          "max_depth": 13,
+          "weight": 350,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 7,
+      "hp_10x": 385,
+      "ac": 5,
+      "ev": 10,
+      "speed": 30,
+      "size": "medium",
+      "shape": "misc",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 12
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "invis",
+        "see_invis",
+        "batty"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/unseen_horror.png",
+      "flavor_ko": "시오리 노벨라의 노벨라이트 눈알 마스코트를 닮은 초고속(Spd 30) 투명 비행 호러. 보이지 않는 곳에서 촉수로 습격한다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 17,
+        "semi": 0,
+        "bbox": [
+          2,
+          1,
+          28,
+          25
+        ],
+        "w": 27,
+        "h": 25,
+        "fill_pct": 40.2,
+        "mean_lum": 134.7,
+        "p90_lum": 201.6
+      }
+    },
+    {
+      "id": "gargoyle",
+      "wave": "W3",
+      "category": "regular",
+      "tier": "d10_regular",
+      "dcss_enum": "MONS_GARGOYLE",
+      "dcss_yaml": "gargoyle",
+      "dcss_name": "gargoyle",
+      "name_ko": "노멘 석상 가고일",
+      "name_en": "Noh-Mask Stone Gargoyle",
+      "zone": "D:8–10 끝나지 않는 축제",
+      "spawn": [
+        {
+          "min_depth": 10,
+          "max_depth": 14,
+          "weight": 350,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 6,
+      "hp_10x": 270,
+      "ac": 18,
+      "ev": 6,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid_winged_tailed",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 20
+        }
+      ],
+      "spells": [
+        "STONE_ARROW"
+      ],
+      "flags": [
+        "flies"
+      ],
+      "uses": "starting_equipment",
+      "holiness": [
+        "nonliving"
+      ],
+      "habitat": "land",
+      "resists": {
+        "elec": 1,
+        "petrify": 1
+      },
+      "sprite": "assets/regular/gargoyle.png",
+      "flavor_ko": "라덴 가면 박물관에서 깨어난 백색 노멘 가면 석상 가고일. AC 18의 단단한 석조 갑각과 석화살(Stone Arrow)로 무장했다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "bbox": [
+          0,
+          0,
+          30,
+          30
+        ],
+        "w": 31,
+        "h": 31,
+        "fill_pct": 75.2,
+        "mean_lum": 109.9,
+        "p90_lum": 164.2
+      }
+    },
+    {
+      "id": "vampire_mosquito",
+      "wave": "W3",
+      "category": "regular",
+      "tier": "d10_regular",
+      "dcss_enum": "MONS_VAMPIRE_MOSQUITO",
+      "dcss_yaml": "vampire-mosquito",
+      "dcss_name": "vampire mosquito",
+      "name_ko": "네온 흡혈 모기",
+      "name_en": "Neon Vampire Mosquito",
+      "zone": "D:8–10 끝나지 않는 축제",
+      "spawn": [
+        {
+          "min_depth": 10,
+          "max_depth": 15,
+          "weight": 500,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 5,
+      "hp_10x": 275,
+      "ac": 2,
+      "ev": 15,
+      "speed": 19,
+      "size": "little",
+      "shape": "insect_winged",
+      "attacks": [
+        {
+          "type": "bite",
+          "damage": 13,
+          "flavour": "vampiric"
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "flies",
+        "no_skeleton",
+        "no_zombie"
+      ],
+      "uses": "nothing",
+      "holiness": [
+        "undead"
+      ],
+      "habitat": "land",
+      "sprite": "assets/regular/vampire_mosquito.png",
+      "flavor_ko": "시안 날개맥과 아카스파 진홍 복부를 번뜩이며 초고속(Spd 19)으로 달려들어 피와 스탯을 빠는 거대 모기.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "bbox": [
+          2,
+          1,
+          28,
+          24
+        ],
+        "w": 27,
+        "h": 24,
+        "fill_pct": 29.9,
+        "mean_lum": 138.8,
+        "p90_lum": 218.4
+      }
+    },
+    {
+      "id": "amaemon",
+      "wave": "W3",
+      "category": "unique",
+      "tier": "d8_10_unique",
+      "dcss_enum": "MONS_AMAEMON",
+      "dcss_yaml": "amaemon",
+      "dcss_name": "Amaemon",
+      "name_ko": "맹독 술사 아마에몬",
+      "name_en": "Amaemon",
+      "zone": "D:8–10 끝나지 않는 축제",
+      "spawn": [
+        {
+          "min_depth": 8,
+          "max_depth": 11,
+          "weight": 5,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 7,
+      "hp_10x": 875,
+      "ac": 3,
+      "ev": 12,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 12
+        },
+        {
+          "type": "claw",
+          "damage": 12
+        },
+        {
+          "type": "tail_slap",
+          "damage": 8,
+          "flavour": "poison"
+        }
+      ],
+      "spells": [
+        "CONCENTRATE_VENOM",
+        "SUMMON_SCORPIONS"
+      ],
+      "flags": [
+        "speaks",
+        "warm_blood",
+        "unique",
+        "male"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [
+        "natural",
+        "demonic"
+      ],
+      "habitat": "land",
+      "sprite": "assets/unique/amaemon.png",
+      "flavor_ko": "황금 뿔 링과 발광 맹독 플라스크 벨트를 찬 데몬스폰 독살범. 전갈 소환과 독 농축(Concentrate Venom)으로 치명독을 건다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "bbox": [
+          0,
+          0,
+          30,
+          30
+        ],
+        "w": 31,
+        "h": 31,
+        "fill_pct": 53.8,
+        "mean_lum": 98.0,
+        "p90_lum": 158.7
+      }
+    },
+    {
+      "id": "erica",
+      "wave": "W3",
+      "category": "unique",
+      "tier": "d8_10_unique",
+      "dcss_enum": "MONS_ERICA",
+      "dcss_yaml": "erica",
+      "dcss_name": "Erica",
+      "name_ko": "불꽃검 문어 에리카",
+      "name_en": "Erica",
+      "zone": "D:8–10 끝나지 않는 축제",
+      "spawn": [
+        {
+          "min_depth": 8,
+          "max_depth": 11,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 9,
+      "hp_10x": 630,
+      "ac": 0,
+      "ev": 13,
+      "speed": 10,
+      "size": "medium",
+      "shape": "misc",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 11
+        },
+        {
+          "type": "constrict",
+          "damage": 3,
+          "flavour": "crush"
+        }
+      ],
+      "spells": [
+        "VENOM_BOLT",
+        "SLOW",
+        "INVISIBILITY"
+      ],
+      "flags": [
+        "speaks",
+        "warm_blood",
+        "unique",
+        "female",
+        "no_skeleton"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "amphibious",
+      "sprite": "assets/unique/erica.png",
+      "flavor_ko": "황금 헤일로 왕관과 축제 오비, 불타는 불사조 언월도를 휘두르는 0.34.1 옥토포드 검사. 맹독 볼트·감속·투명화를 구사한다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "bbox": [
+          0,
+          0,
+          30,
+          30
+        ],
+        "w": 31,
+        "h": 31,
+        "fill_pct": 61.0,
+        "mean_lum": 128.7,
+        "p90_lum": 185.5
+      }
+    },
+    {
+      "id": "grum",
+      "wave": "W3",
+      "category": "unique",
+      "tier": "d8_10_unique",
+      "dcss_enum": "MONS_GRUM",
+      "dcss_yaml": "grum",
+      "dcss_name": "Grum",
+      "name_ko": "사냥개 조련사 그룸",
+      "name_en": "Grum",
+      "zone": "D:8–10 끝나지 않는 축제",
+      "spawn": [
+        {
+          "min_depth": 8,
+          "max_depth": 11,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 4,
+      "hp_10x": 400,
+      "ac": 2,
+      "ev": 9,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 20
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "speaks",
+        "warm_blood",
+        "unique",
+        "male"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/unique/grum.png",
+      "flavor_ko": "후와모코 하늘·분홍 쌍둥이 스카프를 두른 놀 조련사. 러피안 경비견·전투견 무리를 이끌고 협공한다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "bbox": [
+          1,
+          0,
+          29,
+          30
+        ],
+        "w": 29,
+        "h": 31,
+        "fill_pct": 57.2,
+        "mean_lum": 100.7,
+        "p90_lum": 148.0
+      }
+    },
+    {
+      "id": "gastronok",
+      "wave": "W3",
+      "category": "unique",
+      "tier": "d8_10_unique",
+      "dcss_enum": "MONS_GASTRONOK",
+      "dcss_yaml": "gastronok",
+      "dcss_name": "Gastronok",
+      "name_ko": "대마도사 달팽이 가스트로녹",
+      "name_en": "Gastronok",
+      "zone": "D:8–10 끝나지 않는 축제",
+      "spawn": [
+        {
+          "min_depth": 8,
+          "max_depth": 12,
+          "weight": 5,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 20,
+      "hp_10x": 1500,
+      "ac": 2,
+      "ev": 1,
+      "speed": 5,
+      "size": "giant",
+      "shape": "snail",
+      "attacks": [
+        {
+          "type": "bite",
+          "damage": 40
+        }
+      ],
+      "spells": [
+        "CANTRIP",
+        "AIRSTRIKE",
+        "SUMMON_SMALL_MAMMAL",
+        "SLOW",
+        "FLEETFOOT"
+      ],
+      "flags": [
+        "no_wand",
+        "see_invis",
+        "speaks",
+        "unique",
+        "male"
+      ],
+      "uses": "starting_equipment",
+      "holiness": [],
+      "habitat": "amphibious",
+      "sprite": "assets/unique/gastronok.png",
+      "flavor_ko": "별빛 시안 ▶ 마법 모자를 쓴 거대 흰수염 달팽이 대마도사. 느리지만(Spd 5) 초강력 공중강타(Airstrike)와 소환술로 방심한 자를 찢는다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "bbox": [
+          0,
+          2,
+          31,
+          30
+        ],
+        "w": 32,
+        "h": 29,
+        "fill_pct": 61.6,
+        "mean_lum": 132.3,
+        "p90_lum": 218.0
+      }
+    },
+    {
+      "id": "harold",
+      "wave": "W3",
+      "category": "unique",
+      "tier": "d8_10_unique",
+      "dcss_enum": "MONS_HAROLD",
+      "dcss_yaml": "harold",
+      "dcss_name": "Harold",
+      "name_ko": "현상금 사냥꾼 해롤드",
+      "name_en": "Harold",
+      "zone": "D:8–10 끝나지 않는 축제",
+      "spawn": [
+        {
+          "min_depth": 9,
+          "max_depth": 11,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 9,
+      "hp_10x": 765,
+      "ac": 0,
+      "ev": 8,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 20
+        }
+      ],
+      "spells": [
+        "HARPOON_SHOT",
+        "SENTINEL_MARK"
+      ],
+      "flags": [
+        "fighter",
+        "speaks",
+        "warm_blood",
+        "unique",
+        "male"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/unique/harold.png",
+      "flavor_ko": "황금 별 ▶ 배지를 단 초록 후드 현상금 사냥꾼. 작살 투척(Harpoon Shot)으로 끌어당기고 표식(Sentinel's Mark)을 찍는다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "bbox": [
+          3,
+          0,
+          28,
+          30
+        ],
+        "w": 26,
+        "h": 31,
+        "fill_pct": 41.8,
+        "mean_lum": 117.0,
+        "p90_lum": 189.2
+      }
+    },
+    {
+      "id": "erolcha",
+      "wave": "W3",
+      "category": "unique",
+      "tier": "d8_10_unique",
+      "dcss_enum": "MONS_EROLCHA",
+      "dcss_yaml": "erolcha",
+      "dcss_name": "Erolcha",
+      "name_ko": "추방 마녀 오우거 에롤차",
+      "name_en": "Erolcha",
+      "zone": "D:8–10 끝나지 않는 축제",
+      "spawn": [
+        {
+          "min_depth": 9,
+          "max_depth": 13,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 6,
+      "hp_10x": 540,
+      "ac": 3,
+      "ev": 7,
+      "speed": 10,
+      "size": "large",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 30
+        }
+      ],
+      "spells": [
+        "FIREBALL",
+        "INVISIBILITY",
+        "BANISHMENT",
+        "BLINK"
+      ],
+      "flags": [
+        "see_invis",
+        "speaks",
+        "warm_blood",
+        "unique",
+        "female"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "energy": {
+        "attack": 15
+      },
+      "sprite": "assets/unique/erolcha.png",
+      "flavor_ko": "별빛 보라 숄을 두르고 양손에 시안·마젠타 추방 화염구를 쥔 오우거 마녀. 화염구·투명화·심연 추방(Banishment)의 공포.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "bbox": [
+          1,
+          0,
+          30,
+          30
+        ],
+        "w": 30,
+        "h": 31,
+        "fill_pct": 56.4,
+        "mean_lum": 118.7,
+        "p90_lum": 179.1
+      }
+    },
+    {
+      "id": "cassandra",
+      "wave": "W3",
+      "category": "unique",
+      "tier": "d8_10_unique",
+      "dcss_enum": "MONS_CASSANDRA",
+      "dcss_yaml": "cassandra",
+      "dcss_name": "Cassandra",
+      "name_ko": "예언의 무녀 카산드라",
+      "name_en": "Cassandra",
+      "zone": "D:8–10 끝나지 않는 축제",
+      "spawn": [
+        {
+          "min_depth": 9,
+          "max_depth": 14,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 7,
+      "hp_10x": 430,
+      "ac": 0,
+      "ev": 11,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 8
+        }
+      ],
+      "spells": [
+        "DOOMSAYING",
+        "DOOM_BOLT",
+        "FLEETFOOT"
+      ],
+      "flags": [
+        "speaks",
+        "see_invis",
+        "warm_blood",
+        "unique",
+        "female",
+        "priest"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "dcss_god": "GOD_ASHENZARI",
+      "sprite": "assets/unique/cassandra.png",
+      "flavor_ko": "아쉔자리 황금 눈가리개와 진홍 오미쿠지 띠를 두른 예언 무녀. 파멸 예언(Doomsaying)과 파멸 볼트로 도망칠 곳을 없앤다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "bbox": [
+          1,
+          0,
+          30,
+          30
+        ],
+        "w": 30,
+        "h": 31,
+        "fill_pct": 61.5,
+        "mean_lum": 128.5,
+        "p90_lum": 202.2
+      }
+    },
+    {
+      "id": "fannar",
+      "wave": "W3",
+      "category": "unique",
+      "tier": "d8_10_unique",
+      "dcss_enum": "MONS_FANNAR",
+      "dcss_yaml": "fannar",
+      "dcss_name": "Fannar",
+      "name_ko": "설빙 마도사 판나르",
+      "name_en": "Fannar",
+      "zone": "D:8–10 끝나지 않는 축제",
+      "spawn": [
+        {
+          "min_depth": 10,
+          "max_depth": 12,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 10,
+      "hp_10x": 800,
+      "ac": 4,
+      "ev": 15,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 8
+        }
+      ],
+      "spells": [
+        "BOLT_OF_COLD",
+        "OZOCUBUS_REFRIGERATION",
+        "SUMMON_ICE_BEAST",
+        "BLINK"
+      ],
+      "flags": [
+        "speaks",
+        "warm_blood",
+        "unique",
+        "gender_neutral"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/unique/fannar.png",
+      "flavor_ko": "유키민 하늘색 체크 망토와 눈꽃 티아라를 쓴 딥 엘프 설빙술사. 냉기 볼트·오조쿠부의 냉동·설수 유키민(Ice Beast) 소환으로 얼려버린다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "bbox": [
+          3,
+          1,
+          28,
+          30
+        ],
+        "w": 26,
+        "h": 30,
+        "fill_pct": 50.7,
+        "mean_lum": 145.8,
+        "p90_lum": 244.5
+      }
+    },
+    {
+      "id": "nergalle",
+      "wave": "W3",
+      "category": "unique",
+      "tier": "d8_10_unique",
+      "dcss_enum": "MONS_NERGALLE",
+      "dcss_yaml": "nergalle",
+      "dcss_name": "Nergalle",
+      "name_ko": "영혼 주술사 네르갈",
+      "name_en": "Nergalle",
+      "zone": "D:8–10 끝나지 않는 축제",
+      "spawn": [
+        {
+          "min_depth": 10,
+          "max_depth": 12,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 10,
+      "hp_10x": 600,
+      "ac": 9,
+      "ev": 11,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 6
+        }
+      ],
+      "spells": [
+        "BOLT_OF_DRAINING",
+        "VANQUISHED_VANGUARD",
+        "HASTE_OTHER"
+      ],
+      "flags": [
+        "see_invis",
+        "speaks",
+        "warm_blood",
+        "unique",
+        "female"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/unique/nergalle.png",
+      "flavor_ko": "시안 영혼 구슬과 황금 축제 판초를 걸친 오크 주술사. 흡수 볼트·망령 전위대 소환·아군 가속으로 전장을 장악한다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "bbox": [
+          2,
+          0,
+          29,
+          30
+        ],
+        "w": 28,
+        "h": 31,
+        "fill_pct": 51.9,
+        "mean_lum": 124.2,
+        "p90_lum": 183.8
+      }
+    },
+    {
+      "id": "sonja",
+      "wave": "W3",
+      "category": "unique",
+      "tier": "d8_10_unique",
+      "dcss_enum": "MONS_SONJA",
+      "dcss_yaml": "sonja",
+      "dcss_name": "Sonja",
+      "name_ko": "암살자 코볼트 소냐",
+      "name_en": "Sonja",
+      "zone": "D:8–10 끝나지 않는 축제",
+      "spawn": [
+        {
+          "min_depth": 10,
+          "max_depth": 13,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 6,
+      "hp_10x": 300,
+      "ac": 2,
+      "ev": 24,
+      "speed": 14,
+      "size": "small",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 9
+        },
+        {
+          "type": "hit",
+          "damage": 5
+        },
+        {
+          "type": "hit",
+          "damage": 5
+        }
+      ],
+      "spells": [
+        "BLINK"
+      ],
+      "flags": [
+        "speaks",
+        "warm_blood",
+        "unique",
+        "female"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/unique/sonja.png",
+      "flavor_ko": "시안 ▶ 단검 장식과 짙은 청록 닌자 후드를 쓴 초고회피(EV 24 · Spd 14) 코볼트 암살자. 점멸과 맹독·왜곡 단검이 악명 높다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "bbox": [
+          0,
+          0,
+          30,
+          30
+        ],
+        "w": 31,
+        "h": 31,
+        "fill_pct": 50.7,
+        "mean_lum": 120.4,
+        "p90_lum": 148.6
+      }
+    },
+    {
+      "id": "urug",
+      "wave": "W3",
+      "category": "unique",
+      "tier": "d8_10_unique",
+      "dcss_enum": "MONS_URUG",
+      "dcss_yaml": "urug",
+      "dcss_name": "Urug",
+      "name_ko": "척안 전사 우룩",
+      "name_en": "Urug",
+      "zone": "D:8–10 끝나지 않는 축제",
+      "spawn": [
+        {
+          "min_depth": 10,
+          "max_depth": 13,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 9,
+      "hp_10x": 675,
+      "ac": 2,
+      "ev": 13,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 25
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "fighter",
+        "speaks",
+        "warm_blood",
+        "unique",
+        "female"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/unique/urug.png",
+      "flavor_ko": "안대와 진홍·철갑 흉갑, 시안 ▶ 어깨 장식을 두른 여걸 오크 전사. 높은 체력과 투창·강력한 근접전으로 정면 승부를 건다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "bbox": [
+          4,
+          0,
+          27,
+          30
+        ],
+        "w": 24,
+        "h": 31,
+        "fill_pct": 39.7,
+        "mean_lum": 110.5,
+        "p90_lum": 160.8
+      }
+    },
+    {
+      "id": "josephine",
+      "wave": "W3",
+      "category": "unique",
+      "tier": "d8_10_unique",
+      "dcss_enum": "MONS_JOSEPHINE",
+      "dcss_yaml": "josephine",
+      "dcss_name": "Josephine",
+      "name_ko": "강령술사 조세핀",
+      "name_en": "Josephine",
+      "zone": "D:8–10 끝나지 않는 축제",
+      "spawn": [
+        {
+          "min_depth": 10,
+          "max_depth": 14,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 10,
+      "hp_10x": 700,
+      "ac": 0,
+      "ev": 10,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 11
+        }
+      ],
+      "spells": [
+        "VAMPIRIC_DRAINING",
+        "GHOSTLY_FIREBALL",
+        "DISPEL_UNDEAD_RANGE"
+      ],
+      "flags": [
+        "speaks",
+        "warm_blood",
+        "unique",
+        "female"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "resists": {
+        "neg": 3
+      },
+      "sprite": "assets/unique/josephine.png",
+      "flavor_ko": "와인 진홍 로브와 분홍 해골 목걸이를 건 강령술사. 언데드 무리를 거느리고 유령 화염구(Ghostly Fireball)와 흡혈을 시전한다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "bbox": [
+          5,
+          4,
+          25,
+          30
+        ],
+        "w": 21,
+        "h": 27,
+        "fill_pct": 35.9,
+        "mean_lum": 129.0,
+        "p90_lum": 165.9
+      }
+    },
+    {
+      "id": "lodul",
+      "wave": "W3",
+      "category": "unique",
+      "tier": "d8_10_unique",
+      "dcss_enum": "MONS_LODUL",
+      "dcss_yaml": "lodul",
+      "dcss_name": "Lodul",
+      "name_ko": "번개 전사 로덜",
+      "name_en": "Lodul",
+      "zone": "D:8–10 끝나지 않는 축제",
+      "spawn": [
+        {
+          "min_depth": 10,
+          "max_depth": 14,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 6,
+      "hp_10x": 700,
+      "ac": 3,
+      "ev": 7,
+      "speed": 10,
+      "size": "large",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 30
+        }
+      ],
+      "spells": [
+        "CALL_DOWN_LIGHTNING"
+      ],
+      "flags": [
+        "speaks",
+        "warm_blood",
+        "unique",
+        "male"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "energy": {
+        "attack": 15
+      },
+      "sprite": "assets/unique/lodul.png",
+      "flavor_ko": "스이세이풍 로열블루 별 견갑과 전격 시안 대검을 멘 붉은 머리띠 전사. 낙뢰 소환(Call Down Lightning)과 중갑 근접전으로 압박한다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "bbox": [
+          2,
+          0,
+          28,
+          30
+        ],
+        "w": 27,
+        "h": 31,
+        "fill_pct": 56.4,
+        "mean_lum": 126.6,
+        "p90_lum": 156.9
+      }
+    },
+    {
+      "id": "snorg",
+      "wave": "W3",
+      "category": "unique",
+      "tier": "d8_10_unique",
+      "dcss_enum": "MONS_SNORG",
+      "dcss_yaml": "snorg",
+      "dcss_name": "Snorg",
+      "name_ko": "광폭 트롤 스노그",
+      "name_en": "Snorg",
+      "zone": "D:8–10 끝나지 않는 축제",
+      "spawn": [
+        {
+          "min_depth": 10,
+          "max_depth": 14,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 8,
+      "hp_10x": 960,
+      "ac": 0,
+      "ev": 10,
+      "speed": 10,
+      "size": "large",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "bite",
+          "damage": 20
+        },
+        {
+          "type": "claw",
+          "damage": 15
+        },
+        {
+          "type": "claw",
+          "damage": 15
+        }
+      ],
+      "spells": [
+        "BERSERKER_RAGE"
+      ],
+      "flags": [
+        "speaks",
+        "warm_blood",
+        "unique",
+        "fast_regen",
+        "female"
+      ],
+      "uses": "open_doors",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/unique/snorg.png",
+      "flavor_ko": "진홍·금빛 축제 머리띠와 붉은 땋은 머리를 휘날리는 광폭(Berserker Rage) 초재생 트롤. 광폭화 시 압도적인 화력으로 10층을 휩쓴다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "bbox": [
+          0,
+          0,
+          30,
+          30
+        ],
+        "w": 31,
+        "h": 31,
+        "fill_pct": 65.6,
+        "mean_lum": 111.3,
+        "p90_lum": 164.5
+      }
+    }
+  ]
+}

@@ -1,10 +1,10 @@
 # HoloCrawl (`0.34.1`) — Monster · Unique · Boss Bestiary & Spawn Architecture
 
-> **Status**: **Master Policy LOCKED · Wave 1 (`D:1–3` 26종) + Wave 2 (`D:4–7` 46종: 일반 33 + 네임드 13) = 총 72종 LOCKED & SPRITED**  
+> **Status**: **Master Policy LOCKED · Wave 1 (`D:1–3` 26종) + Wave 2 (`D:4–7` 46종) + Wave 3 (`D:8–10` 26종) = 총 98종 LOCKED & SPRITED**  
 > **Engine Baseline**: Dungeon Crawl Stone Soup `0.34.1` (`engine/upstream/crawl-ref/source/mon-pick-data.h`, `dat/mons/*.yaml`, `dat/des/builder/uniques.des`, `mon-spell.h`, `mon-gear.cc`)  
 > **Machine-Readable Data**: `design/monsters0341.json`  
-> **Generators & Quality Gates**: `scripts/build_monsters_d1_3.py` (W1) · `scripts/build_monsters_d4_7.py` (W2)  
-> **Exported Pure-1× Assets & Bestiary Previews**: `preview/monsters-d1-3/` (W1 26종) · `preview/monsters-d4-7/` (W2 46종: `assets/regular/*.png` [33], `assets/unique/*.png` [13], `index.html`, `manifest.json`, `roster-sheet.png`, `compare-regular.png`, `compare-uniques.png`, `floor-combat-lineup.png`)
+> **Generators & Quality Gates**: `scripts/build_monsters_d1_3.py` (W1) · `scripts/build_monsters_d4_7.py` (W2) · `scripts/build_monsters_d8_10.py` (W3)  
+> **Exported Pure-1× Assets & Bestiary Previews**: `preview/monsters-d1-3/` (W1 26종) · `preview/monsters-d4-7/` (W2 46종) · `preview/monsters-d8-10/` (W3 26종: `assets/regular/*.png` [12], `assets/unique/*.png` [14], `index.html`, `manifest.json`, `roster-sheet.png`, `compare-regular.png`, `compare-uniques.png`, `floor-combat-lineup.png`)
 
 ---
 
@@ -20,10 +20,10 @@
    - Branch finale & rune guardians are **rampaging giant mascots, runaway experiments, or architectural constructs** (never lethal boss fights against Hololive talents themselves).
 4. **32×32 `6.3 Astra` Restrained 18-Color Pure-1× Pixel-Art Standard (v3 High-Readability)**:
    - Forged via `gpt-6.3-astra` (`scripts/sprite-forge/astra_batch.mjs`) + restrained `18`-color Pure-1× lattice extraction (`--master statue_angel.png`, `semi=0`, `colors<=18`), prioritizing classic DCSS silhouette clarity and 3-zone color hierarchy with one restrained Hololive live-venue/agency motif per creature (`▶` Cover chestplate emblem on Terence, Happi coat, concert penlight frill/darts/bands, LIVE STAFF vest, buffering `▶` tendril ooze, `긴테` ribbon, `ON AIR` clock, Akasupa orb, Polka jester cap, red `REC` eyes).
-   - **Hard Automated Quality Gates** (`scripts/build_monsters_d1_3.py`, `scripts/build_monsters_d4_7.py`):
+   - **Hard Automated Quality Gates** (`scripts/build_monsters_d1_3.py`, `scripts/build_monsters_d4_7.py`, `scripts/build_monsters_d8_10.py`):
      - Exact `32×32` RGBA dimensions, `semi = 0` (zero semi-transparent fringe pixels; contact shadow composited via shared `shadow.png`), `colors <= 18` per sprite (enforced directly in `audit_sprite`).
      - Automated 1:1 full stat, attack, flag, resist, holiness, habitat, energy, god, and `mon-spell.h` spellbook verification against upstream `engine/upstream/crawl-ref/source/dat/mons/*.yaml`.
-     - Contrast & readability check at `1×` and `2×` directly on dark dungeon floors (`city-street-dcss01` `#313842`, `city-market-dcss01` `#373e4a`) alongside the 15 upgraded `6.3 Astra` playable species.
+     - Contrast & readability check at `1×` and `2×` directly on dark dungeon floors (`city-street-dcss01` `#313842`, `city-market-dcss01` `#373e4a`, `city-festival-dcss01` `#383444`) alongside the 15 upgraded `6.3 Astra` playable species.
 5. **Permanent Shared-Species Family Master Rule (DCSS-Style Class Variants)**:
    - Whenever multiple monsters share a humanoid/intelligent species family (**Orc**, **Gnoll**, **Kobold**, **Deep Elf**, **Naga**, **Centaur**, **Spriggan**, **Tengu**, **Deep Troll**, **Draconian**, etc.), lock **one `32×32` Family Master PNG** first (e.g., Orc → `orc_wizard.png`, Gnoll → `gnoll_sergeant.png`, Kobold → `kobold_geomancer.png`) and pass that locked Family Master directly as `pixel_look.py ask-cast --master` for every class variant.
    - Every class variant MUST preserve identical head/face/ear/skin/fur tone, proportions, height, and stance — changing **only** class outfit, headgear, and equipment so players recognize both species and class role instantly at `1×`.
@@ -36,8 +36,8 @@
 | :-: | :--- | :--- | :-: | :--- | :--- | :-: |
 | **W1** | **잔향도시 1–3층 (공연장 앞 거리)** | `Dungeon D:1–3` | 3F | **17 Regular + 9 Early Uniques** | 공연장 배선/네온 변이수, 암표상 고블린/코볼트, 경비 놀, 폭죽/태엽 갑충, 초반 유니크 9인 | **`[x]` Locked & Sprited** |
 | **W2** | **잔향도시 4–7층 (굿즈 상점가)** | `Dungeon D:4–7` | 4F | **+33 New Regular + 13 Uniques** | 아크릴 이구아나·경비견 러피안·광폭 안키모·글룸&블룸·비비·설수 유키민·도약 우파오·오우거·캡슐 젤리·켄타우로스·스팀룡·와이번·말벌 + 나무위키명 네임드 13인(`듀베사&도완·에드먼드·유스타키오·멘카우레·피켈·블로큘라·개굴 왕자·제레마이어·매기·조셉·모리스·스프로즈`) | **`[x]` Locked & Sprited** |
-| **W3** | **잔향도시 8–10층 (끝나지 않는 축제)** | `Dungeon D:8–10` | 3F | +12 New Regular + 14 Uniques | 야타이 요괴, 축제 가면 켄타우로스/트롤/사이클롭스/야크, `Erica`/`Erolcha`/`Gastronok`/`Harold`/`Snorg` | `[ ] Planned` |
-| **W4** | **잔향도시 11–14층 (뒤틀린 방송 거리)** | `Dungeon D:11–14` | 4F | +23 New Regular + 9 Uniques | 송출 노이즈 거신, 방송국 강령술사/용/언시엔 호러, `Azrael`/`Frances`/`Jorgrun`/`Kirke`/`Roxanne` | `[ ] Planned` |
+| **W3** | **잔향도시 8–10층 (끝나지 않는 축제)** | `Dungeon D:8–10` | 3F | **+12 New Regular + 14 Uniques** | 축제 가마 야크·시약 산성룡·쌍두 오우거·섀도우개스트·악마소환 코볼트(패밀리 마스터)·축제 트롤·뱀파이어·레이스·코모도왕도마뱀·눈알 유령 노벨라이트·노멘 가고일·네온 모기 + 나무위키명·홀로 강화 네임드 14인(`아마에몬·에리카·그룸·가스트로녹·해롤드·에롤차·카산드라·판나르·네르갈·소냐·우룩·조세핀·로덜·스노그`) | **`[x]` Locked & Sprited** |
+| **W4** | **잔향도시 11–14층 (뒤틀린 방송 거리)** | `Dungeon D:11–14` | 4F | +23 New Regular + 9 Uniques | 송출 노이즈 거신, 방송국 강령술사/용/키클롭스·만티코어·아글리 씽, `Azrael`/`Frances`/`Jorgrun`/`Kirke`/`Roxanne` | `[ ] Planned` |
 | **W5** | **방송 지하무대 (Branch Hub)** | `Lair` | 5F | 35 Regular | 지하 리허설 변이야수(히드라·블링크 프로그·데스 야크·코끼리·볼더 비틀 등) | `[ ] Planned` |
 | **W6** | **홀로그라 상점가 (Farming)** | `Orcish Mines + Elven Halls` | 3F | 17 Orc + 22 Elf | 1–2F 상점가 오크 전사단/군주 + 3F 소품 전당 춤추는 무기·마도사·데몬올로지스트 | `[ ] Planned` |
 | **W7** | **JP 4대 위험 분기 (4→2택 · 각 1룬)** | `Shoals` / `Swamp` / `Snake` / `Spider` | 3F×4 | 22 / 23 / 14 / 22 | **호쇼 난파 해변**: 유령 해적수·인어 + 보스 **유령선장 도쿠로 거신**(`Ilsuiw`)<br>**수몰 신사**: 탁류 히드라·이끼 악령 + 보스 **시든 벚나무 대히드라**<br>**페코랜드 지하 요새**: 사암 나가·가디언 서펀트 + 보스 **당근포대 나가 대장군**(`Vashnia`)<br>**태엽 서커스**: 태엽 거미·오토마타 벌레 + 보스 **태엽 꼭두각시 거미왕**(`Xak'krixis`) | `[ ] Planned` |
@@ -119,7 +119,34 @@
 
 ---
 
-## 5. Engine Integration Notes (For M3 `0.34.1` Native Merge)
-1. **Direct Tile Replacement (`rltiles/dc-mon.txt`)**: All 72 PNGs (W1 26 + W2 46) are `32×32` Pure-1× RGBA matching `TILEP_MONS_*` directly with zero tile-size patching.
+## 5. Wave 3 Locked Roster — `D:8–10 끝나지 않는 축제` (12 New Regular + 14 Named Uniques = 26)
+
+### 5-1. D:8–10 New Regular Monsters — 12 Entities (`D:8` 3 · `D:9` 5 · `D:10` 4)
+- **D:8 (3종)**: `축제 가마 야크`(yak), `시약 산성룡`(acid dragon · `Spit Acid`), `쌍두 야타이 오우거`(two-headed ogre)
+- **D:9 (5종)**: `암전 영혼 섀도우개스트`(shadowghast · `Invisibility`), `악마 소환 코볼트`(kobold demonologist · 코볼트 패밀리 마스터), `축제 가판대 트롤`(troll · `Fast Regen`), `야간 무대 뱀파이어`(vampire · `Vampiric Draining`), `잔향 악령 레이스`(wraith · `Drain Speed`)
+- **D:10 (4종)**: `야타이 코모도왕도마뱀`(komodo dragon), `눈알 유령 노벨라이트`(unseen horror · 시오리 노벨라이트 오마주 · Spd 30), `노멘 석상 가고일`(gargoyle · 라덴 노멘 석상 · AC 18), `네온 흡혈 모기`(vampire mosquito · Spd 19)
+
+### 5-2. D:8–10 Named Uniques — 14 Iconic Namuwiki Uniques (홀로 복장·무기 강화)
+| # | HoloCrawl Name (나무위키 공식명) | DCSS `0.34.1` Enum | Depth (Wt) | HD | Avg HP | AC / EV | Signature Role · Spells · Hololive Motif |
+| :-: | :--- | :--- | :-: | :-: | :-: | :-: | :--- |
+| 1 | **맹독 술사 아마에몬** *(Amaemon)* | `MONS_AMAEMON` | `D:8–11` (5) | 7 | `87.5` | `3 / 12` | `Concentrate Venom`, `Summon Scorpions` · 토와×코요리 황금 뿔링·맹독 플라스크 |
+| 2 | **불꽃검 문어 에리카** *(Erica)* | `MONS_ERICA` | `D:8–11` (10) | 9 | `63` | `0 / 13` | `Venom Bolt`, `Slow`, `Invisibility` · 0.34.1 옥토포드 + 이나 황금 헤일로 왕관·불꽃 언월도 |
+| 3 | **사냥개 조련사 그룸** *(Grum)* | `MONS_GRUM` | `D:8–11` (10) | 4 | `40` | `2 / 9` | 러피안 전투견 무리 동반 · 후와모코 하늘·분홍 쌍둥이 조련사 스카프 |
+| 4 | **대마도사 달팽이 가스트로녹** *(Gastronok)* | `MONS_GASTRONOK` | `D:8–12` (5) | 20 | `150` | `2 / 1` | `Airstrike`, `Summon Small Mammal`, `Slow`, `Fleetfoot` · 별빛 시안 `▶` 대마도사 모자 |
+| 5 | **현상금 사냥꾼 해롤드** *(Harold)* | `MONS_HAROLD` | `D:9–11` (10) | 9 | `76.5` | `0 / 8` | `Harpoon Shot`, `Sentinel's Mark` · 오오조라 경찰 황금 별 `▶` 배지·초록 후드 |
+| 6 | **추방 마녀 오우거 에롤차** *(Erolcha)* | `MONS_EROLCHA` | `D:9–13` (10) | 6 | `54` | `3 / 7` | `Fireball`, `Invisibility`, `Banishment`, `Blink` · 별빛 보라 숄·시안/마젠타 추방 화염구 |
+| 7 | **예언의 무녀 카산드라** *(Cassandra)* | `MONS_CASSANDRA` | `D:9–14` (10) | 7 | `43` | `0 / 11` | `GOD_ASHENZARI` · `Doomsaying`, `Doom Bolt`, `Fleetfoot` · 아쉔자리 눈가리개·진홍 오미쿠지 띠 |
+| 8 | **설빙 마도사 판나르** *(Fannar)* | `MONS_FANNAR` | `D:10–12` (10) | 10 | `80` | `4 / 15` | `Bolt of Cold`, `Ozocubu's Refrigeration`, `Summon Ice Beast`(유키민 소환!), `Blink` · 라미 유키민 체크 망토·눈꽃 티아라 |
+| 9 | **영혼 주술사 네르갈** *(Nergalle)* | `MONS_NERGALLE` | `D:10–12` (10) | 10 | `60` | `9 / 11` | `Bolt of Draining`, `Vanquished Vanguard`, `Haste Other` · 시안 영혼 구슬·황금 축제 판초 |
+| 10 | **암살자 코볼트 소냐** *(Sonja)* | `MONS_SONJA` | `D:10–13` (10) | 6 | `30` | `2 / 24` | Spd 14 · `Blink` · 맹독/왜곡 단검 · 청록 닌자 후드·시안 `▶` 단검 장식 |
+| 11 | **척안 전사 우룩** *(Urug)* | `MONS_URUG` | `D:10–13` (10) | 9 | `67.5` | `2 / 13` | 투창·근접 오크 여걸 · 안대·진홍 철갑 흉갑·시안 `▶` 어깨 장식 |
+| 12 | **강령술사 조세핀** *(Josephine)* | `MONS_JOSEPHINE` | `D:10–14` (10) | 10 | `70` | `0 / 10` | `Vampiric Draining`, `Ghostly Fireball`, `Dispel Undead Range` · 와인 로브·분홍 해골 목걸이 |
+| 13 | **번개 전사 로덜** *(Lodul)* | `MONS_LODUL` | `D:10–14` (10) | 6 | `70` | `3 / 7` | `Call Down Lightning` · 스이세이풍 로열블루 별 견갑·전격 시안 대검 |
+| 14 | **광폭 트롤 스노그** *(Snorg)* | `MONS_SNORG` | `D:10–14` (10) | 8 | `96` | `0 / 10` | `Berserker Rage` · `Fast Regen` · 진홍·금빛 축제 머리띠·붉은 땋은 머리 |
+
+---
+
+## 6. Engine Integration Notes (For M3 `0.34.1` Native Merge)
+1. **Direct Tile Replacement (`rltiles/dc-mon.txt`)**: All 98 PNGs (W1 26 + W2 46 + W3 26) are `32×32` Pure-1× RGBA matching `TILEP_MONS_*` directly with zero tile-size patching.
 2. **Name & Flavor Localization (`dat/mons/*.yaml`, `dat/database/monspeak.txt`)**: Keep internal `MONS_*` enums unchanged for 100% save/vault/spell compatibility; localize display names, descriptions, and unique speech lines into Korean/English HoloCrawl lore.
-3. **Unique God Binding (`mon-data.h`)**: `MONS_CRAZY_YIUF` binds `GOD_XOM → holo:polka`; `MONS_GRINDER` (`GOD_MAKHLEB`) preserves upstream Makhleb behavior until the 22-god destructive-deity slot is finalized in M3.
+3. **Unique God Binding (`mon-data.h`)**: `MONS_CRAZY_YIUF` binds `GOD_XOM → holo:polka`; `MONS_GRINDER` (`GOD_MAKHLEB`) and `MONS_CASSANDRA` (`GOD_ASHENZARI`) preserve upstream god bindings until their 22-god equivalents are finalized in M3.
