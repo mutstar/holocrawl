@@ -58,9 +58,9 @@ window.HOLOCRAWL_MONSTERS_W3 = {
       "zone": "방송 지하무대",
       "dcss_branch": "Lair",
       "floors": 5,
-      "regular_new": 35,
+      "regular_new": 21,
       "uniques_new": 0,
-      "status": "planned"
+      "status": "locked_and_sprited"
     },
     {
       "wave": "W6",

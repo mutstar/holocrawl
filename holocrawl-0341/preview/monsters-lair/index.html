@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>HoloCrawl (0.34.1) — Wave 5: 방송 지하무대 (Lair 1–5F) 몬스터 도감 스튜디오</title>
+<style>
+  :root {
+    --bg: #0f1516;
+    --panel: #151e20;
+    --panel-2: #1c282b;
+    --border: #2e4547;
+    --border-hi: #5de0d0;
+    --text: #eaf6f4;
+    --muted: #93b3b0;
+    --gold: #f5c35b;
+    --l-early: #348e80;
+    --l-mid: #4286ae;
+    --l-deep: #8456ac;
+    --l-end: #b65638;
+    --cyan: #5ce6f5;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 "Malgun Gothic", system-ui, -apple-system, sans-serif; }
+  header {
+    padding: 16px 20px 12px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, #172729 0%, #101718 100%);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  header h1 { margin: 0; font-size: 19px; letter-spacing: -0.2px; }
+  header .sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  button, select {
+    border: 1px solid var(--border); border-radius: 5px; padding: 6px 11px;
+    background: var(--panel-2); color: var(--text); font: inherit; font-size: 12.5px; cursor: pointer;
+  }
+  button:hover { border-color: var(--border-hi); }
+  button.active { background: #214044; border-color: var(--cyan); color: #fff; font-weight: 700; }
+  .layout {
+    display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(350px, 0.92fr);
+    gap: 16px; padding: 16px 20px 24px; max-width: 1480px; margin: 0 auto;
+  }
+  @media (max-width: 980px) { .layout { grid-template-columns: 1fr; } }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 14px; }
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+  .roster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 10px; }
+  .card {
+    background: var(--panel-2); border: 1px solid var(--border); border-radius: 7px; padding: 8px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; text-align: center; transition: border-color .12s, transform .1s;
+  }
+  .card:hover { border-color: var(--border-hi); transform: translateY(-1px); }
+  .card.selected { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan); background: #213a3d; }
+  .card canvas { image-rendering: pixelated; width: 64px; height: 64px; border-radius: 4px; border: 1px solid #2e4547; margin-bottom: 6px; }
+  .badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 3px; color: #fff; margin-bottom: 3px; }
+  .b-early { background: var(--l-early); }
+  .b-mid { background: var(--l-mid); }
+  .b-deep { background: var(--l-deep); }
+  .b-end { background: var(--l-end); }
+  .card .ko { font-size: 12.5px; font-weight: 700; color: #f0f9f8; }
+  .card .meta { font-size: 11px; color: var(--muted); }
+  .inspector { display: flex; flex-direction: column; gap: 12px; position: sticky; top: 16px; align-self: start; }
+  .hero-row { display: flex; gap: 14px; align-items: center; }
+  .zoom-box { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .zoom-box canvas { image-rendering: pixelated; width: 128px; height: 128px; border-radius: 6px; border: 2px solid var(--border); }
+  .hero-info h2 { margin: 0 0 4px; font-size: 18px; }
+  .hero-info .en { color: var(--muted); font-size: 12px; margin-bottom: 6px; }
+  .hero-info .flavor { font-size: 12.5px; color: #d8ebe8; margin: 0; }
+  .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .stat-cell { background: var(--panel-2); border: 1px solid var(--border); border-radius: 5px; padding: 6px 8px; text-align: center; }
+  .stat-cell .k { font-size: 10.5px; color: var(--muted); display: block; }
+  .stat-cell .v { font-size: 14px; font-weight: 700; color: #fff; }
+  .detail-list { background: var(--panel-2); border: 1px solid var(--border); border-radius: 6px; padding: 9px 11px; font-size: 12.5px; display: grid; gap: 5px; }
+  .detail-list b { color: var(--cyan); }
+  .arena-box { background: #10191a; border: 1px solid var(--border); border-radius: 6px; padding: 10px; }
+  .arena-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; font-size: 12px; color: var(--muted); }
+  #combatStage { display: block; width: 100%; height: auto; image-rendering: pixelated; border: 1px solid #2e4547; border-radius: 4px; }
+  .roadmap { margin-top: 16px; }
+  .roadmap h3 { margin: 0 0 8px; font-size: 14px; color: var(--gold); }
+  table.waves { width: 100%; border-collapse: collapse; font-size: 12px; }
+  table.waves th, table.waves td { padding: 5px 7px; border-bottom: 1px solid #24383a; text-align: left; }
+  table.waves th { color: var(--muted); font-weight: 600; }
+  .st-done { color: #7ef2a6; font-weight: 700; }
+  .st-plan { color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; }
+  .links a { color: var(--cyan); text-decoration: none; }
+  .links a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>HoloCrawl (DCSS 0.34.1) — Wave 5: 방송 지하무대 (Lair 1–5F) 몬스터 도감</h1>
+    <div class="sub">1:1 DCSS 0.34.1 스탯·스펠 호환 · 6.3 Astra ultra 18색 입체 풀사이즈 순정 1× (32×32 RGBA · semi=0 · cols≤18 · c8=1) · 신규 일반 21종 + 기존 W1–W4 재사용 14종/네임드 20인 (W1–W5 누적 151종)</div>
+  </div>
+  <div class="links">
+    <a href="compare-regular.png" target="_blank">돌죽 비교(신규 21)</a>
+    <a href="roster-sheet.png" target="_blank">4× 전체 시트</a>
+    <a href="../monsters-d1-3/index.html">← Wave 1</a>
+    <a href="../monsters-d4-7/index.html">← Wave 2</a>
+    <a href="../monsters-d8-10/index.html">← Wave 3</a>
+    <a href="../monsters-d11-14/index.html">← Wave 4 (D:11–14)</a>
+    <a href="../player-species01/index.html">플레이어 15종족 →</a>
+  </div>
+</header>
+
+<div class="layout">
+  <section class="panel">
+    <div class="toolbar">
+      <div class="pill-row" id="filterBar">
+        <button data-filter="all" class="active">전체 (21)</button>
+        <button data-filter="lair_early">초반 Lair:1 (8)</button>
+        <button data-filter="lair_mid">중층 Lair:1–2 (6)</button>
+        <button data-filter="lair_deep">심층 Lair:3+ (3)</button>
+        <button data-filter="lair_end">최심부 볼트 (4)</button>
+      </div>
+      <div style="font-size:12px;color:var(--muted)" id="countLabel">21종 표시 중</div>
+    </div>
+    <div class="roster-grid" id="rosterGrid"></div>
+
+    <div class="roadmap">
+      <h3>67층 · 12룬 전체 캠페인 몬스터 도감 로드맵 (13 Waves)</h3>
+      <div style="overflow-x:auto">
+        <table class="waves">
+          <thead>
+            <tr><th>Wave</th><th>HoloCrawl 구역</th><th>DCSS 대응</th><th>층</th><th>신규 몹 / 유니크</th><th>상태</th></tr>
+          </thead>
+          <tbody id="waveBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <aside class="panel inspector">
+    <div class="hero-row">
+      <div class="zoom-box">
+        <canvas id="zoomCanvas" width="128" height="128"></canvas>
+        <label style="font-size:11px;color:var(--muted);cursor:pointer">
+          <input type="checkbox" id="shadowToggle" checked> 바닥 그림자 표시
+        </label>
+      </div>
+      <div class="hero-info">
+        <div id="heroBadge"></div>
+        <h2 id="heroName">-</h2>
+        <div class="en" id="heroSub">-</div>
+        <p class="flavor" id="heroFlavor">-</p>
+      </div>
+    </div>
+
+    <div class="stat-grid" id="statGrid"></div>
+    <div class="detail-list" id="detailList"></div>
+
+    <div class="arena-box">
+      <div class="arena-head">
+        <span><b>Lair 1–5F 실전 지하무대 바닥 대조</b> (지하무대 석재 #2c3534 · 좌 2× / 우 1×)</span>
+        <select id="playerSelect" aria-label="비교 플레이어 종족 선택">
+          <option value="danin">백은 기사단원 (와이드판금+검방)</option>
+          <option value="watamate">와타메이트 (와이드비늘+도끼)</option>
+          <option value="sukonbu">스콘부 (슬림로브+구슬지팡이)</option>
+          <option value="35p">35P (로브+매직지팡이)</option>
+          <option value="poyoyo">포요요 (와이드가죽+거대곤봉)</option>
+          <option value="boros">보로스 (사슬+바딩+미늘창)</option>
+          <option value="takodachi">타코다치 (모자+랜다트지팡이)</option>
+          <option value="nekko">넷코 (슬림가죽+카타나)</option>
+        </select>
+      </div>
+      <canvas id="combatStage" width="448" height="160"></canvas>
+    </div>
+  </aside>
+</div>
+
+<script src="../player-species01/doll-fit-data.js"></script>
+<script src="monsters-data.js"></script>
+<script>
+(() => {
+  const DATA = window.HOLOCRAWL_MONSTERS_W5;
+  const FIT_DATA = window.HOLOCRAWL_DOLL_FIT || { dollFit: {}, equipBounds: {} };
+  const DEFAULT_FIT = { body_fit: 'standard', body_x: 0, body_y: 0, hand1_x: 0, hand2_x: 0, hat_y: 0, boots_spread: 0, boots_y: 0, cut_bottom: null };
+  const FLY_NO_SHADOW = new Set(['skyshark']);
+  const PLAYER_PRESETS = {
+    danin: { cloak: 'cloak_red', body: 'body_plate', boots: 'boots_iron', head: 'head_iron_helm', hand1: 'hand1_sword', hand2: 'hand2_shield' },
+    watamate: { cloak: 'cloak_red', body: 'body_scale', boots: 'boots_iron', hand1: 'hand1_battleaxe', hand2: 'hand2_buckler' },
+    sukonbu: { cloak: 'cloak_red', body: 'body_robe', head: 'head_hat', hand1: 'hand1_staff', hand2: 'hand2_orb_light' },
+    '35p': { body: 'body_robe', hand1: 'hand1_staff_magic' },
+    poyoyo: { cloak: 'cloak_red', body: 'body_animal_skin', hand1: 'hand1_giant_club' },
+    boros: { body: 'body_chain', boots: 'barding_plate', hand1: 'hand1_halberd', hand2: 'hand2_shield' },
+    takodachi: { head: 'head_hat', hand1: 'hand1_staff_randart', hand2: 'hand2_orb_light' },
+    nekko: { cloak: 'cloak_red', body: 'body_leather', boots: 'boots_iron', hand1: 'hand1_katana', hand2: 'hand2_buckler' },
+  };
+
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  function equipPathsForPreset(spKey, preset) {
+    const fit = { ...DEFAULT_FIT, ...(FIT_DATA.dollFit[spKey] || {}) };
+    const bfit = fit.body_fit || 'standard';
+    const names = [];
+    if (preset.cloak && preset.cloak !== 'scarf_cyan') names.push(bfit === 'wide' ? `${preset.cloak}_wide` : preset.cloak);
+    if (preset.cloak === 'scarf_cyan') names.push('scarf_cyan');
+    if (preset.boots) names.push(preset.boots);
+    if (preset.body && bfit !== 'none') names.push((bfit === 'wide' || bfit === 'slim') ? `${preset.body}_${bfit}` : preset.body);
+    if (preset.head) names.push(preset.head);
+    if (preset.hand1) names.push(preset.hand1);
+    if (preset.hand2) names.push(preset.hand2);
+    return [...new Set(names)];
+  }
+
+  function composePlayer32(spKey, baseImg, eqMap, preset) {
+    const c = document.createElement('canvas'); c.width = 32; c.height = 32;
+    const ctx = c.getContext('2d'); ctx.imageSmoothingEnabled = false;
+    const fit = { ...DEFAULT_FIT, ...(FIT_DATA.dollFit[spKey] || {}) };
+    const bfit = fit.body_fit || 'standard';
+    const bx = fit.body_x || 0;
+    const bmap = FIT_DATA.equipBounds || {};
+    const drawSafe = (name, dx, dy, cutY = null) => {
+      const img = eqMap.get(name); if (!img) return;
+      const bb = bmap[name] || [0, 0, 32, 32];
+      const effY1 = cutY ? Math.min(bb[3], cutY) : bb[3];
+      const cdx = clamp(dx, -bb[0], 32 - bb[2]);
+      const cdy = clamp(dy, -bb[1], 32 - effY1);
+      if (cutY) ctx.drawImage(img, 0, 0, 32, cutY, cdx, cdy, 32, cutY);
+      else ctx.drawImage(img, cdx, cdy);
+    };
+    const drawSplit = (name, dxL, dxR, dy) => {
+      const img = eqMap.get(name); if (!img) return;
+      const lbb = bmap[`${name}__L`] || [0, 0, 16, 32];
+      const rbb = bmap[`${name}__R`] || [0, 0, 16, 32];
+      ctx.drawImage(img, 0, 0, 16, 32, clamp(dxL, -lbb[0], 16 - lbb[2]), clamp(dy, -lbb[1], 32 - lbb[3]), 16, 32);
+      ctx.drawImage(img, 16, 0, 16, 32, 16 + clamp(dxR, -rbb[0], 16 - rbb[2]), clamp(dy, -rbb[1], 32 - rbb[3]), 16, 32);
+    };
+    if (preset.cloak && preset.cloak !== 'scarf_cyan') drawSafe(bfit === 'wide' ? `${preset.cloak}_wide` : preset.cloak, bx, 0);
+    ctx.drawImage(baseImg, 0, 0);
+    if (preset.boots) {
+      if (preset.boots.startsWith('barding_')) drawSafe(preset.boots, bx, 0);
+      else drawSplit(preset.boots, -fit.boots_spread + bx, fit.boots_spread + bx, fit.boots_y);
+    }
+    if (preset.body && bfit !== 'none') drawSafe((bfit === 'wide' || bfit === 'slim') ? `${preset.body}_${bfit}` : preset.body, bx, fit.body_y, fit.cut_bottom);
+    if (preset.head) drawSafe(preset.head, bx, fit.hat_y);
+    if (preset.hand1) drawSafe(preset.hand1, fit.hand1_x, 0);
+    if (preset.hand2) drawSafe(preset.hand2, fit.hand2_x, 0);
+    return c;
+  }
+
+  const imgCache = new Map();
+  let selectedId = 'skyshark';
+  let activeFilter = 'all';
+  let inspectorToken = 0;
+
+  function escHtml(v) {
+    return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function loadImg(src) {
+    if (imgCache.has(src)) return imgCache.get(src);
+    const p = new Promise((resolve, reject) => {
+      const im = new Image();
+      im.onload = () => resolve(im);
+      im.onerror = () => reject(new Error('Failed to load image: ' + src));
+      im.src = src;
+    });
+    p.catch(() => imgCache.delete(src));
+    imgCache.set(src, p);
+    return p;
+  }
+
+  function drawLairTile(ctx, ox, oy, scale, seedIdx) {
+    const bases = [[44,53,52],[47,57,55],[42,50,49],[49,59,57]];
+    const [r, g, b] = bases[Math.abs(seedIdx) % 4];
+    const T = 32 * scale;
+    ctx.fillStyle = `rgb(${r},${g},${b})`; ctx.fillRect(ox, oy, T, T);
+    ctx.fillStyle = `rgb(${r+7},${g+9},${b+8})`; ctx.fillRect(ox, oy, T, scale); ctx.fillRect(ox, oy, scale, T);
+    ctx.fillStyle = `rgb(${r-10},${g-12},${b-11})`; ctx.fillRect(ox, oy + T - scale, T, scale); ctx.fillRect(ox + T - scale, oy, scale, T);
+    for (let i = 0; i < 14; i++) {
+      const fx = ((Math.abs(seedIdx) * 19 + i * 11 + 5) % 28) + 2;
+      const fy = ((Math.abs(seedIdx) * 13 + i * 7 + 3) % 28) + 2;
+      const d = (i % 2 === 0) ? 5 : -4;
+      ctx.fillStyle = `rgb(${r+d},${g+d},${b+d})`;
+      ctx.fillRect(ox + fx * scale, oy + fy * scale, scale, scale);
+    }
+  }
+
+  function badgeInfo(m) {
+    if (m.tier === 'lair_early') return { cls: 'b-early', txt: 'Lair:1+' };
+    if (m.tier === 'lair_mid') return { cls: 'b-mid', txt: `Lair:${Math.max(1, m.spawn[0].min_depth)}+` };
+    if (m.tier === 'lair_deep') return { cls: 'b-deep', txt: 'Lair:3+' };
+    return { cls: 'b-end', txt: 'Lair:5/OOD' };
+  }
+
+  async function renderCardCanvas(cv, m, seedIdx) {
+    const ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled = false;
+    drawLairTile(ctx, 0, 0, 2, seedIdx);
+    const [monImg, shImg] = await Promise.all([
+      loadImg(m.sprite),
+      loadImg('../player-species01/assets/equip/shadow.png').catch(() => null),
+    ]);
+    if (shImg && !FLY_NO_SHADOW.has(m.id)) ctx.drawImage(shImg, 0, 0, 64, 64);
+    ctx.drawImage(monImg, 0, 0, 64, 64);
+  }
+
+  function updateSelectedCardUI() {
+    document.querySelectorAll('#rosterGrid .card').forEach(el => {
+      const isSel = el.dataset.id === selectedId;
+      el.classList.toggle('selected', isSel);
+      el.setAttribute('aria-pressed', String(isSel));
+    });
+  }
+
+  function renderRoster() {
+    const grid = document.getElementById('rosterGrid');
+    grid.innerHTML = '';
+    const list = DATA.monsters.filter(m => activeFilter === 'all' || m.tier === activeFilter);
+    document.getElementById('countLabel').textContent = `${list.length}종 표시 중`;
+    list.forEach((m, i) => {
+      const card = document.createElement('div');
+      const isSel = m.id === selectedId;
+      card.className = 'card' + (isSel ? ' selected' : '');
+      card.dataset.id = m.id; card.tabIndex = 0; card.setAttribute('role', 'button'); card.setAttribute('aria-pressed', String(isSel));
+      const cv = document.createElement('canvas'); cv.width = 64; cv.height = 64;
+      const b = badgeInfo(m);
+      const hpStr = (m.hp_10x / 10).toFixed(1).replace(/\.0$/, '');
+      card.innerHTML = `<span class="badge ${escHtml(b.cls)}">${escHtml(b.txt)}</span><div class="ko">${escHtml(m.name_ko)}</div><div class="meta">${escHtml(m.dcss_name)} · HP ${escHtml(hpStr)}</div>`;
+      card.prepend(cv);
+      const selectThis = () => { selectedId = m.id; updateSelectedCardUI(); renderInspector().catch(console.error); };
+      card.addEventListener('click', selectThis);
+      card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectThis(); } });
+      grid.appendChild(card);
+      renderCardCanvas(cv, m, i).catch(console.error);
+    });
+  }
+
+  async function renderInspector() {
+    const token = ++inspectorToken;
+    const m = DATA.monsters.find(x => x.id === selectedId) || DATA.monsters[0];
+    const b = badgeInfo(m);
+    const showShadow = document.getElementById('shadowToggle').checked;
+    document.getElementById('heroBadge').innerHTML = `<span class="badge ${escHtml(b.cls)}">${escHtml(b.txt)} · ${escHtml(m.dcss_enum)}</span>`;
+    document.getElementById('heroName').textContent = m.name_ko;
+    document.getElementById('heroSub').textContent = `${m.name_en} (DCSS: ${m.dcss_name}) · ${m.zone}`;
+    document.getElementById('heroFlavor').textContent = m.flavor_ko;
+
+    const hpStr = (m.hp_10x / 10).toFixed(1).replace(/\.0$/, '');
+    const stats = [
+      ['HD', m.hd], ['Avg HP', hpStr], ['AC / EV', `${m.ac} / ${m.ev}`], ['Speed', m.speed],
+      ['Size', m.size], ['Shape', m.shape], ['Colors', `${m.metrics.colors}/18`], ['Lum', m.metrics.mean_lum],
+    ];
+    document.getElementById('statGrid').innerHTML = stats.map(([k, v]) =>
+      `<div class="stat-cell"><span class="k">${escHtml(k)}</span><span class="v">${escHtml(v)}</span></div>`
+    ).join('');
+
+    const atkStr = m.attacks.length
+      ? m.attacks.map(a => `${a.type}${a.flavour ? `(${a.flavour})` : ''} ${a.damage}`).join(', ')
+      : '없음 (고정 식물 · 원거리 산성 전용)';
+    const uniqSpells = [...new Set(m.spells)];
+    const spStr = uniqSpells.length ? uniqSpells.join(', ') : '없음 (순수 근접/특수 공격)';
+    const spawnStr = m.spawn.map(s => {
+      const eff = s.min_depth > 5 ? 'Lair:5 OOD/볼트' : `Lair:${Math.max(1, s.min_depth)}–${Math.min(5, s.max_depth)}`;
+      return `${eff} (곡선 ${s.min_depth}..${s.max_depth}, w=${s.weight}, ${s.dist})`;
+    }).join(' · ');
+    const extraLines = [];
+    if (m.resists && Object.keys(m.resists).length) {
+      extraLines.push(`<div><b>내성(Resists):</b> ${escHtml(Object.entries(m.resists).map(([k, v]) => `${k}: ${v > 0 ? '+' + v : v}`).join(', '))}</div>`);
+    }
+    if (m.holiness && m.holiness.length) extraLines.push(`<div><b>속성(Holiness):</b> ${escHtml(m.holiness.join(', '))}</div>`);
+    if (m.habitat && m.habitat !== 'land') extraLines.push(`<div><b>서식지(Habitat):</b> ${escHtml(m.habitat)}</div>`);
+    if (m.energy && Object.keys(m.energy).length) {
+      extraLines.push(`<div><b>행동 에너지(Energy):</b> ${escHtml(Object.entries(m.energy).map(([k, v]) => `${k}: ${v}`).join(', '))}</div>`);
+    }
+    document.getElementById('detailList').innerHTML = `
+      <div><b>공격:</b> ${escHtml(atkStr)}</div>
+      <div><b>스펠/특기:</b> ${escHtml(spStr)}</div>
+      <div><b>출현:</b> ${escHtml(spawnStr)}</div>
+      <div><b>플래그:</b> ${escHtml(m.flags.join(', '))} · <b>장비 사용:</b> ${escHtml(m.uses)}</div>
+      ${extraLines.join('')}
+    `;
+
+    const zc = document.getElementById('zoomCanvas');
+    const zctx = zc.getContext('2d'); zctx.imageSmoothingEnabled = false;
+    drawLairTile(zctx, 0, 0, 4, 0);
+    const [monImg, shImg] = await Promise.all([
+      loadImg(m.sprite),
+      loadImg('../player-species01/assets/equip/shadow.png').catch(() => null),
+    ]);
+    if (token !== inspectorToken) return;
+    if (showShadow && shImg && !FLY_NO_SHADOW.has(m.id)) zctx.drawImage(shImg, 0, 0, 128, 128);
+    zctx.drawImage(monImg, 0, 0, 128, 128);
+
+    const sc = document.getElementById('combatStage');
+    const sctx = sc.getContext('2d'); sctx.imageSmoothingEnabled = false;
+    sctx.fillStyle = '#10191a'; sctx.fillRect(0, 0, sc.width, sc.height);
+    const lx = 12, ly = 16;
+    for (let ty = 0; ty < 2; ty++) for (let tx = 0; tx < 5; tx++) drawLairTile(sctx, lx + tx * 64, ly + ty * 64, 2, tx * 3 + ty * 5);
+    const rx = 342, ry = 16;
+    for (let ty = 0; ty < 4; ty++) for (let tx = 0; tx < 3; tx++) drawLairTile(sctx, rx + tx * 32, ry + ty * 32, 1, tx * 5 + ty * 3);
+
+    const spKey = document.getElementById('playerSelect').value;
+    const preset = PLAYER_PRESETS[spKey] || {};
+    const eqNames = equipPathsForPreset(spKey, preset);
+    const playerBase = await loadImg(`../player-species01/assets/base/${spKey}.png`);
+    const eqLoaded = await Promise.all(eqNames.map(async name => [name, await loadImg(`../player-species01/assets/equip/${name}.png`)]));
+    if (token !== inspectorToken) return;
+    const playerDoll = composePlayer32(spKey, playerBase, new Map(eqLoaded), preset);
+
+    if (showShadow && shImg) {
+      sctx.drawImage(shImg, lx + 64, ly + 40, 64, 64);
+      if (!FLY_NO_SHADOW.has(m.id)) sctx.drawImage(shImg, lx + 192, ly + 40, 64, 64);
+    }
+    sctx.drawImage(playerDoll, lx + 64, ly + 40, 64, 64);
+    sctx.drawImage(monImg, lx + 192, ly + 40, 64, 64);
+
+    sctx.fillStyle = '#d4ece8'; sctx.font = '11px "Malgun Gothic", sans-serif';
+    sctx.fillText('2× 실전 방송 지하무대 바닥 스케일 (플레이어 vs 몬스터)', lx, 12);
+    sctx.fillText('1× 원배율(32px)', rx, 12);
+
+    if (showShadow && shImg) {
+      sctx.drawImage(shImg, rx + 16, ry + 48, 32, 32);
+      if (!FLY_NO_SHADOW.has(m.id)) sctx.drawImage(shImg, rx + 48, ry + 48, 32, 32);
+    }
+    sctx.drawImage(playerDoll, rx + 16, ry + 48, 32, 32);
+    sctx.drawImage(monImg, rx + 48, ry + 48, 32, 32);
+  }
+
+  function renderWaves() {
+    const tb = document.getElementById('waveBody');
+    tb.innerHTML = DATA.campaign_waves.map(w => {
+      const doneCnt = Number(w.regular_new || 0) + Number(w.uniques_new || 0);
+      const st = w.status === 'locked_and_sprited'
+        ? `<span class="st-done">완료 (${escHtml(doneCnt)}종)</span>`
+        : '<span class="st-plan">예정</span>';
+      return `<tr><td><b>${escHtml(w.wave)}</b></td><td>${escHtml(w.zone)}</td><td>${escHtml(w.dcss_branch)}</td><td>${escHtml(w.floors)}F</td><td>+${escHtml(w.regular_new)} 일반 / ${escHtml(w.uniques_new)} 유니크</td><td>${st}</td></tr>`;
+    }).join('');
+  }
+
+  document.querySelectorAll('#filterBar button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#filterBar button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.filter;
+      const visible = DATA.monsters.filter(m => activeFilter === 'all' || m.tier === activeFilter);
+      if (visible.length && !visible.some(m => m.id === selectedId)) {
+        selectedId = visible[0].id;
+        renderInspector().catch(console.error);
+      }
+      renderRoster();
+    });
+  });
+  document.getElementById('shadowToggle').addEventListener('change', () => renderInspector().catch(console.error));
+  document.getElementById('playerSelect').addEventListener('change', () => renderInspector().catch(console.error));
+
+  async function init() {
+    renderWaves();
+    renderRoster();
+    await Promise.all([
+      ...DATA.monsters.map(m => loadImg(m.sprite)),
+      loadImg('../player-species01/assets/equip/shadow.png').catch(() => null),
+      loadImg('../player-species01/assets/base/danin.png'),
+      ...equipPathsForPreset('danin', PLAYER_PRESETS.danin).map(eq => loadImg(`../player-species01/assets/equip/${eq}.png`)),
+    ]);
+    await renderInspector();
+    window.__HOLOCRAWL_MONSTERS_W5_READY__ = true;
+  }
+
+  init().catch(err => {
+    console.error(err);
+    window.__HOLOCRAWL_MONSTERS_W5_ERROR__ = String(err);
+  });
+})();
+</script>
+</body>
+</html>
