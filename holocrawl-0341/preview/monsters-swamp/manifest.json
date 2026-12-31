@@ -1,0 +1,2092 @@
+{
+  "version": "1.0.0",
+  "art_pipeline": "gpt-6.3-astra ultra + DCSS/Family-master 18-color Pure-1x (32x32 RGBA, semi=0, cols<=18, c8=1)",
+  "wave": "W7-B",
+  "zone": "수몰 신사 (Swamp · 1–3F)",
+  "engine": "0.34.1",
+  "counts": {
+    "total": 24,
+    "regular": 21,
+    "unique": 3
+  },
+  "policy": {
+    "regular_monsters": "1:1 DCSS 0.34.1 mechanical & silhouette parity reimagined into HoloCrawl distorted 3D-live / branch lore; playable fan mascots & Hololive talents are never disposable regular mobs.",
+    "named_uniques": "Preserve iconic DCSS 0.34.1 unique names, encounter rules (never on D:1), and combat identities adapted into HoloCrawl venue/agency lore.",
+    "branch_bosses": "Rampaging giant mascots, runaway experiments, or architectural guardians (avoid lethal combat against Hololive talents themselves).",
+    "art_standard": "32x32 Pure-1x RGBA forged via gpt-6.3-astra (astra_batch.mjs) + restrained 18-color Pure-1x quantization (semi=0, colors<=18), preserving classic DCSS silhouettes with 1 restrained Hololive motif per creature for crisp 1x readability on city-street-dcss01 dark granite floor."
+  },
+  "campaign_waves": [
+    {
+      "wave": "W1",
+      "zone": "잔향도시 1–3층 (공연장 앞 거리)",
+      "dcss_branch": "Dungeon:1-3",
+      "floors": 3,
+      "regular_new": 17,
+      "uniques_new": 9,
+      "status": "locked_and_sprited"
+    },
+    {
+      "wave": "W2",
+      "zone": "잔향도시 4–7층 (굿즈 상점가)",
+      "dcss_branch": "Dungeon:4-7",
+      "floors": 4,
+      "regular_new": 33,
+      "uniques_new": 13,
+      "status": "locked_and_sprited"
+    },
+    {
+      "wave": "W3",
+      "zone": "잔향도시 8–10층 (끝나지 않는 축제)",
+      "dcss_branch": "Dungeon:8-10",
+      "floors": 3,
+      "regular_new": 12,
+      "uniques_new": 14,
+      "status": "locked_and_sprited"
+    },
+    {
+      "wave": "W4",
+      "zone": "잔향도시 11–14층 (뒤틀린 방송 거리)",
+      "dcss_branch": "Dungeon:11-14",
+      "floors": 4,
+      "regular_new": 23,
+      "uniques_new": 9,
+      "status": "locked_and_sprited"
+    },
+    {
+      "wave": "W5",
+      "zone": "방송 지하무대",
+      "dcss_branch": "Lair",
+      "floors": 5,
+      "regular_new": 21,
+      "uniques_new": 0,
+      "status": "locked_and_sprited"
+    },
+    {
+      "wave": "W6",
+      "zone": "홀로그라 상점가",
+      "dcss_branch": "Orc+Elf",
+      "floors": 3,
+      "regular_new": 28,
+      "uniques_new": 4,
+      "status": "locked_and_sprited"
+    },
+    {
+      "wave": "W7-A",
+      "zone": "호쇼 난파 해변 (마린)",
+      "dcss_branch": "Shoals",
+      "floors": 3,
+      "regular_new": 18,
+      "uniques_new": 2,
+      "status": "locked_and_sprited"
+    },
+    {
+      "wave": "W7-B",
+      "zone": "수몰 신사 (미코)",
+      "dcss_branch": "Swamp",
+      "floors": 3,
+      "regular_new": 21,
+      "uniques_new": 3,
+      "status": "locked_and_sprited"
+    },
+    {
+      "wave": "W7-C",
+      "zone": "페코랜드 지하 요새 (페코라)",
+      "dcss_branch": "Snake",
+      "floors": 3,
+      "regular_new": 12,
+      "uniques_new": 3,
+      "status": "planned"
+    },
+    {
+      "wave": "W7-D",
+      "zone": "태엽 서커스 (CC×폴카)",
+      "dcss_branch": "Spider",
+      "floors": 3,
+      "regular_new": 18,
+      "uniques_new": 2,
+      "status": "planned"
+    },
+    {
+      "wave": "W8",
+      "zone": "코요리의 비밀 연구소",
+      "dcss_branch": "Slime",
+      "floors": 3,
+      "regular_new": 18,
+      "uniques_new": 2,
+      "status": "planned",
+      "branch_boss": "폭주 로열 마요 젤리 (The Royal Jelly)"
+    },
+    {
+      "wave": "W9",
+      "zone": "특수 3대 분기 (백귀성/이나 심연/미오 능묘)",
+      "dcss_branch": "Vaults/Abyss/Crypt+Tomb",
+      "floors": 9,
+      "regular_new": 97,
+      "uniques_new": 4,
+      "status": "planned"
+    },
+    {
+      "wave": "W10",
+      "zone": "ID 지옥 전실 & 1–3기수",
+      "dcss_branch": "Hell/Dis/Geh/Coc/Tar",
+      "floors": 10,
+      "regular_new": 61,
+      "uniques_new": 5,
+      "status": "planned"
+    },
+    {
+      "wave": "W11",
+      "zone": "EN 판데모니움 3기수 (Promise/Advent/Justice)",
+      "dcss_branch": "Pan",
+      "floors": 9,
+      "regular_new": 47,
+      "uniques_new": 5,
+      "status": "planned"
+    },
+    {
+      "wave": "W12",
+      "zone": "커튼콜 & 끝나지 않는 앙코르",
+      "dcss_branch": "Depths+Zot",
+      "floors": 8,
+      "regular_new": 73,
+      "uniques_new": 17,
+      "status": "planned"
+    },
+    {
+      "wave": "W13",
+      "zone": "특수 포탈 11종",
+      "dcss_branch": "Portals",
+      "floors": 11,
+      "regular_new": 46,
+      "uniques_new": 0,
+      "status": "planned"
+    }
+  ],
+  "monsters": [
+    {
+      "id": "spriggan_druid",
+      "wave": "W7-B",
+      "category": "regular",
+      "tier": "swamp_spriggan",
+      "dcss_enum": "MONS_SPRIGGAN_DRUID",
+      "dcss_yaml": "spriggan-druid",
+      "dcss_name": "spriggan druid",
+      "name_ko": "사쿠라 무녀 스프리건 드루이드",
+      "name_en": "Sakura-Shrine Spriggan Druid",
+      "zone": "Swamp:1–4 수몰 신사",
+      "spawn": [
+        {
+          "branch": "Swamp",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 400,
+          "dist": "FLAT"
+        },
+        {
+          "branch": "Swamp",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 500,
+          "dist": "RISE"
+        }
+      ],
+      "hd": 11,
+      "hp_10x": 440,
+      "ac": 1,
+      "ev": 18,
+      "speed": 10,
+      "size": "little",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 18
+        }
+      ],
+      "spells": [
+        "STONE_ARROW",
+        "DRUIDS_CALL",
+        "AWAKEN_FOREST",
+        "MINOR_HEALING"
+      ],
+      "flags": [
+        "see_invis",
+        "speaks",
+        "warm_blood"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "energy": {
+        "move": 6
+      },
+      "sprite": "assets/regular/spriggan_druid.png",
+      "flavor_ko": "주홍 하카마와 순백 고헤이(御幣) 지팡이를 든 수몰 신사 스프리건 마스터(HD 11 · EV 18 · 투명 감지). 돌화살(Stone Arrow)·숲의 각성(Awaken Forest)·드루이드 부름(Druid's Call)으로 늪지 나무와 야수를 동원한다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          1,
+          0,
+          29,
+          30
+        ],
+        "w": 29,
+        "h": 31,
+        "fill_pct": 56.1,
+        "mean_lum": 139.8,
+        "p90_lum": 204.2,
+        "hc_int": 0.356
+      }
+    },
+    {
+      "id": "spriggan_rider",
+      "wave": "W7-B",
+      "category": "regular",
+      "tier": "swamp_spriggan",
+      "dcss_enum": "MONS_SPRIGGAN_RIDER",
+      "dcss_yaml": "spriggan-rider",
+      "dcss_name": "spriggan rider",
+      "name_ko": "말벌 기수 신사 스프리건",
+      "name_en": "Shrine-Hornet Spriggan Rider",
+      "zone": "Swamp:1–4 수몰 신사",
+      "spawn": [
+        {
+          "branch": "Swamp",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 500,
+          "dist": "FALL"
+        },
+        {
+          "branch": "Swamp",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 500,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 11,
+      "hp_10x": 605,
+      "ac": 1,
+      "ev": 18,
+      "speed": 10,
+      "size": "small",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 27
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "flies",
+        "fighter",
+        "see_invis",
+        "speaks",
+        "warm_blood"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "resists": {
+        "poison": -1
+      },
+      "energy": {
+        "move": 6
+      },
+      "sprite": "assets/regular/spriggan_rider.png",
+      "flavor_ko": "스프리건 마스터를 계승해 거대 주홍 신사 장수말벌에 올라탄 초고속 비행 창기병(HD 11 · EV 18 · rPois-). 높은 기동력과 부적 장창 돌격(Hit 27)으로 늪지대를 가로지른다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          0,
+          1,
+          31,
+          27
+        ],
+        "w": 32,
+        "h": 27,
+        "fill_pct": 52.7,
+        "mean_lum": 129.1,
+        "p90_lum": 188.2,
+        "hc_int": 0.418
+      }
+    },
+    {
+      "id": "spriggan_air_mage",
+      "wave": "W7-B",
+      "category": "regular",
+      "tier": "swamp_spriggan",
+      "dcss_enum": "MONS_SPRIGGAN_AIR_MAGE",
+      "dcss_yaml": "spriggan-air-mage",
+      "dcss_name": "spriggan air mage",
+      "name_ko": "뇌신 부적 바람술사 스프리건",
+      "name_en": "Thunder-Ofuda Spriggan Air Mage",
+      "zone": "Swamp OOD(5–7) / 심층 볼트",
+      "spawn": [
+        {
+          "branch": "Swamp",
+          "min_depth": 5,
+          "max_depth": 7,
+          "weight": 1000,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 14,
+      "hp_10x": 490,
+      "ac": 1,
+      "ev": 20,
+      "speed": 10,
+      "size": "little",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 16
+        }
+      ],
+      "spells": [
+        "LIGHTNING_BOLT",
+        "AIRSTRIKE",
+        "DEFLECT_MISSILES"
+      ],
+      "flags": [
+        "flies",
+        "see_invis",
+        "speaks",
+        "warm_blood"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "energy": {
+        "move": 6
+      },
+      "sprite": "assets/regular/spriggan_air_mage.png",
+      "flavor_ko": "스프리건 마스터를 계승해 밝은 청백(靑白) 무녀복을 입고 부유하는 고회피(EV 20 · 비행 · 투명 감지) 대기 술사. 번개 화살(Lightning Bolt)·공중타격(Airstrike)·투사체 굴절을 퍼붓는다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          1,
+          0,
+          29,
+          28
+        ],
+        "w": 29,
+        "h": 29,
+        "fill_pct": 38.3,
+        "mean_lum": 137.8,
+        "p90_lum": 218.9,
+        "hc_int": 0.511
+      }
+    },
+    {
+      "id": "spriggan_berserker",
+      "wave": "W7-B",
+      "category": "regular",
+      "tier": "swamp_spriggan",
+      "dcss_enum": "MONS_SPRIGGAN_BERSERKER",
+      "dcss_yaml": "spriggan-berserker",
+      "dcss_name": "spriggan berserker",
+      "name_ko": "마츠리 폭주 스프리건 광전사",
+      "name_en": "Matsuri-Rage Spriggan Berserker",
+      "zone": "Swamp OOD(5–7) / 심층 볼트",
+      "spawn": [
+        {
+          "branch": "Swamp",
+          "min_depth": 5,
+          "max_depth": 7,
+          "weight": 1000,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 12,
+      "hp_10x": 540,
+      "ac": 2,
+      "ev": 18,
+      "speed": 10,
+      "size": "little",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 27
+        }
+      ],
+      "spells": [
+        "BROTHERS_IN_ARMS",
+        "BERSERKER_RAGE",
+        "TROGS_HAND"
+      ],
+      "flags": [
+        "fighter",
+        "see_invis",
+        "speaks",
+        "warm_blood"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "energy": {
+        "move": 6
+      },
+      "dcss_god": "GOD_TROG",
+      "sprite": "assets/regular/spriggan_berserker.png",
+      "flavor_ko": "스프리건 마스터를 계승해 붉은 하치마키 머리띠를 매고 달려드는 광폭 전사(HD 12 · EV 18 · 투명 감지). 광폭화(Berserker Rage)·전우 소환(Brothers in Arms)·트로그의 손(Trog's Hand)으로 몰아친다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          0,
+          1,
+          31,
+          30
+        ],
+        "w": 32,
+        "h": 30,
+        "fill_pct": 50.3,
+        "mean_lum": 112.9,
+        "p90_lum": 160.2,
+        "hc_int": 0.446
+      }
+    },
+    {
+      "id": "swamp_drake",
+      "wave": "W7-B",
+      "category": "regular",
+      "tier": "swamp_drake",
+      "dcss_enum": "MONS_SWAMP_DRAKE",
+      "dcss_yaml": "swamp-drake",
+      "dcss_name": "swamp drake",
+      "name_ko": "이끼 등불 늪지 비룡",
+      "name_en": "Moss-Lantern Swamp Drake",
+      "zone": "Swamp:1–4 수몰 신사",
+      "spawn": [
+        {
+          "branch": "Swamp",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 500,
+          "dist": "FALL"
+        }
+      ],
+      "hd": 4,
+      "hp_10x": 300,
+      "ac": 3,
+      "ev": 11,
+      "speed": 10,
+      "size": "large",
+      "shape": "quadruped_winged",
+      "attacks": [
+        {
+          "type": "bite",
+          "damage": 14
+        }
+      ],
+      "spells": [
+        "NOXIOUS_CLOUD"
+      ],
+      "flags": [
+        "flies",
+        "warm_blood"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "land",
+      "resists": {
+        "poison": 1
+      },
+      "sprite": "assets/regular/swamp_drake.png",
+      "flavor_ko": "청이끼 비늘과 붉은 시메나와 금방울을 두른 비행 비룡 마스터(HD 4 · rPois+). 혼란을 유발하는 유독 안개 숨결(Noxious Cloud)을 내뿜어 물가 전투를 극도로 위험하게 만든다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          1,
+          0,
+          30,
+          28
+        ],
+        "w": 30,
+        "h": 29,
+        "fill_pct": 43.0,
+        "mean_lum": 90.9,
+        "p90_lum": 144.0,
+        "hc_int": 0.27
+      }
+    },
+    {
+      "id": "death_drake",
+      "wave": "W7-B",
+      "category": "regular",
+      "tier": "swamp_drake",
+      "dcss_enum": "MONS_DEATH_DRAKE",
+      "dcss_yaml": "death-drake",
+      "dcss_name": "death drake",
+      "name_ko": "황천 시든벚꽃 사령 비룡",
+      "name_en": "Withered-Sakura Death Drake",
+      "zone": "Swamp OOD(5–7) / 심층 볼트",
+      "spawn": [
+        {
+          "branch": "Swamp",
+          "min_depth": 5,
+          "max_depth": 7,
+          "weight": 1000,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 9,
+      "hp_10x": 765,
+      "ac": 6,
+      "ev": 14,
+      "speed": 13,
+      "size": "large",
+      "shape": "quadruped_winged",
+      "attacks": [
+        {
+          "type": "bite",
+          "damage": 12
+        }
+      ],
+      "spells": [
+        "MIASMA_BREATH"
+      ],
+      "flags": [
+        "flies",
+        "cold_blood"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "land",
+      "resists": {
+        "poison": 1,
+        "miasma": 1
+      },
+      "sprite": "assets/regular/death_drake.png",
+      "flavor_ko": "늪지 비룡 마스터를 계승해 잿빛 해골 비늘과 보라 저주 부적을 두른 고속 비행 비룡(HD 9 · HP 76.5 · Spd 13 · 독기 면역). 부패·둔화를 거는 독기 숨결(Miasma Breath)이 치명적이다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          0,
+          1,
+          31,
+          28
+        ],
+        "w": 32,
+        "h": 28,
+        "fill_pct": 45.4,
+        "mean_lum": 105.0,
+        "p90_lum": 156.6,
+        "hc_int": 0.587
+      }
+    },
+    {
+      "id": "swamp_dragon",
+      "wave": "W7-B",
+      "category": "regular",
+      "tier": "swamp_drake",
+      "dcss_enum": "MONS_SWAMP_DRAGON",
+      "dcss_yaml": "swamp-dragon",
+      "dcss_name": "swamp dragon",
+      "name_ko": "수몰 도리이 고목 늪룡",
+      "name_en": "Submerged-Torii Swamp Dragon",
+      "zone": "Swamp:1–4 수몰 신사",
+      "spawn": [
+        {
+          "branch": "Swamp",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 400,
+          "dist": "FLAT"
+        },
+        {
+          "branch": "Swamp",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 600,
+          "dist": "RISE"
+        }
+      ],
+      "hd": 9,
+      "hp_10x": 675,
+      "ac": 7,
+      "ev": 7,
+      "speed": 10,
+      "size": "giant",
+      "shape": "quadruped_winged",
+      "attacks": [
+        {
+          "type": "bite",
+          "damage": 20
+        },
+        {
+          "type": "claw",
+          "damage": 11
+        },
+        {
+          "type": "trample",
+          "damage": 11,
+          "flavour": "trample"
+        }
+      ],
+      "spells": [
+        "POISONOUS_CLOUD"
+      ],
+      "flags": [
+        "flies",
+        "warm_blood"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "land",
+      "resists": {
+        "poison": 1
+      },
+      "sprite": "assets/regular/swamp_dragon.png",
+      "flavor_ko": "이끼 낀 주홍 도리이 뿔과 등날개를 펼친 거대 늪지 맹독룡(HD 9 · HP 67.5 · rPois+ · 비행). 광역 맹독 구름(Poisonous Cloud)과 짓밟기(Trample)·물기 3연타를 구사한다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          2,
+          0,
+          29,
+          28
+        ],
+        "w": 28,
+        "h": 29,
+        "fill_pct": 54.8,
+        "mean_lum": 96.4,
+        "p90_lum": 117.9,
+        "hc_int": 0.259
+      }
+    },
+    {
+      "id": "bloated_husk",
+      "wave": "W7-B",
+      "category": "regular",
+      "tier": "swamp_undead",
+      "dcss_enum": "MONS_BLOATED_HUSK",
+      "dcss_yaml": "bloated-husk",
+      "dcss_name": "bloated husk",
+      "name_ko": "수몰 신사 팽창 망령",
+      "name_en": "Swollen Shrine Bloated Husk",
+      "zone": "Swamp:1–4 수몰 신사",
+      "spawn": [
+        {
+          "branch": "Swamp",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 300,
+          "dist": "FALL"
+        },
+        {
+          "branch": "Swamp",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 300,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 8,
+      "hp_10x": 250,
+      "ac": 5,
+      "ev": 5,
+      "speed": 14,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 1
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "no_zombie"
+      ],
+      "uses": "open_doors",
+      "holiness": [
+        "undead"
+      ],
+      "habitat": "amphibious",
+      "resists": {
+        "cold": 1
+      },
+      "sprite": "assets/regular/bloated_husk.png",
+      "flavor_ko": "부풀어 오른 주홍 제례복에 황금 봉인 부적이 터질 듯 붙은 고속(Spd 14 · rC+) 언데드. 가까이 닿거나 처치되는 순간 내부 압력이 터져 맹렬한 광역 충격파 자폭(Concussive Blast)을 일으킨다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          1,
+          0,
+          29,
+          30
+        ],
+        "w": 29,
+        "h": 31,
+        "fill_pct": 50.8,
+        "mean_lum": 99.2,
+        "p90_lum": 177.5,
+        "hc_int": 0.416
+      }
+    },
+    {
+      "id": "bog_body",
+      "wave": "W7-B",
+      "category": "regular",
+      "tier": "swamp_undead",
+      "dcss_enum": "MONS_BOG_BODY",
+      "dcss_yaml": "bog-body",
+      "dcss_name": "bog body",
+      "name_ko": "수몰 고분 이끼 시체",
+      "name_en": "Submerged-Shrine Bog Body",
+      "zone": "Swamp:1–4 수몰 신사",
+      "spawn": [
+        {
+          "branch": "Swamp",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 800,
+          "dist": "FALL"
+        },
+        {
+          "branch": "Swamp",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 200,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 10,
+      "hp_10x": 390,
+      "ac": 1,
+      "ev": 9,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "touch",
+          "damage": 20,
+          "flavour": "cold"
+        }
+      ],
+      "spells": [
+        "BOLT_OF_COLD",
+        "SLOW"
+      ],
+      "flags": [
+        "no_zombie"
+      ],
+      "uses": "open_doors",
+      "holiness": [
+        "undead"
+      ],
+      "habitat": "amphibious",
+      "resists": {
+        "fire": 1,
+        "cold": 1
+      },
+      "energy": {
+        "swim": 14
+      },
+      "sprite": "assets/regular/bog_body.png",
+      "flavor_ko": "젖은 주홍·청록 무녀 부적이 덕지덕지 붙은 냉기 늪미라(HD 10 · rF+ · rC+). 냉기 손길(Cold Touch 20)과 냉기 화살(Bolt of Cold)·둔화(Slow)로 발목을 묶는다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          2,
+          0,
+          29,
+          30
+        ],
+        "w": 28,
+        "h": 31,
+        "fill_pct": 45.5,
+        "mean_lum": 112.7,
+        "p90_lum": 174.6,
+        "hc_int": 0.556
+      }
+    },
+    {
+      "id": "ghoul",
+      "wave": "W7-B",
+      "category": "regular",
+      "tier": "swamp_undead",
+      "dcss_enum": "MONS_GHOUL",
+      "dcss_yaml": "ghoul",
+      "dcss_name": "ghoul",
+      "name_ko": "황천 주홍 구울",
+      "name_en": "Nether-Shrine Vermilion Ghoul",
+      "zone": "Swamp OOD(5–7) / 심층 볼트",
+      "spawn": [
+        {
+          "branch": "Swamp",
+          "min_depth": 5,
+          "max_depth": 7,
+          "weight": 1500,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 14,
+      "hp_10x": 1470,
+      "ac": 4,
+      "ev": 10,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "claw",
+          "damage": 30
+        },
+        {
+          "type": "claw",
+          "damage": 30
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "no_zombie"
+      ],
+      "uses": "open_doors",
+      "holiness": [
+        "undead"
+      ],
+      "habitat": "land",
+      "resists": {
+        "cold": 1
+      },
+      "sprite": "assets/regular/ghoul.png",
+      "flavor_ko": "붉은 신사 매듭줄과 찢어진 제례복을 걸친 고체력 식시귀(HD 14 · HP 147 · rC+). 양손 맹렬한 할퀴기(Claw 30×2)로 접근전을 압도한다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          1,
+          1,
+          29,
+          30
+        ],
+        "w": 29,
+        "h": 30,
+        "fill_pct": 42.6,
+        "mean_lum": 113.3,
+        "p90_lum": 145.0,
+        "hc_int": 0.559
+      }
+    },
+    {
+      "id": "will_o_the_wisp",
+      "wave": "W7-B",
+      "category": "regular",
+      "tier": "swamp_undead",
+      "dcss_enum": "MONS_WILL_O_THE_WISP",
+      "dcss_yaml": "will-o-the-wisp",
+      "dcss_name": "will-o-the-wisp",
+      "name_ko": "신사 여우불 도깨비불",
+      "name_en": "Shrine Foxfire Will-o'-the-Wisp",
+      "zone": "Swamp:1–4 수몰 신사",
+      "spawn": [
+        {
+          "branch": "Swamp",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 500,
+          "dist": "FLAT"
+        },
+        {
+          "branch": "Swamp",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 400,
+          "dist": "RISE"
+        }
+      ],
+      "hd": 10,
+      "hp_10x": 400,
+      "ac": 4,
+      "ev": 10,
+      "speed": 10,
+      "size": "tiny",
+      "shape": "misc",
+      "attacks": [],
+      "spells": [
+        "MARSHLIGHT",
+        "BLINK"
+      ],
+      "flags": [
+        "flies",
+        "see_invis",
+        "insubstantial"
+      ],
+      "uses": "nothing",
+      "holiness": [
+        "nonliving"
+      ],
+      "habitat": "land",
+      "resists": {
+        "elec": 1,
+        "fire": 2
+      },
+      "sprite": "assets/regular/will_o_the_wisp.png",
+      "flavor_ko": "사쿠라 핑크·진홍 영혼 불꽃이 소용돌이치는 수몰 신사 비행 화염체(HD 10 · rF++ · rElec+ · 투명 감지). 도깨비불(Marshlight)과 점멸(Blink)로 교란한다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 17,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          3,
+          0,
+          28,
+          28
+        ],
+        "w": 26,
+        "h": 29,
+        "fill_pct": 35.7,
+        "mean_lum": 134.5,
+        "p90_lum": 199.8,
+        "hc_int": 0.342
+      }
+    },
+    {
+      "id": "fenstrider_witch",
+      "wave": "W7-B",
+      "category": "regular",
+      "tier": "swamp_undead",
+      "dcss_enum": "MONS_FENSTRIDER_WITCH",
+      "dcss_yaml": "fenstrider-witch",
+      "dcss_name": "fenstrider witch",
+      "name_ko": "수몰 까마귀발 무녀 마녀",
+      "name_en": "Crow-Foot Miko Fenstrider Witch",
+      "zone": "Swamp:1–4 수몰 신사",
+      "spawn": [
+        {
+          "branch": "Swamp",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 29,
+          "dist": "FLAT"
+        },
+        {
+          "branch": "Swamp",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 129,
+          "dist": "RISE"
+        },
+        {
+          "branch": "Swamp",
+          "min_depth": 5,
+          "max_depth": 7,
+          "weight": 1000,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 16,
+      "hp_10x": 666,
+      "ac": 3,
+      "ev": 15,
+      "speed": 13,
+      "size": "giant",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 25
+        },
+        {
+          "type": "kick",
+          "damage": 25
+        }
+      ],
+      "spells": [
+        "PARALYSE",
+        "AGONISING_TOUCH",
+        "HURL_SLUDGE"
+      ],
+      "flags": [
+        "see_invis",
+        "speaks",
+        "warm_blood"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "resists": {
+        "poison": 1,
+        "neg": 1
+      },
+      "sprite": "assets/regular/fenstrider_witch.png",
+      "flavor_ko": "벚꽃·보라 저주 무녀복에 황금 새발로 늪을 성큼성큼 걷는 최상위 마녀(HD 16 · Spd 13 · rPois+ · rN+). 마비(Paralyse)·고통의 손길(Agonising Touch)·오물 투척(Hurl Sludge)이 극도로 치명적이다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          1,
+          0,
+          29,
+          30
+        ],
+        "w": 29,
+        "h": 31,
+        "fill_pct": 55.5,
+        "mean_lum": 93.9,
+        "p90_lum": 134.8,
+        "hc_int": 0.464
+      }
+    },
+    {
+      "id": "eleionoma",
+      "wave": "W7-B",
+      "category": "regular",
+      "tier": "swamp_flora",
+      "dcss_enum": "MONS_ELEIONOMA",
+      "dcss_yaml": "eleionoma",
+      "dcss_name": "eleionoma",
+      "name_ko": "파우나 벚꽃덩굴 숲정령",
+      "name_en": "Fauna-Vine Eleionoma",
+      "zone": "Swamp:1–4 수몰 신사",
+      "spawn": [
+        {
+          "branch": "Swamp",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 600,
+          "dist": "FLAT"
+        },
+        {
+          "branch": "Swamp",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 400,
+          "dist": "RISE"
+        }
+      ],
+      "hd": 16,
+      "hp_10x": 800,
+      "ac": 2,
+      "ev": 10,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 25
+        }
+      ],
+      "spells": [
+        "SPLINTERSPRAY",
+        "WOODWEAL"
+      ],
+      "flags": [
+        "speaks",
+        "warm_blood"
+      ],
+      "uses": "starting_equipment",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/eleionoma.png",
+      "flavor_ko": "세레스 파우나풍 에메랄드 덩굴과 벚꽃잎·황금 사슴가지를 두른 늪지 숲정령(HD 16 · HP 80). 나무 사이를 오가며 파편 난사(Splinterspray)와 나무 치유(Woodweal)를 구사한다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          0,
+          0,
+          30,
+          30
+        ],
+        "w": 31,
+        "h": 31,
+        "fill_pct": 55.7,
+        "mean_lum": 128.2,
+        "p90_lum": 186.0,
+        "hc_int": 0.429
+      }
+    },
+    {
+      "id": "thorn_hunter",
+      "wave": "W7-B",
+      "category": "regular",
+      "tier": "swamp_flora",
+      "dcss_enum": "MONS_THORN_HUNTER",
+      "dcss_yaml": "thorn-hunter",
+      "dcss_name": "thorn hunter",
+      "name_ko": "진홍 벚꽃가시 덩굴괴물",
+      "name_en": "Crimson-Bramble Thorn Hunter",
+      "zone": "Swamp:1–4 수몰 신사",
+      "spawn": [
+        {
+          "branch": "Swamp",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 33,
+          "dist": "FLAT"
+        },
+        {
+          "branch": "Swamp",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 133,
+          "dist": "RISE"
+        },
+        {
+          "branch": "Swamp",
+          "min_depth": 5,
+          "max_depth": 7,
+          "weight": 1500,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 15,
+      "hp_10x": 975,
+      "ac": 9,
+      "ev": 9,
+      "speed": 12,
+      "size": "large",
+      "shape": "plant",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 27
+        },
+        {
+          "type": "hit",
+          "damage": 23
+        }
+      ],
+      "spells": [
+        "THORN_VOLLEY",
+        "WALL_OF_BRAMBLES"
+      ],
+      "flags": [
+        "see_invis"
+      ],
+      "uses": "nothing",
+      "holiness": [
+        "plant"
+      ],
+      "habitat": "amphibious",
+      "resists": {
+        "poison": 1,
+        "fire": -1
+      },
+      "energy": {
+        "swim": 12
+      },
+      "sprite": "assets/regular/thorn_hunter.png",
+      "flavor_ko": "거대한 진홍 장미꽃과 신사 붉은 밧줄 가시덩굴로 엮인 최강 식물 괴수(HD 15 · HP 97.5 · rPois+ · rF-). 가시 일제사격(Thorn Volley)과 가시벽 생성(Wall of Brambles)으로 퇴로를 막는다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          0,
+          1,
+          31,
+          30
+        ],
+        "w": 32,
+        "h": 30,
+        "fill_pct": 58.7,
+        "mean_lum": 91.6,
+        "p90_lum": 121.2,
+        "hc_int": 0.248
+      }
+    },
+    {
+      "id": "shambling_mangrove",
+      "wave": "W7-B",
+      "category": "regular",
+      "tier": "swamp_flora",
+      "dcss_enum": "MONS_SHAMBLING_MANGROVE",
+      "dcss_yaml": "shambling-mangrove",
+      "dcss_name": "shambling mangrove",
+      "name_ko": "수몰 신사 신목 맹그로브",
+      "name_en": "Sacred-Tree Shambling Mangrove",
+      "zone": "Swamp:1–4 수몰 신사",
+      "spawn": [
+        {
+          "branch": "Swamp",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 33,
+          "dist": "FLAT"
+        },
+        {
+          "branch": "Swamp",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 133,
+          "dist": "RISE"
+        },
+        {
+          "branch": "Swamp",
+          "min_depth": 5,
+          "max_depth": 7,
+          "weight": 1500,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 13,
+      "hp_10x": 910,
+      "ac": 13,
+      "ev": 3,
+      "speed": 8,
+      "size": "giant",
+      "shape": "plant",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 41
+        }
+      ],
+      "spells": [
+        "GRASPING_ROOTS"
+      ],
+      "flags": [],
+      "uses": "nothing",
+      "holiness": [
+        "plant"
+      ],
+      "habitat": "amphibious",
+      "resists": {
+        "poison": 1
+      },
+      "sprite": "assets/regular/shambling_mangrove.png",
+      "flavor_ko": "황금 시메나와(금줄)와 흰 지데 종이 부적이 감긴 거대 벚꽃 신목 거인(HD 13 · HP 91 · AC 13 · rPois+). 묵직한 강타(Hit 41)와 속박 뿌리(Grasping Roots)로 대상을 묶는다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          1,
+          0,
+          30,
+          30
+        ],
+        "w": 30,
+        "h": 31,
+        "fill_pct": 56.9,
+        "mean_lum": 111.2,
+        "p90_lum": 152.1,
+        "hc_int": 0.384
+      }
+    },
+    {
+      "id": "goliath_frog",
+      "wave": "W7-B",
+      "category": "regular",
+      "tier": "swamp_beast",
+      "dcss_enum": "MONS_GOLIATH_FROG",
+      "dcss_yaml": "goliath-frog",
+      "dcss_name": "goliath frog",
+      "name_ko": "아카스파 붉은 황소개구리",
+      "name_en": "Akasupa-Red Goliath Frog",
+      "zone": "Swamp:1–4 수몰 신사",
+      "spawn": [
+        {
+          "branch": "Swamp",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 700,
+          "dist": "FALL"
+        },
+        {
+          "branch": "Swamp",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 500,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 12,
+      "hp_10x": 420,
+      "ac": 3,
+      "ev": 16,
+      "speed": 12,
+      "size": "little",
+      "shape": "quadruped_tailless",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 27,
+          "flavour": "reach_tongue"
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "cold_blood"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "amphibious",
+      "energy": {
+        "swim": 6
+      },
+      "sprite": "assets/regular/goliath_frog.png",
+      "flavor_ko": "주홍·황금 동전 무늬가 번뜩이는 거대 신사 연못 황소개구리(HD 12 · EV 16 · Spd 12). 2칸 사거리 긴 혀 채찍(Reach Tongue 27)으로 원거리에서 후려친다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          0,
+          0,
+          30,
+          30
+        ],
+        "w": 31,
+        "h": 31,
+        "fill_pct": 68.6,
+        "mean_lum": 120.4,
+        "p90_lum": 157.2,
+        "hc_int": 0.284
+      }
+    },
+    {
+      "id": "ghost_crab",
+      "wave": "W7-B",
+      "category": "regular",
+      "tier": "swamp_beast",
+      "dcss_enum": "MONS_GHOST_CRAB",
+      "dcss_yaml": "ghost-crab",
+      "dcss_name": "ghost crab",
+      "name_ko": "수몰 신사 백옥 유령게",
+      "name_en": "Pale-Jade Ghost Crab",
+      "zone": "Swamp:1–4 수몰 신사",
+      "spawn": [
+        {
+          "branch": "Swamp",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 200,
+          "dist": "FLAT"
+        },
+        {
+          "branch": "Swamp",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 300,
+          "dist": "RISE"
+        }
+      ],
+      "hd": 9,
+      "hp_10x": 585,
+      "ac": 9,
+      "ev": 6,
+      "speed": 10,
+      "size": "small",
+      "shape": "quadruped",
+      "attacks": [
+        {
+          "type": "bite",
+          "damage": 20,
+          "flavour": "drain"
+        },
+        {
+          "type": "claw",
+          "damage": 15,
+          "flavour": "drain"
+        }
+      ],
+      "spells": [
+        "SPECTRAL_CLOUD"
+      ],
+      "flags": [
+        "no_skeleton",
+        "no_zombie"
+      ],
+      "uses": "nothing",
+      "holiness": [
+        "undead"
+      ],
+      "habitat": "amphibious",
+      "sprite": "assets/regular/ghost_crab.png",
+      "flavor_ko": "백옥·연보라 영혼 증기가 피어오르는 껍질과 보라 눈빛을 띤 유령 게(HD 9 · AC 9). 생명력 흡수 집게(Drain Bite/Claw)와 유령 구름(Spectral Cloud)으로 원혼을 불러낸다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          2,
+          1,
+          29,
+          30
+        ],
+        "w": 28,
+        "h": 30,
+        "fill_pct": 50.2,
+        "mean_lum": 139.8,
+        "p90_lum": 229.0,
+        "hc_int": 0.346
+      }
+    },
+    {
+      "id": "bunyip",
+      "wave": "W7-B",
+      "category": "regular",
+      "tier": "swamp_beast",
+      "dcss_enum": "MONS_BUNYIP",
+      "dcss_yaml": "bunyip",
+      "dcss_name": "bunyip",
+      "name_ko": "수몰 연못 도깨비 물개",
+      "name_en": "Shrine-Pond Yokai Bunyip",
+      "zone": "Swamp:1–4 수몰 신사",
+      "spawn": [
+        {
+          "branch": "Swamp",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 600,
+          "dist": "FLAT"
+        },
+        {
+          "branch": "Swamp",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 400,
+          "dist": "RISE"
+        }
+      ],
+      "hd": 12,
+      "hp_10x": 800,
+      "ac": 6,
+      "ev": 10,
+      "speed": 15,
+      "size": "large",
+      "shape": "quadruped",
+      "attacks": [
+        {
+          "type": "claw",
+          "damage": 40
+        },
+        {
+          "type": "claw",
+          "damage": 40
+        },
+        {
+          "type": "claw",
+          "damage": 40
+        }
+      ],
+      "spells": [
+        "WARNING_CRY"
+      ],
+      "flags": [
+        "warm_blood"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "amphibious",
+      "resists": {
+        "poison": 1
+      },
+      "energy": {
+        "attack": 45
+      },
+      "sprite": "assets/regular/bunyip.png",
+      "flavor_ko": "붉은 신사 방울 목줄을 차고 늪을 질주하는 고속 괴수 물개(HD 12 · HP 80 · Spd 15 · rPois+). 경보 포효(Warning Cry) 후 무거운 3연타 할퀴기(Claw 40×3 · 공격 딜레이 45)를 퍼붓는다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 17,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          0,
+          0,
+          30,
+          30
+        ],
+        "w": 31,
+        "h": 31,
+        "fill_pct": 59.2,
+        "mean_lum": 96.2,
+        "p90_lum": 149.2,
+        "hc_int": 0.245
+      }
+    },
+    {
+      "id": "tyrant_leech",
+      "wave": "W7-B",
+      "category": "regular",
+      "tier": "swamp_beast",
+      "dcss_enum": "MONS_TYRANT_LEECH",
+      "dcss_yaml": "tyrant-leech",
+      "dcss_name": "tyrant leech",
+      "name_ko": "주홍 제단 흡혈 대거머리",
+      "name_en": "Vermilion-Altar Tyrant Leech",
+      "zone": "Swamp:1–4 수몰 신사 (육상·수역)",
+      "spawn": [
+        {
+          "branch": "Swamp",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 600,
+          "dist": "FALL"
+        },
+        {
+          "branch": "Swamp",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 500,
+          "dist": "FLAT"
+        },
+        {
+          "branch": "Swamp",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 100,
+          "dist": "FLAT",
+          "water_only": true
+        }
+      ],
+      "hd": 12,
+      "hp_10x": 600,
+      "ac": 5,
+      "ev": 15,
+      "speed": 8,
+      "size": "large",
+      "shape": "snake",
+      "attacks": [
+        {
+          "type": "bite",
+          "damage": 35,
+          "flavour": "vampiric"
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "no_skeleton"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "amphibious",
+      "energy": {
+        "swim": 6
+      },
+      "sprite": "assets/regular/tyrant_leech.png",
+      "flavor_ko": "수몰 제단에 들러붙은 거대 진홍 톱니입 거머리(HD 12 · HP 60 · EV 15). 저속(Spd 8)이지만 체력을 빨아들이는 흡혈 물기(Vampiric Bite 35)가 매우 거칠다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          1,
+          3,
+          29,
+          30
+        ],
+        "w": 29,
+        "h": 28,
+        "fill_pct": 49.1,
+        "mean_lum": 78.4,
+        "p90_lum": 99.3,
+        "hc_int": 0.34
+      }
+    },
+    {
+      "id": "swamp_worm",
+      "wave": "W7-B",
+      "category": "regular",
+      "tier": "swamp_beast",
+      "dcss_enum": "MONS_SWAMP_WORM",
+      "dcss_yaml": "swamp-worm",
+      "dcss_name": "swamp worm",
+      "name_ko": "수몰 배수구 작살 늪지렁이",
+      "name_en": "Submerged-Drain Swamp Worm",
+      "zone": "Swamp:1–4 수몰 신사 (수역 스폰)",
+      "spawn": [
+        {
+          "branch": "Swamp",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 400,
+          "dist": "FLAT",
+          "water_only": true
+        }
+      ],
+      "hd": 10,
+      "hp_10x": 350,
+      "ac": 3,
+      "ev": 12,
+      "speed": 12,
+      "size": "medium",
+      "shape": "snake",
+      "attacks": [
+        {
+          "type": "bite",
+          "damage": 26
+        }
+      ],
+      "spells": [
+        "HARPOON_SHOT"
+      ],
+      "flags": [
+        "no_skeleton"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "amphibious",
+      "energy": {
+        "move": 12
+      },
+      "sprite": "assets/regular/swamp_worm.png",
+      "flavor_ko": "이끼·진흙 비늘에 깨진 신사 기와가 박힌 수역 출현 양서 괴물(HD 10 · Spd 12 · 이동 딜레이 12). 원거리 작살 발사(Harpoon Shot)로 대상을 물속으로 끌어당겨 물어뜯는다(Bite 26).",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          1,
+          0,
+          30,
+          30
+        ],
+        "w": 30,
+        "h": 31,
+        "fill_pct": 52.6,
+        "mean_lum": 99.2,
+        "p90_lum": 150.9,
+        "hc_int": 0.241
+      }
+    },
+    {
+      "id": "tentacled_monstrosity",
+      "wave": "W7-B",
+      "category": "regular",
+      "tier": "swamp_beast",
+      "dcss_enum": "MONS_TENTACLED_MONSTROSITY",
+      "dcss_yaml": "tentacled-monstrosity",
+      "dcss_name": "tentacled monstrosity",
+      "name_ko": "수몰 금기 촉수괴수",
+      "name_en": "Forbidden-Shrine Monstrosity",
+      "zone": "Swamp:1–4 희귀 / OOD(5–7)",
+      "spawn": [
+        {
+          "branch": "Swamp",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 5,
+          "dist": "FLAT"
+        },
+        {
+          "branch": "Swamp",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 5,
+          "dist": "RISE"
+        },
+        {
+          "branch": "Swamp",
+          "min_depth": 5,
+          "max_depth": 7,
+          "weight": 1500,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 23,
+      "hp_10x": 1265,
+      "ac": 5,
+      "ev": 5,
+      "speed": 10,
+      "size": "giant",
+      "shape": "misc",
+      "attacks": [
+        {
+          "type": "tentacle_slap",
+          "damage": 22
+        },
+        {
+          "type": "tentacle_slap",
+          "damage": 17
+        },
+        {
+          "type": "tentacle_slap",
+          "damage": 13
+        },
+        {
+          "type": "constrict",
+          "damage": 6,
+          "flavour": "crush"
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "see_invis"
+      ],
+      "uses": "open_doors",
+      "holiness": [
+        "demonic"
+      ],
+      "habitat": "amphibious",
+      "resists": {
+        "elec": 1,
+        "poison": 1,
+        "fire": 1,
+        "cold": 1
+      },
+      "sprite": "assets/regular/tentacled_monstrosity.png",
+      "flavor_ko": "초록 이끼 촉수 뭉치에 황금 외눈과 황금 신사 봉인 부적(오후다)이 덕지덕지 붙은 심층 최강 괴수(HD 23 · HP 126.5 · rElec/Pois/F/C+). 3연타 촉수 강타와 조르기(Constrict)로 압살한다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          0,
+          0,
+          30,
+          30
+        ],
+        "w": 31,
+        "h": 31,
+        "fill_pct": 67.3,
+        "mean_lum": 118.7,
+        "p90_lum": 184.9,
+        "hc_int": 0.599
+      }
+    },
+    {
+      "id": "mlioglotl",
+      "wave": "W7-B",
+      "category": "unique",
+      "tier": "swamp_unique",
+      "dcss_enum": "MONS_MLIOGLOTL",
+      "dcss_yaml": "mlioglotl",
+      "dcss_name": "Mlioglotl",
+      "name_ko": "수몰 요괴 믈리오글로틀",
+      "name_en": "Mlioglotl (Submerged-Shrine Yokai)",
+      "zone": "Swamp / Snake / Shoals / Spider",
+      "spawn": [
+        {
+          "branch": "Swamp",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 15,
+      "hp_10x": 1400,
+      "ac": 10,
+      "ev": 5,
+      "speed": 14,
+      "size": "giant",
+      "shape": "misc",
+      "attacks": [
+        {
+          "type": "trample",
+          "damage": 25,
+          "flavour": "trample"
+        },
+        {
+          "type": "hit",
+          "damage": 20
+        }
+      ],
+      "spells": [
+        "MIGHT",
+        "CAUSE_FEAR",
+        "CORRUPT_LOCALE"
+      ],
+      "flags": [
+        "speaks",
+        "unique",
+        "male"
+      ],
+      "uses": "nothing",
+      "holiness": [
+        "demonic"
+      ],
+      "habitat": "land",
+      "resists": {
+        "elec": 1,
+        "poison": 1,
+        "cold": 1
+      },
+      "dcss_god": "GOD_LUGONU",
+      "sprite": "assets/unique/mlioglotl.png",
+      "flavor_ko": "루고누의 왜곡을 받아 보라·주홍 신사 요괴 갑주와 이마 황금 외눈으로 변이한 거대 악마 군주(HD 15 · HP 140 · Spd 14). 괴력(Might)·공포(Cause Fear)·주변 심연 오염(Corrupt Locale)과 짓밟기(Trample 25)를 퍼붓는다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          1,
+          0,
+          30,
+          30
+        ],
+        "w": 30,
+        "h": 31,
+        "fill_pct": 68.6,
+        "mean_lum": 98.4,
+        "p90_lum": 102.0,
+        "hc_int": 0.36
+      }
+    },
+    {
+      "id": "aizul",
+      "wave": "W7-B",
+      "category": "unique",
+      "tier": "swamp_unique",
+      "dcss_enum": "MONS_AIZUL",
+      "dcss_yaml": "aizul",
+      "dcss_name": "Aizul",
+      "name_ko": "주홍 신사 수호사 아이줄",
+      "name_en": "Aizul (Vermilion Shrine Cobra)",
+      "zone": "Swamp / Snake / Shoals / Spider / Elf / Vaults:1–2",
+      "spawn": [
+        {
+          "branch": "Swamp",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 14,
+      "hp_10x": 1400,
+      "ac": 8,
+      "ev": 18,
+      "speed": 15,
+      "size": "large",
+      "shape": "snake",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 25
+        }
+      ],
+      "spells": [
+        "VENOM_BOLT",
+        "POISON_ARROW",
+        "SLEEP"
+      ],
+      "flags": [
+        "see_invis",
+        "speaks",
+        "warm_blood",
+        "unique",
+        "female"
+      ],
+      "uses": "starting_equipment",
+      "holiness": [],
+      "habitat": "land",
+      "resists": {
+        "poison": 1
+      },
+      "sprite": "assets/unique/aizul.png",
+      "flavor_ko": "수몰 신사 주홍·황금 코브라 후드와 순백 시메나와 목걸이를 두른 초고속(Spd 15 · EV 18 · HP 140 · 투명 감지) 맹독 마법사 뱀. 수면(Sleep)으로 재운 뒤 맹독 화살(Venom Bolt · Poison Arrow)을 꽂는다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          2,
+          0,
+          28,
+          30
+        ],
+        "w": 27,
+        "h": 31,
+        "fill_pct": 52.4,
+        "mean_lum": 101.7,
+        "p90_lum": 162.2,
+        "hc_int": 0.352
+      }
+    },
+    {
+      "id": "bai_suzhen",
+      "wave": "W7-B",
+      "category": "unique",
+      "tier": "swamp_unique",
+      "dcss_enum": "MONS_BAI_SUZHEN",
+      "dcss_yaml": "bai-suzhen",
+      "dcss_name": "Bai Suzhen",
+      "name_ko": "백사 신룡 선녀 백소정",
+      "name_en": "Bai Suzhen (Sakura-Shrine Azure Immortal)",
+      "zone": "Swamp:3–4 / S분기 심층 / Elf:$ / Depths:1–2 / Vaults:2+",
+      "spawn": [
+        {
+          "branch": "Swamp",
+          "min_depth": 3,
+          "max_depth": 4,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 20,
+      "hp_10x": 2050,
+      "ac": 14,
+      "ev": 8,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid_tailed",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 24
+        },
+        {
+          "type": "tail_slap",
+          "damage": 14
+        }
+      ],
+      "spells": [
+        "SUMMON_HYDRA"
+      ],
+      "flags": [
+        "see_invis",
+        "speaks",
+        "cold_blood",
+        "unique",
+        "female"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "resists": {
+        "elec": 3,
+        "poison": 1,
+        "cold": 1
+      },
+      "sprite": "assets/unique/bai_suzhen.png",
+      "flavor_ko": "순백·벚꽃핑크·황금 신사 선녀 예복을 입은 청룡 두상 대마도사(HD 20 · HP 205 · AC 14 · rElec+++ · rC+ · rPois+). 히드라 소환(Summon Hydra)으로 전장을 압도하며 궁지에 몰리면 폭풍룡으로 각성한다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          0,
+          0,
+          30,
+          30
+        ],
+        "w": 31,
+        "h": 31,
+        "fill_pct": 68.6,
+        "mean_lum": 134.7,
+        "p90_lum": 246.8,
+        "hc_int": 0.551
+      }
+    }
+  ]
+}
