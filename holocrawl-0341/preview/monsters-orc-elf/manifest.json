@@ -1,0 +1,2420 @@
+{
+  "version": "1.0.0",
+  "art_pipeline": "gpt-6.3-astra ultra + DCSS/Family-master 18-color Pure-1x (32x32 RGBA, semi=0, cols<=18, c8=1)",
+  "wave": "W6",
+  "zone": "홀로그라 상점가 (Orc + Elf · 1–3F)",
+  "engine": "0.34.1",
+  "counts": {
+    "total": 32,
+    "regular": 28,
+    "unique": 4
+  },
+  "policy": {
+    "regular_monsters": "1:1 DCSS 0.34.1 mechanical & silhouette parity reimagined into HoloCrawl distorted 3D-live / branch lore; playable fan mascots & Hololive talents are never disposable regular mobs.",
+    "named_uniques": "Preserve iconic DCSS 0.34.1 unique names, encounter rules (never on D:1), and combat identities adapted into HoloCrawl venue/agency lore.",
+    "branch_bosses": "Rampaging giant mascots, runaway experiments, or architectural guardians (avoid lethal combat against Hololive talents themselves).",
+    "art_standard": "32x32 Pure-1x RGBA forged via gpt-6.3-astra (astra_batch.mjs) + restrained 18-color Pure-1x quantization (semi=0, colors<=18), preserving classic DCSS silhouettes with 1 restrained Hololive motif per creature for crisp 1x readability on city-street-dcss01 dark granite floor."
+  },
+  "campaign_waves": [
+    {
+      "wave": "W1",
+      "zone": "잔향도시 1–3층 (공연장 앞 거리)",
+      "dcss_branch": "Dungeon:1-3",
+      "floors": 3,
+      "regular_new": 17,
+      "uniques_new": 9,
+      "status": "locked_and_sprited"
+    },
+    {
+      "wave": "W2",
+      "zone": "잔향도시 4–7층 (굿즈 상점가)",
+      "dcss_branch": "Dungeon:4-7",
+      "floors": 4,
+      "regular_new": 33,
+      "uniques_new": 13,
+      "status": "locked_and_sprited"
+    },
+    {
+      "wave": "W3",
+      "zone": "잔향도시 8–10층 (끝나지 않는 축제)",
+      "dcss_branch": "Dungeon:8-10",
+      "floors": 3,
+      "regular_new": 12,
+      "uniques_new": 14,
+      "status": "locked_and_sprited"
+    },
+    {
+      "wave": "W4",
+      "zone": "잔향도시 11–14층 (뒤틀린 방송 거리)",
+      "dcss_branch": "Dungeon:11-14",
+      "floors": 4,
+      "regular_new": 23,
+      "uniques_new": 9,
+      "status": "locked_and_sprited"
+    },
+    {
+      "wave": "W5",
+      "zone": "방송 지하무대",
+      "dcss_branch": "Lair",
+      "floors": 5,
+      "regular_new": 21,
+      "uniques_new": 0,
+      "status": "locked_and_sprited"
+    },
+    {
+      "wave": "W6",
+      "zone": "홀로그라 상점가",
+      "dcss_branch": "Orc+Elf",
+      "floors": 3,
+      "regular_new": 28,
+      "uniques_new": 4,
+      "status": "locked_and_sprited"
+    },
+    {
+      "wave": "W7",
+      "zone": "JP 4대 위험 분기 (호쇼 해변/수몰 신사/페코랜드/태엽 서커스)",
+      "dcss_branch": "Shoals/Swamp/Snake/Spider",
+      "floors": 12,
+      "regular_new": 81,
+      "uniques_new": 6,
+      "status": "planned"
+    },
+    {
+      "wave": "W8",
+      "zone": "코요리의 비밀 연구소",
+      "dcss_branch": "Slime",
+      "floors": 3,
+      "regular_new": 18,
+      "uniques_new": 2,
+      "status": "planned",
+      "branch_boss": "폭주 로열 마요 젤리 (The Royal Jelly)"
+    },
+    {
+      "wave": "W9",
+      "zone": "특수 3대 분기 (백귀성/이나 심연/미오 능묘)",
+      "dcss_branch": "Vaults/Abyss/Crypt+Tomb",
+      "floors": 9,
+      "regular_new": 97,
+      "uniques_new": 4,
+      "status": "planned"
+    },
+    {
+      "wave": "W10",
+      "zone": "ID 지옥 전실 & 1–3기수",
+      "dcss_branch": "Hell/Dis/Geh/Coc/Tar",
+      "floors": 10,
+      "regular_new": 61,
+      "uniques_new": 5,
+      "status": "planned"
+    },
+    {
+      "wave": "W11",
+      "zone": "EN 판데모니움 3기수 (Promise/Advent/Justice)",
+      "dcss_branch": "Pan",
+      "floors": 9,
+      "regular_new": 47,
+      "uniques_new": 5,
+      "status": "planned"
+    },
+    {
+      "wave": "W12",
+      "zone": "커튼콜 & 끝나지 않는 앙코르",
+      "dcss_branch": "Depths+Zot",
+      "floors": 8,
+      "regular_new": 73,
+      "uniques_new": 17,
+      "status": "planned"
+    },
+    {
+      "wave": "W13",
+      "zone": "특수 포탈 11종",
+      "dcss_branch": "Portals",
+      "floors": 11,
+      "regular_new": 46,
+      "uniques_new": 0,
+      "status": "planned"
+    }
+  ],
+  "monsters": [
+    {
+      "id": "orc_knight",
+      "wave": "W6",
+      "category": "regular",
+      "tier": "orc_1_2",
+      "dcss_enum": "MONS_ORC_KNIGHT",
+      "dcss_yaml": "orc-knight",
+      "dcss_name": "orc knight",
+      "name_ko": "루나 기사단 오크",
+      "name_en": "Luna-Knight Orc Knight",
+      "zone": "Orc:1–2 홀로그라 상점가",
+      "spawn": [
+        {
+          "branch": "Orc",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 24,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 9,
+      "hp_10x": 675,
+      "ac": 2,
+      "ev": 13,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 20
+        }
+      ],
+      "spells": [
+        "BATTLECRY"
+      ],
+      "flags": [
+        "fighter",
+        "speaks",
+        "warm_blood"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/orc_knight.png",
+      "flavor_ko": "히메모리 루나풍 핑크·황금 사탕 왕관 문장 방패와 백은 판금으로 무장한 오크 마스터 정예 기사(HD 9 · HP 67.5). 전투함성(Battlecry)으로 주변 오크 무리에 근력 강화(Might)를 부여하며 대검으로 돌진한다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          1,
+          1,
+          30,
+          30
+        ],
+        "w": 30,
+        "h": 30,
+        "fill_pct": 60.4,
+        "mean_lum": 160.9,
+        "p90_lum": 207.0,
+        "hc_int": 0.443
+      }
+    },
+    {
+      "id": "orc_high_priest",
+      "wave": "W6",
+      "category": "regular",
+      "tier": "orc_1_2",
+      "dcss_enum": "MONS_ORC_HIGH_PRIEST",
+      "dcss_yaml": "orc-high-priest",
+      "dcss_name": "orc high priest",
+      "name_ko": "야고 성화 대사제 오크",
+      "name_en": "YAGOO-Icon Orc High Priest",
+      "zone": "Orc:1–2 / Elf:1–3 홀로그라 상점가",
+      "spawn": [
+        {
+          "branch": "Orc",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 8,
+          "dist": "FLAT"
+        },
+        {
+          "branch": "Elf",
+          "min_depth": 1,
+          "max_depth": 5,
+          "weight": 50,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 11,
+      "hp_10x": 550,
+      "ac": 1,
+      "ev": 12,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 7
+        }
+      ],
+      "spells": [
+        "PAIN",
+        "SMITING",
+        "SUMMON_DEMON",
+        "HEAL_OTHER"
+      ],
+      "flags": [
+        "speaks",
+        "warm_blood"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "dcss_god": "GOD_BEOGH",
+      "sprite": "assets/regular/orc_high_priest.png",
+      "flavor_ko": "오크 사제 마스터를 계승해 황금 YAGOO 성화 지팡이와 대사제 예복을 걸친 상위 성직자(HD 11 · HP 55). 회피 불가 원거리 강타(Smiting)와 고통(Pain), 악마 소환(Summon Demon)으로 전열을 압박한다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          3,
+          0,
+          28,
+          30
+        ],
+        "w": 26,
+        "h": 31,
+        "fill_pct": 55.8,
+        "mean_lum": 127.5,
+        "p90_lum": 192.8,
+        "hc_int": 0.439
+      }
+    },
+    {
+      "id": "orc_sorcerer",
+      "wave": "W6",
+      "category": "regular",
+      "tier": "orc_1_2",
+      "dcss_enum": "MONS_ORC_SORCERER",
+      "dcss_yaml": "orc-sorcerer",
+      "dcss_name": "orc sorcerer",
+      "name_ko": "가챠 폭사 마도사 오크",
+      "name_en": "Gacha-Salt Orc Sorcerer",
+      "zone": "Orc:1–2 / Elf:1–3 홀로그라 상점가",
+      "spawn": [
+        {
+          "branch": "Orc",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 24,
+          "dist": "FLAT"
+        },
+        {
+          "branch": "Elf",
+          "min_depth": 1,
+          "max_depth": 6,
+          "weight": 50,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 9,
+      "hp_10x": 315,
+      "ac": 5,
+      "ev": 12,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 7
+        }
+      ],
+      "spells": [
+        "BOLT_OF_FIRE",
+        "BOLT_OF_DRAINING",
+        "SUMMON_DEMON",
+        "PARALYSE"
+      ],
+      "flags": [
+        "see_invis",
+        "speaks",
+        "warm_blood"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/orc_sorcerer.png",
+      "flavor_ko": "오크 술사 마스터를 계승해 진홍·보라 과금 로브와 무지개 SSR 가챠 보주 지팡이를 든 고위 술사(HD 9). 화염 화살(Bolt of Fire)·흡수 화살(Bolt of Draining)·악마 소환을 퍼붓는다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          3,
+          2,
+          28,
+          30
+        ],
+        "w": 26,
+        "h": 29,
+        "fill_pct": 59.0,
+        "mean_lum": 129.2,
+        "p90_lum": 176.3,
+        "hc_int": 0.481
+      }
+    },
+    {
+      "id": "orc_warlord",
+      "wave": "W6",
+      "category": "regular",
+      "tier": "orc_1_2",
+      "dcss_enum": "MONS_ORC_WARLORD",
+      "dcss_yaml": "orc-warlord",
+      "dcss_name": "orc warlord",
+      "name_ko": "홀로페스 대군주 오크",
+      "name_en": "HoloFes Warlord Orc",
+      "zone": "Orc:1–2 홀로그라 상점가",
+      "spawn": [
+        {
+          "branch": "Orc",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 8,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 15,
+      "hp_10x": 1125,
+      "ac": 3,
+      "ev": 10,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 27
+        }
+      ],
+      "spells": [
+        "BATTLECRY"
+      ],
+      "flags": [
+        "fighter",
+        "speaks",
+        "warm_blood"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/orc_warlord.png",
+      "flavor_ko": "쌍뿔 흑철 투구와 붉은 홀로페스 법피 망토, 거대 ▶ 전투도끼를 든 오크 전사단 최고 지휘관(HD 15 · HP 112.5). 전투함성(Battlecry)으로 상점가 군단을 지휘한다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 17,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          0,
+          3,
+          31,
+          30
+        ],
+        "w": 32,
+        "h": 28,
+        "fill_pct": 61.4,
+        "mean_lum": 129.6,
+        "p90_lum": 196.2,
+        "hc_int": 0.393
+      }
+    },
+    {
+      "id": "warg",
+      "wave": "W6",
+      "category": "regular",
+      "tier": "orc_1_2",
+      "dcss_enum": "MONS_WARG",
+      "dcss_yaml": "warg",
+      "dcss_name": "warg",
+      "name_ko": "버바 탐정견 와르그",
+      "name_en": "Bubba Detective Warg",
+      "zone": "Orc:1–2 홀로그라 상점가",
+      "spawn": [
+        {
+          "branch": "Orc",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 40,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 5,
+      "hp_10x": 325,
+      "ac": 9,
+      "ev": 12,
+      "speed": 15,
+      "size": "large",
+      "shape": "quadruped",
+      "attacks": [
+        {
+          "type": "bite",
+          "damage": 25
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "see_invis",
+        "unblindable",
+        "warm_blood"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "land",
+      "resists": {
+        "poison": 1
+      },
+      "sprite": "assets/regular/warg.png",
+      "flavor_ko": "아멜리아 펫 버바 오마주! 탐정 체크 스카프·황동 고글·철갑 스파이크 목줄을 찬 중장갑 고속 사냥개(AC 9 · Spd 15 · rPois+). 묵직한 물기(Bite 25)로 상점가 침입자를 추격한다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          1,
+          0,
+          30,
+          30
+        ],
+        "w": 30,
+        "h": 31,
+        "fill_pct": 61.7,
+        "mean_lum": 116.3,
+        "p90_lum": 182.8,
+        "hc_int": 0.42
+      }
+    },
+    {
+      "id": "obsidian_bat",
+      "wave": "W6",
+      "category": "regular",
+      "tier": "orc_1_2",
+      "dcss_enum": "MONS_OBSIDIAN_BAT",
+      "dcss_yaml": "obsidian-bat",
+      "dcss_name": "obsidian bat",
+      "name_ko": "범고래 가면 흑요석 박쥐",
+      "name_en": "Orca-Mask Obsidian Bat",
+      "zone": "Orc:1–2 홀로그라 상점가",
+      "spawn": [
+        {
+          "branch": "Orc",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 18,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 9,
+      "hp_10x": 425,
+      "ac": 13,
+      "ev": 13,
+      "speed": 30,
+      "size": "tiny",
+      "shape": "bat",
+      "attacks": [
+        {
+          "type": "bite",
+          "damage": 21,
+          "flavour": "hell_hunt"
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "flies",
+        "see_invis",
+        "unblindable",
+        "batty",
+        "speaks"
+      ],
+      "uses": "nothing",
+      "holiness": [
+        "nonliving"
+      ],
+      "habitat": "land",
+      "resists": {
+        "fire": 2
+      },
+      "sprite": "assets/regular/obsidian_bat.png",
+      "flavor_ko": "사카마타 클로에풍 범고래 가면과 붉은 리본을 두른 초고속(Spd 30 · AC 13 · rF++) 비행 흑요석 박쥐. 타격 시 2/3 확률로 주변에 지옥 야수를 불러내는 사냥 물기(Hell Hunt Bite 21)가 위협적이다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          1,
+          0,
+          30,
+          28
+        ],
+        "w": 30,
+        "h": 29,
+        "fill_pct": 48.7,
+        "mean_lum": 106.4,
+        "p90_lum": 132.5,
+        "hc_int": 0.268
+      }
+    },
+    {
+      "id": "kobold_blastminer",
+      "wave": "W6",
+      "category": "regular",
+      "tier": "orc_1_2",
+      "dcss_enum": "MONS_KOBOLD_BLASTMINER",
+      "dcss_yaml": "kobold-blastminer",
+      "dcss_name": "kobold blastminer",
+      "name_ko": "페코라 당근폭탄 코볼트",
+      "name_en": "Pekora Carrot-Bomb Blastminer",
+      "zone": "Orc:1–2 홀로그라 상점가",
+      "spawn": [
+        {
+          "branch": "Orc",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 32,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 8,
+      "hp_10x": 390,
+      "ac": 4,
+      "ev": 14,
+      "speed": 10,
+      "size": "small",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 12
+        }
+      ],
+      "spells": [
+        "BOMBARD"
+      ],
+      "flags": [
+        "speaks",
+        "warm_blood"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "energy": {
+        "spell": 15
+      },
+      "sprite": "assets/regular/kobold_blastminer.png",
+      "flavor_ko": "코볼트 마스터를 계승해 안전모 헤드램프와 당근 탄두 폭탄 박격포·심지 폭탄을 짊어진 폭파공(HD 8 · EV 14). 광역 폭격 포탄(Bombard)으로 상점가 통로를 초토화한다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          3,
+          3,
+          28,
+          30
+        ],
+        "w": 26,
+        "h": 28,
+        "fill_pct": 51.0,
+        "mean_lum": 106.6,
+        "p90_lum": 150.0,
+        "hc_int": 0.268
+      }
+    },
+    {
+      "id": "ogre_mage",
+      "wave": "W6",
+      "category": "regular",
+      "tier": "orc_1_2",
+      "dcss_enum": "MONS_OGRE_MAGE",
+      "dcss_yaml": "ogre-mage",
+      "dcss_name": "ogre mage",
+      "name_ko": "로보코 배터리 마도 오우거",
+      "name_en": "Roboco Battery Ogre Mage",
+      "zone": "Orc:1–2 홀로그라 상점가",
+      "spawn": [
+        {
+          "branch": "Orc",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 2,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 10,
+      "hp_10x": 550,
+      "ac": 1,
+      "ev": 7,
+      "speed": 10,
+      "size": "large",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 16
+        }
+      ],
+      "spells": [
+        "BOLT_OF_MAGMA",
+        "HASTE_OTHER",
+        "PARALYSE",
+        "INVISIBILITY"
+      ],
+      "flags": [
+        "see_invis",
+        "speaks",
+        "warm_blood"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "energy": {
+        "attack": 15
+      },
+      "sprite": "assets/regular/ogre_mage.png",
+      "flavor_ko": "오우거 마스터를 계승해 붉은 사이버 안경과 고출력 배터리 지팡이를 든 지성 오우거(HD 10 · HP 55). 용암 화살(Bolt of Magma)·아군 가속(Haste Other)·마비(Paralyse)를 구사한다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          0,
+          0,
+          31,
+          30
+        ],
+        "w": 32,
+        "h": 31,
+        "fill_pct": 71.4,
+        "mean_lum": 132.4,
+        "p90_lum": 198.9,
+        "hc_int": 0.414
+      }
+    },
+    {
+      "id": "ettin",
+      "wave": "W6",
+      "category": "regular",
+      "tier": "orc_1_2",
+      "dcss_enum": "MONS_ETTIN",
+      "dcss_yaml": "ettin",
+      "dcss_name": "ettin",
+      "name_ko": "쌍둥이 뿔 바위거인 에틴",
+      "name_en": "Twin-Horn Rock Ettin",
+      "zone": "Orc:1–2 홀로그라 상점가",
+      "spawn": [
+        {
+          "branch": "Orc",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 4,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 12,
+      "hp_10x": 660,
+      "ac": 9,
+      "ev": 4,
+      "speed": 10,
+      "size": "giant",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 40
+        },
+        {
+          "type": "hit",
+          "damage": 40
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "speaks",
+        "warm_blood",
+        "two_weapons"
+      ],
+      "uses": "starting_equipment",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/ettin.png",
+      "flavor_ko": "좌 시안·우 핑크 쌍둥이 결정 뿔과 강철 견갑을 두른 청회색 쌍두 거인(HD 12 · HP 66 · AC 9). 양손 무기로 강력한 2연타(Hit 40×2)를 꽂아 넣는다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          0,
+          2,
+          31,
+          30
+        ],
+        "w": 32,
+        "h": 29,
+        "fill_pct": 67.3,
+        "mean_lum": 114.9,
+        "p90_lum": 158.5,
+        "hc_int": 0.349
+      }
+    },
+    {
+      "id": "stone_giant",
+      "wave": "W6",
+      "category": "regular",
+      "tier": "orc_1_2",
+      "dcss_enum": "MONS_STONE_GIANT",
+      "dcss_yaml": "stone-giant",
+      "dcss_name": "stone giant",
+      "name_ko": "카나타 50kg 악력 돌거인",
+      "name_en": "Kanata 50kg-Grip Stone Giant",
+      "zone": "Orc:1–2 홀로그라 상점가",
+      "spawn": [
+        {
+          "branch": "Orc",
+          "min_depth": 3,
+          "max_depth": 4,
+          "weight": 4,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 16,
+      "hp_10x": 880,
+      "ac": 12,
+      "ev": 2,
+      "speed": 10,
+      "size": "giant",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 45
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "speaks",
+        "warm_blood"
+      ],
+      "uses": "starting_equipment",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/stone_giant.png",
+      "flavor_ko": "아마네 카나타풍 수리검 천사 헤일로를 얹고 콘크리트 기둥 바위를 으깨 던지는 백회색 거인(HD 16 · HP 88 · AC 12). 괴력 근접 타격(Hit 45)과 거대 암석 투척이 치명적이다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          0,
+          0,
+          30,
+          30
+        ],
+        "w": 31,
+        "h": 31,
+        "fill_pct": 62.6,
+        "mean_lum": 158.8,
+        "p90_lum": 215.1,
+        "hc_int": 0.419
+      }
+    },
+    {
+      "id": "deep_elf_air_mage",
+      "wave": "W6",
+      "category": "regular",
+      "tier": "elf_family",
+      "dcss_enum": "MONS_DEEP_ELF_AIR_MAGE",
+      "dcss_yaml": "deep-elf-air-mage",
+      "dcss_name": "deep elf zephyrmancer",
+      "name_ko": "코보 우산 바람술사 엘프",
+      "name_en": "Kobo-Umbrella Deep Elf Zephyrmancer",
+      "zone": "Elf:1–3 홀로그라 소품 전당",
+      "spawn": [
+        {
+          "branch": "Elf",
+          "min_depth": 1,
+          "max_depth": 7,
+          "weight": 1360,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 9,
+      "hp_10x": 405,
+      "ac": 0,
+      "ev": 13,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 5
+        }
+      ],
+      "spells": [
+        "LIGHTNING_BOLT",
+        "BLINK"
+      ],
+      "flags": [
+        "speaks",
+        "warm_blood"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/deep_elf_air_mage.png",
+      "flavor_ko": "후레아 엘프 마스터를 계승해 코보풍 파란 비옷과 구름 우산 지팡이를 든 대기 마법사(HD 9). 번개 화살(Lightning Bolt)과 점멸(Blink)로 원거리 전격전을 벌인다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          0,
+          0,
+          30,
+          30
+        ],
+        "w": 31,
+        "h": 31,
+        "fill_pct": 49.9,
+        "mean_lum": 174.6,
+        "p90_lum": 246.7,
+        "hc_int": 0.487
+      }
+    },
+    {
+      "id": "deep_elf_knight",
+      "wave": "W6",
+      "category": "regular",
+      "tier": "elf_family",
+      "dcss_enum": "MONS_DEEP_ELF_KNIGHT",
+      "dcss_yaml": "deep-elf-knight",
+      "dcss_name": "deep elf knight",
+      "name_ko": "엘리자베스 파란불꽃 엘프 기사",
+      "name_en": "ERB-Flame Deep Elf Knight",
+      "zone": "Elf:1–3 홀로그라 소품 전당",
+      "spawn": [
+        {
+          "branch": "Elf",
+          "min_depth": 1,
+          "max_depth": 7,
+          "weight": 925,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 11,
+      "hp_10x": 495,
+      "ac": 0,
+      "ev": 17,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 21
+        }
+      ],
+      "spells": [
+        "THROW_ICICLE",
+        "FORCE_LANCE",
+        "HASTE",
+        "INVISIBILITY"
+      ],
+      "flags": [
+        "fighter",
+        "speaks",
+        "warm_blood"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/deep_elf_knight.png",
+      "flavor_ko": "후레아 엘프 마스터를 계승해 엘리자베스풍 진홍·백은 기사복과 푸른 불꽃 대검(Thorn)을 든 마검사(HD 11 · EV 17). 고드름 투척·역장 창·가속(Haste)과 검술을 병행한다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          4,
+          0,
+          27,
+          30
+        ],
+        "w": 24,
+        "h": 31,
+        "fill_pct": 47.8,
+        "mean_lum": 135.8,
+        "p90_lum": 219.5,
+        "hc_int": 0.641
+      }
+    },
+    {
+      "id": "deep_elf_archer",
+      "wave": "W6",
+      "category": "regular",
+      "tier": "elf_family",
+      "dcss_enum": "MONS_DEEP_ELF_ARCHER",
+      "dcss_yaml": "deep-elf-archer",
+      "dcss_name": "deep elf archer",
+      "name_ko": "루이 매깃털 엘프 궁수",
+      "name_en": "Lui-Hawk Deep Elf Archer",
+      "zone": "Elf:1–3 홀로그라 소품 전당",
+      "spawn": [
+        {
+          "branch": "Elf",
+          "min_depth": 1,
+          "max_depth": 7,
+          "weight": 925,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 10,
+      "hp_10x": 500,
+      "ac": 0,
+      "ev": 15,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 21
+        }
+      ],
+      "spells": [
+        "SLOW",
+        "CONFUSE",
+        "DEFLECT_MISSILES",
+        "BLINK_RANGE"
+      ],
+      "flags": [
+        "speaks",
+        "warm_blood",
+        "archer"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/deep_elf_archer.png",
+      "flavor_ko": "후레아 엘프 마스터를 계승해 타카네 루이풍 매 깃털 망토와 백은 장궁을 든 저격수(HD 10 · EV 15). 투사체 굴절(Deflect Missiles)과 둔화·혼란 주문을 걸며 화살을 퍼붓는다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          1,
+          0,
+          30,
+          30
+        ],
+        "w": 30,
+        "h": 31,
+        "fill_pct": 49.4,
+        "mean_lum": 140.9,
+        "p90_lum": 209.6,
+        "hc_int": 0.469
+      }
+    },
+    {
+      "id": "deep_elf_sorcerer",
+      "wave": "W6",
+      "category": "regular",
+      "tier": "elf_family",
+      "dcss_enum": "MONS_DEEP_ELF_SORCERER",
+      "dcss_yaml": "deep-elf-sorcerer",
+      "dcss_name": "deep elf sorcerer",
+      "name_ko": "아메 회중시계 차원술사 엘프",
+      "name_en": "Ame-Watch Deep Elf Sorcerer",
+      "zone": "Elf:1–3 홀로그라 소품 전당",
+      "spawn": [
+        {
+          "branch": "Elf",
+          "min_depth": 1,
+          "max_depth": 8,
+          "weight": 65,
+          "dist": "SEMI"
+        }
+      ],
+      "hd": 14,
+      "hp_10x": 630,
+      "ac": 0,
+      "ev": 13,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 12
+        }
+      ],
+      "spells": [
+        "CORROSIVE_BOLT",
+        "BANISHMENT",
+        "HASTE",
+        "HURL_DAMNATION"
+      ],
+      "flags": [
+        "see_invis",
+        "speaks",
+        "warm_blood"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/deep_elf_sorcerer.png",
+      "flavor_ko": "후레아 엘프 마스터를 계승해 아멜리아풍 탐정 모자·트렌치와 황금 회중시계 지팡이를 든 고위 술사(HD 14). 부식 화살·가속·심연 추방(Banishment)으로 즉사급 위협을 가한다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          1,
+          0,
+          30,
+          30
+        ],
+        "w": 30,
+        "h": 31,
+        "fill_pct": 49.4,
+        "mean_lum": 123.6,
+        "p90_lum": 185.5,
+        "hc_int": 0.432
+      }
+    },
+    {
+      "id": "deep_elf_annihilator",
+      "wave": "W6",
+      "category": "regular",
+      "tier": "elf_family",
+      "dcss_enum": "MONS_DEEP_ELF_ANNIHILATOR",
+      "dcss_yaml": "deep-elf-annihilator",
+      "dcss_name": "deep elf annihilator",
+      "name_ko": "지지 건틀릿 파괴술사 엘프",
+      "name_en": "Gigi-Gauntlet Deep Elf Annihilator",
+      "zone": "Elf:1–3 홀로그라 소품 전당",
+      "spawn": [
+        {
+          "branch": "Elf",
+          "min_depth": 1,
+          "max_depth": 7,
+          "weight": 40,
+          "dist": "SEMI"
+        }
+      ],
+      "hd": 15,
+      "hp_10x": 675,
+      "ac": 0,
+      "ev": 13,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 12
+        }
+      ],
+      "spells": [
+        "LIGHTNING_BOLT",
+        "POISON_ARROW",
+        "IRON_SHOT",
+        "LEHUDIBS_CRYSTAL_SPEAR",
+        "BLINK"
+      ],
+      "flags": [
+        "see_invis",
+        "speaks",
+        "warm_blood"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/deep_elf_annihilator.png",
+      "flavor_ko": "후레아 엘프 마스터를 계승해 지지풍 주황 후드와 양손 파괴 건틀릿을 낀 화력 특화 대마도사(HD 15 · HP 67.5). 번개·독화살·철탄(Iron Shot)·수정창 등 극강의 파괴 주문을 난사한다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          1,
+          0,
+          30,
+          30
+        ],
+        "w": 30,
+        "h": 31,
+        "fill_pct": 48.9,
+        "mean_lum": 129.4,
+        "p90_lum": 192.1,
+        "hc_int": 0.507
+      }
+    },
+    {
+      "id": "deep_elf_demonologist",
+      "wave": "W6",
+      "category": "regular",
+      "tier": "elf_family",
+      "dcss_enum": "MONS_DEEP_ELF_DEMONOLOGIST",
+      "dcss_yaml": "deep-elf-demonologist",
+      "dcss_name": "deep elf demonologist",
+      "name_ko": "초코 악마술사 엘프",
+      "name_en": "Choco-Horn Deep Elf Demonologist",
+      "zone": "Elf:1–3 홀로그라 소품 전당",
+      "spawn": [
+        {
+          "branch": "Elf",
+          "min_depth": 1,
+          "max_depth": 8,
+          "weight": 65,
+          "dist": "SEMI"
+        }
+      ],
+      "hd": 12,
+      "hp_10x": 540,
+      "ac": 0,
+      "ev": 13,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 12
+        }
+      ],
+      "spells": [
+        "SUMMON_DEMON",
+        "SUMMON_GREATER_DEMON",
+        "BANISHMENT"
+      ],
+      "flags": [
+        "see_invis",
+        "speaks",
+        "warm_blood"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/deep_elf_demonologist.png",
+      "flavor_ko": "후레아 엘프 마스터를 계승해 유즈키 초코풍 악마 뿔·검붉은 날개 로브와 분홍 주사기 지팡이를 든 소환사(HD 12). 하급·상급 악마 소환과 추방(Banishment)으로 전장을 뒤덮는다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          3,
+          0,
+          28,
+          30
+        ],
+        "w": 26,
+        "h": 31,
+        "fill_pct": 52.4,
+        "mean_lum": 134.1,
+        "p90_lum": 200.4,
+        "hc_int": 0.478
+      }
+    },
+    {
+      "id": "deep_elf_high_priest",
+      "wave": "W6",
+      "category": "regular",
+      "tier": "elf_family",
+      "dcss_enum": "MONS_DEEP_ELF_HIGH_PRIEST",
+      "dcss_yaml": "deep-elf-high-priest",
+      "dcss_name": "deep elf high priest",
+      "name_ko": "AZKi 디바 대사제 엘프",
+      "name_en": "AZKi-Diva Deep Elf High Priest",
+      "zone": "Elf:1–3 홀로그라 소품 전당",
+      "spawn": [
+        {
+          "branch": "Elf",
+          "min_depth": 1,
+          "max_depth": 7,
+          "weight": 40,
+          "dist": "SEMI"
+        }
+      ],
+      "hd": 11,
+      "hp_10x": 495,
+      "ac": 3,
+      "ev": 13,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 14
+        }
+      ],
+      "spells": [
+        "PRAYER_OF_BRILLIANCE",
+        "CALL_DOWN_DAMNATION",
+        "MALIGN_OFFERING",
+        "SMITING"
+      ],
+      "flags": [
+        "speaks",
+        "warm_blood"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/deep_elf_high_priest.png",
+      "flavor_ko": "후레아 엘프 마스터를 계승해 AZKi풍 순백·마젠타 디바 법의와 황금 스탠드 마이크 지팡이를 든 대사제(HD 11). 광휘의 기도·악의의 공물과 회피 불가 천벌(Call Down Damnation)을 내린다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          3,
+          0,
+          28,
+          30
+        ],
+        "w": 26,
+        "h": 31,
+        "fill_pct": 52.6,
+        "mean_lum": 144.9,
+        "p90_lum": 200.9,
+        "hc_int": 0.59
+      }
+    },
+    {
+      "id": "deep_elf_elementalist",
+      "wave": "W6",
+      "category": "regular",
+      "tier": "elf_family",
+      "dcss_enum": "MONS_DEEP_ELF_ELEMENTALIST",
+      "dcss_yaml": "deep-elf-elementalist",
+      "dcss_name": "deep elf elementalist",
+      "name_ko": "레이네 공작부채 원소술사 엘프",
+      "name_en": "Reine-Fan Deep Elf Elementalist",
+      "zone": "Elf:1–3 홀로그라 소품 전당",
+      "spawn": [
+        {
+          "branch": "Elf",
+          "min_depth": 1,
+          "max_depth": 8,
+          "weight": 65,
+          "dist": "SEMI"
+        }
+      ],
+      "hd": 14,
+      "hp_10x": 630,
+      "ac": 0,
+      "ev": 13,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 12
+        }
+      ],
+      "spells": [
+        "HOARFROST_CANNONADE",
+        "FIREBALL",
+        "LRD",
+        "DEFLECT_MISSILES",
+        "HASTE"
+      ],
+      "flags": [
+        "see_invis",
+        "speaks",
+        "warm_blood"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/deep_elf_elementalist.png",
+      "flavor_ko": "후레아 엘프 마스터를 계승해 레이네풍 청록 공작 날개 로브와 불·얼음 공작부채를 든 사원소 술사(HD 14). 서리 포격(Hoarfrost Cannonade)·파이어볼·지형 폭파(LRD)를 쏟아붓는다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          2,
+          0,
+          29,
+          30
+        ],
+        "w": 28,
+        "h": 31,
+        "fill_pct": 55.6,
+        "mean_lum": 140.2,
+        "p90_lum": 247.6,
+        "hc_int": 0.617
+      }
+    },
+    {
+      "id": "deep_elf_death_mage",
+      "wave": "W6",
+      "category": "regular",
+      "tier": "elf_family",
+      "dcss_enum": "MONS_DEEP_ELF_DEATH_MAGE",
+      "dcss_yaml": "deep-elf-death-mage",
+      "dcss_name": "deep elf death mage",
+      "name_ko": "올리 붕대 사령술사 엘프",
+      "name_en": "Ollie-Bandage Deep Elf Death Mage",
+      "zone": "Elf:1–3 홀로그라 소품 전당",
+      "spawn": [
+        {
+          "branch": "Elf",
+          "min_depth": 0,
+          "max_depth": 7,
+          "weight": 45,
+          "dist": "SEMI"
+        }
+      ],
+      "hd": 17,
+      "hp_10x": 775,
+      "ac": 0,
+      "ev": 13,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 12
+        }
+      ],
+      "spells": [
+        "BOLT_OF_DRAINING",
+        "VAMPIRIC_DRAINING",
+        "CALL_LOST_SOULS"
+      ],
+      "flags": [
+        "see_invis",
+        "speaks",
+        "warm_blood"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/deep_elf_death_mage.png",
+      "flavor_ko": "후레아 엘프 마스터를 계승해 쿠레이지 올리풍 흑적 붕대 리본·단검 머리장식과 영혼불 지팡이를 든 사령술사(HD 17 · HP 77.5). 생명력 흡수(Bolt of Draining)·흡혈·길 잃은 영혼 소환을 구사한다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          3,
+          0,
+          28,
+          30
+        ],
+        "w": 26,
+        "h": 31,
+        "fill_pct": 56.5,
+        "mean_lum": 131.7,
+        "p90_lum": 207.1,
+        "hc_int": 0.458
+      }
+    },
+    {
+      "id": "deep_elf_blademaster",
+      "wave": "W6",
+      "category": "regular",
+      "tier": "elf_family",
+      "dcss_enum": "MONS_DEEP_ELF_BLADEMASTER",
+      "dcss_yaml": "deep-elf-blademaster",
+      "dcss_name": "deep elf blademaster",
+      "name_ko": "이로하 닌자 검성 엘프",
+      "name_en": "Iroha-Samurai Deep Elf Blademaster",
+      "zone": "Elf:3 홀로그라 소품 전당",
+      "spawn": [
+        {
+          "branch": "Elf",
+          "min_depth": 6,
+          "max_depth": 7,
+          "weight": 10,
+          "dist": "RISE"
+        }
+      ],
+      "hd": 16,
+      "hp_10x": 1040,
+      "ac": 0,
+      "ev": 25,
+      "speed": 15,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 25
+        },
+        {
+          "type": "hit",
+          "damage": 25
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "fighter",
+        "speaks",
+        "warm_blood",
+        "two_weapons"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/deep_elf_blademaster.png",
+      "flavor_ko": "후레아 엘프 마스터를 계승해 카자마 이로하풍 에메랄드 하오리와 쌍 차키마루 카타나를 든 칼날의 전당 최강 검객(HD 16 · HP 104 · EV 25 · Spd 15). 눈부신 속도로 쌍검 2연타를 베어낸다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          1,
+          0,
+          29,
+          30
+        ],
+        "w": 29,
+        "h": 31,
+        "fill_pct": 56.0,
+        "mean_lum": 145.6,
+        "p90_lum": 218.9,
+        "hc_int": 0.439
+      }
+    },
+    {
+      "id": "deep_elf_master_archer",
+      "wave": "W6",
+      "category": "regular",
+      "tier": "elf_family",
+      "dcss_enum": "MONS_DEEP_ELF_MASTER_ARCHER",
+      "dcss_yaml": "deep-elf-master-archer",
+      "dcss_name": "deep elf master archer",
+      "name_ko": "무메이 올빼미 명궁 엘프",
+      "name_en": "Mumei-Owl Deep Elf Master Archer",
+      "zone": "Elf:3 홀로그라 소품 전당",
+      "spawn": [
+        {
+          "branch": "Elf",
+          "min_depth": 6,
+          "max_depth": 7,
+          "weight": 10,
+          "dist": "RISE"
+        }
+      ],
+      "hd": 15,
+      "hp_10x": 750,
+      "ac": 0,
+      "ev": 15,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 25
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "speaks",
+        "warm_blood",
+        "archer",
+        "prefer_ranged"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "energy": {
+        "missile": 5
+      },
+      "sprite": "assets/regular/deep_elf_master_archer.png",
+      "flavor_ko": "후레아 엘프 마스터를 계승해 나나시 무메이풍 올빼미 깃털 망토·빨간 리본과 황금 대장궁을 든 명궁(HD 15 · HP 75 · EV 15). 압도적 명중률과 위력의 장궁 사격으로 전당을 봉쇄한다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          0,
+          0,
+          31,
+          30
+        ],
+        "w": 32,
+        "h": 31,
+        "fill_pct": 53.8,
+        "mean_lum": 130.2,
+        "p90_lum": 186.3,
+        "hc_int": 0.409
+      }
+    },
+    {
+      "id": "dancing_weapon",
+      "wave": "W6",
+      "category": "regular",
+      "tier": "elf_prop",
+      "dcss_enum": "MONS_DANCING_WEAPON",
+      "dcss_yaml": "dancing-weapon",
+      "dcss_name": "dancing weapon",
+      "name_ko": "춤추는 아냐 크리스검",
+      "name_en": "Anya Dancing Keris Weapon",
+      "zone": "Elf:1–3 홀로그라 소품 전당",
+      "spawn": [
+        {
+          "branch": "Elf",
+          "min_depth": 1,
+          "max_depth": 7,
+          "weight": 1360,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 15,
+      "hp_10x": 150,
+      "ac": 10,
+      "ev": 20,
+      "speed": 15,
+      "size": "small",
+      "shape": "misc",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 30
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "flies",
+        "fighter",
+        "unblindable",
+        "ghost_demon",
+        "prefer_ranged"
+      ],
+      "uses": "nothing",
+      "holiness": [
+        "nonliving"
+      ],
+      "habitat": "land",
+      "resists": {
+        "elec": 3,
+        "fire": 2,
+        "cold": 2
+      },
+      "sprite": "assets/regular/dancing_weapon.png",
+      "flavor_ko": "아냐 멜핏사 오마주! 3F 칼날의 전당을 공중 부유(Spd 15 · EV 20 · rElec+++ · rF++ · rC++)하며 베어내는 마법 부여 황금·진홍 물결 날 크리스 검(Hit 30).",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          5,
+          0,
+          26,
+          28
+        ],
+        "w": 22,
+        "h": 29,
+        "fill_pct": 21.9,
+        "mean_lum": 136.7,
+        "p90_lum": 203.8,
+        "hc_int": 0.62
+      }
+    },
+    {
+      "id": "fire_elemental",
+      "wave": "W6",
+      "category": "regular",
+      "tier": "elf_prop",
+      "dcss_enum": "MONS_FIRE_ELEMENTAL",
+      "dcss_yaml": "fire-elemental",
+      "dcss_name": "fire elemental",
+      "name_ko": "에비후라이온 불꽃 정령",
+      "name_en": "Ebifrion Fire Elemental",
+      "zone": "Elf:1–3 홀로그라 소품 전당",
+      "spawn": [
+        {
+          "branch": "Elf",
+          "min_depth": 1,
+          "max_depth": 7,
+          "weight": 320,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 6,
+      "hp_10x": 330,
+      "ac": 4,
+      "ev": 12,
+      "speed": 13,
+      "size": "large",
+      "shape": "misc",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 0,
+          "flavour": "pure_fire"
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "insubstantial"
+      ],
+      "uses": "nothing",
+      "holiness": [
+        "nonliving"
+      ],
+      "habitat": "amphibious_lava",
+      "resists": {
+        "elec": 1,
+        "fire": 3,
+        "cold": -1
+      },
+      "sprite": "assets/regular/fire_elemental.png",
+      "flavor_ko": "나츠이로 마츠리 마스코트 에비후라이온(바삭한 새우튀김 + 사자 갈기)이 황금·주황 불꽃 회오리로 타오르는 화염 면역(rF+++ · rC- · Spd 13) 정령. 순수 화염 타격(Pure Fire)으로 방어구를 뚫고 태운다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 17,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          0,
+          4,
+          31,
+          30
+        ],
+        "w": 32,
+        "h": 27,
+        "fill_pct": 60.4,
+        "mean_lum": 133.8,
+        "p90_lum": 232.2,
+        "hc_int": 0.377
+      }
+    },
+    {
+      "id": "water_elemental",
+      "wave": "W6",
+      "category": "regular",
+      "tier": "elf_prop",
+      "dcss_enum": "MONS_WATER_ELEMENTAL",
+      "dcss_yaml": "water-elemental",
+      "dcss_name": "water elemental",
+      "name_ko": "라미 워터 성수 정령",
+      "name_en": "Lamy-Water Fountain Elemental",
+      "zone": "Elf:1–3 홀로그라 소품 전당",
+      "spawn": [
+        {
+          "branch": "Elf",
+          "min_depth": 1,
+          "max_depth": 7,
+          "weight": 320,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 6,
+      "hp_10x": 420,
+      "ac": 4,
+      "ev": 7,
+      "speed": 10,
+      "size": "large",
+      "shape": "misc",
+      "attacks": [
+        {
+          "type": "engulf",
+          "damage": 22,
+          "flavour": "flood"
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "amorphous"
+      ],
+      "uses": "nothing",
+      "holiness": [
+        "nonliving"
+      ],
+      "habitat": "amphibious",
+      "resists": {
+        "elec": 1,
+        "fire": -1
+      },
+      "energy": {
+        "swim": 6
+      },
+      "sprite": "assets/regular/water_elemental.png",
+      "flavor_ko": "3F 성수 팔각 전당 분수에서 솟아오른 눈꽃·블루사케 병 핵을 품은 청옥 수류 정령(HP 42 · rElec+ · rF-). 상대를 물속에 가두는 격류 포위(Flood Engulf 22 · 수중 질식)를 가한다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          2,
+          1,
+          29,
+          30
+        ],
+        "w": 28,
+        "h": 30,
+        "fill_pct": 53.9,
+        "mean_lum": 142.2,
+        "p90_lum": 220.9,
+        "hc_int": 0.407
+      }
+    },
+    {
+      "id": "air_elemental",
+      "wave": "W6",
+      "category": "regular",
+      "tier": "elf_prop",
+      "dcss_enum": "MONS_AIR_ELEMENTAL",
+      "dcss_yaml": "air-elemental",
+      "dcss_name": "air elemental",
+      "name_ko": "코보 폭우 강풍 정령",
+      "name_en": "Kobo Rain-Shaman Air Elemental",
+      "zone": "Elf:1–3 홀로그라 소품 전당",
+      "spawn": [
+        {
+          "branch": "Elf",
+          "min_depth": 1,
+          "max_depth": 7,
+          "weight": 320,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 6,
+      "hp_10x": 330,
+      "ac": 2,
+      "ev": 18,
+      "speed": 25,
+      "size": "large",
+      "shape": "misc",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 15
+        }
+      ],
+      "spells": [
+        "STUNNING_BURST"
+      ],
+      "flags": [
+        "flies",
+        "see_invis",
+        "insubstantial"
+      ],
+      "uses": "nothing",
+      "holiness": [
+        "nonliving"
+      ],
+      "habitat": "land",
+      "resists": {
+        "elec": 3
+      },
+      "sprite": "assets/regular/air_elemental.png",
+      "flavor_ko": "코보 카나에루풍 물보라 아호게와 청옥 폭우 회오리가 번개 고리를 뿜으며 질주하는 초고속(Spd 25 · EV 18 · rElec+++) 비행 정령. 기절 폭발(Stunning Burst)로 행동을 묶는다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 17,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          1,
+          0,
+          29,
+          28
+        ],
+        "w": 29,
+        "h": 29,
+        "fill_pct": 41.7,
+        "mean_lum": 163.7,
+        "p90_lum": 249.8,
+        "hc_int": 0.62
+      }
+    },
+    {
+      "id": "earth_elemental",
+      "wave": "W6",
+      "category": "regular",
+      "tier": "elf_prop",
+      "dcss_enum": "MONS_EARTH_ELEMENTAL",
+      "dcss_yaml": "earth-elemental",
+      "dcss_name": "earth elemental",
+      "name_ko": "비부 자수정 대지 정령",
+      "name_en": "Biboo Crystal-Rock Earth Elemental",
+      "zone": "Elf:1–3 홀로그라 소품 전당",
+      "spawn": [
+        {
+          "branch": "Elf",
+          "min_depth": 1,
+          "max_depth": 7,
+          "weight": 320,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 6,
+      "hp_10x": 450,
+      "ac": 14,
+      "ev": 4,
+      "speed": 8,
+      "size": "large",
+      "shape": "misc",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 36
+        }
+      ],
+      "spells": [],
+      "flags": [],
+      "uses": "nothing",
+      "holiness": [
+        "nonliving"
+      ],
+      "habitat": "wall",
+      "resists": {
+        "elec": 3,
+        "fire": 3,
+        "cold": 3,
+        "petrify": 1
+      },
+      "sprite": "assets/regular/earth_elemental.png",
+      "flavor_ko": "코세키 비쥬(비부)풍 자수정 왕관과 가슴 프리즘 보석 핵을 품은 초중장갑(AC 14 · rElec/F/C+++ · 석화 면역) 자수정 바위 정령. 저속(Spd 8)이지만 한 방(Hit 36)이 무시무시하다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          3,
+          0,
+          28,
+          30
+        ],
+        "w": 26,
+        "h": 31,
+        "fill_pct": 56.3,
+        "mean_lum": 127.9,
+        "p90_lum": 190.6,
+        "hc_int": 0.476
+      }
+    },
+    {
+      "id": "thermic_dynamo",
+      "wave": "W6",
+      "category": "regular",
+      "tier": "elf_prop",
+      "dcss_enum": "MONS_THERMIC_DYNAMO",
+      "dcss_yaml": "thermic-dynamo",
+      "dcss_name": "thermic dynamo",
+      "name_ko": "후레아×라미 열냉 발전기",
+      "name_en": "Flare-Lamy Thermic Dynamo",
+      "zone": "Elf:1–3 홀로그라 소품 전당",
+      "spawn": [
+        {
+          "branch": "Elf",
+          "min_depth": -1,
+          "max_depth": 8,
+          "weight": 340,
+          "dist": "SEMI"
+        }
+      ],
+      "hd": 10,
+      "hp_10x": 380,
+      "ac": 4,
+      "ev": 16,
+      "speed": 10,
+      "size": "medium",
+      "shape": "misc",
+      "attacks": [
+        {
+          "type": "touch",
+          "damage": 18,
+          "flavour": "fire"
+        },
+        {
+          "type": "engulf",
+          "damage": 14,
+          "flavour": "cold"
+        }
+      ],
+      "spells": [
+        "REBOUNDING_BLAZE",
+        "REBOUNDING_CHILL"
+      ],
+      "flags": [
+        "flies",
+        "insubstantial",
+        "speaks"
+      ],
+      "uses": "nothing",
+      "holiness": [
+        "nonliving"
+      ],
+      "habitat": "land",
+      "resists": {
+        "fire": 3,
+        "cold": 3
+      },
+      "energy": {
+        "move": 8
+      },
+      "sprite": "assets/regular/thermic_dynamo.png",
+      "flavor_ko": "좌 붉은 화염 코일과 우 파란 설야월 빙결 코일이 회전하는 비행 쌍극 원자로(rF+++ · rC+++ · EV 16). 벽을 튕겨 날아오는 도탄 화염·빙결(Rebounding Blaze/Chill)을 번갈아 쏜다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 17,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          1,
+          0,
+          29,
+          28
+        ],
+        "w": 29,
+        "h": 29,
+        "fill_pct": 53.4,
+        "mean_lum": 120.0,
+        "p90_lum": 179.7,
+        "hc_int": 0.421
+      }
+    },
+    {
+      "id": "glowing_shapeshifter",
+      "wave": "W6",
+      "category": "regular",
+      "tier": "elf_prop",
+      "dcss_enum": "MONS_GLOWING_SHAPESHIFTER",
+      "dcss_yaml": "glowing-shapeshifter",
+      "dcss_name": "glowing shapeshifter",
+      "name_ko": "이오피 외계물감 광채 변신수",
+      "name_en": "Iofi-Paint Glowing Shapeshifter",
+      "zone": "Elf:1–3 홀로그라 소품 전당",
+      "spawn": [
+        {
+          "branch": "Elf",
+          "min_depth": 1,
+          "max_depth": 6,
+          "weight": 65,
+          "dist": "SEMI"
+        }
+      ],
+      "hd": 10,
+      "hp_10x": 550,
+      "ac": 0,
+      "ev": 10,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 15
+        }
+      ],
+      "spells": [],
+      "flags": [],
+      "uses": "open_doors",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/regular/glowing_shapeshifter.png",
+      "flavor_ko": "W4 변신수 마스터를 계승해 이오피풍 핑크·시안·골드 외계 붓물감 광채가 폭발하는 상위 변신체(HD 10 · HP 55). 행동마다 높은 확률(25%)로 훨씬 강력한 상위 괴물로 모습을 바꾼다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          4,
+          4,
+          27,
+          30
+        ],
+        "w": 24,
+        "h": 27,
+        "fill_pct": 43.3,
+        "mean_lum": 162.5,
+        "p90_lum": 249.5,
+        "hc_int": 0.63
+      }
+    },
+    {
+      "id": "saint_roka",
+      "wave": "W6",
+      "category": "unique",
+      "tier": "orc_elf_unique",
+      "dcss_enum": "MONS_SAINT_ROKA",
+      "dcss_yaml": "saint-roka",
+      "dcss_name": "Saint Roka",
+      "name_ko": "야고 성광 대군주 세인트 로카",
+      "name_en": "Saint Roka (YAGOO-Blessed Warlord)",
+      "zone": "Orc:$ (및 Elf:2–3/Depths:1/Vaults)",
+      "spawn": [
+        {
+          "min_depth": 2,
+          "max_depth": 2,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 18,
+      "hp_10x": 1980,
+      "ac": 3,
+      "ev": 10,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 35
+        }
+      ],
+      "spells": [
+        "BATTLECRY",
+        "SMITING"
+      ],
+      "flags": [
+        "fighter",
+        "speaks",
+        "warm_blood",
+        "unique",
+        "gender_neutral"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "dcss_god": "GOD_BEOGH",
+      "sprite": "assets/unique/saint_roka.png",
+      "flavor_ko": "오크 마스터를 계승한 홀로그라 상점가 최심부(Orc:$) 전설의 오크 대군주(HD 18 · HP 198 · 베오그 신앙). 황금 YAGOO 성광 후광과 거대 ▶ 성전 도끼를 휘두르며 전투함성(Battlecry)과 즉발 강타(Smiting)를 내린다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          0,
+          1,
+          31,
+          30
+        ],
+        "w": 32,
+        "h": 30,
+        "fill_pct": 69.3,
+        "mean_lum": 155.6,
+        "p90_lum": 204.2,
+        "hc_int": 0.524
+      }
+    },
+    {
+      "id": "donald",
+      "wave": "W6",
+      "category": "unique",
+      "tier": "orc_elf_unique",
+      "dcss_enum": "MONS_DONALD",
+      "dcss_yaml": "donald",
+      "dcss_name": "Donald",
+      "name_ko": "오오조라 경찰 기사 도널드",
+      "name_en": "Donald (Oozora Police Knight)",
+      "zone": "Orc:$ / Elf:1–3 (및 S분기/Vaults)",
+      "spawn": [
+        {
+          "min_depth": 1,
+          "max_depth": 3,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 14,
+      "hp_10x": 840,
+      "ac": 3,
+      "ev": 10,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 26
+        }
+      ],
+      "spells": [
+        "MIGHT",
+        "HASTE"
+      ],
+      "flags": [
+        "fighter",
+        "speaks",
+        "warm_blood",
+        "unique",
+        "male"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "amphibious",
+      "sprite": "assets/unique/donald.png",
+      "flavor_ko": "스바루풍 오오조라 경찰모와 O.P.D. 시안 카이트 실드, 진압 브로드소드로 무장한 정통 방패 기사 네임드(HD 14 · HP 84). 괴력(Might)과 가속(Haste)을 걸고 치명적인 근접전을 벌인다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          2,
+          0,
+          28,
+          30
+        ],
+        "w": 27,
+        "h": 31,
+        "fill_pct": 50.5,
+        "mean_lum": 145.3,
+        "p90_lum": 200.5,
+        "hc_int": 0.549
+      }
+    },
+    {
+      "id": "wiglaf",
+      "wave": "W6",
+      "category": "unique",
+      "tier": "orc_elf_unique",
+      "dcss_enum": "MONS_WIGLAF",
+      "dcss_yaml": "wiglaf",
+      "dcss_name": "Wiglaf",
+      "name_ko": "카엘라 대장간 드워프 위글라프",
+      "name_en": "Wiglaf (Kaela Forge Dwarf)",
+      "zone": "Elf:1–3 (및 Snake/Spider/Vaults)",
+      "spawn": [
+        {
+          "min_depth": 1,
+          "max_depth": 3,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 15,
+      "hp_10x": 1570,
+      "ac": 4,
+      "ev": 7,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 26
+        }
+      ],
+      "spells": [
+        "MIGHT",
+        "HELLFIRE_MORTAR"
+      ],
+      "flags": [
+        "fighter",
+        "speaks",
+        "warm_blood",
+        "unique",
+        "male"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/unique/wiglaf.png",
+      "flavor_ko": "카엘라풍 선글라스와 조셉 연계 황금 챙모자, 용암 모루망치를 메고 나타나는 산악 드워프 강자(HD 15 · HP 157). 괴력(Might)과 지옥불 박격포(Hellfire Mortar)로 소품 전당을 용광로로 만든다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          0,
+          0,
+          30,
+          30
+        ],
+        "w": 31,
+        "h": 31,
+        "fill_pct": 70.2,
+        "mean_lum": 103.0,
+        "p90_lum": 180.8,
+        "hc_int": 0.33
+      }
+    },
+    {
+      "id": "zenata",
+      "wave": "W6",
+      "category": "unique",
+      "tier": "orc_elf_unique",
+      "dcss_enum": "MONS_ZENATA",
+      "dcss_yaml": "zenata",
+      "dcss_name": "Zenata",
+      "name_ko": "무나 월식 검무 지휘자 제나타",
+      "name_en": "Zenata (Moona Lunar-Blade Conductor)",
+      "zone": "Elf:1–3 (및 Vaults/Crypt)",
+      "spawn": [
+        {
+          "min_depth": 1,
+          "max_depth": 3,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 15,
+      "hp_10x": 1800,
+      "ac": 10,
+      "ev": 10,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 35
+        }
+      ],
+      "spells": [
+        "RESONANCE_STRIKE",
+        "SHEZAS_DANCE"
+      ],
+      "flags": [
+        "speaks",
+        "warm_blood",
+        "unique",
+        "female"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/unique/zenata.png",
+      "flavor_ko": "무나 호시노바풍 보라·황금 초승달 드레스와 등 뒤 춤추는 초승달 검날 2자루를 지휘하는 3F 소품 전당의 지배자(HD 15 · HP 180 · AC 10). 셰자의 춤(Sheza's Dance)으로 가속된 춤추는 무기 군단을 소환하고 공명 강타(Resonance Strike)를 꽂는다.",
+      "metrics": {
+        "size": [
+          32,
+          32
+        ],
+        "colors": 18,
+        "semi": 0,
+        "c8": 1,
+        "bbox": [
+          3,
+          0,
+          27,
+          30
+        ],
+        "w": 25,
+        "h": 31,
+        "fill_pct": 48.0,
+        "mean_lum": 133.5,
+        "p90_lum": 200.0,
+        "hc_int": 0.468
+      }
+    }
+  ]
+}

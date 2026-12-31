@@ -67,9 +67,9 @@ window.HOLOCRAWL_MONSTERS_W4 = {
       "zone": "홀로그라 상점가",
       "dcss_branch": "Orc+Elf",
       "floors": 3,
-      "regular_new": 39,
-      "uniques_new": 0,
-      "status": "planned"
+      "regular_new": 28,
+      "uniques_new": 4,
+      "status": "locked_and_sprited"
     },
     {
       "wave": "W7",

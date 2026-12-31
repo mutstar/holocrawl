@@ -1,10 +1,10 @@
 # HoloCrawl (`0.34.1`) — Monster · Unique · Boss Bestiary & Spawn Architecture
 
-> **Status**: **Master Policy LOCKED · Main Dungeon `D:1–14` + `Lair 1–5F` 100% Complete — Wave 1 (`D:1–3` 26) + Wave 2 (`D:4–7` 46) + Wave 3 (`D:8–10` 26) + Wave 4 (`D:11–14` 32) + Wave 5 (`Lair 1–5F` 21) = 총 151종 LOCKED & SPRITED**  
+> **Status**: **Master Policy LOCKED · Main Dungeon `D:1–14` + `Lair 1–5F` + `홀로그라 상점가 (Orc+Elf)` 100% Complete — Wave 1 (`D:1–3` 26) + Wave 2 (`D:4–7` 46) + Wave 3 (`D:8–10` 26) + Wave 4 (`D:11–14` 32) + Wave 5 (`Lair 1–5F` 21) + Wave 6 (`Orc+Elf` 32) = 총 183종 LOCKED & SPRITED**  
 > **Engine Baseline**: Dungeon Crawl Stone Soup `0.34.1` (`engine/upstream/crawl-ref/source/mon-pick-data.h`, `dat/mons/*.yaml`, `dat/des/builder/uniques.des`, `mon-spell.h`, `mon-gear.cc`)  
 > **Machine-Readable Data**: `design/monsters0341.json`  
-> **Generators & Quality Gates**: `scripts/build_monsters_d1_3.py` (W1) · `scripts/build_monsters_d4_7.py` (W2) · `scripts/build_monsters_d8_10.py` (W3) · `scripts/build_monsters_d11_14.py` (W4) · `scripts/build_monsters_lair.py` (W5)  
-> **Exported Pure-1× Assets & Bestiary Previews**: `preview/monsters-d1-3/` (W1 26종) · `preview/monsters-d4-7/` (W2 46종) · `preview/monsters-d8-10/` (W3 26종) · `preview/monsters-d11-14/` (W4 32종) · `preview/monsters-lair/` (W5 21종: `assets/regular/*.png` [21], `index.html`, `manifest.json`, `roster-sheet.png`, `compare-regular.png`, `floor-combat-lineup.png`)
+> **Generators & Quality Gates**: `scripts/build_monsters_d1_3.py` (W1) · `scripts/build_monsters_d4_7.py` (W2) · `scripts/build_monsters_d8_10.py` (W3) · `scripts/build_monsters_d11_14.py` (W4) · `scripts/build_monsters_lair.py` (W5) · `scripts/build_monsters_orc_elf.py` (W6)  
+> **Exported Pure-1× Assets & Bestiary Previews**: `preview/monsters-d1-3/` (W1 26종) · `preview/monsters-d4-7/` (W2 46종) · `preview/monsters-d8-10/` (W3 26종) · `preview/monsters-d11-14/` (W4 32종) · `preview/monsters-lair/` (W5 21종) · `preview/monsters-orc-elf/` (W6 32종: `assets/regular/*.png` [28], `assets/unique/*.png` [4], `index.html`, `manifest.json`, `roster-sheet.png`, `compare-regular.png`, `compare-unique.png`, `floor-combat-lineup.png`)
 
 ---
 
@@ -20,10 +20,10 @@
    - Branch finale & rune guardians are **rampaging giant mascots, runaway experiments, or architectural constructs** (never lethal boss fights against Hololive talents themselves).
 4. **32×32 `6.3 Astra` Restrained 18-Color Pure-1× Pixel-Art Standard (v3 High-Readability)**:
    - Forged via `gpt-6.3-astra` (`scripts/sprite-forge/astra_batch.mjs`) + restrained `18`-color Pure-1× lattice extraction (`--master statue_angel.png`, `semi=0`, `colors<=18`), prioritizing classic DCSS silhouette clarity and 3-zone color hierarchy with one restrained Hololive live-venue/agency motif per creature (`▶` Cover chestplate emblem on Terence, Happi coat, concert penlight frill/darts/bands, LIVE STAFF vest, buffering `▶` tendril ooze, `긴테` ribbon, `ON AIR` clock, Akasupa orb, Polka jester cap, red `REC` eyes).
-   - **Hard Automated Quality Gates** (`scripts/build_monsters_d1_3.py`, `scripts/build_monsters_d4_7.py`, `scripts/build_monsters_d8_10.py`, `scripts/build_monsters_d11_14.py`, `scripts/build_monsters_lair.py`):
-     - Exact `32×32` RGBA dimensions, `semi = 0` (zero semi-transparent fringe pixels; contact shadow composited via shared `shadow.png`), `colors <= 18` per sprite (4-tone rich DCSS shading with clear head/body separation), plus `c8 == 1` single connected silhouette enforced on Wave 4+ (`scripts/build_monsters_d11_14.py`, `scripts/build_monsters_lair.py`).
+   - **Hard Automated Quality Gates** (`scripts/build_monsters_d1_3.py`, `scripts/build_monsters_d4_7.py`, `scripts/build_monsters_d8_10.py`, `scripts/build_monsters_d11_14.py`, `scripts/build_monsters_lair.py`, `scripts/build_monsters_orc_elf.py`):
+     - Exact `32×32` RGBA dimensions, `semi = 0` (zero semi-transparent fringe pixels; contact shadow composited via shared `shadow.png`), `colors <= 18` per sprite (4-tone rich DCSS shading with clear head/body separation), plus `c8 == 1` single connected silhouette enforced on Wave 4+ (`scripts/build_monsters_d11_14.py`, `scripts/build_monsters_lair.py`, `scripts/build_monsters_orc_elf.py`).
      - Automated 1:1 full stat, attack, flag, resist, holiness, habitat, energy, god, and `mon-spell.h` spellbook verification against upstream `engine/upstream/crawl-ref/source/dat/mons/*.yaml`.
-     - Contrast & readability check at `1×` and `2×` directly on dark dungeon floors (`city-street-dcss01` `#313842`, `city-market-dcss01` `#373e4a`, `city-festival-dcss01` `#383444`, `broadcast-street01` `#2f3542`, `lair-stage01` `#2c3534`) alongside the 15 upgraded `6.3 Astra` playable species.
+     - Contrast & readability check at `1×` and `2×` directly on dark dungeon floors (`city-street-dcss01` `#313842`, `city-market-dcss01` `#373e4a`, `city-festival-dcss01` `#383444`, `broadcast-street01` `#2f3542`, `lair-stage01` `#2c3534`, `hologra-arcade01` `#4a4138` / `#282336`) alongside the 15 upgraded `6.3 Astra` playable species.
 5. **Permanent Shared-Species Family Master Rule (DCSS-Style Class Variants)**:
    - Whenever multiple monsters share a humanoid/intelligent or tiered beast species family (**Orc**, **Gnoll**, **Kobold**, **Centaur**, **Tengu**, **Deep Elf**, **Elephant**, **Naga**, **Spriggan**, **Deep Troll**, **Draconian**, etc.), lock **one `32×32` Family Master PNG** first (e.g., Orc → `orc_wizard.png`, Gnoll → `gnoll_sergeant.png`, Kobold → `kobold_geomancer.png`, Centaur → `centaur.png`, Tengu → `tengu_warrior.png`, Deep Elf → `deep_elf_fire_mage.png`, Elephant → `elephant.png`) and pass that locked Family Master directly as `pixel_look.py ask-cast --master` for every class/tier variant.
    - Every class variant MUST preserve identical head/face/ear/skin/fur tone, proportions, height, and stance — changing **only** class outfit, headgear, and equipment so players recognize both species and class role instantly at `1×`.
@@ -39,7 +39,7 @@
 | **W3** | **잔향도시 8–10층 (끝나지 않는 축제)** | `Dungeon D:8–10` | 3F | **+12 New Regular + 14 Uniques** | 축제 가마 야크·시약 산성룡·쌍두 오우거·섀도우개스트·악마소환 코볼트(패밀리 마스터)·축제 트롤·뱀파이어·레이스·코모도왕도마뱀·눈알 유령 노벨라이트·노멘 가고일·네온 모기 + 나무위키명·홀로 강화 네임드 14인(`아마에몬·에리카·그룸·가스트로녹·해롤드·에롤차·카산드라·판나르·네르갈·소냐·우룩·조세핀·로덜·스노그`) | **`[x]` Locked & Sprited** |
 | **W4** | **잔향도시 11–14층 (뒤틀린 방송 거리)** | `Dungeon D:11–14` | 4F | **+23 New Regular + 9 Uniques** | 아사코코 도마뱀·네네치 장수풍뎅이·3D 카메라안 거인·보탄 SSRB 백사자·무장 데드비츠 기사·하아차마 괴식 호러·후레아풍 엘프 화염술사(엘프 마스터)·코요리 시약 슬라임·크로니 등 시계태엽 마도사·노엘 백은 규동 황소·홀로 백은 켄타우로스·KFP 불사조 정령·5색 펜라이트 히드라·아야메 오니 한냐 가면·펜라이트 여왕벌·HoloX 환영마·Live2D 글리치 변신수·제일버드 텐구 전사(텐구 마스터)→술사·시오코 마녀모자 요괴·키류카이 화염룡·설야월 빙령·혜성 홀로그램 + 홀로 풀코스튬 네임드 9인(`아즈라엘[키아라]·프란시스[토와]·요르그룬[비쥬]·키르케[하아톤]·네소스[라플러스]·루퍼트[코로네]·아그네스[세실리아]·루이즈[이나]·록산느[스이세이]`) | **`[x]` Locked & Sprited** |
 | **W5** | **방송 지하무대 (Branch Hub)** | `Lair` | 5F | **+21 New Regular** *(기존 W1–W4 14종+네임드 20인 재사용 = 풀 100%)* | 광섬유 블랙 맘바·설야월 빙결 드레이크·미오파 늑대·글리치 점멸 청개구리·아카스파 독두꺼비·벨즈 카오스 화염쥐·광폭 다이후쿠 백곰·제일버드 흉조 까마귀·명계 데드비츠 야크·우퍼 스피커 코끼리(코끼리 마스터)→황금 아레나 다이어 코끼리·아키로제 변이 가시장미 오클롭·버퍼링 둔화 달팽이·불사조 화염 린드부름·구라 하늘상어·황금뿔 자장가 수면양·해적 불꽃 대게·비쥬 자수정 지진거북·수몰 배수구 악어·트러스 케이블 아나콘다·하아차마 타란툴라 거미 | **`[x]` Locked & Sprited** |
-| **W6** | **홀로그라 상점가 (Farming)** | `Orcish Mines + Elven Halls` | 3F | 17 Orc + 22 Elf | 1–2F 상점가 오크 전사단/군주 + 3F 소품 전당 춤추는 무기·마도사·데몬올로지스트 | `[ ] Planned` |
+| **W6** | **홀로그라 상점가 (Farming)** | `Orcish Mines + Elven Halls` | 3F | **+28 New Regular + 4 Uniques** *(기존 W1–W4 9종+네임드 20인 재사용 = Orc 17/17 + Elf 22/22 100%)* | 1–2F 상점가(루나 기사단·야고 대사제·가챠 술사·홀로페스 대군주 오크·버바 와르그·클로에 범고래 흑요석 박쥐·페코라 당근폭탄 코볼트·로보코 마도 오우거·쌍둥이뿔 에틴·카나타 돌거인) + 3F 소품전당(후레아 엘프 마스터 11종[코보·ERB·루이·아메·지지·초코·AZKi·레이네·올리·이로하·무메이] + 아냐 크리스검·에비후라이온/라미워터/코보강풍/비부자수정 4원소·후레아×라미 발전기·이오피 변신수) + 네임드 4인(`세인트 로카·도널드·위글라프·제나타`) | **`[x]` Locked & Sprited** |
 | **W7** | **JP 4대 위험 분기 (4→2택 · 각 1룬)** | `Shoals` / `Swamp` / `Snake` / `Spider` | 3F×4 | 22 / 23 / 14 / 22 | **호쇼 난파 해변**: 유령 해적수·인어 + 보스 **유령선장 도쿠로 거신**(`Ilsuiw`)<br>**수몰 신사**: 탁류 히드라·이끼 악령 + 보스 **시든 벚나무 대히드라**<br>**페코랜드 지하 요새**: 사암 나가·가디언 서펀트 + 보스 **당근포대 나가 대장군**(`Vashnia`)<br>**태엽 서커스**: 태엽 거미·오토마타 벌레 + 보스 **태엽 꼭두각시 거미왕**(`Xak'krixis`) | `[ ] Planned` |
 | **W8** | **코요리의 비밀 연구소 (1룬)** | `Slime Pits` | 3F | 18 Regular + 2 Bosses | 삼원 시약 슬라임·산성 블롭·아주르 젤리 + 최심부 고정 보스 **폭주 로열 마요 젤리**(`The Royal Jelly`) & **용해 시약 거인**(`Dissolution`) | `[ ] Planned` |
 | **W9** | **특수 3대 분기 (각 3F · 각 1룬)** | `Vaults` / `Abyss` / `Crypt+Tomb` | 9F | 58 / 138 / 26+13 | **백귀성**: 전국시대 철갑 수호병·야크타우르 + 보스 **천수각 철갑 오니 거신**<br>**이나의 고대 심연**: 차원 촉수·스타커스드 매스 + 수호자 **심연의 성좌 촉수 수호자**<br>**미오의 황천 고대 능묘**: 고분 언데드·베누 미라 + 보스 **황금 하토타우로스 스핑크스 왕**(`Khufu`/`Royal Mummy`) | `[ ] Planned` |
@@ -179,7 +179,27 @@
 
 ---
 
-## 8. Engine Integration Notes (For M3 `0.34.1` Native Merge)
-1. **Direct Tile Replacement (`rltiles/dc-mon.txt`)**: All 151 PNGs (W1 26 + W2 46 + W3 26 + W4 32 + W5 21 — 100% of Main Dungeon `D:1–14` & `Lair 1–5F`) are `32×32` Pure-1× RGBA matching `TILEP_MONS_*` directly with zero tile-size patching.
+## 8. Wave 6 Locked Roster — `홀로그라 상점가 (Orc + Elf · 1–3F)` (28 New Regular + 4 Iconic Uniques = 32 · Orc 17/17 + Elf 22/22 100% Complete!)
+
+### 8-1. 1–2F 홀로그라 상점가 (`Orcish Mines`) — 10 New Regulars *(Reuses 7 Regulars + Orc Uniques from W1–W4)*
+- **오크 패밀리 4종** (`orc_warrior`/`orc_priest`/`orc_wizard` 마스터 1:1 통일): `루나 기사단 오크`(orc knight · HD 9 · `Battlecry`), `야고 성화 대사제 오크`(orc high priest · Orc+Elf · `Pain/Smiting/Summon Demon`), `가챠 폭사 마도사 오크`(orc sorcerer · Orc+Elf · `Fire/Drain/Summon Demon`), `홀로페스 대군주 오크`(orc warlord · HD 15 · HP 112.5 · `Battlecry`)
+- **상점가 야수·폭파·거인 6종**: `버바 탐정견 와르그`(warg · AC 9 · Spd 15 · rPois+), `범고래 가면 흑요석 박쥐`(obsidian bat · 클로에 가면 · 비행 · Spd 30 · AC 13 · `Hell Hunt` 지옥 야수 소환 물기), `페코라 당근폭탄 코볼트`(kobold blastminer · 코볼트 마스터 · `Bombard`), `로보코 배터리 마도 오우거`(ogre mage · 오우거 마스터 · `Magma/Haste Other/Paralyse`), `쌍둥이 뿔 바위거인 에틴`(ettin · 좌 시안/우 핑크 뿔 · AC 9 · Hit 40×2), `카나타 50kg 악력 돌거인`(stone giant · HD 16 · HP 88 · AC 12 · Hit 45)
+
+### 8-2. 3F 홀로그라 소품 전당 (`Elven Halls`) — 18 New Regulars *(Reuses `deep_elf_fire_mage` & `shapeshifter` from W4)*
+- **소품 전당 딥엘프 수호단 11종** *(전원 W4 `후레아풍 엘프 화염술사` 마스터 1:1 통일)*: `코보 우산 바람술사 엘프`(deep elf zephyrmancer · `Lightning/Blink`), `엘리자베스 파란불꽃 엘프 기사`(deep elf knight · `Icicle/Force Lance/Haste`), `루이 매깃털 엘프 궁수`(deep elf archer · `Slow/Confuse/Deflect`), `아메 회중시계 차원술사 엘프`(deep elf sorcerer · `Corrosive/Banishment/Haste`), `지지 건틀릿 파괴술사 엘프`(deep elf annihilator · `Lightning/Poison Arrow/Iron Shot`), `초코 악마술사 엘프`(deep elf demonologist · `Summon Greater Demon`), `AZKi 디바 대사제 엘프`(deep elf high priest · `Prayer/Damnation`), `레이네 공작부채 원소술사 엘프`(deep elf elementalist · `Hoarfrost/Fireball/LRD`), `올리 붕대 사령술사 엘프`(deep elf death mage · HD 17 · `Drain/Lost Souls`), `이로하 닌자 검성 엘프`(deep elf blademaster · Elf:3 · EV 25 · Spd 15), `무메이 올빼미 명궁 엘프`(deep elf master archer · Elf:3 · HD 15)
+- **3F 소품 · 4원소 · 변신수 7종**: `춤추는 아냐 크리스검`(dancing weapon · 비행 · EV 20 · Hit 30), `에비후라이온 불꽃 정령`(fire elemental · rF+++ · Pure Fire), `라미 워터 성수 정령`(water elemental · Flood Engulf 22), `코보 폭우 강풍 정령`(air elemental · 비행 · Spd 25 · `Stunning Burst`), `비부 자수정 대지 정령`(earth elemental · AC 14 · Hit 36), `후레아×라미 열냉 발전기`(thermic dynamo · 비행 · `Rebounding Blaze/Chill`), `이오피 외계물감 광채 변신수`(glowing shapeshifter · W4 변신수 마스터 · HD 10)
+
+### 8-3. Orc + Elf 간판 네임드 4인 *(나무위키 공식명 + 홀로 풀코스튬)*
+| # | HoloCrawl Name (나무위키 공식명) | DCSS `0.34.1` Enum | Branch | HD | Avg HP | AC / EV | Signature Role · Spells · Hololive Motif |
+| :-: | :--- | :--- | :-: | :-: | :-: | :-: | :--- |
+| 1 | **야고 성광 대군주 세인트 로카** *(Saint Roka)* | `MONS_SAINT_ROKA` | `Orc:$` | 18 | `198` | `3 / 10` | `GOD_BEOGH` · `Battlecry`, `Smiting` · **오크 마스터 + 황금 YAGOO 성광 후광·`▶` 성전 대도끼** |
+| 2 | **오오조라 경찰 기사 도널드** *(Donald)* | `MONS_DONALD` | `Orc:$, Elf` | 14 | `84` | `3 / 10` | `Might`, `Haste` · **스바루 오오조라 경찰모 + `O.P.D.` 시안 카이트 실드 + 브로드소드** |
+| 3 | **카엘라 대장간 드워프 위글라프** *(Wiglaf)* | `MONS_WIGLAF` | `Elf` | 15 | `157` | `4 / 7` | `Might`, `Hellfire Mortar` · **카엘라 선글라스·황금 챙모자(조셉 연계) + 용암 모루망치** |
+| 4 | **무나 월식 검무 지휘자 제나타** *(Zenata)* | `MONS_ZENATA` | `Elf` | 15 | `180` | `10 / 10` | `Resonance Strike`, `Sheza's Dance` · **무나 보라·황금 초승달 드레스 + 등 뒤 춤추는 초승달 검날 2자루** |
+
+---
+
+## 9. Engine Integration Notes (For M3 `0.34.1` Native Merge)
+1. **Direct Tile Replacement (`rltiles/dc-mon.txt`)**: All 183 PNGs (W1 26 + W2 46 + W3 26 + W4 32 + W5 21 + W6 32 — 100% of Main Dungeon `D:1–14`, `Lair 1–5F`, `Orcish Mines`, & `Elven Halls`) are `32×32` Pure-1× RGBA matching `TILEP_MONS_*` directly with zero tile-size patching.
 2. **Name & Flavor Localization (`dat/mons/*.yaml`, `dat/database/monspeak.txt`)**: Keep internal `MONS_*` enums unchanged for 100% save/vault/spell compatibility; localize display names, descriptions, and unique speech lines into Korean/English HoloCrawl lore.
-3. **Unique God Binding (`mon-data.h`)**: `MONS_CRAZY_YIUF` binds `GOD_XOM → holo:polka`; `MONS_GRINDER` (`GOD_MAKHLEB`) and `MONS_CASSANDRA` (`GOD_ASHENZARI`) preserve upstream god bindings until their 22-god equivalents are finalized in M3.
+3. **Unique God Binding (`mon-data.h`)**: `MONS_CRAZY_YIUF` binds `GOD_XOM → holo:polka`; `MONS_GRINDER` (`GOD_MAKHLEB`), `MONS_CASSANDRA` (`GOD_ASHENZARI`), and `MONS_SAINT_ROKA` / `MONS_ORC_HIGH_PRIEST` (`GOD_BEOGH`) preserve upstream god bindings until their 22-god equivalents are finalized in M3.
