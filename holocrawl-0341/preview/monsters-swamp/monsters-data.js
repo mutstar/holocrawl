@@ -94,9 +94,9 @@ window.HOLOCRAWL_MONSTERS_W7B = {
       "zone": "페코랜드 지하 요새 (페코라)",
       "dcss_branch": "Snake",
       "floors": 3,
-      "regular_new": 12,
+      "regular_new": 13,
       "uniques_new": 3,
-      "status": "planned"
+      "status": "locked_and_sprited"
     },
     {
       "wave": "W7-D",

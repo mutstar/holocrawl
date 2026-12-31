@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "engine": "0.34.1",
-  "status": "wave7b-swamp-locked",
+  "status": "wave7c-snake-locked",
   "policy": {
     "regular_monsters": "1:1 DCSS 0.34.1 mechanical & silhouette parity reimagined into HoloCrawl distorted 3D-live / branch lore; playable fan mascots & Hololive talents are never disposable regular mobs.",
     "named_uniques": "Preserve iconic DCSS 0.34.1 unique names, encounter rules (never on D:1), and combat identities adapted into HoloCrawl venue/agency lore.",
@@ -86,9 +86,9 @@
       "zone": "페코랜드 지하 요새 (페코라)",
       "dcss_branch": "Snake",
       "floors": 3,
-      "regular_new": 12,
+      "regular_new": 13,
       "uniques_new": 3,
-      "status": "planned"
+      "status": "locked_and_sprited"
     },
     {
       "wave": "W7-D",
@@ -11574,6 +11574,928 @@
       },
       "sprite": "assets/unique/bai_suzhen.png",
       "flavor_ko": "순백·벚꽃핑크·황금 신사 선녀 예복을 입은 청룡 두상 대마도사(HD 20 · HP 205 · AC 14 · rElec+++ · rC+ · rPois+). 히드라 소환(Summon Hydra)으로 전장을 압도하며 궁지에 몰리면 폭풍룡으로 각성한다."
+    },
+    {
+      "id": "naga",
+      "wave": "W7-C",
+      "category": "regular",
+      "tier": "snake_naga",
+      "dcss_enum": "MONS_NAGA",
+      "dcss_yaml": "naga",
+      "dcss_name": "naga",
+      "name_ko": "페코랜드 위병 나가",
+      "name_en": "Pekoland Rabbit-Kin Guard Naga",
+      "zone": "Snake:1–4 페코랜드 지하 요새",
+      "spawn": [
+        {
+          "branch": "Snake",
+          "min_depth": -4,
+          "max_depth": 4,
+          "weight": 750,
+          "dist": "SEMI"
+        }
+      ],
+      "hd": 5,
+      "hp_10x": 275,
+      "ac": 6,
+      "ev": 10,
+      "speed": 10,
+      "size": "large",
+      "shape": "naga",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 22
+        },
+        {
+          "type": "constrict",
+          "damage": 4,
+          "flavour": "crush"
+        }
+      ],
+      "spells": [
+        "SPIT_POISON"
+      ],
+      "flags": [
+        "see_invis",
+        "speaks",
+        "warm_blood"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "resists": {
+        "poison": 1
+      },
+      "energy": {
+        "move": 14
+      },
+      "sprite": "assets/regular/naga.png",
+      "flavor_ko": "페코라 토끼귀와 하늘·순백 요새 갑옷을 걸친 이족보행 장신 토끼수인 나가 마스터(HD 5 · rPois+ · 이동 딜레이 14). 독 뱉기(Spit Poison)와 강력한 조르기(Constrict)로 침입자를 저지한다."
+    },
+    {
+      "id": "naga_warrior",
+      "wave": "W7-C",
+      "category": "regular",
+      "tier": "snake_naga",
+      "dcss_enum": "MONS_NAGA_WARRIOR",
+      "dcss_yaml": "naga-warrior",
+      "dcss_name": "naga warrior",
+      "name_ko": "페코랜드 철갑 나가 전사",
+      "name_en": "Pekoland Armored Rabbit-Kin Warrior",
+      "zone": "Snake:1–4 페코랜드 지하 요새",
+      "spawn": [
+        {
+          "branch": "Snake",
+          "min_depth": 0,
+          "max_depth": 8,
+          "weight": 340,
+          "dist": "SEMI"
+        }
+      ],
+      "hd": 10,
+      "hp_10x": 750,
+      "ac": 6,
+      "ev": 10,
+      "speed": 10,
+      "size": "large",
+      "shape": "naga",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 24
+        },
+        {
+          "type": "constrict",
+          "damage": 5,
+          "flavour": "crush"
+        }
+      ],
+      "spells": [
+        "SPIT_POISON",
+        "BATTLECRY"
+      ],
+      "flags": [
+        "fighter",
+        "see_invis",
+        "speaks",
+        "warm_blood"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "resists": {
+        "poison": 1
+      },
+      "energy": {
+        "move": 14
+      },
+      "sprite": "assets/regular/naga_warrior.png",
+      "flavor_ko": "토끼수인 나가 마스터를 계승해 강철·로열블루 요새 판금 갑주를 두른 정예 중장 전사(HD 10 · HP 75 · rPois+). 전장의 함성(Battlecry)과 묵직한 근접·조르기로 압박한다."
+    },
+    {
+      "id": "naga_mage",
+      "wave": "W7-C",
+      "category": "regular",
+      "tier": "snake_naga",
+      "dcss_enum": "MONS_NAGA_MAGE",
+      "dcss_yaml": "naga-mage",
+      "dcss_name": "naga mage",
+      "name_ko": "당근비술 나가 마도사",
+      "name_en": "Carrot-Arcane Rabbit-Kin Mage",
+      "zone": "Snake:1–4 페코랜드 지하 요새",
+      "spawn": [
+        {
+          "branch": "Snake",
+          "min_depth": 0,
+          "max_depth": 8,
+          "weight": 550,
+          "dist": "SEMI"
+        }
+      ],
+      "hd": 7,
+      "hp_10x": 385,
+      "ac": 6,
+      "ev": 10,
+      "speed": 10,
+      "size": "large",
+      "shape": "naga",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 14
+        },
+        {
+          "type": "constrict",
+          "damage": 4,
+          "flavour": "crush"
+        }
+      ],
+      "spells": [
+        "SPIT_POISON",
+        "VENOM_BOLT",
+        "CONCENTRATE_VENOM",
+        "HASTE"
+      ],
+      "flags": [
+        "see_invis",
+        "speaks",
+        "warm_blood"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "resists": {
+        "poison": 1
+      },
+      "energy": {
+        "move": 14
+      },
+      "sprite": "assets/regular/naga_mage.png",
+      "flavor_ko": "토끼수인 나가 마스터를 계승해 자수정·황금 마도사 예복을 입은 독마법 술사(HD 7 · rPois+). 맹독 화살(Venom Bolt)·맹독 농축(Concentrate Venom)·가속(Haste)을 구사한다."
+    },
+    {
+      "id": "naga_ritualist",
+      "wave": "W7-C",
+      "category": "regular",
+      "tier": "snake_naga",
+      "dcss_enum": "MONS_NAGA_RITUALIST",
+      "dcss_yaml": "naga-ritualist",
+      "dcss_name": "naga ritualist",
+      "name_ko": "페코랜드 의식사 나가",
+      "name_en": "Pekoland Ritualist Rabbit-Kin",
+      "zone": "Snake:1–4 페코랜드 지하 요새",
+      "spawn": [
+        {
+          "branch": "Snake",
+          "min_depth": 0,
+          "max_depth": 8,
+          "weight": 225,
+          "dist": "SEMI"
+        }
+      ],
+      "hd": 8,
+      "hp_10x": 600,
+      "ac": 6,
+      "ev": 10,
+      "speed": 10,
+      "size": "large",
+      "shape": "naga",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 14
+        },
+        {
+          "type": "constrict",
+          "damage": 4,
+          "flavour": "crush"
+        }
+      ],
+      "spells": [
+        "SPIT_POISON",
+        "OLGREBS_TOXIC_RADIANCE",
+        "VIRULENCE"
+      ],
+      "flags": [
+        "see_invis",
+        "speaks",
+        "warm_blood"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "resists": {
+        "poison": 1
+      },
+      "energy": {
+        "move": 14
+      },
+      "sprite": "assets/regular/naga_ritualist.png",
+      "flavor_ko": "토끼수인 나가 마스터를 계승해 황금 당근 목걸이와 진홍 의례복을 걸친 독기 주술사(HD 8 · HP 60). 독성 광휘(Olgreb's Toxic Radiance)와 독성 증폭(Virulence)으로 광역 중독을 건다."
+    },
+    {
+      "id": "naga_sharpshooter",
+      "wave": "W7-C",
+      "category": "regular",
+      "tier": "snake_naga",
+      "dcss_enum": "MONS_NAGA_SHARPSHOOTER",
+      "dcss_yaml": "naga-sharpshooter",
+      "dcss_name": "naga sharpshooter",
+      "name_ko": "당근화살 나가 저격수",
+      "name_en": "Carrot-Fletched Rabbit-Kin Sniper",
+      "zone": "Snake:1–4 페코랜드 지하 요새",
+      "spawn": [
+        {
+          "branch": "Snake",
+          "min_depth": 0,
+          "max_depth": 8,
+          "weight": 315,
+          "dist": "SEMI"
+        }
+      ],
+      "hd": 9,
+      "hp_10x": 720,
+      "ac": 6,
+      "ev": 10,
+      "speed": 10,
+      "size": "large",
+      "shape": "naga",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 17
+        },
+        {
+          "type": "constrict",
+          "damage": 5,
+          "flavour": "crush"
+        }
+      ],
+      "spells": [
+        "SPIT_POISON",
+        "PORTAL_PROJECTILE"
+      ],
+      "flags": [
+        "see_invis",
+        "speaks",
+        "warm_blood",
+        "archer",
+        "prefer_ranged"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "resists": {
+        "poison": 1
+      },
+      "energy": {
+        "move": 14
+      },
+      "sprite": "assets/regular/naga_sharpshooter.png",
+      "flavor_ko": "토끼수인 나가 마스터를 계승해 진홍 머리띠와 당근 깃 화살통을 멘 정예 명궁(HD 9 · HP 72). 차원 투사(Portal Projectile)로 장애물과 아군을 무시하고 정확히 저격한다."
+    },
+    {
+      "id": "nagaraja",
+      "wave": "W7-C",
+      "category": "regular",
+      "tier": "snake_naga",
+      "dcss_enum": "MONS_NAGARAJA",
+      "dcss_yaml": "nagaraja",
+      "dcss_name": "nagaraja",
+      "name_ko": "페코랜드 사완 대장군 나가라자",
+      "name_en": "Pekoland Four-Armed Rabbit-Kin Nagaraja",
+      "zone": "Snake:2–4 페코랜드 심층",
+      "spawn": [
+        {
+          "branch": "Snake",
+          "min_depth": 2,
+          "max_depth": 8,
+          "weight": 145,
+          "dist": "SEMI"
+        }
+      ],
+      "hd": 15,
+      "hp_10x": 825,
+      "ac": 6,
+      "ev": 10,
+      "speed": 10,
+      "size": "large",
+      "shape": "naga",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 27
+        },
+        {
+          "type": "constrict",
+          "damage": 7,
+          "flavour": "crush"
+        }
+      ],
+      "spells": [
+        "SPIT_POISON",
+        "VENOM_BOLT",
+        "POISON_ARROW",
+        "DIMENSION_ANCHOR",
+        "HASTE"
+      ],
+      "flags": [
+        "fighter",
+        "see_invis",
+        "speaks",
+        "warm_blood"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "resists": {
+        "poison": 1
+      },
+      "energy": {
+        "move": 14
+      },
+      "sprite": "assets/regular/nagaraja.png",
+      "flavor_ko": "토끼수인 나가 마스터를 계승해 4개의 근육질 팔과 황금 왕관·진홍 대장군 갑주를 갖춘 최상위 지휘관(HD 15 · HP 82.5). 독화살(Poison Arrow)·차원 닻(Dimension Anchor)·가속으로 도주로를 봉쇄한다."
+    },
+    {
+      "id": "salamander",
+      "wave": "W7-C",
+      "category": "regular",
+      "tier": "snake_salamander",
+      "dcss_enum": "MONS_SALAMANDER",
+      "dcss_yaml": "salamander",
+      "dcss_name": "salamander",
+      "name_ko": "화약고 용암 샐러맨더",
+      "name_en": "Powder-Vault Fire-Rabbit Salamander",
+      "zone": "Snake:1–4 육상·용암",
+      "spawn": [
+        {
+          "branch": "Snake",
+          "min_depth": 0,
+          "max_depth": 4,
+          "weight": 215,
+          "dist": "SEMI"
+        },
+        {
+          "branch": "Snake",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 200,
+          "dist": "FLAT",
+          "lava_only": true
+        }
+      ],
+      "hd": 8,
+      "hp_10x": 640,
+      "ac": 5,
+      "ev": 7,
+      "speed": 10,
+      "size": "medium",
+      "shape": "naga",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 13,
+          "flavour": "fire"
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "fighter",
+        "warm_blood"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "amphibious_lava",
+      "resists": {
+        "fire": 3,
+        "cold": -1
+      },
+      "energy": {
+        "swim": 7
+      },
+      "sprite": "assets/regular/salamander.png",
+      "flavor_ko": "불타는 주홍 털과 페코라 토끼귀·황동 폭약 벨트를 찬 이족보행 화염 토끼수인 마스터(HD 8 · HP 64 · rF+++ · rC- · 용암 양서). 화염 근접 타격으로 침입자를 불태운다."
+    },
+    {
+      "id": "salamander_mystic",
+      "wave": "W7-C",
+      "category": "regular",
+      "tier": "snake_salamander",
+      "dcss_enum": "MONS_SALAMANDER_MYSTIC",
+      "dcss_yaml": "salamander-mystic",
+      "dcss_name": "salamander mystic",
+      "name_ko": "페코 화염 비술 샐러맨더",
+      "name_en": "Peko-Flame Fire-Rabbit Mystic",
+      "zone": "Snake:2–4 육상·용암",
+      "spawn": [
+        {
+          "branch": "Snake",
+          "min_depth": 2,
+          "max_depth": 5,
+          "weight": 110,
+          "dist": "PEAK"
+        },
+        {
+          "branch": "Snake",
+          "min_depth": 0,
+          "max_depth": 6,
+          "weight": 65,
+          "dist": "SEMI",
+          "lava_only": true
+        }
+      ],
+      "hd": 10,
+      "hp_10x": 650,
+      "ac": 5,
+      "ev": 7,
+      "speed": 10,
+      "size": "medium",
+      "shape": "naga",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 10,
+          "flavour": "fire"
+        }
+      ],
+      "spells": [
+        "FORCE_LANCE",
+        "BOLT_OF_MAGMA",
+        "HASTE_OTHER"
+      ],
+      "flags": [
+        "warm_blood"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "amphibious_lava",
+      "resists": {
+        "fire": 3,
+        "cold": -1
+      },
+      "energy": {
+        "swim": 7
+      },
+      "sprite": "assets/regular/salamander_mystic.png",
+      "flavor_ko": "화염 토끼수인 마스터를 계승해 하늘색 비술 숄과 불타는 오른팔을 지닌 화염 지원 술사(HD 10 · HP 65 · rF+++). 마그마 화살(Bolt of Magma)·힘의 창(Force Lance)·아군 가속(Haste Other)을 사용한다."
+    },
+    {
+      "id": "salamander_tyrant",
+      "wave": "W7-C",
+      "category": "regular",
+      "tier": "snake_salamander",
+      "dcss_enum": "MONS_SALAMANDER_TYRANT",
+      "dcss_yaml": "salamander-tyrant",
+      "dcss_name": "salamander tyrant",
+      "name_ko": "용광로 폭군 샐러맨더",
+      "name_en": "Furnace-Tyrant Fire-Rabbit",
+      "zone": "Snake:2–4 육상·용암",
+      "spawn": [
+        {
+          "branch": "Snake",
+          "min_depth": 2,
+          "max_depth": 8,
+          "weight": 100,
+          "dist": "SEMI"
+        },
+        {
+          "branch": "Snake",
+          "min_depth": 0,
+          "max_depth": 6,
+          "weight": 25,
+          "dist": "RISE",
+          "lava_only": true
+        }
+      ],
+      "hd": 15,
+      "hp_10x": 675,
+      "ac": 5,
+      "ev": 7,
+      "speed": 10,
+      "size": "medium",
+      "shape": "naga",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 15,
+          "flavour": "fire"
+        }
+      ],
+      "spells": [
+        "ERUPTION",
+        "PYROCLASTIC_SURGE",
+        "WEAKENING_GAZE"
+      ],
+      "flags": [
+        "warm_blood"
+      ],
+      "uses": "open_doors",
+      "holiness": [],
+      "habitat": "amphibious_lava",
+      "resists": {
+        "fire": 3,
+        "cold": -1
+      },
+      "energy": {
+        "swim": 7
+      },
+      "sprite": "assets/regular/salamander_tyrant.png",
+      "flavor_ko": "화염 토끼수인 마스터를 계승해 양손이 용암 불꽃으로 타오르는 흑요석 갑주 화염 군주(HD 15 · HP 67.5 · rF+++). 분출(Eruption)·화쇄류 쇄도(Pyroclastic Surge)·약화의 시선(Weakening Gaze)을 퍼붓는다."
+    },
+    {
+      "id": "shock_serpent",
+      "wave": "W7-C",
+      "category": "regular",
+      "tier": "snake_serpent",
+      "dcss_enum": "MONS_SHOCK_SERPENT",
+      "dcss_yaml": "shock-serpent",
+      "dcss_name": "shock serpent",
+      "name_ko": "고압 송전 번개토끼",
+      "name_en": "High-Volt Shock Rabbit-Kin",
+      "zone": "Snake:1–4 페코랜드 지하 요새",
+      "spawn": [
+        {
+          "branch": "Snake",
+          "min_depth": 0,
+          "max_depth": 8,
+          "weight": 415,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 10,
+      "hp_10x": 550,
+      "ac": 2,
+      "ev": 15,
+      "speed": 15,
+      "size": "medium",
+      "shape": "snake",
+      "attacks": [
+        {
+          "type": "bite",
+          "damage": 20,
+          "flavour": "elec"
+        }
+      ],
+      "spells": [
+        "ELECTRICAL_BOLT"
+      ],
+      "flags": [
+        "cold_blood"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "land",
+      "resists": {
+        "elec": 3
+      },
+      "sprite": "assets/regular/shock_serpent.png",
+      "flavor_ko": "분홍 귓속 페코라 토끼귀와 고압 전격 수트를 갖춘 초고속(Spd 15 · EV 15 · rElec+++) 이족보행 번개 토끼수인. 전격 공격(Elec 20)과 전격 화살(Electrical Bolt)로 치명적인 번개 피해를 준다."
+    },
+    {
+      "id": "mana_viper",
+      "wave": "W7-C",
+      "category": "regular",
+      "tier": "snake_serpent",
+      "dcss_enum": "MONS_MANA_VIPER",
+      "dcss_yaml": "mana-viper",
+      "dcss_name": "mana viper",
+      "name_ko": "안티매직 보라 마나토끼",
+      "name_en": "Antimagic Mana Rabbit-Kin",
+      "zone": "Snake:1–4 페코랜드 지하 요새",
+      "spawn": [
+        {
+          "branch": "Snake",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 200,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 10,
+      "hp_10x": 495,
+      "ac": 3,
+      "ev": 14,
+      "speed": 14,
+      "size": "medium",
+      "shape": "snake",
+      "attacks": [
+        {
+          "type": "bite",
+          "damage": 23,
+          "flavour": "antimagic"
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "see_invis",
+        "cold_blood"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "land",
+      "resists": {
+        "poison": 1
+      },
+      "sprite": "assets/regular/mana_viper.png",
+      "flavor_ko": "자수정 보라 털과 분홍 귓속 토끼귀, 항마 수정 단검을 든 고속(Spd 14 · EV 14 · 투명 감지) 마력 포식 토끼수인. 공격마다 마력을 깎고 주문 시전을 봉인하는 항마 일격(Antimagic 23)이 위협적이다."
+    },
+    {
+      "id": "guardian_serpent",
+      "wave": "W7-C",
+      "category": "regular",
+      "tier": "snake_serpent",
+      "dcss_enum": "MONS_GUARDIAN_SERPENT",
+      "dcss_yaml": "guardian-serpent",
+      "dcss_name": "guardian serpent",
+      "name_ko": "페코랜드 수호 토끼방패병",
+      "name_en": "Pekoland Guardian Rabbit-Kin",
+      "zone": "Snake:1–4 페코랜드 지하 요새",
+      "spawn": [
+        {
+          "branch": "Snake",
+          "min_depth": 1,
+          "max_depth": 7,
+          "weight": 225,
+          "dist": "PEAK"
+        }
+      ],
+      "hd": 8,
+      "hp_10x": 440,
+      "ac": 6,
+      "ev": 14,
+      "speed": 15,
+      "size": "large",
+      "shape": "snake",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 26
+        }
+      ],
+      "spells": [
+        "VENOM_BOLT",
+        "SLOW",
+        "BLINK_ALLIES_ENCIRCLE"
+      ],
+      "flags": [
+        "see_invis",
+        "speaks",
+        "warm_blood"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "land",
+      "resists": {
+        "poison": 1
+      },
+      "sprite": "assets/regular/guardian_serpent.png",
+      "flavor_ko": "에메랄드·진홍 코브라 문양 수호 망토와 순백 분홍귀를 두른 고속(Spd 15 · EV 14 · 투명 감지) 요새 수호 토끼수인. 아군을 플레이어 주변으로 포위 순간이동(Blink Allies Encircle)시키는 전술 요주의 적이다."
+    },
+    {
+      "id": "lava_snake",
+      "wave": "W7-C",
+      "category": "regular",
+      "tier": "snake_serpent",
+      "dcss_enum": "MONS_LAVA_SNAKE",
+      "dcss_yaml": "lava-snake",
+      "dcss_name": "lava snake",
+      "name_ko": "용암 해자 화염토끼",
+      "name_en": "Lava-Moat Magma Rabbit-Kin",
+      "zone": "Snake:1–4 용암 해자 스폰",
+      "spawn": [
+        {
+          "branch": "Snake",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 200,
+          "dist": "FLAT",
+          "lava_only": true
+        }
+      ],
+      "hd": 3,
+      "hp_10x": 165,
+      "ac": 2,
+      "ev": 17,
+      "speed": 10,
+      "size": "small",
+      "shape": "snake",
+      "attacks": [
+        {
+          "type": "bite",
+          "damage": 7,
+          "flavour": "fire"
+        }
+      ],
+      "spells": [
+        "SPIT_LAVA"
+      ],
+      "flags": [
+        "warm_blood"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "lava",
+      "resists": {
+        "fire": 3,
+        "cold": -1
+      },
+      "sprite": "assets/regular/lava_snake.png",
+      "flavor_ko": "황금빛 용암 불꽃을 두르고 용암 해자를 누비는 날렵한 소형 화염 토끼수인(HD 3 · EV 17 · rF+++ · rC-). 용암 위에서 용암 뱉기(Spit Lava)로 원거리 화염 견제를 가한다."
+    },
+    {
+      "id": "vashnia",
+      "wave": "W7-C",
+      "category": "unique",
+      "tier": "snake_unique",
+      "dcss_enum": "MONS_VASHNIA",
+      "dcss_yaml": "vashnia",
+      "dcss_name": "Vashnia",
+      "name_ko": "페코랜드 명궁 여왕 바슈니아",
+      "name_en": "Vashnia (Pekoland Royal Rabbit-Kin Queen)",
+      "zone": "Snake:2–4 전용",
+      "spawn": [
+        {
+          "branch": "Snake",
+          "min_depth": 2,
+          "max_depth": 4,
+          "weight": 50,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 16,
+      "hp_10x": 1600,
+      "ac": 6,
+      "ev": 18,
+      "speed": 10,
+      "size": "large",
+      "shape": "naga",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 25
+        },
+        {
+          "type": "constrict",
+          "damage": 7,
+          "flavour": "crush"
+        }
+      ],
+      "spells": [
+        "SPIT_POISON",
+        "PORTAL_PROJECTILE",
+        "BLINK_OTHER",
+        "BLINK_ALLIES_AWAY",
+        "BLINK_RANGE"
+      ],
+      "flags": [
+        "see_invis",
+        "speaks",
+        "warm_blood",
+        "unique",
+        "archer",
+        "female",
+        "prefer_ranged"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "resists": {
+        "poison": 1
+      },
+      "energy": {
+        "move": 14
+      },
+      "sprite": "assets/unique/vashnia.png",
+      "flavor_ko": "토끼수인 나가 마스터를 계승해 페코라 하늘·순백 왕실 튜닉과 토끼귀 리본을 두른 스네이크 전용 여왕 궁수(HD 16 · HP 160 · EV 18). 차원 투사(Portal Projectile)와 아군 이탈 점멸(Blink Allies Away)·거리 점멸로 완벽히 카이팅한다."
+    },
+    {
+      "id": "asterion",
+      "wave": "W7-C",
+      "category": "unique",
+      "tier": "snake_unique",
+      "dcss_enum": "MONS_ASTERION",
+      "dcss_yaml": "asterion",
+      "dcss_name": "Asterion",
+      "name_ko": "지하 요새 뿔토끼 아스테리온",
+      "name_en": "Asterion (Pekoland Horned Rabbit Champion)",
+      "zone": "Snake / Spider / Elf / Vaults:1–3 / Depths:1–2",
+      "spawn": [
+        {
+          "branch": "Snake",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 15,
+      "hp_10x": 1275,
+      "ac": 4,
+      "ev": 4,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 35
+        },
+        {
+          "type": "gore",
+          "damage": 20
+        }
+      ],
+      "spells": [
+        "MAJOR_DESTRUCTION",
+        "GREATER_SERVANT_MAKHLEB",
+        "HASTE"
+      ],
+      "flags": [
+        "see_invis",
+        "speaks",
+        "warm_blood",
+        "unique",
+        "male"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "dcss_god": "GOD_MAKHLEB",
+      "sprite": "assets/unique/asterion.png",
+      "flavor_ko": "굽은 상아 뿔 사이에 순백·분홍 페코라 토끼귀와 보라 제국 망토를 두른 마클레브 광신 뿔토끼 투사(HD 15 · HP 127.5 · GOD_MAKHLEB). 대파괴(Major Destruction)·상급 악마 소환·가속으로 전장을 휩쓴다."
+    },
+    {
+      "id": "nikola",
+      "wave": "W7-C",
+      "category": "unique",
+      "tier": "snake_unique",
+      "dcss_enum": "MONS_NIKOLA",
+      "dcss_yaml": "nikola",
+      "dcss_name": "Nikola",
+      "name_ko": "전격 토끼 발명가 니콜라",
+      "name_en": "Nikola (Pekoland Mad Electric Rabbit Inventor)",
+      "zone": "Snake / Swamp / Shoals / Spider / Elf / Vaults:1–3 / Depths:1–2",
+      "spawn": [
+        {
+          "branch": "Snake",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 10,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 18,
+      "hp_10x": 1890,
+      "ac": 1,
+      "ev": 9,
+      "speed": 10,
+      "size": "medium",
+      "shape": "humanoid",
+      "attacks": [
+        {
+          "type": "hit",
+          "damage": 20
+        }
+      ],
+      "spells": [
+        "LIGHTNING_BOLT",
+        "CHAIN_LIGHTNING",
+        "BLINK"
+      ],
+      "flags": [
+        "see_invis",
+        "speaks",
+        "warm_blood",
+        "unique",
+        "male"
+      ],
+      "uses": "weapons_armour",
+      "holiness": [],
+      "habitat": "land",
+      "sprite": "assets/unique/nikola.png",
+      "flavor_ko": "순백 연구가운에 분홍 귓속 페코라 토끼귀와 시안 고글을 쓴 광기의 천재 전격 토끼종족 발명가(HD 18 · HP 189). 번개 화살(Lightning Bolt)과 연쇄 번개(Chain Lightning)·점멸로 rElec 없는 모험가를 순식간에 감전시킨다."
     }
   ]
 }
