@@ -72,12 +72,39 @@ window.HOLOCRAWL_MONSTERS_W4 = {
       "status": "locked_and_sprited"
     },
     {
-      "wave": "W7",
-      "zone": "JP 4대 위험 분기 (호쇼 해변/수몰 신사/페코랜드/태엽 서커스)",
-      "dcss_branch": "Shoals/Swamp/Snake/Spider",
-      "floors": 12,
-      "regular_new": 81,
-      "uniques_new": 6,
+      "wave": "W7-A",
+      "zone": "호쇼 난파 해변 (마린)",
+      "dcss_branch": "Shoals",
+      "floors": 3,
+      "regular_new": 18,
+      "uniques_new": 2,
+      "status": "locked_and_sprited"
+    },
+    {
+      "wave": "W7-B",
+      "zone": "수몰 신사 (미코)",
+      "dcss_branch": "Swamp",
+      "floors": 3,
+      "regular_new": 21,
+      "uniques_new": 3,
+      "status": "planned"
+    },
+    {
+      "wave": "W7-C",
+      "zone": "페코랜드 지하 요새 (페코라)",
+      "dcss_branch": "Snake",
+      "floors": 3,
+      "regular_new": 12,
+      "uniques_new": 3,
+      "status": "planned"
+    },
+    {
+      "wave": "W7-D",
+      "zone": "태엽 서커스 (CC×폴카)",
+      "dcss_branch": "Spider",
+      "floors": 3,
+      "regular_new": 18,
+      "uniques_new": 2,
       "status": "planned"
     },
     {
