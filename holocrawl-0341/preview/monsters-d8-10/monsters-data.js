@@ -105,7 +105,7 @@ window.HOLOCRAWL_MONSTERS_W3 = {
       "floors": 3,
       "regular_new": 18,
       "uniques_new": 2,
-      "status": "planned"
+      "status": "locked_and_sprited"
     },
     {
       "wave": "W8",
