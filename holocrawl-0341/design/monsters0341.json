@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "engine": "0.34.1",
-  "status": "wave7d-spider-locked",
+  "status": "W1-W8 locked & sprited (281 total: D:1-14 130 + Lair 21 + Orc/Elf 32 + 4 S-Branches 80 + Slime Pits Koyori Lab 18); W9-W13 planned",
   "policy": {
     "regular_monsters": "1:1 DCSS 0.34.1 mechanical & silhouette parity reimagined into HoloCrawl distorted 3D-live / branch lore; playable fan mascots & Hololive talents are never disposable regular mobs.",
     "named_uniques": "Preserve iconic DCSS 0.34.1 unique names, encounter rules (never on D:1), and combat identities adapted into HoloCrawl venue/agency lore.",
@@ -104,10 +104,10 @@
       "zone": "코요리의 비밀 연구소",
       "dcss_branch": "Slime",
       "floors": 3,
-      "regular_new": 18,
+      "regular_new": 16,
       "uniques_new": 2,
-      "status": "planned",
-      "branch_boss": "폭주 로열 마요 젤리 (The Royal Jelly)"
+      "status": "locked_and_sprited",
+      "branch_boss": "폭주 로열 마요 젤리 (The Royal Jelly) · 용해 마요 거신 디솔루션 (Dissolution)"
     },
     {
       "wave": "W9",
@@ -13732,6 +13732,1005 @@
       "energy": {},
       "sprite": "assets/unique/mara.png",
       "flavor_ko": "폴카 크림슨·순백·황금 4팔 서커스 대단장 풀코스튬을 입은 전설의 환영 마군주(HD 18 · HP 144). 불꽃 화살(Bolt of Fire)과 분신 소환(Fake Mara Summon)으로 무대를 혼돈으로 물들인다."
+    },
+    {
+      "id": "colossal_amoeba",
+      "wave": "W8",
+      "category": "regular",
+      "tier": "slime_mayo",
+      "dcss_enum": "MONS_COLOSSAL_AMOEBA",
+      "dcss_yaml": "colossal-amoeba",
+      "dcss_name": "colossal amoeba",
+      "name_ko": "마요 거대 아메바",
+      "name_en": "Colossal Mayo Amoeba",
+      "zone": "Slime:1–5 코요리의 비밀 연구소",
+      "spawn": [
+        {
+          "branch": "Slime",
+          "min_depth": 1,
+          "max_depth": 5,
+          "weight": 65,
+          "dist": "FLAT"
+        },
+        {
+          "branch": "Slime",
+          "min_depth": -2,
+          "max_depth": 5,
+          "weight": 365,
+          "dist": "RISE"
+        }
+      ],
+      "hd": 17,
+      "hp_10x": 1400,
+      "ac": 3,
+      "ev": 6,
+      "speed": 13,
+      "size": "giant",
+      "shape": "blob",
+      "attacks": [
+        {
+          "type": "hit",
+          "flavour": "swarm",
+          "damage": 40
+        },
+        {
+          "type": "engulf",
+          "flavour": "drag",
+          "damage": 23
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "eat_doors",
+        "see_invis",
+        "unblindable",
+        "fast_regen",
+        "amorphous",
+        "no_skeleton"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "amphibious",
+      "resists": {
+        "poison": 1,
+        "corr": 3
+      },
+      "energy": {},
+      "sprite": "assets/regular/colossal_amoeba.png",
+      "flavor_ko": "원작 거대 아메바 형체에 빨간 뚜껑 마요네즈 통이 박혀 진청·보라 몸통에 크림 마요네즈가 섞여 흐르는 거대 실험체(HP 140). 상대를 삼켜 끌어당긴다."
+    },
+    {
+      "id": "morphogenic_ooze",
+      "wave": "W8",
+      "category": "regular",
+      "tier": "slime_mayo",
+      "dcss_enum": "MONS_MORPHOGENIC_OOZE",
+      "dcss_yaml": "morphogenic-ooze",
+      "dcss_name": "morphogenic ooze",
+      "name_ko": "마요 변형 점액",
+      "name_en": "Morphogenic Mayo Ooze",
+      "zone": "Slime:1–4 코요리의 비밀 연구소",
+      "spawn": [
+        {
+          "branch": "Slime",
+          "min_depth": -1,
+          "max_depth": 4,
+          "weight": 105,
+          "dist": "RISE"
+        }
+      ],
+      "hd": 18,
+      "hp_10x": 1165,
+      "ac": 2,
+      "ev": 23,
+      "speed": 14,
+      "size": "large",
+      "shape": "blob",
+      "attacks": [
+        {
+          "type": "random",
+          "flavour": "slimify",
+          "damage": 41
+        },
+        {
+          "type": "random",
+          "damage": 15
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "eat_doors",
+        "see_invis",
+        "unblindable",
+        "amorphous",
+        "no_skeleton"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "amphibious",
+      "resists": {
+        "poison": 1,
+        "fire": 1,
+        "cold": 1,
+        "corr": 3
+      },
+      "energy": {},
+      "sprite": "assets/regular/morphogenic_ooze.png",
+      "flavor_ko": "보라·분홍 변형 점액 꼭대기에 마요네즈 통이 꽂혀 크림색 소용돌이가 섞인 고회피(EV 23) 변이 슬라임. 타격 시 상대를 슬라임화(Slimify)시킨다."
+    },
+    {
+      "id": "creeping_plasmodium",
+      "wave": "W8",
+      "category": "regular",
+      "tier": "slime_mayo",
+      "dcss_enum": "MONS_CREEPING_PLASMODIUM",
+      "dcss_yaml": "creeping-plasmodium",
+      "dcss_name": "creeping plasmodium",
+      "name_ko": "마요 포자 플라스모디움",
+      "name_en": "Mayo Plasmodium",
+      "zone": "Slime:1–4 코요리의 비밀 연구소",
+      "spawn": [
+        {
+          "branch": "Slime",
+          "min_depth": 1,
+          "max_depth": 4,
+          "weight": 245,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 10,
+      "hp_10x": 980,
+      "ac": 17,
+      "ev": 3,
+      "speed": 10,
+      "size": "medium",
+      "shape": "blob",
+      "attacks": [],
+      "spells": [
+        "LAUNCH_SPORANGIUM"
+      ],
+      "flags": [
+        "see_invis",
+        "unblindable",
+        "amorphous",
+        "no_skeleton"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "walls_only",
+      "resists": {
+        "poison": 1,
+        "corr": 3
+      },
+      "energy": {
+        "spell": 20
+      },
+      "sprite": "assets/regular/creeping_plasmodium.png",
+      "flavor_ko": "붉은 포자 점액 덩어리에 마요네즈 통이 박혀 주황·크림 마요네즈가 스며든 방어형 점액(AC 17). 포자탄(Launch Sporangium)을 발사한다."
+    },
+    {
+      "id": "acid_blob",
+      "wave": "W8",
+      "category": "regular",
+      "tier": "slime_mayo",
+      "dcss_enum": "MONS_ACID_BLOB",
+      "dcss_yaml": "acid-blob",
+      "dcss_name": "acid blob",
+      "name_ko": "와사비 마요 산성 블롭",
+      "name_en": "Acid Mayo Blob",
+      "zone": "Slime:1–5 코요리의 비밀 연구소",
+      "spawn": [
+        {
+          "branch": "Slime",
+          "min_depth": 1,
+          "max_depth": 5,
+          "weight": 1000,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 18,
+      "hp_10x": 990,
+      "ac": 1,
+      "ev": 3,
+      "speed": 12,
+      "size": "small",
+      "shape": "blob",
+      "attacks": [
+        {
+          "type": "hit",
+          "flavour": "acid",
+          "damage": 42
+        }
+      ],
+      "spells": [
+        "SPIT_ACID"
+      ],
+      "flags": [
+        "eat_doors",
+        "see_invis",
+        "unblindable",
+        "amorphous",
+        "acid_splash",
+        "no_skeleton"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "land",
+      "resists": {
+        "poison": 1,
+        "corr": 3
+      },
+      "energy": {},
+      "sprite": "assets/regular/acid_blob.png",
+      "flavor_ko": "형광 라임 강산 젤리 머리에 빨간 뚜껑 마요네즈 통이 거꾸로 꽂혀 크림 마요가 섞인 맹독 산성체(HD 18 · Spit Acid · 근접 42 강산)."
+    },
+    {
+      "id": "azure_jelly",
+      "wave": "W8",
+      "category": "regular",
+      "tier": "slime_mayo",
+      "dcss_enum": "MONS_AZURE_JELLY",
+      "dcss_yaml": "azure-jelly",
+      "dcss_name": "azure jelly",
+      "name_ko": "프로즌 마요 아주르 젤리",
+      "name_en": "Azure Mayo Jelly",
+      "zone": "Slime:1–5 코요리의 비밀 연구소",
+      "spawn": [
+        {
+          "branch": "Slime",
+          "min_depth": 1,
+          "max_depth": 5,
+          "weight": 515,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 15,
+      "hp_10x": 825,
+      "ac": 5,
+      "ev": 10,
+      "speed": 12,
+      "size": "small",
+      "shape": "blob",
+      "attacks": [
+        {
+          "type": "hit",
+          "flavour": "cold",
+          "damage": 12
+        },
+        {
+          "type": "hit",
+          "flavour": "cold",
+          "damage": 12
+        },
+        {
+          "type": "hit",
+          "damage": 12
+        },
+        {
+          "type": "hit",
+          "damage": 12
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "eat_doors",
+        "see_invis",
+        "unblindable",
+        "amorphous",
+        "no_skeleton"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "land",
+      "resists": {
+        "poison": 1,
+        "fire": -1,
+        "cold": 1,
+        "corr": 3
+      },
+      "energy": {},
+      "sprite": "assets/regular/azure_jelly.png",
+      "flavor_ko": "투명한 하늘·코발트 얼음 젤리 머리에 마요네즈 통이 박혀 크림 마요 줄무늬가 얼어붙은 냉기 슬라임(rC+ · rF- · 4연타 냉기 타격)."
+    },
+    {
+      "id": "rockslime",
+      "wave": "W8",
+      "category": "regular",
+      "tier": "slime_mayo",
+      "dcss_enum": "MONS_ROCKSLIME",
+      "dcss_yaml": "rockslime",
+      "dcss_name": "rockslime",
+      "name_ko": "암석 마요 록슬라임",
+      "name_en": "Mayo Rockslime",
+      "zone": "Slime:1–5 코요리의 비밀 연구소",
+      "spawn": [
+        {
+          "branch": "Slime",
+          "min_depth": 1,
+          "max_depth": 5,
+          "weight": 500,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 20,
+      "hp_10x": 600,
+      "ac": 27,
+      "ev": 2,
+      "speed": 12,
+      "size": "giant",
+      "shape": "blob",
+      "attacks": [
+        {
+          "type": "hit",
+          "flavour": "trample",
+          "damage": 50
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "eat_doors",
+        "see_invis",
+        "unblindable",
+        "amorphous",
+        "no_skeleton"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "land",
+      "resists": {
+        "elec": 1,
+        "poison": 1,
+        "fire": 2,
+        "corr": 3
+      },
+      "energy": {},
+      "sprite": "assets/regular/rockslime.png",
+      "flavor_ko": "회보라 암석 덩어리 슬라임 꼭대기에 마요네즈 통이 박혀 바위 틈마다 진한 마요네즈가 굳어붙은 초중장갑 거인(AC 27 · rF++ · Trample 50)."
+    },
+    {
+      "id": "void_ooze",
+      "wave": "W8",
+      "category": "regular",
+      "tier": "slime_mayo",
+      "dcss_enum": "MONS_VOID_OOZE",
+      "dcss_yaml": "void-ooze",
+      "dcss_name": "void ooze",
+      "name_ko": "암흑 마요 보이드 우즈",
+      "name_en": "Void Mayo Ooze",
+      "zone": "Slime:1–5 코요리의 비밀 연구소",
+      "spawn": [
+        {
+          "branch": "Slime",
+          "min_depth": 1,
+          "max_depth": 5,
+          "weight": 515,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 13,
+      "hp_10x": 500,
+      "ac": 3,
+      "ev": 15,
+      "speed": 16,
+      "size": "medium",
+      "shape": "blob",
+      "attacks": [
+        {
+          "type": "engulf",
+          "flavour": "flood",
+          "damage": 27
+        },
+        {
+          "type": "touch",
+          "flavour": "dim",
+          "damage": 15
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "eat_doors",
+        "see_invis",
+        "unblindable",
+        "amorphous",
+        "no_skeleton"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "land",
+      "resists": {
+        "poison": 1,
+        "corr": 3
+      },
+      "energy": {},
+      "sprite": "assets/regular/void_ooze.png",
+      "flavor_ko": "칠흑·남보라 공허 점액 꼭대기에 마요네즈 통이 박혀 밝은 크림 마요 리본이 감겨 흐르는 암흑 변이체. 접촉 시 시야를 좁히고(Dim) 삼킨다."
+    },
+    {
+      "id": "star_jelly",
+      "wave": "W8",
+      "category": "regular",
+      "tier": "slime_mayo",
+      "dcss_enum": "MONS_STAR_JELLY",
+      "dcss_yaml": "star-jelly",
+      "dcss_name": "star jelly",
+      "name_ko": "별빛 마요 스타 젤리",
+      "name_en": "Star Mayo Jelly",
+      "zone": "Slime:1–5 코요리의 비밀 연구소",
+      "spawn": [
+        {
+          "branch": "Slime",
+          "min_depth": 1,
+          "max_depth": 5,
+          "weight": 400,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 16,
+      "hp_10x": 805,
+      "ac": 5,
+      "ev": 12,
+      "speed": 12,
+      "size": "small",
+      "shape": "blob",
+      "attacks": [
+        {
+          "type": "engulf",
+          "flavour": "antimagic",
+          "damage": 34
+        },
+        {
+          "type": "hit",
+          "damage": 18
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "see_invis",
+        "unblindable",
+        "amorphous",
+        "no_skeleton"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "land",
+      "resists": {
+        "poison": 1,
+        "fire": 1,
+        "cold": 1,
+        "elec": 1,
+        "corr": 3
+      },
+      "energy": {},
+      "sprite": "assets/regular/star_jelly.png",
+      "flavor_ko": "은빛·남색 별가루 젤리 머리에 마요네즈 통이 꽂혀 금빛 크림 마요 소용돌이가 반짝이는 우주 젤리(전 원소 내성 · Antimagic 삼킴)."
+    },
+    {
+      "id": "slymdra",
+      "wave": "W8",
+      "category": "regular",
+      "tier": "slime_mayo",
+      "dcss_enum": "MONS_SLYMDRA",
+      "dcss_yaml": "slymdra",
+      "dcss_name": "slymdra",
+      "name_ko": "마요 슬라임드라",
+      "name_en": "Mayo Slymdra",
+      "zone": "Slime:1–5 코요리의 비밀 연구소",
+      "spawn": [
+        {
+          "branch": "Slime",
+          "min_depth": 1,
+          "max_depth": 8,
+          "weight": 350,
+          "dist": "SEMI"
+        }
+      ],
+      "hd": 18,
+      "hp_10x": 400,
+      "ac": 10,
+      "ev": 3,
+      "speed": 10,
+      "size": "giant",
+      "shape": "blob",
+      "attacks": [
+        {
+          "type": "hit",
+          "flavour": "acid",
+          "damage": 33
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "eat_doors",
+        "see_invis",
+        "unblindable",
+        "amorphous",
+        "no_skeleton",
+        "fast_regen",
+        "herd"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "amphibious",
+      "resists": {
+        "poison": 1,
+        "corr": 3
+      },
+      "energy": {},
+      "sprite": "assets/regular/slymdra.png",
+      "flavor_ko": "다두 슬라임 히드라 등에 마요네즈 통이 박혀 청록·주황·노랑 젤리 목줄기마다 크림 마요가 섞여 흐르는 0.34.1 신규 다두 산성 히드라."
+    },
+    {
+      "id": "shining_eye",
+      "wave": "W8",
+      "category": "regular",
+      "tier": "slime_drone",
+      "dcss_enum": "MONS_SHINING_EYE",
+      "dcss_yaml": "shining-eye",
+      "dcss_name": "shining eye",
+      "name_ko": "코요리 변이 스캐너 드론",
+      "name_en": "Koyori Mutagen Drone",
+      "zone": "Slime:1–5 코요리의 비밀 연구소",
+      "spawn": [
+        {
+          "branch": "Slime",
+          "min_depth": 1,
+          "max_depth": 5,
+          "weight": 500,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 10,
+      "hp_10x": 580,
+      "ac": 3,
+      "ev": 1,
+      "speed": 10,
+      "size": "medium",
+      "shape": "orb",
+      "attacks": [],
+      "spells": [
+        "MUTAGENIC_GAZE"
+      ],
+      "flags": [
+        "flies",
+        "see_invis",
+        "no_skeleton",
+        "cautious"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "land",
+      "resists": {
+        "corr": 3
+      },
+      "energy": {},
+      "sprite": "assets/regular/shining_eye.png",
+      "flavor_ko": "코요리 핑크 하우징과 코요테 귀 안테나를 단 holoX 비행 스캐너. 시안 광학 렌즈로 돌연변이 광선(Mutagenic Gaze)을 쏜다."
+    },
+    {
+      "id": "golden_eye",
+      "wave": "W8",
+      "category": "regular",
+      "tier": "slime_drone",
+      "dcss_enum": "MONS_GOLDEN_EYE",
+      "dcss_yaml": "golden-eye",
+      "dcss_name": "golden eye",
+      "name_ko": "황금 마요 플래시 드론",
+      "name_en": "Golden Flash Drone",
+      "zone": "Slime:1–5 코요리의 비밀 연구소",
+      "spawn": [
+        {
+          "branch": "Slime",
+          "min_depth": 1,
+          "max_depth": 5,
+          "weight": 175,
+          "dist": "FLAT"
+        }
+      ],
+      "hd": 6,
+      "hp_10x": 120,
+      "ac": 0,
+      "ev": 20,
+      "speed": 13,
+      "size": "tiny",
+      "shape": "orb",
+      "attacks": [],
+      "spells": [
+        "CONFUSION_GAZE",
+        "BLINK"
+      ],
+      "flags": [
+        "flies",
+        "see_invis",
+        "batty",
+        "no_skeleton"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "land",
+      "resists": {
+        "corr": 3
+      },
+      "energy": {},
+      "sprite": "assets/regular/golden_eye.png",
+      "flavor_ko": "마요 뚜껑 모양의 초소형 고속 비행 카메라(EV 20). 눈부신 황금 스트로보로 혼란(Confusion Gaze)을 걸고 즉시 점멸(Blink)한다."
+    },
+    {
+      "id": "eye_of_devastation",
+      "wave": "W8",
+      "category": "regular",
+      "tier": "slime_drone",
+      "dcss_enum": "MONS_EYE_OF_DEVASTATION",
+      "dcss_yaml": "eye-of-devastation",
+      "dcss_name": "eye of devastation",
+      "name_ko": "holoX 중장갑 레이저 드론",
+      "name_en": "holoX Devastator Drone",
+      "zone": "Slime:1–5 코요리의 비밀 연구소",
+      "spawn": [
+        {
+          "branch": "Slime",
+          "min_depth": 1,
+          "max_depth": 8,
+          "weight": 300,
+          "dist": "SEMI"
+        }
+      ],
+      "hd": 10,
+      "hp_10x": 550,
+      "ac": 16,
+      "ev": 1,
+      "speed": 8,
+      "size": "medium",
+      "shape": "orb",
+      "attacks": [],
+      "spells": [
+        "BOLT_OF_DEVASTATION"
+      ],
+      "flags": [
+        "flies",
+        "see_invis",
+        "no_skeleton"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "land",
+      "resists": {
+        "corr": 3
+      },
+      "energy": {},
+      "sprite": "assets/regular/eye_of_devastation.png",
+      "flavor_ko": "육각 티타늄 장갑(AC 16)에 둘러싸인 중무장 비행 포탑 드론. 진홍 대구경 렌즈에서 고위력 파괴 광선(Bolt of Devastation)을 발사한다."
+    },
+    {
+      "id": "great_orb_of_eyes",
+      "wave": "W8",
+      "category": "regular",
+      "tier": "slime_drone",
+      "dcss_enum": "MONS_GREAT_ORB_OF_EYES",
+      "dcss_yaml": "great-orb-of-eyes",
+      "dcss_name": "great orb of eyes",
+      "name_ko": "다안 중앙 감시코어",
+      "name_en": "Multi-Lens Security Core",
+      "zone": "Slime:1–5 코요리의 비밀 연구소",
+      "spawn": [
+        {
+          "branch": "Slime",
+          "min_depth": 1,
+          "max_depth": 8,
+          "weight": 240,
+          "dist": "SEMI"
+        }
+      ],
+      "hd": 13,
+      "hp_10x": 660,
+      "ac": 10,
+      "ev": 3,
+      "speed": 10,
+      "size": "large",
+      "shape": "orb",
+      "attacks": [
+        {
+          "type": "bite",
+          "damage": 20
+        }
+      ],
+      "spells": [
+        "VITRIFY",
+        "MINDBURST",
+        "POLYMORPH",
+        "CONFUSE"
+      ],
+      "flags": [
+        "flies",
+        "see_invis",
+        "no_skeleton"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "land",
+      "resists": {
+        "corr": 3
+      },
+      "energy": {},
+      "sprite": "assets/regular/great_orb_of_eyes.png",
+      "flavor_ko": "5개의 광학 카메라와 하부 기계 집게팔(Bite 20)을 갖춘 연구소 대형 보안 구체. 유리화·정신폭발·변이·혼란을 연달아 시전한다."
+    },
+    {
+      "id": "glowing_orange_brain",
+      "wave": "W8",
+      "category": "regular",
+      "tier": "slime_drone",
+      "dcss_enum": "MONS_GLOWING_ORANGE_BRAIN",
+      "dcss_yaml": "glowing-orange-brain",
+      "dcss_name": "glowing orange brain",
+      "name_ko": "배양 캡슐 초능력 두뇌",
+      "name_en": "Encased Psychic Brain",
+      "zone": "Slime:2–5 코요리의 비밀 연구소",
+      "spawn": [
+        {
+          "branch": "Slime",
+          "min_depth": 2,
+          "max_depth": 5,
+          "weight": 100,
+          "dist": "RISE"
+        }
+      ],
+      "hd": 10,
+      "hp_10x": 550,
+      "ac": 2,
+      "ev": 4,
+      "speed": 10,
+      "size": "medium",
+      "shape": "orb",
+      "attacks": [],
+      "spells": [
+        "CAUSE_FEAR",
+        "SHADOW_CREATURES",
+        "MASS_CONFUSION"
+      ],
+      "flags": [
+        "flies",
+        "see_invis",
+        "unblindable",
+        "warm_blood",
+        "no_skeleton",
+        "cautious",
+        "has_aura"
+      ],
+      "uses": "open_doors",
+      "holiness": [],
+      "habitat": "land",
+      "resists": {
+        "corr": 3
+      },
+      "energy": {},
+      "sprite": "assets/regular/glowing_orange_brain.png",
+      "flavor_ko": "투명 유리 배양 캡슐 안에서 주황색 뇌파를 뿜으며 부유하는 비밀 실험 두뇌. 공포·광역 혼란·그림자 소환으로 연구실 전체를 교란한다."
+    },
+    {
+      "id": "glass_eye",
+      "wave": "W8",
+      "category": "regular",
+      "tier": "slime_drone",
+      "dcss_enum": "MONS_GLASS_EYE",
+      "dcss_yaml": "glass-eye",
+      "dcss_name": "glass eye",
+      "name_ko": "프리즘 현미경 렌즈 드론",
+      "name_en": "Microscope Prism Drone",
+      "zone": "Slime:2–5 코요리의 비밀 연구소",
+      "spawn": [
+        {
+          "branch": "Slime",
+          "min_depth": 2,
+          "max_depth": 8,
+          "weight": 315,
+          "dist": "SEMI"
+        }
+      ],
+      "hd": 9,
+      "hp_10x": 490,
+      "ac": 2,
+      "ev": 12,
+      "speed": 10,
+      "size": "medium",
+      "shape": "orb",
+      "attacks": [],
+      "spells": [
+        "VITRIFYING_GAZE"
+      ],
+      "flags": [
+        "flies",
+        "see_invis",
+        "no_skeleton",
+        "cautious"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "land",
+      "resists": {
+        "corr": 3
+      },
+      "energy": {},
+      "sprite": "assets/regular/glass_eye.png",
+      "flavor_ko": "투명 수정 현미경 대물렌즈가 빛을 굴절시키며 떠다니는 비행 광학체. 표적을 유리처럼 취약하게 만드는 유리화 광선(Vitrifying Gaze)을 쏜다."
+    },
+    {
+      "id": "eye_of_draining",
+      "wave": "W8",
+      "category": "regular",
+      "tier": "slime_drone",
+      "dcss_enum": "MONS_EYE_OF_DRAINING",
+      "dcss_yaml": "eye-of-draining",
+      "dcss_name": "eye of draining",
+      "name_ko": "보라 진공 흡입 드론",
+      "name_en": "Violet Drain-Lens Drone",
+      "zone": "Slime:3–5 코요리의 비밀 연구소",
+      "spawn": [
+        {
+          "branch": "Slime",
+          "min_depth": 3,
+          "max_depth": 8,
+          "weight": 50,
+          "dist": "SEMI"
+        }
+      ],
+      "hd": 14,
+      "hp_10x": 780,
+      "ac": 3,
+      "ev": 1,
+      "speed": 10,
+      "size": "medium",
+      "shape": "orb",
+      "attacks": [],
+      "spells": [
+        "DRAINING_GAZE"
+      ],
+      "flags": [
+        "flies",
+        "see_invis",
+        "no_skeleton",
+        "cautious"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "land",
+      "resists": {
+        "corr": 3
+      },
+      "energy": {
+        "move": 8
+      },
+      "sprite": "assets/regular/eye_of_draining.png",
+      "flavor_ko": "네온 보라색 진공 흡입 조리개를 품은 holoX 심층 보안 드론. 쳐다보는 것만으로 플레이어의 기력을 빨아들인다(Draining Gaze)."
+    },
+    {
+      "id": "royal_jelly",
+      "wave": "W8",
+      "category": "unique",
+      "tier": "slime_boss",
+      "dcss_enum": "MONS_ROYAL_JELLY",
+      "dcss_yaml": "royal-jelly",
+      "dcss_name": "Royal Jelly",
+      "name_ko": "로열 마요 젤리",
+      "name_en": "The Royal Mayo Jelly",
+      "zone": "Slime:$ 최심부 고정 보스",
+      "spawn": [
+        {
+          "branch": "Slime",
+          "min_depth": 5,
+          "max_depth": 5,
+          "weight": 100,
+          "dist": "BOSS"
+        }
+      ],
+      "hd": 21,
+      "hp_10x": 2310,
+      "ac": 8,
+      "ev": 4,
+      "speed": 14,
+      "size": "large",
+      "shape": "blob",
+      "attacks": [
+        {
+          "type": "hit",
+          "flavour": "acid",
+          "damage": 50
+        },
+        {
+          "type": "hit",
+          "flavour": "acid",
+          "damage": 30
+        }
+      ],
+      "spells": [],
+      "flags": [
+        "name_the",
+        "eat_doors",
+        "see_invis",
+        "unblindable",
+        "amorphous",
+        "unique",
+        "acid_splash",
+        "no_skeleton",
+        "tall_tile"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "land",
+      "resists": {
+        "poison": 1,
+        "corr": 3
+      },
+      "energy": {},
+      "sprite": "assets/unique/royal_jelly.png",
+      "flavor_ko": "코요리 연구소 최심부(Slime:$) 최종 보스(HD 21 · HP 231). 황금 왕관·코요리 핑크 리본 옆에 마요네즈 통이 박힌 거대 황금 크림 마요 황제 슬라임.",
+      "dcss_god": "GOD_JIYVA"
+    },
+    {
+      "id": "dissolution",
+      "wave": "W8",
+      "category": "unique",
+      "tier": "slime_boss",
+      "dcss_enum": "MONS_DISSOLUTION",
+      "dcss_yaml": "dissolution",
+      "dcss_name": "Dissolution",
+      "name_ko": "용해 마요 디솔루션",
+      "name_en": "Dissolution (Mayo Slime)",
+      "zone": "Slime:2–5 전용 네임드",
+      "spawn": [
+        {
+          "branch": "Slime",
+          "min_depth": 2,
+          "max_depth": 5,
+          "weight": 50,
+          "dist": "UNIQUE"
+        }
+      ],
+      "hd": 16,
+      "hp_10x": 1760,
+      "ac": 10,
+      "ev": 1,
+      "speed": 10,
+      "size": "medium",
+      "shape": "blob",
+      "attacks": [
+        {
+          "type": "hit",
+          "flavour": "acid",
+          "damage": 50
+        },
+        {
+          "type": "hit",
+          "flavour": "acid",
+          "damage": 30
+        }
+      ],
+      "spells": [
+        "SUMMON_EYEBALLS"
+      ],
+      "flags": [
+        "eat_doors",
+        "see_invis",
+        "unblindable",
+        "amorphous",
+        "speaks",
+        "burrows",
+        "unique",
+        "acid_splash",
+        "fast_regen",
+        "no_skeleton",
+        "gender_neutral"
+      ],
+      "uses": "nothing",
+      "holiness": [],
+      "habitat": "land",
+      "resists": {
+        "poison": 1,
+        "corr": 3
+      },
+      "energy": {},
+      "sprite": "assets/unique/dissolution.png",
+      "flavor_ko": "진홍·보라 용해 슬라임 머리에 마요네즈 통이 박혀 크림 마요와 강산이 함께 흘러내리는 전용 네임드(HD 16 · HP 176 · Summon Eyeballs).",
+      "dcss_god": "GOD_JIYVA"
     }
   ]
 }

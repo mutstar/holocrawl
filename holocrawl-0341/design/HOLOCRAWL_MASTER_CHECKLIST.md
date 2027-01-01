@@ -11,7 +11,7 @@
 | 단계 | 영역 | 상태 | 요약 |
 |---|---|---|---|
 | **01** | 기획·핵심 설계 | `[-]` | **67층 12룬 캠페인**·22신 구조·도트/광원/수면/50px SD 동상 표준 확정 / 몬스터·아이템·밸런스 수치 표 대기 |
-| **02** | 2D 아트·타일셋·스프라이트·UI | `[-]` | **전 지형 100% + 플레이어 15종족·113장비(총 128 PNG) + 메인 던전 `D:1–14` · `Lair 1–5F` · `홀로그라 상점가 (Orc+Elf)` · 4대 S분기(`Shoals` · `Swamp` · `Snake` · `Spider`) 몬스터 100% 완공 (W1 26 · W2 46 · W3 26 · W4 32 · W5 21 · W6 32 · W7-A 20 · W7-B 24 · W7-C 16 · W7-D 20 = 누적 263종 18색 입체)!** (전 지형 67F·12룬 + 11포탈 · SD 동상 52/52 · 플레이어 15Base+113Equip · 몹 W1–W7D 263/263) / W8–W13 분기 몹·아이템·제단·UI 대기 |
+| **02** | 2D 아트·타일셋·스프라이트·UI | `[-]` | **전 지형 100% + 플레이어 15종족·113장비(총 128 PNG) + 메인 던전 `D:1–14` · `Lair 1–5F` · `홀로그라 상점가 (Orc+Elf)` · 4대 S분기(`Shoals` · `Swamp` · `Snake` · `Spider`) · `코요리의 비밀 연구소 (Slime Pits)` 몬스터 100% 완공 (W1 26 · W2 46 · W3 26 · W4 32 · W5 21 · W6 32 · W7-A 20 · W7-B 24 · W7-C 16 · W7-D 20 · W8 18 = 누적 281종 18색 입체)!** (전 지형 67F·12룬 + 11포탈 · SD 동상 52/52 · 플레이어 15Base+113Equip · 몹 W1–W8 281/281) / W9–W13 분기 몹·아이템·제단·UI 대기 |
 | **03–04** | 3D 모델링·리깅·모캡 | `N/A` | 2D 32×32 타일 로그라이크로 의도적 제외 |
 | **05** | DCSS 0.34.1 엔진 통합·시스템 | `[-]` | 베이스 빌드·D:1 프로토타입·22신 프레임워크·LOS 완료 / 전 층 통합·전투·권능 핸들러 대기 |
 | **06** | 화면 연출 & 2D VFX | `[-]` | 공용 16비트 수면(`HoloWater`) & **16비트 3단계 베이어 디더링 광원(`HoloPixelLight`)** 전 구역 적용 / 22신 권능·전투 2D VFX 대기 |
@@ -35,7 +35,7 @@
   - D-1 `28×32px` 아치형 양개문, 16종 대형 판석 비반복 바닥, 360° 균열, `FloorOvergrowth`, 전역 인공 구역 네모 박스 금지, 정수 배율(`2×`/`3×`)
   - 공용 16비트 심리스 수면(`preview/water-16bit.js` · `HoloWater`) & **공용 16비트 3단계 + 4×4 베이어 픽셀 디더링 광원**(`preview/pixel-light-16bit.js` · `HoloPixelLight`, `?light=smooth` 비교 토글)
 - [x] **플레이어 종족·배경(직업) 매핑표 확정**: **플레이어 15종족 (5×3)** (`design/SPECIES_ROSTER.md`, `design/species0341.json`) + **배경(직업) 26종 전량 (A안 · DCSS `0.34.1` 1:1 호환 · 22신 신앙 3종 `코로네/메라/폴카` 직결 · 추천 종족 15종 재매핑)** (`design/BACKGROUND_ROSTER.md`, `design/backgrounds0341.json`) 확정 완료
-- [-] **구역별 몬스터·유니크·보스 도감 & 스폰표**: 마스터 13웨이브 로드맵 + **메인 던전 `D:1–14` · `Lair 1–5F` · `홀로그라 상점가 (Orc+Elf)` · 4대 S분기(`Shoals` · `Swamp` · `Snake` · `Spider`) 100% 완결** — Wave 1 (`D:1–3` 26종) · Wave 2 (`D:4–7` 46종) · Wave 3 (`D:8–10` 26종) · Wave 4 (`D:11–14` 32종) · Wave 5 (`Lair 1–5F` 21종) · Wave 6 (`Orc+Elf` 32종) · Wave 7-A (`Shoals` 20종) · Wave 7-B (`Swamp` 24종) · Wave 7-C (`Snake` 16종) · Wave 7-D (`Spider` 20종: 일반 18 + 네임드 2) = 총 263종 확정 (`design/MONSTER_ROSTER.md`, `design/monsters0341.json`) / W8–W13 분기 풀 대기
+- [-] **구역별 몬스터·유니크·보스 도감 & 스폰표**: 마스터 13웨이브 로드맵 + **메인 던전 `D:1–14` · `Lair 1–5F` · `홀로그라 상점가 (Orc+Elf)` · 4대 S분기(`Shoals` · `Swamp` · `Snake` · `Spider`) · `코요리의 비밀 연구소 (Slime Pits)` 100% 완결** — Wave 1 (`D:1–3` 26종) · Wave 2 (`D:4–7` 46종) · Wave 3 (`D:8–10` 26종) · Wave 4 (`D:11–14` 32종) · Wave 5 (`Lair 1–5F` 21종) · Wave 6 (`Orc+Elf` 32종) · Wave 7-A (`Shoals` 20종) · Wave 7-B (`Swamp` 24종) · Wave 7-C (`Snake` 16종) · Wave 7-D (`Spider` 20종) · Wave 8 (`Slime` 18종: 마요 슬라임 9 + holoX 드론/두뇌 7 + 보스 2) = 총 281종 확정 (`design/MONSTER_ROSTER.md`, `design/monsters0341.json`) / W9–W13 분기 풀 대기
 - [ ] **아이템·아티팩트·상점 경제 밸런스표**: 무기/방어구/소모품/팬굿즈 아티팩트/코요리 시약 등 수치 설계
 - [ ] **22신 권능별 실제 효과·신앙도(Piety)·징벌 수치 확정**: 전투 핸들러 구현용 최종 스펙 시트
 
@@ -94,7 +94,7 @@
 
 ### 2-E. 캐릭터·몬스터·아이템·UI/HUD 2D 에셋
 - [x] **플레이어 32×32 스프라이트 & 장비 레이어 (`128` PNG 완결!)**: **15종족 `6.3 Astra` 순정 1× Base (`semi=0`, 눈 정리·중앙정렬·보로스 쥐는 손·공식 시트 챠티니/넷코) + `6.3 Astra Native-1×` 방어구·망토·투구·신발·바딩·장갑·방패 28종 + 원작 DCSS `0.34.1` 주무기 20종 리스타일 + 기존 `8×30` 구슬지팡이(`#000000` 외곽) + 64종 무리사이즈 파생(`shadow`+`head_hat_tako`+`_slim` 9+`_wide` 11+`_magic` 21+`_randart` 21 = 113장비, 넷코 `slim body_y:+5 cut24` 맞춤) & 26직업 시작장비 연동 실시간 페이퍼돌 스튜디오 완공** (`preview/player-species01/`, `scripts/build_player_species01.py`, `doll-fit-data.js`, `manifest v4.0.0`, `semi=0`[`shadow.png` 예외]·`cols<=32`·49/49 `#000000` 외곽 밀폐·전 슬롯/좌우분할/3티어 정합성 검증 완료)
-- [-] **몬스터·유니크·보스 32×32 스프라이트 시트 (`D:1–14` · `Lair 1–5F` · `Orc+Elf` · 4대 S분기 `Shoals`/`Swamp`/`Snake`/`Spider` 100% 완공: W1 26 + W2 46 + W3 26 + W4 32 + W5 21 + W6 32 + W7-A 20 + W7-B 24 + W7-C 16 + W7-D 20 = 누적 263종 · W8–W13 분기 대기)**: **메인 던전 1–14층 + Lair 1–5F + 홀로그라 상점가(Orc+Elf) + 4대 S분기(Shoals·Swamp·Snake·Spider) 전량 263종(W1 26 + W2 46 + W3 26 + W4 32 + W5 21 + W6 32 + W7-A 20 + W7-B 24 + W7-C 16 + W7-D 20[전원 20/20 오리지널 CC 태엽 오토마톤 × 폴카 서커스 인형극단 · 깜짝상자 삐에로·용수철 곡예인형·방울 댄서·저글링 오브 광대·태엽 수리공·4팔 마리오네트 인형사·오르골 발레리나·외발자전거 광대·네온 동력로 인형·백자 호두까기 병정·강철 톱니바퀴 회전인형·서커스 천막 마트료시카 여왕·비행 무대인형 4종·황동 거신병·폭주 팽이광대 + 자크릭시스·마라 네임드 2], 패밀리 마스터 통일 + 네임드 59종 홀로 코스튬 완료) `6.3 Astra ultra` 18색 입체 풀사이즈 순정 1× + DCSS `0.34.1` YAML/스펠 1:1 패리티 도감 완공** (`preview/monsters-d1-3/`..`preview/monsters-spider/`, `design/monsters0341.json`, `design/MONSTER_ROSTER.md`, `scripts/build_monsters_d1_3.py`..`scripts/build_monsters_spider.py`)
+- [-] **몬스터·유니크·보스 32×32 스프라이트 시트 (`D:1–14` · `Lair 1–5F` · `Orc+Elf` · 4대 S분기 `Shoals`/`Swamp`/`Snake`/`Spider` · `Slime Pits` 100% 완공: W1 26 + W2 46 + W3 26 + W4 32 + W5 21 + W6 32 + W7-A 20 + W7-B 24 + W7-C 16 + W7-D 20 + W8 18 = 누적 281종 · W9–W13 분기 대기)**: **메인 던전 1–14층 + Lair 1–5F + 홀로그라 상점가(Orc+Elf) + 4대 S분기 + 코요리의 비밀 연구소(Slime Pits) 전량 281종(W8 18종: 전원 코요리 마요네즈 슬라임 9 + holoX 감시드론·배양두뇌 7 + 폭주 로열 마요 젤리·디솔루션 보스 2) `6.3 Astra ultra` 18색 입체 풀사이즈 순정 1× + DCSS `0.34.1` YAML/스펠 1:1 패리티 도감 완공** (`preview/monsters-d1-3/`..`preview/monsters-slime/`, `design/monsters0341.json`, `design/MONSTER_ROSTER.md`, `scripts/build_monsters_d1_3.py`..`scripts/build_monsters_slime.py`)
 - [ ] **아이템·장비·소모품·룬 10종 & 피날레 오브 아이콘** (32×32 · 위험 분기 룬 디자인 일괄 확정 포함)
 - [ ] **22신 제단(Altar) 타일 & 신앙/권능 아이콘 110종** *(북마크 레퍼런스: `Game-icons.net` `https://game-icons.net` — CC-BY 4,000+ 게임 아이콘 실루엣 참고 · `Lospec` `https://lospec.com` — 16비트 32색 픽셀 팔레트·도구)*
 - [ ] **UI/HUD·픽셀 폰트(`Galmuri11 Regular+Bold` · SIL OFL 1.1 메인 확정, 긴 설명문 옵션 `Pretendard JP` · SIL OFL 1.1)·타이틀 화면·클리어/게임오버 일러스트** *(북마크 레퍼런스/무료 에셋: `Game UI Database` `https://www.gameuidatabase.com` — 수천 개 게임 HUD·메뉴·인벤토리 필터 검색 · `Pixelarticons` `https://pixelarticons.com` — 12px/24px 시스템 UI·HUD 보조 픽셀 아이콘 1,036종 무료·무표기 · `Kenney` `https://kenney.nl/assets` — CC0 1.0 9-slice UI 프레임·커서 · `Game Accessibility Guidelines` `https://gameaccessibilityguidelines.com` — 색약·가독성·키보드 접근성 체크리스트)*
@@ -127,14 +127,14 @@
 - [x] **공용 16비트 3단계 + 4×4 베이어 픽셀 디더링 광원 전 활성 프리뷰(18종) 통일 적용** (`preview/pixel-light-16bit.js` · `HoloPixelLight`, 원형/타원 바닥 빛·영사기/팔로우스팟 광선·늪 안개 지원, `?light=smooth` 비교 보존)
 - [x] **공용 16비트 심리스 수면 렌더러 구축** (`preview/water-16bit.js` · `HoloWater`: `dungeon`/`shrine`/`lagoon`/`swamp`/`neonpool`/`moat`/`starwater`/`glacial`/`lava`)
 - [ ] **22신 권능 발동 2D 타일 VFX** (`GOD_FRAMEWORK.md` 피해 시점·연출 기준 반영 — 지형 작업 이후 착수 예약)
-- [ ] **전투 마법·투사체·폭발·버프/디버프 타일 이펙트**
+- [ ] **전투 마법·투사체·폭발·버프/디버프 타일 이펙트** *(북마크 핵심 툴킷: [`zaffre001/8way-pixel-effects`](https://github.com/zaffre001/8way-pixel-effects) · [갤러리](https://zaffre001.github.io/8way-pixel-effects/) — **8방향 탑다운 16비트 픽셀 이펙트 256종 `CC0 1.0` 무료 + Three.js → 도트 베이크 에이전트 스킬 `MIT`** · `semi=0`·`4~10색`·`64×64`/`128×128` 1× 규격이 `32×32` 홀로크롤 도트와 1:1 호환 · `_front`/`_back` 캐릭터 감싸기 및 `pivot` JSON 지원 · 22신 전용 커스텀 권능 이펙트 제작용, 커스텀 베이크 시 `Node.js 22+`+Chrome/Edge 필요)*
 - [ ] **환경 연출**: 바닥 점액 기포, 13–14층 방송 노이즈/글리치, 커튼콜 스포트라이트 시야(`set_terrain_mapped`), 앙코르 펜라이트 잔광
 
 ---
 
 ## 07. 타격감·손맛 & 조작감 (Turn-based Game Feel)
 
-- [ ] **피격·치명타 & 실시간 전투 연출 레이어 (확정 방향 · M3 구현)**: 논리 이동·공격은 **1턴 룰 100% 유지**하되, `tilesdl.cc`/`tilereg-dgn.cc` SDL2 오버레이 레이어에서 **입력 비차단(Non-blocking) 60fps 실시간 연출** 재생 후 자동 소멸 — ① 스킬·22신 권능 VFX(참격·투사체·광역 폭발), ② 플로팅 데미지·상태 팝업(`-24`, `CRIT`, `BLOCK!`, `MISS`, 속성색), ③ 타일 미니바 + 우측 HUD 이중 체력바 실시간 연동(잔여 데미지 드레인 게이지), ④ 유저 취향별 ON/OFF 및 `Dry / Punchy / Maximal` 옵션 토글 *(북마크 레퍼런스: `Easings.net` `https://easings.net` — 애니메이션 이징 커브 · `Shadertoy` `https://www.shadertoy.com` / `The Book of Shaders` `https://thebookofshaders.com` — 2D 셰이더 참고)*
+- [ ] **피격·치명타 & 실시간 전투 연출 레이어 (확정 방향 · M3 구현)**: 논리 이동·공격은 **1턴 룰 100% 유지**하되, `tilesdl.cc`/`tilereg-dgn.cc` SDL2 오버레이 레이어에서 **입력 비차단(Non-blocking) 60fps 실시간 연출** 재생 후 자동 소멸 — ① 스킬·22신 권능 VFX(참격·투사체·광역 폭발 — [`zaffre001/8way-pixel-effects`](https://github.com/zaffre001/8way-pixel-effects) `CC0` 256종 시트 + 커스텀 22신 8방향 시트 연동 후보), ② 플로팅 데미지·상태 팝업(`-24`, `CRIT`, `BLOCK!`, `MISS`, 속성색), ③ 타일 미니바 + 우측 HUD 이중 체력바 실시간 연동(잔여 데미지 드레인 게이지), ④ 유저 취향별 ON/OFF 및 `Dry / Punchy / Maximal` 옵션 토글 *(북마크 레퍼런스: `Easings.net` `https://easings.net` — 애니메이션 이징 커브 · `Shadertoy` `https://www.shadertoy.com` / `The Book of Shaders` `https://thebookofshaders.com` — 2D 셰이더 참고)*
 - [ ] **권능·룬 획득 연출**: 짧은 정지/하이라이트 연출로 핵심 순간 강조
 - [ ] **조작 편의 UX**: 마우스/키보드 조작감, 오토탐험·위험 경고(바닥 점액/강적) 안전장치, 툴팁 가독성
 
